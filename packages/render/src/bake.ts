@@ -94,6 +94,11 @@ function crop(cv: HTMLCanvasElement, [x, y, w, h]: [number, number, number, numb
 /** `meterLip` becomes `art_meter_lip`: Android resource names are lowercase. */
 export const artResource = (name: string) => `art_${name.replace(/[A-Z]/g, (m) => `_${m.toLowerCase()}`)}`;
 
+/** Canvas text silently falls back to another font until the face is loaded. */
+export async function loadFonts() {
+  await Promise.all([...document.fonts].map((f) => f.load()));
+}
+
 export interface BakeOptions {
   /** Locale for day and month names in preview screenshots. */
   locale: string;
@@ -103,7 +108,7 @@ export async function bakeFace(face: FaceDocument, faceArt: FaceArt, sink: BakeS
   const S = face.size;
   const meta: BakeMeta = { art: {}, fonts: {} };
   const images: Record<string, HTMLCanvasElement> = {};
-  await Promise.all([...document.fonts].map((f) => f.load()));
+  await loadFonts();
   const save = async (file: string, cv: HTMLCanvasElement) => {
     images[file] = cv;
     await sink.resource(file, await png(cv));
