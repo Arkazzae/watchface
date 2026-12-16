@@ -1,0 +1,17 @@
+{
+  "name": "@watchface/render",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./paint": "./src/paint.ts",
+    "./job": "./src/job.ts",
+    "./difference": "./src/difference.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@watchface/core": "workspace:*"
+  }
+}

@@ -23,6 +23,12 @@ importers:
 
   packages/core: {}
 
+  packages/render:
+    dependencies:
+      '@watchface/core':
+        specifier: workspace:*
+        version: link:../core
+
   scripts:
     dependencies:
       '@watchface/core':

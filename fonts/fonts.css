@@ -1,0 +1,15 @@
+/* Bundled fonts for baking and previews. The third family is the WFF resource name of Barlow. */
+@font-face {
+  font-family: "Arimo";
+  src: url(arimo.ttf);
+  font-weight: 400 700;
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url(barlow_semi_condensed_bold.ttf);
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "barlow_semi_condensed_bold";
+  src: url(barlow_semi_condensed_bold.ttf);
+}
