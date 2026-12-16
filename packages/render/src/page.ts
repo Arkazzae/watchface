@@ -1,7 +1,7 @@
 // Entry of page.html: fetches a job from the CLI, runs it and posts the result back.
 
 import { watchData } from '@watchface/core';
-import { bakeFace, type FaceArt, png } from './bake.ts';
+import { bakeFace, type FaceArt, loadFonts, png } from './bake.ts';
 import { compose } from './compose.ts';
 import { imageDifference } from './difference.ts';
 import { API, type CompareJob, type Job, type JobResult } from './job.ts';
@@ -20,6 +20,7 @@ async function loadImage(url: string) {
 
 async function compare(job: CompareJob): Promise<JobResult> {
   const { face, meta } = job;
+  await loadFonts();
   const files = [
     ...Object.values(meta.art).map((a) => a.file),
     ...Object.values(meta.fonts).flatMap((f) => Object.values(f.glyphs)),
