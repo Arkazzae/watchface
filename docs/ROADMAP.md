@@ -34,9 +34,15 @@ Some parts of the designs cannot carry over, because Watch Face Format has no ti
 
 ## Later
 
-- **Website.** Browse the faces, change options and colors with a live preview, download the result.
-- **Editor.** Build a face from layers, hands, digits, text and images in the browser.
-- **Watch app.** Pick and install a face on the watch, without a computer. It would use Watch Face Push, which needs a token from Google's validator for every face. On Wear OS 6 an app can keep one such face installed at a time.
+1. **Watch app.** Browse the catalog on the watch and put a face on with one tap, without a computer. It uses Watch Face Push, which needs a token from Google's validator for every face. On Wear OS 6 an app can keep one such face installed at a time, so a new face replaces the last one.
+2. **Website.** Browse the faces, change colors and layouts with a live preview, download the result.
+3. **Your own version.** Rework a face in the browser, with your images, hands, digits and text, and put it on your watch. Over ADB this needs nothing more. Through the watch app it needs a token made on the device; Google ships the validator as an Android library, and whether it runs on a watch still has to be tested.
+
+## The catalog
+
+The catalog is this repository: face sources here, packages under Releases. The watch app and the website only read from it, so there is no server and there are no accounts. It holds the project's own faces. Versions people make for themselves stay with them.
+
+Small changes should not need a new package at all. Watch Face Format 4 lets a face offer colors, layouts and the wearer's own photo in the watch's editor, and faces here should use that where it suits the design.
 
 ## How it is built
 
@@ -44,4 +50,4 @@ Some parts of the designs cannot carry over, because Watch Face Format has no ti
 - **One document, two outputs.** A face is a JSON document plus artwork. The browser preview and the watch package come from the same document and the same images.
 - **Artwork is drawn ahead of time.** Canvas drawings become cropped PNG files. Text that changes uses bundled, openly licensed fonts.
 - **The core runs anywhere.** It uses neither the DOM nor Node, so the command line, the website and the editor can share it.
-- **Everything lives on GitHub:** sources here, packages under Releases, the website on Pages.
+- **Everything lives on GitHub,** including the website, on Pages.
