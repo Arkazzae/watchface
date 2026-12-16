@@ -6,11 +6,14 @@ import {
   checkResources,
   checkStructure,
   type FaceDocument,
+  lightWarnings,
   missingArtwork,
   parseXml,
   pngSize,
+  systemZoneOverlaps,
   textFonts,
   validateFace,
+  watchData,
   wffFiles,
 } from '@watchface/core';
 import type { BakeResult } from '@watchface/render/job';
@@ -81,6 +84,14 @@ export async function build(id: string) {
     copyFileSync(from, join(paths.src, 'res/font', `${font}.ttf`));
   }
   console.log(checkProject(paths.src));
+  const { black, light } = result.light;
+  console.log(
+    `Active preview: ${(black * 100).toFixed(1)}% pure black, mean linear light ${(light * 100).toFixed(1)}%.`,
+  );
+  for (const w of lightWarnings(result.light)) console.warn(`Warning: ${w}.`);
+  for (const o of systemZoneOverlaps(face, meta, watchData(new Date(face.preview)))) {
+    console.warn(`Warning: ${o} reaches where the watch draws its status icons.`);
+  }
 
   const apk = apkPath(face);
   const size = packageApk({ src: paths.src, out: apk, version: face.version, wff: face.wff, config });

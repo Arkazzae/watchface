@@ -1,6 +1,6 @@
 // Bakes a face's canvas artwork to PNGs in the browser. The CLI opens this through page.ts.
 
-import { type BakeMeta, type FaceDocument, watchData } from '@watchface/core';
+import { type BakeMeta, type FaceDocument, type LightReport, lightReport, watchData } from '@watchface/core';
 import { compose } from './compose.ts';
 import { setContext } from './paint.ts';
 
@@ -104,7 +104,18 @@ export interface BakeOptions {
   locale: string;
 }
 
-export async function bakeFace(face: FaceDocument, faceArt: FaceArt, sink: BakeSink, { locale }: BakeOptions) {
+export interface BakeOutput {
+  meta: BakeMeta;
+  /** How dark the default active preview is. */
+  light: LightReport;
+}
+
+export async function bakeFace(
+  face: FaceDocument,
+  faceArt: FaceArt,
+  sink: BakeSink,
+  { locale }: BakeOptions,
+): Promise<BakeOutput> {
   const S = face.size;
   const meta: BakeMeta = { art: {}, fonts: {} };
   const images: Record<string, HTMLCanvasElement> = {};
@@ -140,6 +151,7 @@ export async function bakeFace(face: FaceDocument, faceArt: FaceArt, sink: BakeS
   const ctx = context(view);
   const data = watchData(new Date(face.preview), { locale });
   compose(ctx, { face, meta, images, data });
+  const light = lightReport(ctx.getImageData(0, 0, S, S).data, S);
   await sink.resource('preview', await png(view));
   const first = face.options?.[0];
   for (const ch of first?.choices ?? []) {
@@ -148,5 +160,5 @@ export async function bakeFace(face: FaceDocument, faceArt: FaceArt, sink: BakeS
   }
   compose(ctx, { face, meta, images, data, ambient: true });
   await sink.shot('ambient', await png(view));
-  return meta;
+  return { meta, light };
 }
