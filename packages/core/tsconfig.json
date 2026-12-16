@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // No DOM and no Node: core must run in the browser, in Node and in a worker.
+    "lib": ["es2024"],
+    "types": []
+  },
+  "include": ["src"]
+}
