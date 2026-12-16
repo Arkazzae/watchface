@@ -16,7 +16,7 @@ export interface PackageInput {
 export function packageApk({ src, out, version, wff, config }: PackageInput) {
   // A new key would make every installed face a different app, so never create one here.
   if (!existsSync(KEYSTORE) || !existsSync(KEY_PASSWORD)) {
-    throw new Error('No signing key in .keys/. See "Signing key" in README.md.');
+    throw new Error('No signing key in .keys/. See "Signing key" in CONTRIBUTING.md.');
   }
   const sdk = androidSdk();
   const tools = join(sdk, 'build-tools', config.buildTools);

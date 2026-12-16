@@ -1,9 +1,37 @@
 # Contributing
 
+Plans and the reasons behind the design are in the [roadmap](docs/ROADMAP.md).
+
 ## Setup
 
-Node 26 and pnpm 10, then `pnpm install`. Building a face also needs Chrome, the Android SDK and
-a signing key (see README.md). `pnpm check` needs none of them.
+- Node 26 and pnpm 10 (versions are pinned in `.node-version` and `package.json`)
+- Google Chrome, for baking artwork (set `CHROME` if it is not in the usual place)
+- Android SDK with build-tools 36.0.0 and platform android-36 (`ANDROID_HOME`, or the default SDK folder)
+- adb, for `install` and `compare`
+- A signing key in `.keys/`, see [Signing key](#signing-key)
+
+`pnpm check` needs only Node and pnpm.
+
+## Commands
+
+```sh
+pnpm install
+pnpm check                          # lint, types and tests
+pnpm face build tubes               # bake, generate WFF, check, package a signed APK in dist/tubes/
+pnpm face install tubes [--serial X]
+pnpm face compare tubes [--serial X] [--option layout=date] [--ambient]
+pnpm schema                         # regenerate the schema table from third_party/wff-xsd
+pnpm format                         # apply Biome formatting and safe fixes
+```
+
+`build` writes the Android project to `dist/<face>/src`, preview screenshots to
+`dist/<face>/preview` and the APK to `dist/<face>/<face>-<version>.apk`.
+
+`compare` takes a screenshot over adb, composes the preview for the watch's time, 12/24-hour
+setting and locale, and reports the mean and maximum difference. Pixels that change while the
+screenshot is taken, such as a hand that ticks, are left out. It needs a build first, the face on
+the screen, and the option the watch shows if it is not the default. The outermost pixels always
+differ a little, because the watch clips the face to a circle.
 
 ## Layout
 
@@ -17,6 +45,7 @@ a signing key (see README.md). `pnpm check` needs none of them.
   headless Chrome, and packages with aapt2, zipalign and apksigner.
 - `faces/<id>`: `face.json` and `art.ts`.
 - `scripts/wff-schema.ts`: regenerates the schema table from `third_party/wff-xsd`.
+- `brand`: logo, icon and social preview. `docs/images`: pictures used in the README.
 
 TypeScript runs directly in Node 26, so there is no build step. Use only erasable syntax (no enums,
 namespaces or parameter properties) and import local files with the `.ts` extension.
@@ -32,6 +61,22 @@ namespaces or parameter properties) and import local files with the `.ts` extens
 Layers are drawn in document order. WFF cannot clip, so cover parts instead: Tubes lays
 `meterLip` over the needle. Artwork is drawn at twice the size and scaled down, and each layer is
 cropped to its visible pixels.
+
+## Signing key
+
+APKs are signed with `.keys/faces.p12`, whose password is in `.keys/password`. The folder is
+ignored by git. Keep a backup: an installed face can only be updated with the key that signed it.
+The build never creates a key. To create one for a new setup:
+
+```sh
+mkdir -m 700 .keys
+openssl rand -hex 24 > .keys/password && chmod 600 .keys/password
+keytool -genkeypair -keystore .keys/faces.p12 -storetype PKCS12 -storepass:file .keys/password \
+  -alias faces -keyalg RSA -keysize 3072 -validity 10950 -dname "CN=Watch Faces"
+```
+
+The app ID is set only in `config.json`. Each face becomes the package
+`<appId>.watchfacepush.<face>`. Use your own app ID if you publish your own builds.
 
 ## Checks
 
