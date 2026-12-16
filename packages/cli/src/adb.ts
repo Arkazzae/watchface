@@ -9,14 +9,6 @@ export function parseDeviceTime(output: string): string {
   return time;
 }
 
-/** `adb shell wm size` output; an override size wins over the physical one. */
-export function parseScreenSize(output: string): { width: number; height: number } {
-  const sizes = [...output.matchAll(/(Physical|Override) size: (\d+)x(\d+)/g)];
-  const pick = sizes.find((m) => m[1] === 'Override') ?? sizes[0];
-  if (!pick) throw new Error(`unexpected screen size "${output.trim()}"`);
-  return { width: Number(pick[2]), height: Number(pick[3]) };
-}
-
 /**
  * Whether the watch shows 12-hour time. `setting` is `settings get system time_12_24`,
  * which is "null" until the user picks one; then the locale decides.
