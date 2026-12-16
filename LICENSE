@@ -1,0 +1,25 @@
+watchface license
+Copyright 2026 Arkazzae
+
+This license covers everything in the watchface project
+(https://github.com/Arkazzae/watchface): the watch faces with their artwork
+and animations, the app, the website, the tools and the documentation, both
+as source and as built files.
+
+You may use, copy, change and share all of it for free, on two conditions:
+
+  1. Do not sell it. This applies to the originals and to changed versions,
+     alone or as part of something else. Selling means taking money or
+     anything else of value for it or for access to it, including through
+     paid apps, bundles, subscriptions, in-app purchases or ads.
+
+  2. When you share it or a version you changed, pass it on under this same
+     license and keep the copyright line above.
+
+Fonts, libraries and other third-party parts keep their own licenses, which
+are included with them. A watch face you draw yourself with the tools is
+yours, and this license does not cover it.
+
+Everything is provided as is, without warranty of any kind. To the extent
+the law allows, the authors are not liable for any damage that comes from
+using it.

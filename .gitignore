@@ -1,4 +1,7 @@
+node_modules/
 dist/
 .keys/
 .DS_Store
-node_modules/
+*.apk
+*.idsig
+*.tsbuildinfo
