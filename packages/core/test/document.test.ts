@@ -21,7 +21,7 @@ describe('validateFace', () => {
     const face = tubes();
     face.id = 'Tubes!';
     face.wff = 3;
-    face.name = { pl: 'Lampy' };
+    face.name = { de: 'Röhren' };
     face.preview = '20:33';
     face.options[0].default = 'nope';
     face.active[1].slots[0][0] = 'ss_1';
@@ -55,6 +55,7 @@ describe('validateFace', () => {
         values: ['[PULSE]'],
       },
       { type: 'choice', option: 'layout', cases: { tiny: [] } },
+      { type: 'hand', art: 'x', pivot: [0, 0], angle: '[WEATHER.HOURS.2.TEMPERATURE] + [CONFIGURATION.tint]' },
     );
     expect(errors(face)).toEqual([
       'active[3].option: no option with id "style"',

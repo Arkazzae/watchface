@@ -1,5 +1,5 @@
 import { ExpressionError, expressionSources, parseExpression } from './expression.ts';
-import { WFF_SOURCES } from './schema.ts';
+import { isWffSource } from './schema.ts';
 
 /** Text per language. English is required and used when a translation is missing. */
 export type Localized = { en: string } & Partial<Record<string, string>>;
@@ -106,7 +106,7 @@ const describe = (v: unknown) => (v === undefined ? 'nothing' : JSON.stringify(v
 
 /** Sources an expression may read: WFF data sources, user options and complications. */
 function knownSource(name: string): boolean {
-  return WFF_SOURCES.has(name) || /^(CONFIGURATION|COMPLICATION)\.\w+$/.test(name);
+  return isWffSource(name) || /^(CONFIGURATION|COMPLICATION)\.\w+$/.test(name);
 }
 
 class Checker {
