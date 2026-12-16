@@ -1,0 +1,12 @@
+{
+  "name": "@watchface/faces",
+  "private": true,
+  "license": "CC-BY-SA-4.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@watchface/render": "workspace:*"
+  }
+}
