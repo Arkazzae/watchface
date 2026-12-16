@@ -27,6 +27,18 @@ importers:
         specifier: workspace:*
         version: link:../packages/render
 
+  packages/cli:
+    dependencies:
+      '@watchface/core':
+        specifier: workspace:*
+        version: link:../core
+      '@watchface/render':
+        specifier: workspace:*
+        version: link:../render
+      vite:
+        specifier: 8.4.4
+        version: 8.4.4(@types/node@26.6.12)
+
   packages/core: {}
 
   packages/render:
