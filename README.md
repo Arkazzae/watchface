@@ -45,8 +45,8 @@ fonts             bundled fonts with their licenses
 third_party       Google's WFF schemas
 ```
 
-The app ID, `io.github.arkazzae.watchface`, is set only in `config.json`. Each face becomes the
-package `<appId>.watchfacepush.<face>`.
+The app ID is set only in `config.json`. Each face becomes the package
+`<appId>.watchfacepush.<face>`.
 
 ## Signing key
 
