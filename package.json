@@ -1,0 +1,26 @@
+{
+  "name": "watchface",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=26",
+    "pnpm": ">=10 <11"
+  },
+  "scripts": {
+    "check": "biome check . && pnpm typecheck && vitest run",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "schema": "node scripts/wff-schema.ts",
+    "face": "node packages/cli/src/main.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "^26.6.12",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
