@@ -10,6 +10,8 @@ export const DIGIT_PARTS: readonly DigitPart[] = ['hh_10', 'hh_1', 'mm_10', 'mm_
 export interface ImageLayer {
   type: 'image';
   art: string;
+  /** Moves the image by `[x, y]` face pixels, both expressions. */
+  shift?: [string, string];
 }
 
 /** Clock digits drawn from a baked bitmap font, one cell per slot centred on x. */
@@ -32,14 +34,36 @@ export interface TextLayer {
   type: 'text';
   box: [number, number, number, number];
   size: number;
-  color: string;
+  /** Not used with a bitmap font, whose glyphs carry their own colors. */
+  color?: string;
   font: string;
+  /** `font` names a bitmap font from the art module instead of a TrueType file; `size` is the glyph height. */
+  bitmap?: boolean;
   /** Letter spacing in em. */
   spacing?: number;
   upper?: boolean;
   /** printf style: `%s` or `%d` takes the next value, `%%` is a percent sign. */
   template: string;
   values: string[];
+}
+
+/** A stroked arc, 0 degrees at twelve o'clock, clockwise. Start and end are expressions. */
+export interface ArcLayer {
+  type: 'arc';
+  center: [number, number];
+  radius: number;
+  thickness: number;
+  color: string;
+  start: string;
+  end: string;
+}
+
+/** A filled rectangle; `width` is an expression when the rectangle shows a value. */
+export interface RectLayer {
+  type: 'rect';
+  box: [number, number, number, number];
+  color: string;
+  width?: string;
 }
 
 /** Layers that depend on a user option. */
@@ -49,7 +73,7 @@ export interface ChoiceLayer {
   cases: Record<string, Layer[]>;
 }
 
-export type Layer = ImageLayer | DigitsLayer | HandLayer | TextLayer | ChoiceLayer;
+export type Layer = ImageLayer | DigitsLayer | HandLayer | TextLayer | ArcLayer | RectLayer | ChoiceLayer;
 
 export interface FaceOption {
   id: string;
@@ -109,8 +133,14 @@ function knownSource(name: string): boolean {
   return isWffSource(name) || /^(CONFIGURATION|COMPLICATION)\.\w+$/.test(name);
 }
 
+/** Sources that change every second; the always-on view updates once a minute. */
+const PER_SECOND =
+  /^(?:SECOND|SECOND_Z|SECOND_TENS_DIGIT|SECOND_UNITS_DIGIT|SECOND_MILLISECOND|MILLISECOND|MINUTE_SECOND|SECONDS_IN_DAY|SECONDS_SINCE_EPOCH|UTC_TIMESTAMP)$/;
+
 class Checker {
   readonly errors: string[] = [];
+  /** Set while checking the always-on layers. */
+  ambient = false;
   error(path: string, message: string) {
     this.errors.push(`${path}: ${message}`);
   }
@@ -172,6 +202,9 @@ class Checker {
     try {
       for (const name of expressionSources(parseExpression(v))) {
         if (!knownSource(name)) this.error(path, `unknown data source [${name}] in "${v}"`);
+        else if (this.ambient && PER_SECOND.test(name)) {
+          this.error(path, `[${name}] changes every second, which the always-on view does not show`);
+        }
       }
     } catch (e) {
       if (!(e instanceof ExpressionError)) throw e;
@@ -192,6 +225,14 @@ function checkLayer(c: Checker, path: string, l: unknown, options: Map<string, S
   switch (l.type) {
     case 'image':
       c.string(`${path}.art`, l.art);
+      if (l.shift !== undefined) {
+        if (!Array.isArray(l.shift) || l.shift.length !== 2) {
+          c.error(`${path}.shift`, `expected [x, y] expressions, got ${describe(l.shift)}`);
+        } else {
+          c.expression(`${path}.shift[0]`, l.shift[0]);
+          c.expression(`${path}.shift[1]`, l.shift[1]);
+        }
+      }
       return;
     case 'hand':
       c.string(`${path}.art`, l.art);
@@ -215,7 +256,10 @@ function checkLayer(c: Checker, path: string, l: unknown, options: Map<string, S
     case 'text': {
       c.numbers(`${path}.box`, l.box, 4);
       c.number(`${path}.size`, l.size, 1);
-      c.string(`${path}.color`, l.color, COLOR, 'a color like #rrggbb or #aarrggbb');
+      if (l.bitmap !== undefined && typeof l.bitmap !== 'boolean') c.error(`${path}.bitmap`, 'expected true or false');
+      if (l.bitmap === true) {
+        if (l.color !== undefined) c.error(`${path}.color`, 'a bitmap font has its own colors, leave color out');
+      } else c.string(`${path}.color`, l.color, COLOR, 'a color like #rrggbb or #aarrggbb');
       c.string(`${path}.font`, l.font);
       if (l.spacing !== undefined) c.number(`${path}.spacing`, l.spacing);
       if (l.upper !== undefined && typeof l.upper !== 'boolean') c.error(`${path}.upper`, 'expected true or false');
@@ -232,6 +276,22 @@ function checkLayer(c: Checker, path: string, l: unknown, options: Map<string, S
       }
       return;
     }
+    case 'arc':
+      c.numbers(`${path}.center`, l.center, 2);
+      c.number(`${path}.radius`, l.radius, 0);
+      c.number(`${path}.thickness`, l.thickness, 0);
+      c.string(`${path}.color`, l.color, COLOR, 'a color like #rrggbb or #aarrggbb');
+      c.expression(`${path}.start`, l.start);
+      c.expression(`${path}.end`, l.end);
+      return;
+    case 'rect':
+      if (c.numbers(`${path}.box`, l.box, 4)) {
+        const [, , w, h] = l.box as number[];
+        if ((w as number) <= 0 || (h as number) <= 0) c.error(`${path}.box`, 'width and height must be above 0');
+      }
+      c.string(`${path}.color`, l.color, COLOR, 'a color like #rrggbb or #aarrggbb');
+      if (l.width !== undefined) c.expression(`${path}.width`, l.width);
+      return;
     case 'choice': {
       if (!c.string(`${path}.option`, l.option)) return;
       const choices = options.get(l.option);
@@ -247,7 +307,10 @@ function checkLayer(c: Checker, path: string, l: unknown, options: Map<string, S
       return;
     }
     default:
-      c.error(`${path}.type`, `unknown layer type ${describe(l.type)}, expected image, digits, hand, text or choice`);
+      c.error(
+        `${path}.type`,
+        `unknown layer type ${describe(l.type)}, expected image, digits, hand, text, arc, rect or choice`,
+      );
   }
 }
 
@@ -294,6 +357,7 @@ export function validateFace(input: unknown): ValidationResult {
   }
 
   checkLayers(c, 'active', f.active, options);
+  c.ambient = true;
   checkLayers(c, 'ambient', f.ambient, options);
   return c.errors.length ? { ok: false, errors: c.errors } : { ok: true, face: input as unknown as FaceDocument };
 }

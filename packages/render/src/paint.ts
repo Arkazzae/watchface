@@ -251,3 +251,35 @@ export function patina(seed: number, density = 1) {
   }
   c.restore();
 }
+/**
+ * Draws only the shadow that `fn` would cast. A hand's shadow falls the same way at every
+ * angle, so it is baked as its own layer and turned about the pivot moved by the offset.
+ */
+export function shadowOnly(color: string, blur: number, x: number, y: number, fn: () => void) {
+  const far = 4000;
+  const k = scale();
+  c.save();
+  c.setTransform(new DOMMatrix().translate(-far, 0).multiply(c.getTransform()));
+  c.shadowColor = color;
+  c.shadowBlur = blur * k;
+  c.shadowOffsetX = far + x * k;
+  c.shadowOffsetY = y * k;
+  fn();
+  c.restore();
+}
+/** Letters set one by one along a circle round the dial centre, centred on clock angle `a`. */
+export function arcText(text: string, r: number, step: number, a: number, color: string, size: number) {
+  for (let i = 0; i < text.length; i++) {
+    axis(a + (i - (text.length - 1) / 2) * step, () => label(text[i] as string, 0, -r, size, color, 600, ff));
+  }
+}
+/** Four-pointed star in a ring. */
+export function compassStar(x: number, y: number, r: number, col: string) {
+  at(x, y, 0, () => {
+    disc(0, 0, r * 0.73, null, col, 1.25);
+    for (let i = 0; i < 4; i++) {
+      poly([0, -r * 1.13, r * 0.2, -r * 0.2, 0, 0, -r * 0.2, -r * 0.2], col);
+      c.rotate(Math.PI / 2);
+    }
+  });
+}
