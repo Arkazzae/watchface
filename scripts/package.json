@@ -1,0 +1,11 @@
+{
+  "name": "@watchface/scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@watchface/core": "workspace:*"
+  }
+}
