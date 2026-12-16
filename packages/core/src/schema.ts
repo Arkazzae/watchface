@@ -19,10 +19,18 @@ export interface SchemaTable {
   elements: TableElement[];
   /** Data source names, such as SECOND or HEART_RATE. */
   sources: string[];
+  /** XSD patterns for numbered sources, such as `WEATHER.HOURS\.\d+\.TEMPERATURE`. */
+  sourcePatterns: string[];
 }
 
 export const WFF_SCHEMA = table as SchemaTable;
-export const WFF_SOURCES: ReadonlySet<string> = new Set(WFF_SCHEMA.sources);
+let sourcePatterns: RegExp[] | undefined;
+
+/** Whether a name is a WFF data source, such as SECOND or WEATHER.HOURS.2.TEMPERATURE. */
+export function isWffSource(name: string): boolean {
+  sourcePatterns ??= WFF_SCHEMA.sourcePatterns.map((p) => new RegExp(`^(?:${p})$`));
+  return WFF_SCHEMA.sources.includes(name) || sourcePatterns.some((p) => p.test(name));
+}
 
 /**
  * Checks element names, allowed children, required and unknown attributes, and enumerated

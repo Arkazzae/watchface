@@ -113,12 +113,17 @@ export function buildTable(dir = XSD_DIR): SchemaTable {
 
   const rootId = declare(required('element', 'WatchFace'));
   const sources = new Set<string>();
+  const sourcePatterns = new Set<string>();
   for (const file of xsdFiles(dir).filter((f) => f.endsWith('sourceType.xsd'))) {
-    for (const n of childElements(parseXml(readFileSync(file, 'utf8')))) {
-      for (const v of enumeration({ name: 'xs:attribute', attrs: {}, children: [n] }) ?? []) sources.add(v);
+    for (const type of childElements(parseXml(readFileSync(file, 'utf8')))) {
+      for (const v of enumeration({ name: 'xs:attribute', attrs: {}, children: [type] }) ?? []) sources.add(v);
+      for (const restriction of childElements(type).filter((n) => local(n) === 'restriction')) {
+        for (const p of childElements(restriction))
+          if (local(p) === 'pattern') sourcePatterns.add(String(p.attrs.value));
+      }
     }
   }
-  return { root: rootId, elements, sources: [...sources].sort() };
+  return { root: rootId, elements, sources: [...sources].sort(), sourcePatterns: [...sourcePatterns].sort() };
 }
 
 export function tableJson(table: SchemaTable): string {
