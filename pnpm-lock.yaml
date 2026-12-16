@@ -23,6 +23,12 @@ importers:
 
   packages/core: {}
 
+  scripts:
+    dependencies:
+      '@watchface/core':
+        specifier: workspace:*
+        version: link:../packages/core
+
 packages:
 
   '@biomejs/biome@2.6.11':
