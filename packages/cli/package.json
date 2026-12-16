@@ -1,0 +1,17 @@
+{
+  "name": "@watchface/cli",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "face": "./src/main.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@watchface/core": "workspace:*",
+    "@watchface/render": "workspace:*",
+    "vite": "8.4.4"
+  }
+}
