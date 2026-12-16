@@ -1,7 +1,7 @@
 // Messages between the CLI and the page it opens in headless Chrome. No DOM types here,
 // so the CLI can import this file.
 
-import type { BakeMeta, FaceDocument } from '@watchface/core';
+import type { BakeMeta, FaceDocument, LightReport } from '@watchface/core';
 import type { DifferenceReport } from './difference.ts';
 
 export const PAGE_PATH = '/packages/render/page.html';
@@ -33,6 +33,6 @@ export interface CompareJob {
 
 export type Job = BakeJob | CompareJob;
 
-export type BakeResult = { task: 'bake'; meta: BakeMeta };
+export type BakeResult = { task: 'bake'; meta: BakeMeta; light: LightReport };
 export type CompareResult = { task: 'compare'; width: number; height: number; difference: DifferenceReport };
 export type JobResult = BakeResult | CompareResult;

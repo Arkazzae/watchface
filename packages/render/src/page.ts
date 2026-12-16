@@ -66,7 +66,7 @@ async function run(): Promise<JobResult> {
   const job = (await (await fetch(`${API}/job`)).json()) as Job;
   if (job.task === 'compare') return compare(job);
   const art = (await import(/* @vite-ignore */ job.artUrl)) as FaceArt;
-  const meta = await bakeFace(
+  const { meta, light } = await bakeFace(
     job.face,
     art,
     {
@@ -75,7 +75,7 @@ async function run(): Promise<JobResult> {
     },
     { locale: job.locale },
   );
-  return { task: 'bake', meta };
+  return { task: 'bake', meta, light };
 }
 
 run().then(
