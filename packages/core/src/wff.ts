@@ -1,6 +1,7 @@
 // Face document and bake results to Watch Face Format files. Shared by the CLI and the studio.
 
 import { allLayers, type BakeMeta, type FaceDocument, type Layer, type Localized } from './document.ts';
+import { evaluate, expressionSources, parseExpression } from './expression.ts';
 import { el, inline, type XmlElement, xmlDocument } from './xml.ts';
 
 export interface AppConfig {
@@ -18,7 +19,9 @@ export function missingArtwork(face: FaceDocument, meta: BakeMeta): string[] {
   const missing = new Set<string>();
   for (const l of allLayers([...face.active, ...face.ambient])) {
     if ((l.type === 'image' || l.type === 'hand') && !meta.art[l.art]) missing.add(`art "${l.art}"`);
-    if (l.type === 'digits' && !meta.fonts[l.font]) missing.add(`bitmap font "${l.font}"`);
+    if ((l.type === 'digits' || (l.type === 'text' && l.bitmap)) && !meta.fonts[l.font]) {
+      missing.add(`bitmap font "${l.font}"`);
+    }
   }
   return [...missing];
 }
@@ -26,7 +29,7 @@ export function missingArtwork(face: FaceDocument, meta: BakeMeta): string[] {
 /** TrueType fonts the face uses for text, to copy into res/font. */
 export function textFonts(face: FaceDocument): string[] {
   const fonts = new Set<string>();
-  for (const l of allLayers([...face.active, ...face.ambient])) if (l.type === 'text') fonts.add(l.font);
+  for (const l of allLayers([...face.active, ...face.ambient])) if (l.type === 'text' && !l.bitmap) fonts.add(l.font);
   return [...fonts];
 }
 
@@ -34,6 +37,12 @@ export interface WffOutput {
   /** Path inside the Android project to file contents. */
   files: Record<string, string>;
   watchFace: XmlElement;
+}
+
+/** The value of an expression that reads no data, or undefined. */
+function constant(expression: string): number | undefined {
+  if (expressionSources(parseExpression(expression)).length) return undefined;
+  return Number(evaluate(expression, {}));
 }
 
 function placement(meta: BakeMeta, art: string) {
@@ -56,7 +65,10 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
     switch (l.type) {
       case 'image': {
         const m = placement(meta, l.art);
-        return el('PartImage', { x: m.x, y: m.y, width: m.w, height: m.h }, el('Image', { resource: m.file }));
+        const shift = (l.shift ?? []).map((v, i) =>
+          el('Transform', { target: i ? 'y' : 'x', value: `${i ? m.y : m.x} + (${v})` }),
+        );
+        return el('PartImage', { x: m.x, y: m.y, width: m.w, height: m.h }, [shift, el('Image', { resource: m.file })]);
       }
       case 'hand': {
         const m = placement(meta, l.art);
@@ -96,14 +108,41 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
         const [x, y, width, height] = l.box;
         let body = inline('Template', {}, [l.template, ...l.values.map((v) => el('Parameter', { expression: v }))]);
         if (l.upper) body = inline('Upper', {}, body);
+        const font = l.bitmap
+          ? inline('BitmapFont', { family: l.font, size: l.size, letterSpacing: l.spacing }, body)
+          : inline('Font', { family: l.font, size: l.size, color: l.color, letterSpacing: l.spacing }, body);
+        return el('PartText', { x, y, width, height }, el('Text', { align: 'CENTER', maxLines: 1 }, font));
+      }
+      case 'arc': {
+        const [cx, cy] = l.center;
+        const attrs: Record<string, number> = {
+          centerX: cx,
+          centerY: cy,
+          width: l.radius * 2,
+          height: l.radius * 2,
+        };
+        // An angle that follows data starts equal to the other one, so the arc is empty until it is set.
+        const start = constant(l.start);
+        const end = constant(l.end);
+        attrs.startAngle = +(start ?? end ?? 0).toFixed(3);
+        attrs.endAngle = +(end ?? start ?? 0).toFixed(3);
         return el(
-          'PartText',
-          { x, y, width, height },
-          el(
-            'Text',
-            { align: 'CENTER', maxLines: 1 },
-            inline('Font', { family: l.font, size: l.size, color: l.color, letterSpacing: l.spacing }, body),
-          ),
+          'PartDraw',
+          full,
+          el('Arc', attrs, [
+            el('Stroke', { color: l.color, thickness: l.thickness, cap: 'BUTT' }),
+            start === undefined && el('Transform', { target: 'startAngle', value: l.start }),
+            end === undefined && el('Transform', { target: 'endAngle', value: l.end }),
+          ]),
+        );
+      }
+      case 'rect': {
+        const [x, y, width, height] = l.box;
+        const transforms = l.width === undefined ? [] : [el('Transform', { target: 'width', value: l.width })];
+        return el(
+          'PartDraw',
+          full,
+          el('Rectangle', { x, y, width, height }, [el('Fill', { color: l.color }), transforms]),
         );
       }
       case 'choice':
@@ -117,9 +156,10 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
   const group = (name: string, layers: Layer[], attrs = {}, head: XmlElement[] = []) =>
     el('Group', { name: name || `g${++groupNo}`, ...full, ...attrs }, [head, layers.map(layer)]);
 
+  const analog = ![...allLayers([...face.active, ...face.ambient])].some((l) => l.type === 'digits');
   const ambientAlpha = (value: number) => el('Variant', { mode: 'AMBIENT', target: 'alpha', value });
   const watchFace = el('WatchFace', { width: S, height: S, clipShape: 'CIRCLE' }, [
-    el('Metadata', { key: 'CLOCK_TYPE', value: 'DIGITAL' }),
+    el('Metadata', { key: 'CLOCK_TYPE', value: analog ? 'ANALOG' : 'DIGITAL' }),
     el('Metadata', { key: 'PREVIEW_TIME', value: face.preview.slice(11, 19) }),
     face.options?.length &&
       el(

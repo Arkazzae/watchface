@@ -197,3 +197,85 @@ describe('checkResources', () => {
     expect(checkResources(tree, images).errors).toEqual(['ambient: 16.0 MB of bitmaps, the limit is 10 MB']);
   });
 });
+
+describe('drawn and moving layers', () => {
+  const analog: FaceDocument = {
+    ...face,
+    options: [],
+    active: [
+      { type: 'image', art: 'dot', shift: ['sin(rad([SECOND] * 6)) * 9', '-4'] },
+      {
+        type: 'arc',
+        center: [225, 225],
+        radius: 47,
+        thickness: 3.3,
+        color: '#fc7b3b',
+        start: '-120',
+        end: '-120 + 2.4 * [BATTERY_PERCENT]',
+      },
+      { type: 'rect', box: [200, 300, 52, 4], color: '#efefef', width: '0.52 * [BATTERY_PERCENT]' },
+      {
+        type: 'text',
+        box: [100, 50, 250, 20],
+        size: 20,
+        font: 'big',
+        bitmap: true,
+        template: '%d-%s',
+        values: ['[YEAR]', '[MONTH_Z]'],
+      },
+    ],
+    ambient: [],
+  };
+  const xml = wffFiles(analog, meta, { appId: 'org.example' }).files['res/raw/watchface.xml'] as string;
+
+  it('marks a face without digits as analog', () => {
+    expect(xml).toContain('<Metadata key="CLOCK_TYPE" value="ANALOG"/>');
+  });
+
+  it('moves images, draws arcs and bars, and sets text in a bitmap font', () => {
+    expect(xml).toContain(`<PartImage x="220" y="220" width="10" height="10">
+    <Transform target="x" value="220 + (sin(rad([SECOND] * 6)) * 9)"/>
+    <Transform target="y" value="220 + (-4)"/>
+    <Image resource="art_dot"/>
+   </PartImage>`);
+    expect(xml).toContain(`<PartDraw x="0" y="0" width="450" height="450">
+    <Arc centerX="225" centerY="225" width="94" height="94" startAngle="-120" endAngle="-120">
+     <Stroke color="#fc7b3b" thickness="3.3" cap="BUTT"/>
+     <Transform target="endAngle" value="-120 + 2.4 * [BATTERY_PERCENT]"/>
+    </Arc>
+   </PartDraw>`);
+    expect(xml).toContain(`<Rectangle x="200" y="300" width="52" height="4">
+     <Fill color="#efefef"/>
+     <Transform target="width" value="0.52 * [BATTERY_PERCENT]"/>
+    </Rectangle>`);
+    expect(xml).toContain(
+      '<BitmapFont family="big" size="20"><Template>%d-%s<Parameter expression="[YEAR]"/><Parameter expression="[MONTH_Z]"/></Template></BitmapFont>',
+    );
+    expect(checkStructure(parseXml(xml))).toEqual([]);
+  });
+
+  it('starts an arc empty when one of its ends follows data', () => {
+    const gauge: FaceDocument = {
+      ...analog,
+      active: [
+        {
+          type: 'arc',
+          center: [240, 240],
+          radius: 100,
+          thickness: 40,
+          color: '#ffffff',
+          start: '270 - 1.8 * [STEP_PERCENT]',
+          end: '270',
+        },
+      ],
+    };
+    const text = wffFiles(gauge, meta, { appId: 'org.example' }).files['res/raw/watchface.xml'] as string;
+    expect(text).toContain('startAngle="270" endAngle="270"');
+    expect(text).toContain('<Transform target="startAngle" value="270 - 1.8 * [STEP_PERCENT]"/>');
+  });
+
+  it('counts bitmap text as artwork, not as a font file', () => {
+    expect(textFonts(analog)).toEqual([]);
+    expect(missingArtwork(analog, { art: meta.art, fonts: {} })).toEqual(['bitmap font "big"']);
+  });
+});

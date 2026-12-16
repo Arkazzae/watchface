@@ -37,7 +37,7 @@ describe('validateFace', () => {
       'active[1].slots[0]: unknown digit "ss_1", expected one of hh_10, hh_1, mm_10, mm_1',
       'active[3].cases.date[1].color: "orange" is not a color like #rrggbb or #aarrggbb',
       'active[3].cases.body[1].values[1]: expression "[HEART_RATE] > 0 ? [HEART_RATE]": expected ":", found end of input at column 32',
-      'ambient[2].type: unknown layer type "sticker", expected image, digits, hand, text or choice',
+      'ambient[2].type: unknown layer type "sticker", expected image, digits, hand, text, arc, rect or choice',
     ]);
   });
 
@@ -62,6 +62,42 @@ describe('validateFace', () => {
       'ambient[2].values[0]: unknown data source [PULSE] in "[PULSE]"',
       'ambient[2].values: the template has 2 placeholders, but 1 values are given',
       'ambient[3].cases.tiny: option "layout" has no choice "tiny"',
+    ]);
+  });
+
+  it('checks arcs, rectangles, moving images and bitmap text', () => {
+    const face = tubes();
+    face.active.push(
+      { type: 'arc', center: [240, 240], radius: -4, thickness: 3, color: '#fc7b3b', start: '0', end: '[PULSE]' },
+      { type: 'rect', box: [10, 10, 0, 4], color: '#ffffff', width: '[BATTERY_PERCENT] *' },
+      { type: 'image', art: 'moon', shift: ['sin(rad([SECOND] * 6))'] },
+      {
+        type: 'text',
+        box: [0, 0, 10, 10],
+        size: 12,
+        color: '#ffffff',
+        font: 'segments',
+        bitmap: true,
+        template: '%s',
+        values: ['[YEAR]'],
+      },
+    );
+    expect(errors(face)).toEqual([
+      'active[4].radius: must be at least 0, got -4',
+      'active[4].end: unknown data source [PULSE] in "[PULSE]"',
+      'active[5].box: width and height must be above 0',
+      'active[5].width: expression "[BATTERY_PERCENT] *": unexpected end of input at column 20',
+      'active[6].shift: expected [x, y] expressions, got ["sin(rad([SECOND] * 6))"]',
+      'active[7].color: a bitmap font has its own colors, leave color out',
+    ]);
+  });
+
+  it('accepts a moving image and keeps per-second data out of the always-on view', () => {
+    const face = tubes();
+    face.active.push({ type: 'image', art: 'moon', shift: ['cos(rad([SECOND] * 6)) * 9', '0'] });
+    face.ambient.push({ type: 'hand', art: 'x', pivot: [240, 240], angle: '[MINUTE] * 6 + [SECOND] * 0.1' });
+    expect(errors(face)).toEqual([
+      'ambient[2].angle: [SECOND] changes every second, which the always-on view does not show',
     ]);
   });
 });

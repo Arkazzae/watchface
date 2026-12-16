@@ -38,7 +38,8 @@ export function compose(ctx: CanvasRenderingContext2D, input: ComposeInput) {
         case 'image': {
           const m = meta.art[l.art];
           if (!m) throw new Error(`art "${l.art}" was not baked`);
-          ctx.drawImage(image(m.file), m.x, m.y, m.w, m.h);
+          const [dx, dy] = (l.shift ?? ['0', '0']).map((v) => Number(evaluate(v, data)));
+          ctx.drawImage(image(m.file), m.x + (dx as number), m.y + (dy as number), m.w, m.h);
           break;
         }
         case 'digits': {
@@ -65,14 +66,48 @@ export function compose(ctx: CanvasRenderingContext2D, input: ComposeInput) {
         }
         case 'text': {
           const [x, y, w, h] = l.box;
+          if (l.bitmap) {
+            const f = meta.fonts[l.font];
+            if (!f) throw new Error(`bitmap font "${l.font}" was not baked`);
+            const k = l.size / f.h;
+            const gap = (l.spacing ?? 0) * l.size;
+            const chars = [...layerText(l, data)];
+            const width = chars.length * (f.w * k + gap) - (chars.length ? gap : 0);
+            let left = x + (w - width) / 2;
+            for (const ch of chars) {
+              const glyph = f.glyphs[ch];
+              if (glyph) ctx.drawImage(image(glyph), left, y + (h - l.size) / 2, f.w * k, l.size);
+              left += f.w * k + gap;
+            }
+            break;
+          }
           ctx.save();
           ctx.font = `${l.size}px ${l.font}`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = l.color;
+          ctx.fillStyle = l.color ?? '#fff';
           ctx.letterSpacing = `${(l.spacing ?? 0) * l.size}px`;
           ctx.fillText(layerText(l, data), x + w / 2, y + h / 2);
           ctx.restore();
+          break;
+        }
+        case 'arc': {
+          const [cx, cy] = l.center;
+          const start = Number(evaluate(l.start, data));
+          const end = Number(evaluate(l.end, data));
+          if (end <= start) break;
+          ctx.beginPath();
+          ctx.arc(cx, cy, l.radius, ((start - 90) * Math.PI) / 180, ((end - 90) * Math.PI) / 180);
+          ctx.lineWidth = l.thickness;
+          ctx.strokeStyle = l.color;
+          ctx.stroke();
+          break;
+        }
+        case 'rect': {
+          const [x, y, w, h] = l.box;
+          const width = l.width === undefined ? w : Number(evaluate(l.width, data));
+          ctx.fillStyle = l.color;
+          if (width > 0) ctx.fillRect(x, y, width, h);
           break;
         }
         case 'choice': {
