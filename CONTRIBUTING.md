@@ -44,6 +44,7 @@ differ a little, because the watch clips the face to a circle.
 - `packages/cli`: `pnpm face build|install|compare`. Serves the render page through Vite, drives
   headless Chrome, and packages with aapt2, zipalign and apksigner.
 - `faces/<id>`: `face.json` and `art.ts`.
+- `apps/web`: the website, see [Website](#website).
 - `scripts/wff-schema.ts`: regenerates the schema table from `third_party/wff-xsd`.
 - `brand`: logo, icon and social preview. `docs/images`: pictures used in the README.
 
@@ -141,6 +142,28 @@ gh secret set SIGNING_PASSWORD --env release < .keys/password
 base64 < .keys/app.p12 | gh secret set APP_SIGNING_KEY --env release
 gh secret set APP_SIGNING_PASSWORD --env release < .keys/app-password
 ```
+
+## Website
+
+The site lives in `apps/web` and is published on GitHub Pages at
+https://arkazzae.github.io/watchface/. It bakes every face in headless Chrome, without the Android
+SDK, and draws them live with the same `compose()` as the previews. Face descriptions come from the
+lines in `CHANGELOG.md` that introduced each face, and the guide from `docs/INSTALL.md`.
+
+```sh
+pnpm --filter @watchface/web build      # bake (cached in apps/web/.bake), bundle, write apps/web/dist
+pnpm --filter @watchface/web preview    # serve apps/web/dist at http://127.0.0.1:4173/watchface/
+```
+
+With `cwebp` and `dwebp` installed, the face pictures become lossless WebP, kept only when they
+decode to the same pixels; without them they stay PNG. With `gh` logged in, the app's download
+link shows its size from the latest release. Each face links to its APK on the `catalog` branch
+(`CATALOG_URL` in `apps/web/lib/catalog.ts`); the build never reads from it. Pages publishes after
+the `catalog` workflow, so those links are live first.
+
+`.github/workflows/pages.yml` builds and deploys the site on pushes to `main` that touch the site,
+faces, packages, fonts, brand, the app's icons, `docs/INSTALL.md` or `CHANGELOG.md`, when a release
+is published, and when run by hand.
 
 ## Checks
 
