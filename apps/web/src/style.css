@@ -34,8 +34,18 @@
 html {
   /* The paper is lit near the watch and darkens towards the edges of the first screen; further
      down a long page it stays at the light middle tone, so no dark corner sits under text. */
+  /* The fade into the middle tone is eased and long, so no band or step shows on a long page. */
   background:
-    linear-gradient(to bottom, rgb(228 228 225 / 0%) 70%, var(--paper)) top / 100% max(100vh, 720px) no-repeat,
+    linear-gradient(
+      to bottom,
+      rgb(228 228 225 / 0%) 25%,
+      rgb(228 228 225 / 18%) 40%,
+      rgb(228 228 225 / 45%) 55%,
+      rgb(228 228 225 / 72%) 70%,
+      rgb(228 228 225 / 90%) 84%,
+      var(--paper) 100%
+    )
+    top / 100% max(100vh, 720px) no-repeat,
     radial-gradient(ellipse 70% 110% at 36% 42%, #efefec 0, #e4e4e1 40%, #cdcecb 85%, #c2c3c1) top / 100%
     max(100vh, 720px) no-repeat,
     var(--paper);
@@ -1172,6 +1182,7 @@ legend {
 
 .missing .watch {
   --watch: 220px;
+  transform: translateX(calc(var(--watch) * 0.071));
 }
 
 .missing h1 {
@@ -1196,10 +1207,20 @@ legend {
   }
 }
 
-/* The screen sits left of the picture's middle (the crown is on the right): centre the buttons
-   under the screen, not under the picture. */
-.hero-watch .turners {
-  margin-right: calc(var(--watch) * 0.142);
+/* The screen sits left of the picture's middle (the crown is on the right). Where the watch is
+   centred on the page, shift it so the screen is centred and the crown sticks out; beside text,
+   centre the buttons under the screen instead. */
+@media (max-width: 859px) {
+  .hero-watch .watch,
+  .face-watch .watch {
+    transform: translateX(calc(var(--watch) * 0.071));
+  }
+}
+
+@media (min-width: 860px) {
+  .hero-watch .turners {
+    margin-right: calc(var(--watch) * 0.142);
+  }
 }
 
 /* On a phone the long layout names stack instead of wrapping in a pill. */
