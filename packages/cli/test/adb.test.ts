@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isHour12, parseDeviceTime, parseLocale, secondsBetween } from '../src/adb.ts';
+import { isHour12, parseBatteryLevel, parseDeviceTime, parseLocale, secondsBetween } from '../src/adb.ts';
 
 describe('adb output', () => {
   it('reads the device time', () => {
@@ -27,5 +27,12 @@ describe('adb output', () => {
     ]);
     expect(() => secondsBetween('2026-12-16T21:04:01', '2026-12-16T21:03:59')).toThrow('backwards');
     expect(() => secondsBetween('2026-12-16T21:00:00', '2026-12-16T21:01:00')).toThrow('more than');
+  });
+});
+
+describe('parseBatteryLevel', () => {
+  it('reads the level line of dumpsys battery', () => {
+    expect(parseBatteryLevel('Current Battery Service state:\n  present: true\n  level: 78\n  scale: 100\n')).toBe(78);
+    expect(parseBatteryLevel("Can't find service: battery")).toBeUndefined();
   });
 });

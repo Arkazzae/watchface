@@ -29,6 +29,8 @@ export interface CompareJob {
   locale: string;
   options: Record<string, string>;
   ambient: boolean;
+  /** Data source readings that replace the preview's sample values. */
+  values: Record<string, number | string>;
 }
 
 export type Job = BakeJob | CompareJob;

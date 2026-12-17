@@ -38,7 +38,7 @@ async function compare(job: CompareJob): Promise<JobResult> {
   };
   const view = Object.assign(document.createElement('canvas'), { width: face.size, height: face.size });
   const frames = job.times.map((t) => {
-    const data = watchData(new Date(t), { locale: job.locale, hour12: job.hour12 });
+    const data = watchData(new Date(t), { locale: job.locale, hour12: job.hour12, values: job.values });
     compose(view.getContext('2d') as CanvasRenderingContext2D, {
       face,
       meta,

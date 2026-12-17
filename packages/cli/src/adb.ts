@@ -26,6 +26,12 @@ export function parseLocale(output: string): string {
   return /^[a-zA-Z]{2,3}(-[\w]+)*$/.test(locale) ? locale : '';
 }
 
+/** The `level:` line of `dumpsys battery`, or undefined. */
+export function parseBatteryLevel(output: string): number | undefined {
+  const m = /^\s*level:\s*(\d+)\s*$/m.exec(output);
+  return m ? Number(m[1]) : undefined;
+}
+
 /** Local times from start to end inclusive, one per second. */
 export function secondsBetween(start: string, end: string, limit = 30): string[] {
   const from = new Date(start).getTime();
@@ -58,6 +64,9 @@ export class Adb {
   }
   time(): string {
     return parseDeviceTime(this.shell('date', '+%Y-%m-%dT%H:%M:%S'));
+  }
+  battery(): number | undefined {
+    return parseBatteryLevel(this.shell('dumpsys', 'battery'));
   }
   locale(): string {
     return (
