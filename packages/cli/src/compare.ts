@@ -2,7 +2,7 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { BakeMeta } from '@watchface/core';
+import type { BakeMeta, Value } from '@watchface/core';
 import type { CompareResult } from '@watchface/render/job';
 import { Adb, isHour12, secondsBetween } from './adb.ts';
 import { loadFace } from './build.ts';
@@ -17,9 +17,11 @@ export interface CompareOptions {
   serial?: string;
   options: Record<string, string>;
   ambient: boolean;
+  /** Readings to compose with instead of the preview's sample values. */
+  values: Record<string, Value>;
 }
 
-export async function compare(id: string, { serial, options, ambient }: CompareOptions) {
+export async function compare(id: string, { serial, options, ambient, values }: CompareOptions) {
   const face = loadFace(id);
   const paths = facePaths(id);
   if (!existsSync(paths.meta)) throw new UsageError(`No build of ${id}. Run: pnpm face build ${id}`);
@@ -32,6 +34,8 @@ export async function compare(id: string, { serial, options, ambient }: CompareO
   const adb = new Adb(serial);
   const locale = adb.locale();
   const hour12 = isHour12(adb.shell('settings', 'get', 'system', 'time_12_24'), locale);
+  const battery = adb.battery();
+  const readings = { ...(battery === undefined ? {} : { BATTERY_PERCENT: battery }), ...values };
   const start = adb.time();
   const png = adb.screenshot();
   const end = adb.time();
@@ -52,6 +56,7 @@ export async function compare(id: string, { serial, options, ambient }: CompareO
       locale: locale || 'en-US',
       options,
       ambient,
+      values: readings,
     },
     { shots: dir },
   )) as CompareResult;
@@ -61,12 +66,16 @@ export async function compare(id: string, { serial, options, ambient }: CompareO
   console.log(
     `${result.width}×${result.height}, watch time ${start}–${end}, ${hour12 ? '12' : '24'}-hour, locale ${locale || 'unknown'}`,
   );
+  const shown = Object.entries(readings).map(([k, v]) => `${k}=${v}`);
+  if (shown.length) console.log(`Readings: ${shown.join(', ')}; the rest are the preview's sample values.`);
   console.log(
     `Mean difference ${d.mean.toFixed(3)} / 255, max ${d.max}, over ${d.compared} pixels; ${d.masked} (${((100 * d.masked) / total).toFixed(2)}%) left out as moving.`,
   );
   console.log(`Screenshot and preview: ${rel(dir).slice(1)}/screen.png, compare.png`);
   if (d.mean > MEAN_LIMIT) {
     process.exitCode = 1;
-    console.error(`The mean is above ${MEAN_LIMIT}. Check the option (--option) and always-on mode (--ambient).`);
+    console.error(
+      `The mean is above ${MEAN_LIMIT}. Check the option (--option), always-on mode (--ambient) and readings (--set).`,
+    );
   }
 }

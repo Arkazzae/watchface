@@ -19,7 +19,7 @@ pnpm install
 pnpm check                          # lint, types and tests
 pnpm face build tubes               # bake, generate WFF, check, package a signed APK in dist/tubes/
 pnpm face install tubes [--serial X]
-pnpm face compare tubes [--serial X] [--option layout=date] [--ambient]
+pnpm face compare tubes [--serial X] [--option layout=date] [--set STEP_COUNT=0] [--ambient]
 pnpm schema                         # regenerate the schema table from third_party/wff-xsd
 pnpm format                         # apply Biome formatting and safe fixes
 ```
