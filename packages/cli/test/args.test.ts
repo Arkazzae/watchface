@@ -3,18 +3,18 @@ import { parseArgs } from '../src/args.ts';
 
 describe('parseArgs', () => {
   it('reads commands and flags', () => {
-    expect(parseArgs(['build', 'tubes'])).toEqual({
+    expect(parseArgs(['build', 'pulsar'])).toEqual({
       name: 'build',
-      face: 'tubes',
+      face: 'pulsar',
       options: {},
       ambient: false,
       values: {},
     });
     expect(
-      parseArgs(['compare', 'tubes', '--serial', 'emulator-5554', '--option', 'layout=date', '--ambient']),
+      parseArgs(['compare', 'pulsar', '--serial', 'emulator-5554', '--option', 'layout=date', '--ambient']),
     ).toEqual({
       name: 'compare',
-      face: 'tubes',
+      face: 'pulsar',
       serial: 'emulator-5554',
       options: { layout: 'date' },
       ambient: true,
@@ -36,14 +36,14 @@ describe('parseArgs', () => {
 
   it.each([
     [[], /Usage/],
-    [['bake', 'tubes'], /Usage/],
+    [['bake', 'pulsar'], /Usage/],
     [['build'], /Usage/],
-    [['build', 'tubes', '--serial', 'x'], /Unknown argument --serial/],
-    [['install', 'tubes', '--serial'], /--serial needs a value/],
-    [['compare', 'tubes', '--option', 'layout'], /--option takes/],
-    [['compare', 'tubes', '--set', 'steps'], /--set takes/],
-    [['compare', 'tubes', '--set', 'PULSE=72'], /PULSE is not a Watch Face Format data source/],
-    [['build', 'tubes', '--set', 'STEP_COUNT=0'], /Unknown argument --set/],
+    [['build', 'pulsar', '--serial', 'x'], /Unknown argument --serial/],
+    [['install', 'pulsar', '--serial'], /--serial needs a value/],
+    [['compare', 'pulsar', '--option', 'layout'], /--option takes/],
+    [['compare', 'pulsar', '--set', 'steps'], /--set takes/],
+    [['compare', 'pulsar', '--set', 'PULSE=72'], /PULSE is not a Watch Face Format data source/],
+    [['build', 'pulsar', '--set', 'STEP_COUNT=0'], /Unknown argument --set/],
   ])('rejects %j', (argv, message) => {
     expect(() => parseArgs(argv)).toThrow(message);
   });
