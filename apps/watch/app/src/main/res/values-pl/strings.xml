@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Face names go in without inflection, so every sentence has to work with "Katoda", "Na orbicie" or "Schron". -->
+<resources>
+    <!-- Browse -->
+    <string name="put_on">Załóż</string>
+    <string name="putting_on">Zakładam</string>
+    <string name="on_your_watch">Na zegarku</string>
+    <string name="position">%1$d z %2$d</string>
+    <string name="open_face">Otwórz tarczę %1$s</string>
+    <string name="face_dial">Tarcza %1$s</string>
+    <string name="face_dial_on">Tarcza %1$s, założona</string>
+    <string name="putting_on_progress">Zakładam tarczę %1$s, gotowe %2$d procent</string>
+    <string name="next_face">Następna tarcza</string>
+    <string name="previous_face">Poprzednia tarcza</string>
+
+    <!-- All faces and categories -->
+    <string name="all_faces">Wszystkie tarcze</string>
+    <string name="category">Kategoria</string>
+    <string name="choose_category">Wybierz kategorię</string>
+    <string name="category_chosen">Kategoria: %1$s. Zmień</string>
+    <string name="tile_on">%1$s, założona</string>
+    <string name="category_gaming">Gry</string>
+    <string name="category_sci_fi">Sci-fi</string>
+    <string name="category_fantasy">Fantasy</string>
+    <string name="category_useful">Praktyczne</string>
+    <string name="category_sport">Sport</string>
+    <string name="category_classic">Klasyczne</string>
+
+    <!-- Full-size preview -->
+    <string name="preview_full">Tarcza %1$s na cały ekran. Dotknij, żeby zobaczyć ją na przygaszonym ekranie</string>
+    <string name="preview_ambient">Tarcza %1$s na przygaszonym ekranie. Dotknij, żeby wrócić do pełnego widoku</string>
+    <string name="preview_only">Tarcza %1$s na cały ekran</string>
+
+    <!-- Before the permission, done, by hand -->
+    <string name="explain_title">Zegarek zapyta o zgodę</string>
+    <string name="explain_body">Dzięki niej aplikacja od razu założy tarczę %1$s. Zapyta tylko raz.</string>
+    <string name="continue_">Dalej</string>
+    <string name="done_title">Założona: %1$s</string>
+    <string name="done_body">Przytrzymaj tarczę, żeby zmienić jej układ.</string>
+    <string name="ok">OK</string>
+    <string name="by_hand_title">Ustaw ją ręcznie</string>
+    <string name="by_hand_hold">Przytrzymaj swoją tarczę</string>
+    <string name="by_hand_pick">Przesuń do tarczy %1$s i dotknij</string>
+    <string name="show_my_face">Pokaż tarczę</string>
+
+    <!-- No connection -->
+    <string name="offline_title">Brak połączenia</string>
+    <string name="offline_saved">Tarcze zapisane na zegarku nadal możesz założyć.</string>
+    <string name="offline_none">Na zegarku nie ma jeszcze zapisanych tarcz.</string>
+
+    <!-- Failures -->
+    <string name="try_again">Jeszcze raz</string>
+    <string name="failed_title">Nie pobrano: %1$s</string>
+    <string name="not_on_title">Nie założono: %1$s</string>
+    <string name="fail_dropped">Połączenie się zerwało. Twoja tarcza jest bez zmian.</string>
+    <string name="fail_server">Serwer nie wysłał pliku. Twoja tarcza jest bez zmian. Spróbuj później.</string>
+    <string name="fail_check">Plik nie przeszedł kontroli i został usunięty. Twoja tarcza jest bez zmian.</string>
+    <string name="fail_space">Na zegarku brakuje miejsca. Zwolnij trochę i spróbuj ponownie.</string>
+    <string name="fail_save">Zegarek nie zapisał pliku. Twoja tarcza jest bez zmian.</string>
+    <string name="fail_not_accepted">Nie przeszła kontroli tarcz Google. Twoja tarcza jest bez zmian.</string>
+    <string name="fail_install">Zegarek jej nie przyjął. Twoja tarcza jest bez zmian.</string>
+
+    <!-- Catalog states -->
+    <string name="loading">Pobieram tarcze</string>
+    <string name="catalog_broken_title">Nie pobrano tarcz</string>
+    <string name="catalog_broken_body">Nie udało się odczytać listy tarcz. Spróbuj później.</string>
+    <string name="catalog_empty_title">Nie ma jeszcze tarcz</string>
+    <string name="catalog_empty_body">Lista tarcz jest pusta. Spróbuj później.</string>
+    <string name="update_title">Zaktualizuj aplikację</string>
+    <string name="update_body">Nowe tarcze wymagają nowszej wersji aplikacji. Instrukcja na GitHubie pokazuje, jak ją zainstalować.</string>
+</resources>

@@ -31,6 +31,12 @@ android {
         buildConfigField("String", "RELEASES_BASE", "\"$releasesBase\"")
     }
 
+    // The app speaks English (values/) and Polish (values-pl/). Library texts in other languages are
+    // left out, so a watch in any other language sees English throughout, not a mix.
+    androidResources {
+        localeFilters += listOf("en", "pl")
+    }
+
     buildFeatures {
         buildConfig = true
         compose = true
