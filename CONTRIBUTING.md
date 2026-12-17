@@ -84,8 +84,12 @@ Pushing a tag such as `v0.1` runs `.github/workflows/release.yml`. The `build` j
 face on macOS with a throwaway key and uploads the APKs and previews. The `sign` job runs no project
 code: it re-signs the APKs with the release key, checks that each is signed only by the certificate
 in `signingCertSha256` in `config.json`, and creates a draft release with one `<Name>.apk` per
-face and `SHA256SUMS.txt`. Notes come from `docs/releases/<tag>.md` if it exists. Publish the
-draft by hand. Running the workflow from the Actions tab only builds.
+face and `SHA256SUMS.txt`. Publish the draft by hand. Running the workflow from the Actions tab
+only builds.
+
+The release notes come from `CHANGELOG.md`. Every change that someone wearing a face can notice
+gets a line under `## Unreleased`. To release, rename that heading to the version and date, such as
+`## 0.1 - 2026-12-17`, and tag `v0.1`. The workflow fails if that section is missing or empty.
 
 The key lives in the `release` environment, which should allow only `v*` tags. Set its secrets
 from the local key:
