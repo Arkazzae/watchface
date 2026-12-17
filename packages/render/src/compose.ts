@@ -84,10 +84,13 @@ export function compose(ctx: CanvasRenderingContext2D, input: ComposeInput) {
           ctx.save();
           ctx.font = `${l.size}px ${l.font}`;
           ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
+          ctx.textBaseline = 'alphabetic';
           ctx.fillStyle = l.color ?? '#fff';
           ctx.letterSpacing = `${(l.spacing ?? 0) * l.size}px`;
-          ctx.fillText(layerText(l, data), x + w / 2, y + h / 2);
+          const text = layerText(l, data);
+          // The watch centres the line box, from the font's ascent to its descent, in the part.
+          const { fontBoundingBoxAscent: ascent, fontBoundingBoxDescent: descent } = ctx.measureText(text);
+          ctx.fillText(text, x + w / 2, y + (h - ascent - descent) / 2 + ascent);
           ctx.restore();
           break;
         }
