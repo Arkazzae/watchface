@@ -1,0 +1,63 @@
+# When a v* release is published, moves the catalog branch, which the watch app reads, to the
+# commit release.yml staged on catalog-<tag>, then deletes catalog-<tag>. Until then the new faces
+# are not live.
+
+name: catalog
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publish:
+    if: ${{ !github.event.release.prerelease && startsWith(github.event.release.tag_name, 'v') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Move the catalog branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9A-Za-z.-]+$ ]]; then
+            echo "::error::Unexpected tag name $TAG"
+            exit 1
+          fi
+          head() {
+            gh api "repos/$GH_REPO/git/ref/heads/$1" --jq .object.sha 2> /dev/null
+          }
+          live=$(head catalog) || live=
+          if ! staged=$(head "catalog-$TAG"); then
+            # A second run finds the staging branch gone and the catalog already moved.
+            if [ -n "$live" ] &&
+              [ "$(gh api "repos/$GH_REPO/git/commits/$live" --jq .message)" = "catalog: $TAG" ]; then
+              echo "The catalog is already at $TAG ($live)"
+              exit 0
+            fi
+            echo "::error::The branch catalog-$TAG is missing. release.yml stages it before it creates the draft; run it again for $TAG."
+            exit 1
+          fi
+          if [ -z "$live" ]; then
+            gh api -X POST "repos/$GH_REPO/git/refs" -f ref=refs/heads/catalog -f sha="$staged" > /dev/null
+          elif [ "$live" != "$staged" ]; then
+            # GitHub refuses an update that is not a fast-forward when force is false.
+            if ! gh api -X PATCH "repos/$GH_REPO/git/refs/heads/catalog" -f sha="$staged" -F force=false > /dev/null; then
+              echo "::error::catalog-$TAG is not a fast-forward of catalog. Run release.yml again for $TAG to stage it on top of the live catalog."
+              exit 1
+            fi
+          fi
+          echo "The catalog is at $TAG ($staged)"
+          gh api -X DELETE "repos/$GH_REPO/git/refs/heads/catalog-$TAG"
