@@ -63,13 +63,24 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # The live catalog.json, if there is one yet. Without it (a 404) the site shows every face.
+      # The live catalog.json, read through the API: raw.githubusercontent.com caches for five
+      # minutes, and this runs seconds after the catalog branch moved. A 404 means nothing is live
+      # yet, and the site shows every face. The build checks the file and fails on a broken one.
       - name: Save the live catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ runner.temp }}/catalog.json
         run: |
-          node apps/web/scripts/fetch-catalog.ts "$RUNNER_TEMP/catalog.json"
-          if [ -f "$RUNNER_TEMP/catalog.json" ]; then
-            echo "CATALOG_JSON=$RUNNER_TEMP/catalog.json" >> "$GITHUB_ENV"
-          fi
+          code=$(curl -sS -o "$FILE" -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github.raw+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/catalog.json?ref=catalog")
+          case "$code" in
+            200) echo "CATALOG_JSON=$FILE" >> "$GITHUB_ENV" ;;
+            404) rm -f "$FILE"; echo "No live catalog yet, so the site shows every face." ;;
+            *) echo "::error::Reading the live catalog.json failed with HTTP $code"; exit 1 ;;
+          esac
 
       # Chrome comes with the runner. With no release yet, the install page shows no size for the app.
       - name: Build the site

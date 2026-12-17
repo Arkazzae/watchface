@@ -161,13 +161,11 @@ link shows its size from the latest release. Each face links to its APK on the `
 (`CATALOG_URL` in `apps/web/lib/catalog.ts`), which goes live only when a release is published, so
 main can hold faces that are not live yet. The build never reads the network: with `CATALOG_JSON`
 set to a copy of the live `catalog.json`, it shows only the faces in it and links their live files
-and sizes; without it, as locally, it shows every face in `faces/`. The pages workflow saves that
-copy with `apps/web/scripts/fetch-catalog.ts` and runs after each `catalog` run as well as for
-changes to the site.
+and sizes; without it, as locally, it shows every face in `faces/`.
 
-`.github/workflows/pages.yml` builds and deploys the site on pushes to `main` that touch the site,
-faces, packages, fonts, brand, the app's icons, `docs/INSTALL.md` or `CHANGELOG.md`, when a release
-is published, and when run by hand.
+`.github/workflows/pages.yml` reads that copy through the GitHub API, builds and deploys the site
+after each successful run of the `catalog` workflow, on pushes to `main` that touch the site, fonts,
+brand, the app's icons, `docs/INSTALL.md` or `CHANGELOG.md`, and when run by hand.
 
 ## Checks
 
