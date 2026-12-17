@@ -213,7 +213,7 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
       el('uses-feature', { 'android:name': 'android.hardware.type.watch' }),
       el(
         'application',
-        { 'android:label': '@string/watch_face_name', 'android:icon': '@drawable/preview', 'android:hasCode': 'false' },
+        { 'android:label': '@string/watch_face_name', 'android:icon': '@drawable/icon', 'android:hasCode': 'false' },
         [
           el('meta-data', { 'android:name': 'com.google.android.wearable.standalone', 'android:value': 'true' }),
           el('property', { 'android:name': 'com.google.wear.watchface.format.version', 'android:value': face.wff }),
@@ -221,6 +221,11 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
       ),
     ],
   );
+  // The launcher shows the middle 72 of an adaptive icon's 108 units as a circle, so the round preview fills it.
+  const icon = el('adaptive-icon', { 'xmlns:android': 'http://schemas.android.com/apk/res/android' }, [
+    el('background', { 'android:drawable': '@android:color/black' }),
+    el('foreground', {}, el('inset', { 'android:drawable': '@drawable/preview', 'android:inset': '16.67%' })),
+  ]);
   const info = el('WatchFaceInfo', {}, [
     el('Preview', { value: '@drawable/preview' }),
     el('MultipleInstancesAllowed', { value: 'true' }),
@@ -232,6 +237,7 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
     'AndroidManifest.xml': xmlDocument(manifest),
     'res/raw/watchface.xml': xmlDocument(watchFace),
     'res/xml/watch_face_info.xml': xmlDocument(info),
+    'res/drawable/icon.xml': xmlDocument(icon),
     'res/values/strings.xml': values('en'),
   };
   for (const lang of [...translations].sort()) files[`res/values-${lang}/strings.xml`] = values(lang);
