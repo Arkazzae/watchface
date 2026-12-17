@@ -1,15 +1,17 @@
 # Builds the website from apps/web and publishes it on GitHub Pages, at
-# https://arkazzae.github.io/watchface/. The site links each face to its APK on the catalog
-# branch, so a change to the faces is published after the workflow named catalog has put those
-# files live. Changes to the site alone are published at once.
+# https://arkazzae.github.io/watchface/. Each face page links the face's APK on the catalog branch,
+# which the workflow named catalog moves when a release is published. So main can hold faces, or
+# newer versions, that are not live yet: before the build this workflow saves the live
+# catalog.json, and the site shows only the faces in it, linking their live files. It runs again
+# after each catalog run, and at once for changes to the site itself.
 
 name: pages
 
 on:
+  # No branches filter: catalog runs on the release event, whose ref is the tag, not a branch.
   workflow_run:
     workflows: [catalog]
     types: [completed]
-    branches: [main]
   push:
     branches: [main]
     paths:
@@ -35,8 +37,12 @@ defaults:
 
 jobs:
   build:
-    # After the catalog workflow, only when it put the files live.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # After the catalog workflow only when it put the files live, and only for this repository.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.repository.full_name == github.repository &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -56,6 +62,14 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q webp
 
       - run: pnpm install --frozen-lockfile
+
+      # The live catalog.json, if there is one yet. Without it (a 404) the site shows every face.
+      - name: Save the live catalog
+        run: |
+          node apps/web/scripts/fetch-catalog.ts "$RUNNER_TEMP/catalog.json"
+          if [ -f "$RUNNER_TEMP/catalog.json" ]; then
+            echo "CATALOG_JSON=$RUNNER_TEMP/catalog.json" >> "$GITHUB_ENV"
+          fi
 
       # Chrome comes with the runner. With no release yet, the install page shows no size for the app.
       - name: Build the site
