@@ -2,8 +2,9 @@
 // packages/core uses for its structural check. Run `pnpm schema` after updating third_party/wff-xsd.
 //
 // The table keeps only what the check needs: which children and attributes each element
-// declaration allows, which attributes are required, and enumerated values. It does not
-// capture order, counts, patterns or assertions, so it does not replace Google's validator.
+// declaration allows, which children and attributes are required, and enumerated values. It
+// does not capture order, maximum counts, patterns or assertions, so it does not replace
+// Google's validator.
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -80,6 +81,8 @@ export function buildTable(dir = XSD_DIR): SchemaTable {
     if (type) collect(type, kids, attrs);
     collect(decl, kids, attrs);
     entry.attributes = attrs;
+    const needed = [...(type ? needs(type) : []), ...needs(decl)];
+    if (needed.length) entry.required = needed;
     for (const [name, child] of kids) entry.children[name] = declare(child);
     return id;
   }
@@ -109,6 +112,40 @@ export function buildTable(dir = XSD_DIR): SchemaTable {
         collect(n, kids, attrs);
       }
     }
+  }
+
+  const occurs = (n: XmlElement) => (n.attrs.minOccurs === undefined ? 1 : Number(n.attrs.minOccurs));
+
+  /** Child name groups the content needs: at least one name of each group must appear. */
+  function needs(node: XmlElement): string[][] {
+    const out: string[][] = [];
+    for (const n of childElements(node)) out.push(...particle(n));
+    return out;
+  }
+
+  function particle(n: XmlElement): string[][] {
+    const kind = local(n);
+    if (['element', 'group', 'choice', 'sequence', 'all'].includes(kind) && occurs(n) === 0) return [];
+    if (kind === 'element') {
+      const name = String(n.attrs.ref ?? n.attrs.name);
+      const head = n.attrs.ref ? get('element', n.attrs.ref) : n;
+      const names = head?.attrs.abstract === 'true' ? [] : [name];
+      for (const [other, e] of top.element) if (e.attrs.substitutionGroup === name) names.push(other);
+      return [names];
+    }
+    if (kind === 'group' && n.attrs.ref) return needs(required('group', n.attrs.ref));
+    if (kind === 'choice') {
+      const branches = childElements(n).map(particle);
+      // Any branch that needs nothing satisfies the choice; otherwise one of the branches' children must appear.
+      if (!branches.length || branches.some((b) => !b.length)) return [];
+      return [[...new Set(branches.flat(2))]];
+    }
+    if (kind === 'extension') {
+      const base = get('complexType', n.attrs.base);
+      return [...(base ? needs(base) : []), ...needs(n)];
+    }
+    if (['complexType', 'complexContent', 'sequence', 'all', 'restriction'].includes(kind)) return needs(n);
+    return [];
   }
 
   const rootId = declare(required('element', 'WatchFace'));

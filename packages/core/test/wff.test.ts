@@ -167,7 +167,14 @@ describe('checkStructure', () => {
       'WatchFace/Scene[4]/Group[2]: missing attribute height',
       'WatchFace/Scene[4]/Group[2]: <Sprite> is not allowed here',
       'WatchFace/Scene[4]/Group[2]/PartImage[1]: unknown attribute glow',
+      'WatchFace/Scene[4]/Group[2]/PartImage[1]: needs a child <Image> or <Images> or <Photos>',
     ]);
+  });
+
+  it('rejects an element without a child it needs', () => {
+    const tree = face();
+    tree.children.splice(1, 0, el('BitmapFonts'));
+    expect(checkStructure(tree)).toEqual(['WatchFace/BitmapFonts[0]: needs a child <BitmapFont>']);
   });
 
   it('rejects the wrong root', () => {
@@ -272,6 +279,29 @@ describe('drawn and moving layers', () => {
     const text = wffFiles(gauge, meta, { appId: 'org.example' }).files['res/raw/watchface.xml'] as string;
     expect(text).toContain('startAngle="270" endAngle="270"');
     expect(text).toContain('<Transform target="startAngle" value="270 - 1.8 * [STEP_PERCENT]"/>');
+  });
+
+  it('leaves out bitmap fonts when there are none and writes fixed text without a template', () => {
+    const plain: FaceDocument = {
+      ...analog,
+      active: [
+        {
+          type: 'text',
+          box: [100, 50, 250, 20],
+          size: 20,
+          color: '#ffffff',
+          font: 'sans',
+          template: '50%%',
+          values: [],
+        },
+      ],
+    };
+    const text = wffFiles(plain, { art: {}, fonts: {} }, { appId: 'org.example' }).files[
+      'res/raw/watchface.xml'
+    ] as string;
+    expect(text).not.toContain('BitmapFonts');
+    expect(text).toContain('<Font family="sans" size="20" color="#ffffff">50%</Font>');
+    expect(checkStructure(parseXml(text))).toEqual([]);
   });
 
   it('counts bitmap text as artwork, not as a font file', () => {
