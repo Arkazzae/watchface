@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "faces": [
+    {
+      "id": "cathode",
+      "version": 1,
+      "name": {
+        "en": "Cathode",
+        "pl": "Katoda"
+      },
+      "category": "gaming",
+      "package": "io.github.arkazzae.watchface.watchfacepush.cathode",
+      "file": "cathode/Cathode-1.apk",
+      "size": 1556740,
+      "sha256": "3a5478483c3131eaa40ec503ac715a30986b90449948f8dd26c0733739b415d1",
+      "preview": "cathode/Cathode-1.png",
+      "ambient": "cathode/Cathode-1-always-on.png"
+    },
+    {
+      "id": "orbit",
+      "version": 1,
+      "name": {
+        "en": "Orbit",
+        "pl": "Na orbicie"
+      },
+      "category": "sci-fi",
+      "package": "io.github.arkazzae.watchface.watchfacepush.orbit",
+      "file": "orbit/Orbit-1.apk",
+      "size": 408579,
+      "sha256": "467baf5b1c22074f9d3785a1c004e2825d7b8083884e6c7fd8662c155109560b",
+      "preview": "orbit/Orbit-1.png",
+      "ambient": "orbit/Orbit-1-always-on.png"
+    },
+    {
+      "id": "perimeter",
+      "version": 1,
+      "name": {
+        "en": "Perimeter",
+        "pl": "Obwód"
+      },
+      "category": "sci-fi",
+      "package": "io.github.arkazzae.watchface.watchfacepush.perimeter",
+      "file": "perimeter/Perimeter-1.apk",
+      "size": 191649,
+      "sha256": "bd11b7c1701135e1372afbe19f32d77fd7f9f768da6ea992801d951aa9cb7b58",
+      "preview": "perimeter/Perimeter-1.png",
+      "ambient": "perimeter/Perimeter-1-always-on.png"
+    },
+    {
+      "id": "pulsar",
+      "version": 1,
+      "name": {
+        "en": "Pulsar",
+        "pl": "Pulsar"
+      },
+      "category": "sci-fi",
+      "package": "io.github.arkazzae.watchface.watchfacepush.pulsar",
+      "file": "pulsar/Pulsar-1.apk",
+      "size": 690138,
+      "sha256": "d87a78973ccab7ea57aa5b41c162e07dbe50d60823a26947297bd7b165a67652",
+      "preview": "pulsar/Pulsar-1.png",
+      "ambient": "pulsar/Pulsar-1-always-on.png"
+    },
+    {
+      "id": "redline",
+      "version": 1,
+      "name": {
+        "en": "Redline",
+        "pl": "Czerwona strefa"
+      },
+      "category": "gaming",
+      "package": "io.github.arkazzae.watchface.watchfacepush.redline",
+      "file": "redline/Redline-1.apk",
+      "size": 595922,
+      "sha256": "17b054e5215ea1b64b19dc91db624ee74364679363d17504022dff87786b08e8",
+      "preview": "redline/Redline-1.png",
+      "ambient": "redline/Redline-1-always-on.png"
+    },
+    {
+      "id": "shelter",
+      "version": 1,
+      "name": {
+        "en": "Shelter",
+        "pl": "Schron"
+      },
+      "category": "gaming",
+      "package": "io.github.arkazzae.watchface.watchfacepush.shelter",
+      "file": "shelter/Shelter-1.apk",
+      "size": 1685267,
+      "sha256": "973d6c9bdde9c31b1652bc92b2195c503a631d1cd7ee06fbe1603f5058fe5e04",
+      "preview": "shelter/Shelter-1.png",
+      "ambient": "shelter/Shelter-1-always-on.png"
+    }
+  ]
+}
