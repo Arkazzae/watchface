@@ -5,3 +5,8 @@ dist/
 *.apk
 *.idsig
 *.tsbuildinfo
+# Gradle (apps/watch)
+.gradle/
+.kotlin/
+build/
+local.properties
