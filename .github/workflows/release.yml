@@ -29,6 +29,28 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The notes are the CHANGELOG.md section for the tag's version, up to the next version.
+      - name: Read the release notes
+        if: github.ref_type == 'tag'
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9A-Za-z.-]+$ ]]; then
+            echo "::error::Unexpected tag name $TAG"
+            exit 1
+          fi
+          # Appending "" compares as strings, so 0.1 does not match 0.10.
+          awk -v version="${TAG#v}" '
+            { sub(/\r$/, "") }
+            /^## / { if (found) exit; found = $1 == "##" && $2 "" == version ""; next }
+            found { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no notes under a \"## ${TAG#v} - <date>\" heading"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/notes.md"
+
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # No dependency cache: what this job builds gets signed with the release key.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -111,6 +133,27 @@ jobs:
           name: apks
           path: ${{ runner.temp }}/built
 
+      # The notes are the CHANGELOG.md section for the tag's version, up to the next version.
+      - name: Read the release notes
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9A-Za-z.-]+$ ]]; then
+            echo "::error::Unexpected tag name $TAG"
+            exit 1
+          fi
+          # Appending "" compares as strings, so 0.1 does not match 0.10.
+          awk -v version="${TAG#v}" '
+            { sub(/\r$/, "") }
+            /^## / { if (found) exit; found = $1 == "##" && $2 "" == version ""; next }
+            found { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no notes under a \"## ${TAG#v} - <date>\" heading"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/notes.md"
+
       # Release files are named after the face, like Tubes.apk, so a link to the
       # latest release stays the same when a face gets a new version.
       - name: Name the APKs
@@ -184,16 +227,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
-          if [[ ! "$TAG" =~ ^v[0-9A-Za-z.-]+$ ]]; then
-            echo "::error::Unexpected tag name $TAG"
-            exit 1
-          fi
           (cd release && sha256sum -- *.apk > SHA256SUMS.txt)
           cat release/SHA256SUMS.txt
-          notes="docs/releases/$TAG.md"
-          if [ -f "$notes" ]; then
-            set -- --notes-file "$notes"
-          else
-            set -- --notes "Watch faces $TAG."
-          fi
-          gh release create "$TAG" --draft --verify-tag --title "$TAG" "$@" release/*.apk release/SHA256SUMS.txt
+          gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" \
+            release/*.apk release/SHA256SUMS.txt
