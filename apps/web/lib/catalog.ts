@@ -26,6 +26,37 @@ export function faceFile(face: Pick<FaceDocument, 'id' | 'name' | 'version'>): s
   return `${face.id}/${releaseName(face)}-${face.version}.apk`;
 }
 
+/** What the site needs from a live catalog.json entry. */
+export interface LiveFace {
+  version: number;
+  /** Relative to CATALOG_URL. */
+  file: string;
+  size?: number;
+}
+
+/**
+ * Reads the live catalog.json (from the catalog branch) into face id to live file. Throws on
+ * anything unexpected, so a broken catalog stops the build instead of publishing dead links.
+ */
+export function parseLiveCatalog(text: string): Map<string, LiveFace> {
+  const json = JSON.parse(text) as { schema?: unknown; faces?: unknown };
+  if (json.schema !== 1 || !Array.isArray(json.faces))
+    throw new Error('catalog.json: expected schema 1 with a faces list');
+  const out = new Map<string, LiveFace>();
+  for (const f of json.faces as Record<string, unknown>[]) {
+    const { id, version, file, size } = f;
+    if (typeof id !== 'string' || !/^[a-z0-9-]+$/.test(id)) throw new Error(`catalog.json: bad id ${String(id)}`);
+    if (typeof version !== 'number' || !Number.isInteger(version))
+      throw new Error(`catalog.json: ${id} has no version`);
+    // A plain relative path inside the catalog: no scheme, no leading slash, no "..".
+    if (typeof file !== 'string' || !/^[A-Za-z0-9-]+(\/[A-Za-z0-9._-]+)*\.apk$/.test(file) || file.includes('..')) {
+      throw new Error(`catalog.json: ${id} has a bad file ${String(file)}`);
+    }
+    out.set(id, { version, file, ...(typeof size === 'number' && size > 0 ? { size } : {}) });
+  }
+  return out;
+}
+
 export function defaultOptions(face: FaceDocument): Record<string, string> {
   return Object.fromEntries((face.options ?? []).map((o) => [o.id, o.default]));
 }

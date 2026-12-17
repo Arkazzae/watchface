@@ -10,6 +10,7 @@ import {
   filesFor,
   groupsFor,
   listing,
+  parseLiveCatalog,
   readingsIn,
   releaseName,
   sampleNote,
@@ -41,6 +42,29 @@ describe('faceFile', () => {
   it('names the APK from the id, the English name and the version', () => {
     expect(faceFile({ id: 'cathode', name: { en: 'Cathode' }, version: 1 })).toBe('cathode/Cathode-1.apk');
     expect(faceFile({ id: 'ds9', name: { en: 'Deep Space 9!' }, version: 3 })).toBe('ds9/DeepSpace9-3.apk');
+  });
+});
+
+describe('parseLiveCatalog', () => {
+  const entry = {
+    id: 'cathode',
+    version: 2,
+    file: 'cathode/Cathode-2.apk',
+    size: 81234,
+    preview: 'cathode/Cathode.png',
+  };
+  it('maps each live face to its file and size', () => {
+    const live = parseLiveCatalog(JSON.stringify({ schema: 1, faces: [entry] }));
+    expect(live.get('cathode')).toEqual({ version: 2, file: 'cathode/Cathode-2.apk', size: 81234 });
+    expect(live.has('orbit')).toBe(false);
+  });
+  it('refuses links that would leave the catalog', () => {
+    for (const file of ['../x.apk', '/cathode/C.apk', 'https://example.com/C.apk', 'cathode/C.png']) {
+      expect(() => parseLiveCatalog(JSON.stringify({ schema: 1, faces: [{ ...entry, file }] }))).toThrow();
+    }
+  });
+  it('refuses another schema', () => {
+    expect(() => parseLiveCatalog(JSON.stringify({ schema: 2, faces: [] }))).toThrow();
   });
 });
 
