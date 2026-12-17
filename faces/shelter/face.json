@@ -1,0 +1,499 @@
+{
+  "id": "shelter",
+  "version": 1,
+  "name": {
+    "en": "Shelter",
+    "pl": "Schron"
+  },
+  "category": "gaming",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-12-16T10:08:36",
+  "options": [
+    {
+      "id": "layout",
+      "name": {
+        "en": "Screen",
+        "pl": "Ekran"
+      },
+      "default": "body",
+      "choices": [
+        {
+          "id": "body",
+          "name": {
+            "en": "Heart and steps",
+            "pl": "Tętno i kroki"
+          }
+        },
+        {
+          "id": "day",
+          "name": {
+            "en": "Date and messages",
+            "pl": "Data i wiadomości"
+          }
+        },
+        {
+          "id": "plain",
+          "name": {
+            "en": "Time and walker",
+            "pl": "Godzina i piechur"
+          }
+        }
+      ]
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "tube"
+    },
+    {
+      "type": "choice",
+      "option": "layout",
+      "cases": {
+        "body": [
+          {
+            "type": "image",
+            "art": "header"
+          },
+          {
+            "type": "text",
+            "box": [150, 80, 62, 42],
+            "size": 42,
+            "font": "bars",
+            "bitmap": true,
+            "template": "%s",
+            "values": [
+              "[BATTERY_PERCENT] >= 95 ? \"F\" : [BATTERY_PERCENT] >= 85 ? \"9\" : [BATTERY_PERCENT] >= 75 ? \"8\" : [BATTERY_PERCENT] >= 65 ? \"7\" : [BATTERY_PERCENT] >= 55 ? \"6\" : [BATTERY_PERCENT] >= 45 ? \"5\" : [BATTERY_PERCENT] >= 35 ? \"4\" : [BATTERY_PERCENT] >= 25 ? \"3\" : [BATTERY_PERCENT] >= 15 ? \"2\" : [BATTERY_PERCENT] >= 5 ? \"1\" : \"0\""
+            ]
+          },
+          {
+            "type": "text",
+            "box": [209, 76, 93, 48],
+            "size": 48,
+            "font": "battery",
+            "bitmap": true,
+            "template": "%d%%",
+            "values": ["[BATTERY_PERCENT]"]
+          },
+          {
+            "type": "image",
+            "art": "track"
+          },
+          {
+            "type": "rect",
+            "box": [135, 326, 210, 44],
+            "color": "#5fff5a",
+            "width": "105 + (2.2 * clamp([STEP_PERCENT], 0, 100) - 110) * (0.9769 - 0.11 * (2.2 * clamp([STEP_PERCENT], 0, 100) - 110) * (2.2 * clamp([STEP_PERCENT], 0, 100) - 110) / 57600)"
+          },
+          {
+            "type": "rect",
+            "box": [135, 342, 210, 10],
+            "color": "#bcff9c",
+            "width": "105 + (2.2 * clamp([STEP_PERCENT], 0, 100) - 110) * (0.9769 - 0.11 * (2.2 * clamp([STEP_PERCENT], 0, 100) - 110) * (2.2 * clamp([STEP_PERCENT], 0, 100) - 110) / 57600)"
+          },
+          {
+            "type": "image",
+            "art": "stepsMask"
+          },
+          {
+            "type": "image",
+            "art": "bodyHaze"
+          },
+          {
+            "type": "image",
+            "art": "flat0",
+            "shift": ["0", "[HEART_RATE] <= 0 && [SECOND] % 3 == 0 ? 0 : 600"]
+          },
+          {
+            "type": "image",
+            "art": "flat1",
+            "shift": ["0", "[HEART_RATE] <= 0 && [SECOND] % 3 == 1 ? 0 : 600"]
+          },
+          {
+            "type": "image",
+            "art": "flat2",
+            "shift": ["0", "[HEART_RATE] <= 0 && [SECOND] % 3 == 2 ? 0 : 600"]
+          },
+          {
+            "type": "image",
+            "art": "slow0",
+            "shift": ["0", "[HEART_RATE] > 0 && [HEART_RATE] < 64 && [SECOND] % 3 == 0 ? 0 : 600"]
+          },
+          {
+            "type": "image",
+            "art": "slow1",
+            "shift": ["0", "[HEART_RATE] > 0 && [HEART_RATE] < 64 && [SECOND] % 3 == 1 ? 0 : 600"]
+          },
+          {
+            "type": "image",
+            "art": "slow2",
+            "shift": ["0", "[HEART_RATE] > 0 && [HEART_RATE] < 64 && [SECOND] % 3 == 2 ? 0 : 600"]
+          },
+          {
+            "type": "image",
+            "art": "even0",
+            "shift": ["0", "[HEART_RATE] >= 64 && [HEART_RATE] < 90 && [SECOND] % 3 == 0 ? 0 : 600"]
+          },
+          {
+            "type": "image",
+            "art": "even1",
+            "shift": ["0", "[HEART_RATE] >= 64 && [HEART_RATE] < 90 && [SECOND] % 3 == 1 ? 0 : 600"]
+          },
+          {
+            "type": "image",
+            "art": "even2",
+            "shift": ["0", "[HEART_RATE] >= 64 && [HEART_RATE] < 90 && [SECOND] % 3 == 2 ? 0 : 600"]
+          },
+          {
+            "type": "image",
+            "art": "fast0",
+            "shift": ["0", "[HEART_RATE] >= 90 && [SECOND] % 3 == 0 ? 0 : 600"]
+          },
+          {
+            "type": "image",
+            "art": "fast1",
+            "shift": ["0", "[HEART_RATE] >= 90 && [SECOND] % 3 == 1 ? 0 : 600"]
+          },
+          {
+            "type": "image",
+            "art": "fast2",
+            "shift": ["0", "[HEART_RATE] >= 90 && [SECOND] % 3 == 2 ? 0 : 600"]
+          },
+          {
+            "type": "image",
+            "art": "bpm"
+          },
+          {
+            "type": "text",
+            "box": [285, 259, 72, 52],
+            "size": 52,
+            "font": "pulse",
+            "bitmap": true,
+            "template": "%s",
+            "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+          },
+          {
+            "type": "text",
+            "box": [100, 352, 280, 48],
+            "size": 48,
+            "font": "steps",
+            "bitmap": true,
+            "template": "%d/%s",
+            "values": ["[STEP_COUNT]", "[STEP_GOAL] > 0 ? [STEP_GOAL] : \"--\""]
+          },
+          {
+            "type": "image",
+            "art": "colon"
+          },
+          {
+            "type": "digits",
+            "font": "clock0",
+            "y": 196,
+            "slots": [["hh_10", 108]]
+          },
+          {
+            "type": "digits",
+            "font": "clock1",
+            "y": 196,
+            "slots": [["hh_1", 180]]
+          },
+          {
+            "type": "digits",
+            "font": "clock2",
+            "y": 196,
+            "slots": [["mm_10", 300]]
+          },
+          {
+            "type": "digits",
+            "font": "clock3",
+            "y": 196,
+            "slots": [["mm_1", 372]]
+          }
+        ],
+        "day": [
+          {
+            "type": "image",
+            "art": "dayHaze"
+          },
+          {
+            "type": "image",
+            "art": "header"
+          },
+          {
+            "type": "text",
+            "box": [150, 80, 62, 42],
+            "size": 42,
+            "font": "bars",
+            "bitmap": true,
+            "template": "%s",
+            "values": [
+              "[BATTERY_PERCENT] >= 95 ? \"F\" : [BATTERY_PERCENT] >= 85 ? \"9\" : [BATTERY_PERCENT] >= 75 ? \"8\" : [BATTERY_PERCENT] >= 65 ? \"7\" : [BATTERY_PERCENT] >= 55 ? \"6\" : [BATTERY_PERCENT] >= 45 ? \"5\" : [BATTERY_PERCENT] >= 35 ? \"4\" : [BATTERY_PERCENT] >= 25 ? \"3\" : [BATTERY_PERCENT] >= 15 ? \"2\" : [BATTERY_PERCENT] >= 5 ? \"1\" : \"0\""
+            ]
+          },
+          {
+            "type": "text",
+            "box": [209, 76, 93, 48],
+            "size": 48,
+            "font": "battery",
+            "bitmap": true,
+            "template": "%d%%",
+            "values": ["[BATTERY_PERCENT]"]
+          },
+          {
+            "type": "text",
+            "box": [60, 244, 360, 78],
+            "size": 78,
+            "font": "date",
+            "bitmap": true,
+            "upper": true,
+            "template": "%s %s %s",
+            "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[MONTH_S]"]
+          },
+          {
+            "type": "text",
+            "box": [80, 303, 320, 50],
+            "size": 50,
+            "font": "outside",
+            "bitmap": true,
+            "template": "%s° OUTSIDE",
+            "values": ["[WEATHER.IS_AVAILABLE] ? [WEATHER.TEMPERATURE] : \"--\""]
+          },
+          {
+            "type": "text",
+            "box": [80, 345, 320, 48],
+            "size": 48,
+            "font": "messages",
+            "bitmap": true,
+            "template": "%s%s",
+            "values": [
+              "[UNREAD_NOTIFICATION_COUNT] > 0 ? [UNREAD_NOTIFICATION_COUNT] : \"\"",
+              "[UNREAD_NOTIFICATION_COUNT] == 1 ? \" MESSAGE\" : [UNREAD_NOTIFICATION_COUNT] > 1 ? \" MESSAGES\" : \"\""
+            ]
+          },
+          {
+            "type": "text",
+            "box": [80, 345, 320, 48],
+            "size": 48,
+            "font": "quiet",
+            "bitmap": true,
+            "template": "%s",
+            "values": ["[UNREAD_NOTIFICATION_COUNT] > 0 ? \"\" : \"NO MESSAGES\""]
+          },
+          {
+            "type": "image",
+            "art": "colon"
+          },
+          {
+            "type": "digits",
+            "font": "clock0",
+            "y": 196,
+            "slots": [["hh_10", 108]]
+          },
+          {
+            "type": "digits",
+            "font": "clock1",
+            "y": 196,
+            "slots": [["hh_1", 180]]
+          },
+          {
+            "type": "digits",
+            "font": "clock2",
+            "y": 196,
+            "slots": [["mm_10", 300]]
+          },
+          {
+            "type": "digits",
+            "font": "clock3",
+            "y": 196,
+            "slots": [["mm_1", 372]]
+          }
+        ],
+        "plain": [
+          {
+            "type": "image",
+            "art": "ground"
+          },
+          {
+            "type": "image",
+            "art": "walkA",
+            "shift": [
+              "240 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (1 - 0.11 * ((clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + 0.0851))",
+              "-7.7 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + (!([HOUR_0_23] >= 23 || [HOUR_0_23] < 6) && !([STEP_PERCENT] >= 100) && [SECOND] % 2 == 1 ? 0 : 600)"
+            ]
+          },
+          {
+            "type": "image",
+            "art": "walkB",
+            "shift": [
+              "240 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (1 - 0.11 * ((clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + 0.0851))",
+              "-7.7 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + (!([HOUR_0_23] >= 23 || [HOUR_0_23] < 6) && !([STEP_PERCENT] >= 100) && [SECOND] % 2 == 0 ? 0 : 600)"
+            ]
+          },
+          {
+            "type": "image",
+            "art": "stand",
+            "shift": [
+              "240 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (1 - 0.11 * ((clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + 0.0851))",
+              "-7.7 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + (!([HOUR_0_23] >= 23 || [HOUR_0_23] < 6) && [STEP_PERCENT] >= 100 ? 0 : 600)"
+            ]
+          },
+          {
+            "type": "image",
+            "art": "rest",
+            "shift": [
+              "240 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (1 - 0.11 * ((clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + 0.0851))",
+              "-7.7 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + (([HOUR_0_23] >= 23 || [HOUR_0_23] < 6) ? 0 : 600)"
+            ]
+          },
+          {
+            "type": "image",
+            "art": "colonPlain"
+          },
+          {
+            "type": "digits",
+            "font": "clock0",
+            "y": 192,
+            "slots": [["hh_10", 108]]
+          },
+          {
+            "type": "digits",
+            "font": "clock1",
+            "y": 192,
+            "slots": [["hh_1", 180]]
+          },
+          {
+            "type": "digits",
+            "font": "clock2",
+            "y": 192,
+            "slots": [["mm_10", 300]]
+          },
+          {
+            "type": "digits",
+            "font": "clock3",
+            "y": 192,
+            "slots": [["mm_1", 372]]
+          }
+        ]
+      }
+    },
+    {
+      "type": "image",
+      "art": "glass"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "choice",
+      "option": "layout",
+      "cases": {
+        "body": [
+          {
+            "type": "image",
+            "art": "colonThin"
+          },
+          {
+            "type": "digits",
+            "font": "clock0_thin",
+            "y": 196,
+            "slots": [["hh_10", 108]]
+          },
+          {
+            "type": "digits",
+            "font": "clock1_thin",
+            "y": 196,
+            "slots": [["hh_1", 180]]
+          },
+          {
+            "type": "digits",
+            "font": "clock2_thin",
+            "y": 196,
+            "slots": [["mm_10", 300]]
+          },
+          {
+            "type": "digits",
+            "font": "clock3_thin",
+            "y": 196,
+            "slots": [["mm_1", 372]]
+          }
+        ],
+        "day": [
+          {
+            "type": "image",
+            "art": "colonThin"
+          },
+          {
+            "type": "digits",
+            "font": "clock0_thin",
+            "y": 196,
+            "slots": [["hh_10", 108]]
+          },
+          {
+            "type": "digits",
+            "font": "clock1_thin",
+            "y": 196,
+            "slots": [["hh_1", 180]]
+          },
+          {
+            "type": "digits",
+            "font": "clock2_thin",
+            "y": 196,
+            "slots": [["mm_10", 300]]
+          },
+          {
+            "type": "digits",
+            "font": "clock3_thin",
+            "y": 196,
+            "slots": [["mm_1", 372]]
+          }
+        ],
+        "plain": [
+          {
+            "type": "image",
+            "art": "standThin",
+            "shift": [
+              "240 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (1 - 0.11 * ((clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + 0.0851))",
+              "-7.7 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + (!([HOUR_0_23] >= 23 || [HOUR_0_23] < 6) ? 0 : 600)"
+            ]
+          },
+          {
+            "type": "image",
+            "art": "restThin",
+            "shift": [
+              "240 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (1 - 0.11 * ((clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + 0.0851))",
+              "-7.7 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + (([HOUR_0_23] >= 23 || [HOUR_0_23] < 6) ? 0 : 600)"
+            ]
+          },
+          {
+            "type": "image",
+            "art": "colonPlainThin"
+          },
+          {
+            "type": "digits",
+            "font": "clock0_thin",
+            "y": 192,
+            "slots": [["hh_10", 108]]
+          },
+          {
+            "type": "digits",
+            "font": "clock1_thin",
+            "y": 192,
+            "slots": [["hh_1", 180]]
+          },
+          {
+            "type": "digits",
+            "font": "clock2_thin",
+            "y": 192,
+            "slots": [["mm_10", 300]]
+          },
+          {
+            "type": "digits",
+            "font": "clock3_thin",
+            "y": 192,
+            "slots": [["mm_1", 372]]
+          }
+        ]
+      }
+    }
+  ]
+}
