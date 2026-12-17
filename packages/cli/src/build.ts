@@ -6,7 +6,6 @@ import {
   checkResources,
   checkStructure,
   type FaceDocument,
-  lightWarnings,
   missingArtwork,
   parseXml,
   pngSize,
@@ -88,7 +87,6 @@ export async function build(id: string) {
   console.log(
     `Active preview: ${(black * 100).toFixed(1)}% pure black, mean linear light ${(light * 100).toFixed(1)}%.`,
   );
-  for (const w of lightWarnings(result.light)) console.warn(`Warning: ${w}.`);
   for (const o of systemZoneOverlaps(face, meta, watchData(new Date(face.preview)))) {
     console.warn(`Warning: ${o} reaches where the watch draws its status icons.`);
   }
