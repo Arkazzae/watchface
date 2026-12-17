@@ -1,0 +1,197 @@
+{
+  "id": "redline",
+  "version": 1,
+  "name": {
+    "en": "Redline",
+    "pl": "Czerwona strefa"
+  },
+  "category": "gaming",
+  "wff": 4,
+  "size": 480,
+  "preview": "2039-03-21T11:13:39",
+  "options": [
+    {
+      "id": "layout",
+      "name": {
+        "en": "Middle panel",
+        "pl": "Środkowy panel"
+      },
+      "default": "plain",
+      "choices": [
+        {
+          "id": "plain",
+          "name": {
+            "en": "Plain",
+            "pl": "Bez danych"
+          }
+        },
+        {
+          "id": "weather",
+          "name": {
+            "en": "Temperature and battery",
+            "pl": "Temperatura i bateria"
+          }
+        },
+        {
+          "id": "body",
+          "name": {
+            "en": "Steps and heart rate",
+            "pl": "Kroki i tętno"
+          }
+        }
+      ]
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "plate"
+    },
+    {
+      "type": "text",
+      "box": [207, 404, 66, 38],
+      "size": 30,
+      "color": "#201e19",
+      "font": "barlow_semi_condensed_bold",
+      "spacing": -0.022,
+      "template": "%s",
+      "values": ["[DAY_Z]"]
+    },
+    {
+      "type": "choice",
+      "option": "layout",
+      "cases": {
+        "plain": [
+          {
+            "type": "image",
+            "art": "autoLabel"
+          }
+        ],
+        "weather": [
+          {
+            "type": "image",
+            "art": "readout"
+          },
+          {
+            "type": "text",
+            "box": [118, 154, 244, 32],
+            "size": 21,
+            "color": "#ccc9aa",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.053,
+            "upper": true,
+            "template": "%s  %s %s",
+            "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[MONTH_S]"]
+          },
+          {
+            "type": "text",
+            "box": [140, 294, 200, 36],
+            "size": 25,
+            "color": "#cfdda1",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.035,
+            "template": "%s%s   %s%%",
+            "values": [
+              "[WEATHER.IS_AVAILABLE] ? [WEATHER.TEMPERATURE] : \"--\"",
+              "[WEATHER.IS_AVAILABLE] ? ([WEATHER.TEMPERATURE_UNIT] == 2 ? \"°F\" : \"°C\") : \"\"",
+              "[BATTERY_PERCENT]"
+            ]
+          }
+        ],
+        "body": [
+          {
+            "type": "image",
+            "art": "readout"
+          },
+          {
+            "type": "text",
+            "box": [118, 154, 244, 32],
+            "size": 21,
+            "color": "#ccc9aa",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.053,
+            "upper": true,
+            "template": "%s  %s %s",
+            "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[MONTH_S]"]
+          },
+          {
+            "type": "text",
+            "box": [140, 294, 200, 36],
+            "size": 25,
+            "color": "#cfdda1",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.035,
+            "template": "%s   %s BPM",
+            "values": ["[STEP_COUNT]", "[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+          }
+        ]
+      }
+    },
+    {
+      "type": "hand",
+      "art": "hourShadow",
+      "pivot": [242.664, 244.44],
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5"
+    },
+    {
+      "type": "hand",
+      "art": "hourHand",
+      "pivot": [240, 240],
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5"
+    },
+    {
+      "type": "hand",
+      "art": "minuteShadow",
+      "pivot": [242.664, 244.44],
+      "angle": "[MINUTE] * 6 + [SECOND] * 0.1"
+    },
+    {
+      "type": "hand",
+      "art": "minuteHand",
+      "pivot": [240, 240],
+      "angle": "[MINUTE] * 6 + [SECOND] * 0.1"
+    },
+    {
+      "type": "hand",
+      "art": "secondShadow",
+      "pivot": [241.11, 241.554],
+      "angle": "[SECOND] * 6"
+    },
+    {
+      "type": "hand",
+      "art": "secondHand",
+      "pivot": [240, 240],
+      "angle": "[SECOND] * 6"
+    },
+    {
+      "type": "image",
+      "art": "marker"
+    },
+    {
+      "type": "image",
+      "art": "glass"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambientMarks"
+    },
+    {
+      "type": "hand",
+      "art": "ambientHour",
+      "pivot": [240, 240],
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5"
+    },
+    {
+      "type": "hand",
+      "art": "ambientMinute",
+      "pivot": [240, 240],
+      "angle": "[MINUTE] * 6"
+    },
+    {
+      "type": "image",
+      "art": "ambientCap"
+    }
+  ]
+}

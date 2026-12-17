@@ -1,0 +1,154 @@
+{
+  "id": "cathode",
+  "version": 1,
+  "name": {
+    "en": "Cathode",
+    "pl": "Katoda"
+  },
+  "category": "gaming",
+  "wff": 4,
+  "size": 480,
+  "preview": "2035-06-21T01:00:00",
+  "options": [
+    {
+      "id": "layout",
+      "name": {
+        "en": "Lower panel",
+        "pl": "Dolny panel"
+      },
+      "default": "time",
+      "choices": [
+        {
+          "id": "time",
+          "name": {
+            "en": "Time only",
+            "pl": "Tylko godzina"
+          }
+        },
+        {
+          "id": "date",
+          "name": {
+            "en": "Date and battery",
+            "pl": "Data i bateria"
+          }
+        },
+        {
+          "id": "body",
+          "name": {
+            "en": "Steps and heart rate",
+            "pl": "Kroki i tętno"
+          }
+        }
+      ]
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "board"
+    },
+    {
+      "type": "choice",
+      "option": "layout",
+      "cases": {
+        "time": [
+          {
+            "type": "digits",
+            "font": "amber",
+            "y": 240,
+            "slots": [["hh_10", 90], ["hh_1", 190], ["mm_10", 290], ["mm_1", 390]]
+          }
+        ],
+        "date": [
+          {
+            "type": "image",
+            "art": "lamp"
+          },
+          {
+            "type": "image",
+            "art": "readout"
+          },
+          {
+            "type": "text",
+            "box": [149, 358, 182, 38],
+            "size": 28,
+            "color": "#f8c685",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.028,
+            "upper": true,
+            "template": "%s %s   %s%%",
+            "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[BATTERY_PERCENT]"]
+          },
+          {
+            "type": "digits",
+            "font": "orange",
+            "y": 240,
+            "slots": [["hh_10", 90], ["hh_1", 190], ["mm_10", 290], ["mm_1", 390]]
+          }
+        ],
+        "body": [
+          {
+            "type": "image",
+            "art": "lamp"
+          },
+          {
+            "type": "image",
+            "art": "readout"
+          },
+          {
+            "type": "text",
+            "box": [149, 358, 182, 38],
+            "size": 28,
+            "color": "#f8c685",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.028,
+            "template": "%s   %s BPM",
+            "values": ["[STEP_COUNT]", "[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+          },
+          {
+            "type": "digits",
+            "font": "orange",
+            "y": 240,
+            "slots": [["hh_10", 90], ["hh_1", 190], ["mm_10", 290], ["mm_1", 390]]
+          }
+        ]
+      }
+    },
+    {
+      "type": "image",
+      "art": "glass"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "choice",
+      "option": "layout",
+      "cases": {
+        "time": [
+          {
+            "type": "digits",
+            "font": "amber_wire",
+            "y": 240,
+            "slots": [["hh_10", 90], ["hh_1", 190], ["mm_10", 290], ["mm_1", 390]]
+          }
+        ],
+        "date": [
+          {
+            "type": "digits",
+            "font": "orange_wire",
+            "y": 240,
+            "slots": [["hh_10", 90], ["hh_1", 190], ["mm_10", 290], ["mm_1", 390]]
+          }
+        ],
+        "body": [
+          {
+            "type": "digits",
+            "font": "orange_wire",
+            "y": 240,
+            "slots": [["hh_10", 90], ["hh_1", 190], ["mm_10", 290], ["mm_1", 390]]
+          }
+        ]
+      }
+    }
+  ]
+}

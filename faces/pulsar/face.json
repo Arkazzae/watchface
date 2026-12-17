@@ -1,0 +1,227 @@
+{
+  "id": "pulsar",
+  "version": 1,
+  "name": {
+    "en": "Pulsar",
+    "pl": "Pulsar"
+  },
+  "category": "sci-fi",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-12-12T10:08:36",
+  "options": [
+    {
+      "id": "layout",
+      "name": {
+        "en": "Sub-dials",
+        "pl": "Tarcze boczne"
+      },
+      "default": "body",
+      "choices": [
+        {
+          "id": "numerals",
+          "name": {
+            "en": "Numerals",
+            "pl": "Cyfry"
+          }
+        },
+        {
+          "id": "weather",
+          "name": {
+            "en": "Battery and temperature",
+            "pl": "Bateria i temperatura"
+          }
+        },
+        {
+          "id": "body",
+          "name": {
+            "en": "Steps and heart rate",
+            "pl": "Kroki i tętno"
+          }
+        }
+      ]
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "plate"
+    },
+    {
+      "type": "choice",
+      "option": "layout",
+      "cases": {
+        "numerals": [
+          {
+            "type": "image",
+            "art": "numerals"
+          }
+        ],
+        "weather": [
+          {
+            "type": "image",
+            "art": "dialsWeather"
+          },
+          {
+            "type": "arc",
+            "center": [132, 240],
+            "radius": 47,
+            "thickness": 3.3,
+            "color": "#fc7b3b",
+            "start": "-120",
+            "end": "-120 + 240 * clamp([BATTERY_PERCENT] * 0.01, 0, 1)"
+          },
+          {
+            "type": "arc",
+            "center": [348, 240],
+            "radius": 47,
+            "thickness": 3.3,
+            "color": "#fc7b3b",
+            "start": "-120",
+            "end": "-120 + 240 * ([WEATHER.IS_AVAILABLE] ? clamp((([WEATHER.TEMPERATURE_UNIT] == 2 ? ([WEATHER.TEMPERATURE] - 32) * 0.5556 : [WEATHER.TEMPERATURE]) + 20) * 0.016667, 0, 1) : 0)"
+          },
+          {
+            "type": "text",
+            "box": [92, 220, 80, 28],
+            "size": 25,
+            "color": "#fffef2",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.01,
+            "template": "%d%%",
+            "values": ["[BATTERY_PERCENT]"]
+          },
+          {
+            "type": "text",
+            "box": [308, 220, 80, 28],
+            "size": 25,
+            "color": "#fffef2",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.01,
+            "template": "%s%s",
+            "values": [
+              "[WEATHER.IS_AVAILABLE] ? [WEATHER.TEMPERATURE] : \"--\"",
+              "[WEATHER.IS_AVAILABLE] ? ([WEATHER.TEMPERATURE_UNIT] == 2 ? \"°F\" : \"°C\") : \"\""
+            ]
+          }
+        ],
+        "body": [
+          {
+            "type": "image",
+            "art": "dialsBody"
+          },
+          {
+            "type": "arc",
+            "center": [132, 240],
+            "radius": 47,
+            "thickness": 3.3,
+            "color": "#fc7b3b",
+            "start": "-120",
+            "end": "-120 + 240 * clamp([STEP_PERCENT] * 0.01, 0, 1)"
+          },
+          {
+            "type": "arc",
+            "center": [348, 240],
+            "radius": 47,
+            "thickness": 3.3,
+            "color": "#fc7b3b",
+            "start": "-120",
+            "end": "-120 + 240 * clamp([HEART_RATE] * 0.005556, 0, 1)"
+          },
+          {
+            "type": "text",
+            "box": [92, 220, 80, 28],
+            "size": 25,
+            "color": "#fffef2",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.01,
+            "template": "%d",
+            "values": ["[STEP_COUNT]"]
+          },
+          {
+            "type": "text",
+            "box": [308, 220, 80, 28],
+            "size": 25,
+            "color": "#fffef2",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.01,
+            "template": "%s",
+            "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "box": [180, 316, 120, 32],
+      "size": 24,
+      "color": "#f3f1e5",
+      "font": "barlow_semi_condensed_bold",
+      "spacing": 0.05,
+      "upper": true,
+      "template": "%s %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]"]
+    },
+    {
+      "type": "image",
+      "art": "shade"
+    },
+    {
+      "type": "hand",
+      "art": "hourShadow",
+      "pivot": [242, 244],
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5 + [SECOND] / 120"
+    },
+    {
+      "type": "hand",
+      "art": "hourHand",
+      "pivot": [240, 240],
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5 + [SECOND] / 120"
+    },
+    {
+      "type": "hand",
+      "art": "minuteShadow",
+      "pivot": [242, 244],
+      "angle": "[MINUTE] * 6 + [SECOND] * 0.1"
+    },
+    {
+      "type": "hand",
+      "art": "minuteHand",
+      "pivot": [240, 240],
+      "angle": "[MINUTE] * 6 + [SECOND] * 0.1"
+    },
+    {
+      "type": "hand",
+      "art": "secondShadow",
+      "pivot": [241.2, 242],
+      "angle": "[SECOND] * 6"
+    },
+    {
+      "type": "hand",
+      "art": "secondHand",
+      "pivot": [240, 240],
+      "angle": "[SECOND] * 6"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambientMarks"
+    },
+    {
+      "type": "hand",
+      "art": "ambientHour",
+      "pivot": [240, 240],
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5"
+    },
+    {
+      "type": "hand",
+      "art": "ambientMinute",
+      "pivot": [240, 240],
+      "angle": "[MINUTE] * 6"
+    },
+    {
+      "type": "image",
+      "art": "ambientCap"
+    }
+  ]
+}
