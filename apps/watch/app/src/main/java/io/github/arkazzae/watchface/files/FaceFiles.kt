@@ -27,16 +27,15 @@ class DiskFull(cause: Throwable? = null) : IOException("no space left", cause)
  *     previews/<id>-<v>.png   preview, and <id>-<v>-ambient.png for the always-on view
  *     faces/<id>-<v>.apk      faces that passed the size and SHA-256 check
  */
-class FaceFiles(root: File, private val fetcher: Fetcher, private val releasesBase: String) {
+class FaceFiles(root: File, private val fetcher: Fetcher, private val catalogBase: String) {
     val catalogFile = File(root, "catalog.json")
     private val previews = File(root, "previews")
     private val faces = File(root, "faces")
 
-    fun catalogUrl() = releasesBase + "latest/download/catalog.json"
+    fun catalogUrl() = catalogBase + "catalog.json"
 
-    // Files come from the release named in the catalog, not from "latest", so a release published in
-    // the middle of a download cannot mix versions.
-    fun fileUrl(catalog: Catalog, name: String) = releasesBase + "download/" + catalog.release + "/" + name
+    // Paths in the catalog are relative to its folder, unless the catalog names another base.
+    fun fileUrl(catalog: Catalog, path: String) = (catalog.base ?: catalogBase) + path
 
     fun previewFile(face: Face) = File(previews, "${face.key}.png")
     fun ambientFile(face: Face) = File(previews, "${face.key}-ambient.png")

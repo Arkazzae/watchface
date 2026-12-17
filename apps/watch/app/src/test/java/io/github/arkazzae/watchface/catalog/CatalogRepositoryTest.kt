@@ -21,21 +21,23 @@ class CatalogRepositoryTest {
     @get:Rule
     val tmp = TemporaryFolder()
 
-    private val text = """{"schema": 1, "release": "v0.1.1", "faces": [
+    private val text = """{"schema": 1, "faces": [
         {"id": "orbit", "version": 1, "name": {"en": "Orbit"}, "category": "sci-fi", "package": "a.b.orbit",
-         "file": "Orbit.apk", "size": 10, "sha256": "${"a".repeat(64)}", "preview": "Orbit.png"}]}"""
+         "file": "orbit/Orbit-1.apk", "size": 10, "sha256": "${"a".repeat(64)}", "preview": "orbit/Orbit-1.png"}]}"""
 
     /** Serves the catalog only; pictures fail, which the repository treats as "show less". */
     private inner class Server : Fetcher {
         var online = true
         var gate: CompletableDeferred<Unit>? = null
         var catalogs = 0
+        var status: Int? = null
         override fun online() = online
         override suspend fun <T> get(url: String, read: suspend (InputStream) -> T): T {
             if (!url.endsWith("catalog.json")) throw NetError.Status(404)
             catalogs++
             gate?.await()
             if (!online) throw NetError.NoConnection()
+            status?.let { throw NetError.Status(it) }
             return read(text.byteInputStream())
         }
     }
@@ -43,7 +45,7 @@ class CatalogRepositoryTest {
     private var now = 1_000L
 
     private fun repo(server: Server) =
-        CatalogRepository(FaceFiles(tmp.root, server, "https://example.test/releases/"), server) { now }
+        CatalogRepository(FaceFiles(tmp.root, server, "https://example.test/catalog/"), server) { now }
 
     @Test
     fun tryAgainShowsLoadingThenTheResult() = runTest {
@@ -100,6 +102,30 @@ class CatalogRepositoryTest {
         r.refreshStale()
         assertEquals(2, server.catalogs)
         assertTrue(r.state.value is CatalogState.Ready)
+    }
+
+    @Test
+    fun anErrorAnswerKeepsTheSavedCatalog() = runTest {
+        val server = Server()
+        repo(server).refresh()
+        for (code in listOf(404, 429, 503)) {
+            server.status = code
+            // A new process: the saved copy loads, then the refresh fails.
+            val r = repo(server)
+            r.load()
+            r.refresh()
+            assertTrue(r.state.value is CatalogState.Ready)
+        }
+    }
+
+    @Test
+    fun anErrorAnswerWithoutASavedCatalogSaysTheFacesDidNotArrive() = runTest {
+        val server = Server().apply { status = 404 }
+        val r = repo(server)
+        r.refresh()
+        assertEquals(CatalogState.Missing(offline = false), r.state.value)
+        // Nothing tries again by itself until the next resume or Try again.
+        assertEquals(1, server.catalogs)
     }
 
     @Test

@@ -25,7 +25,7 @@ class WatchfaceApp : Application() {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     val fetcher by lazy { HttpFetcher(::online, "watchface-app/${BuildConfig.VERSION_NAME}") }
-    val files by lazy { FaceFiles(File(filesDir, "store"), fetcher, BuildConfig.RELEASES_BASE) }
+    val files by lazy { FaceFiles(File(filesDir, "store"), fetcher, BuildConfig.CATALOG_BASE) }
     val catalog by lazy { CatalogRepository(files, fetcher) }
 
     /** Decides which vibration a screen change plays; kept here so a recreated activity does not repeat one. */
