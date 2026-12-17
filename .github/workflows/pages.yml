@@ -1,0 +1,84 @@
+# Builds the website from apps/web and publishes it on GitHub Pages, at
+# https://arkazzae.github.io/watchface/. The site links each face to its APK on the catalog
+# branch, so a change to the faces is published after the workflow named catalog has put those
+# files live. Changes to the site alone are published at once.
+
+name: pages
+
+on:
+  workflow_run:
+    workflows: [catalog]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - apps/web/**
+      - fonts/**
+      - brand/**
+      - apps/watch/app/src/main/res/drawable/**
+      - docs/INSTALL.md
+      - CHANGELOG.md
+      - pnpm-lock.yaml
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    # After the catalog workflow, only when it put the files live.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      # cwebp turns the face pictures into lossless WebP; the build checks that every pixel stays the same.
+      - name: Install WebP tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q webp
+
+      - run: pnpm install --frozen-lockfile
+
+      # Chrome comes with the runner. With no release yet, the install page shows no size for the app.
+      - name: Build the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          google-chrome --version
+          pnpm --filter @watchface/web build
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: apps/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
