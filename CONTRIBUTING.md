@@ -158,8 +158,12 @@ pnpm --filter @watchface/web preview    # serve apps/web/dist at http://127.0.0.
 With `cwebp` and `dwebp` installed, the face pictures become lossless WebP, kept only when they
 decode to the same pixels; without them they stay PNG. With `gh` logged in, the app's download
 link shows its size from the latest release. Each face links to its APK on the `catalog` branch
-(`CATALOG_URL` in `apps/web/lib/catalog.ts`); the build never reads from it. Pages publishes after
-the `catalog` workflow, so those links are live first.
+(`CATALOG_URL` in `apps/web/lib/catalog.ts`), which goes live only when a release is published, so
+main can hold faces that are not live yet. The build never reads the network: with `CATALOG_JSON`
+set to a copy of the live `catalog.json`, it shows only the faces in it and links their live files
+and sizes; without it, as locally, it shows every face in `faces/`. The pages workflow saves that
+copy with `apps/web/scripts/fetch-catalog.ts` and runs after each `catalog` run as well as for
+changes to the site.
 
 `.github/workflows/pages.yml` builds and deploys the site on pushes to `main` that touch the site,
 faces, packages, fonts, brand, the app's icons, `docs/INSTALL.md` or `CHANGELOG.md`, when a release
