@@ -78,6 +78,23 @@ keytool -genkeypair -keystore .keys/faces.p12 -storetype PKCS12 -storepass:file 
 The app ID is set only in `config.json`. Each face becomes the package
 `<appId>.watchfacepush.<face>`. Use your own app ID if you publish your own builds.
 
+## Releases
+
+Pushing a tag such as `v0.1` runs `.github/workflows/release.yml`. The `build` job builds every
+face on macOS with a throwaway key and uploads the APKs and previews. The `sign` job runs no project
+code: it re-signs the APKs with the release key, checks that each is signed only by the certificate
+in `signingCertSha256` in `config.json`, and creates a draft release with one `<Name>.apk` per
+face and `SHA256SUMS.txt`. Notes come from `docs/releases/<tag>.md` if it exists. Publish the
+draft by hand. Running the workflow from the Actions tab only builds.
+
+The key lives in the `release` environment, which should allow only `v*` tags. Set its secrets
+from the local key:
+
+```sh
+base64 < .keys/faces.p12 | gh secret set SIGNING_KEY --env release
+gh secret set SIGNING_PASSWORD --env release < .keys/password
+```
+
 ## Checks
 
 `pnpm check` runs Biome, tsc for every package and Vitest. It must pass on every commit.

@@ -3,5 +3,6 @@
   "buildTools": "36.0.0",
   "platform": "android-36",
   "minSdk": { "4": 36 },
-  "previewLocale": "pl"
+  "previewLocale": "pl",
+  "signingCertSha256": "d411ebe27eb296b57eb74a977107f13ca46d327afd23b57a72d165da7776052b"
 }
