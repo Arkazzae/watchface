@@ -17,9 +17,9 @@ Plans and the reasons behind the design are in the [roadmap](docs/ROADMAP.md).
 ```sh
 pnpm install
 pnpm check                          # lint, types and tests
-pnpm face build tubes               # bake, generate WFF, check, package a signed APK in dist/tubes/
-pnpm face install tubes [--serial X]
-pnpm face compare tubes [--serial X] [--option layout=date] [--set STEP_COUNT=0] [--ambient]
+pnpm face build redline             # bake, generate WFF, check, package a signed APK in dist/redline/
+pnpm face install redline [--serial X]
+pnpm face compare redline [--serial X] [--option layout=body] [--set STEP_COUNT=0] [--ambient]
 pnpm schema                         # regenerate the schema table from third_party/wff-xsd
 pnpm format                         # apply Biome formatting and safe fixes
 ```
@@ -60,9 +60,10 @@ namespaces or parameter properties) and import local files with the `.ts` extens
    (bitmap fonts for clock digits), drawn with the helpers from `@watchface/render/paint`.
 3. Run `pnpm face build <id>` and look at `dist/<id>/preview/`.
 
-Layers are drawn in document order. WFF cannot clip, so cover parts instead: Tubes lays
-`meterLip` over the needle. Artwork is drawn at twice the size and scaled down, and each layer is
-cropped to its visible pixels.
+Layers are drawn in document order. WFF cannot clip, so cover parts instead: Shelter draws its
+step bar as a plain rectangle and lays a picture of the screen over it, with a hole in the shape of
+the bar. Artwork is drawn at twice the size and scaled down, and each layer is cropped to its
+visible pixels.
 
 ## Signing key
 
@@ -83,11 +84,19 @@ The app ID is set only in `config.json`. Each face becomes the package
 ## Releases
 
 Pushing a tag such as `v0.1` runs `.github/workflows/release.yml`. The `build` job builds every
-face on macOS with a throwaway key and uploads the APKs and previews. The `sign` job runs no project
-code: it re-signs the APKs with the release key, checks that each is signed only by the certificate
-in `signingCertSha256` in `config.json`, and creates a draft release with one `<Name>.apk` per
-face and `SHA256SUMS.txt`. Publish the draft by hand. Running the workflow from the Actions tab
-only builds.
+face on macOS with a throwaway key, checks the Gradle wrapper against Gradle's published checksum,
+builds the unsigned watch app in `apps/watch`, and uploads the APKs and previews. The `sign` job
+runs no project code. It signs the faces and the app with the release key and checks that each is
+signed only by the certificate in `signingCertSha256` in `config.json`. It also checks that the
+app's package is `appId` and its versionName is the tag without `v`, and writes `catalog.json`,
+which lists every face with the size and SHA-256 of its signed APK. Then it creates a draft
+release with:
+
+- `watchface.apk`, the watch app
+- `<Name>.apk` per face, with `<Name>.png` (the preview inside the APK) and `<Name>-always-on.png`
+- `catalog.json`, and `SHA256SUMS.txt` for all of the above
+
+Publish the draft by hand. Running the workflow from the Actions tab only builds.
 
 The release notes come from `CHANGELOG.md`. Every change that someone wearing a face can notice
 gets a line under `## Unreleased`. To release, rename that heading to the version and date, such as

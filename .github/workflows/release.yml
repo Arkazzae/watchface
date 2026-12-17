@@ -102,6 +102,29 @@ jobs:
         if: always()
         run: rm -rf .keys
 
+      - name: Check the Gradle wrapper
+        working-directory: apps/watch
+        run: |
+          version=$(sed -En 's/^distributionUrl=.*gradle-(.+)-(bin|all)\.zip$/\1/p' gradle/wrapper/gradle-wrapper.properties)
+          if [ -z "$version" ]; then
+            echo "::error::No Gradle version in gradle-wrapper.properties"
+            exit 1
+          fi
+          expected=$(curl -fsSL "https://services.gradle.org/distributions/gradle-$version-wrapper.jar.sha256")
+          actual=$(shasum -a 256 gradle/wrapper/gradle-wrapper.jar | cut -d ' ' -f 1)
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::gradle-wrapper.jar does not match the published checksum for Gradle $version"
+            exit 1
+          fi
+          echo "gradle-wrapper.jar matches Gradle $version"
+
+      # Unsigned and minified. The sign job signs it.
+      - name: Build the watch app
+        working-directory: apps/watch
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_arm64"
+          ./gradlew --no-daemon assembleRelease
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: apks
@@ -112,6 +135,12 @@ jobs:
         with:
           name: previews
           path: dist/*/preview/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app
+          path: apps/watch/**/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 7
 
@@ -132,6 +161,14 @@ jobs:
         with:
           name: apks
           path: ${{ runner.temp }}/built
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: app
+          path: ${{ runner.temp }}/app
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: previews
+          path: ${{ runner.temp }}/previews
 
       # The notes are the CHANGELOG.md section for the tag's version, up to the next version.
       - name: Read the release notes
@@ -154,7 +191,7 @@ jobs:
           fi
           cat "$RUNNER_TEMP/notes.md"
 
-      # Release files are named after the face, like Tubes.apk, so a link to the
+      # Release files are named after the face, like Redline.apk, so a link to the
       # latest release stays the same when a face gets a new version.
       - name: Name the APKs
         run: |
@@ -176,6 +213,16 @@ jobs:
             echo "::error::The build produced files that match no face"
             exit 1
           fi
+
+      - name: Add the watch app
+        run: |
+          tools="$ANDROID_HOME/build-tools/$(jq -r .buildTools config.json)"
+          files=$(find "$RUNNER_TEMP/app" -type f)
+          if [ "$(wc -l <<< "$files")" -ne 1 ] || [[ "$files" != *.apk ]]; then
+            echo "::error::Expected one APK from the watch app build, found: $files"
+            exit 1
+          fi
+          "$tools/zipalign" -f -p 4 "$files" release/watchface.apk
           ls -l release
 
       - name: Sign with the release key
@@ -211,7 +258,11 @@ jobs:
           expected=$(jq -r .signingCertSha256 config.json)
           for apk in release/*.apk; do
             "$tools/zipalign" -c -p 4 "$apk"
-            certs=$("$tools/apksigner" verify -v --print-certs "$apk")
+            certs=$("$tools/apksigner" verify -v --print-certs --min-sdk-version 36 "$apk")
+            if ! grep -q '^Verified using v3 scheme (APK Signature Scheme v3): true$' <<< "$certs"; then
+              echo "::error::$apk has no v3 signature"
+              exit 1
+            fi
             signers=$(sed -n 's/^Number of signers: //p' <<< "$certs")
             actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' <<< "$certs")
             if [ "$signers" != 1 ] || [ "$actual" != "$expected" ]; then
@@ -221,13 +272,75 @@ jobs:
             echo "$apk: signed with $actual"
           done
 
+      # Written after signing, because the sizes and hashes are those of the signed files.
+      - name: Write the catalog
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          tools="$ANDROID_HOME/build-tools/$(jq -r .buildTools config.json)"
+          app_id=$(jq -r .appId config.json)
+          manifest() {
+            "$tools/aapt2" dump badging "$1" | sed -n "s/^package:.* $2='\([^']*\)'.*/\1/p"
+          }
+          # The PNG header: IHDR, then width and height 480.
+          square480() {
+            [ "$(od -An -tx1 -j12 -N12 "$1" | tr -d ' \n')" = 49484452000001e0000001e0 ]
+          }
+          app=release/watchface.apk
+          if [ "$(manifest "$app" name)" != "$app_id" ]; then
+            echo "::error::The watch app's package is $(manifest "$app" name), expected $app_id"
+            exit 1
+          fi
+          if [ "$(manifest "$app" versionName)" != "${TAG#v}" ]; then
+            echo "::error::The watch app's versionName is $(manifest "$app" versionName), expected ${TAG#v}"
+            exit 1
+          fi
+          entries="$RUNNER_TEMP/faces.jsonl"
+          : > "$entries"
+          for face in faces/*/face.json; do
+            id=$(basename "$(dirname "$face")")
+            name=$(jq -r .name.en "$face" | tr -cd 'A-Za-z0-9')
+            apk="release/$name.apk"
+            package=$(manifest "$apk" name)
+            if [[ "$package" != "$app_id.watchfacepush."?* ]]; then
+              echo "::error::$apk has package $package, expected $app_id.watchfacepush.<face>"
+              exit 1
+            fi
+            if ! jq -e '.category | type == "string" and length > 0' "$face" > /dev/null; then
+              echo "::error::$face has no category"
+              exit 1
+            fi
+            unzip -p "$apk" res/drawable-nodpi-v4/preview.png > "release/$name.png"
+            if ! square480 "release/$name.png"; then
+              echo "::error::$apk has no 480x480 preview.png"
+              exit 1
+            fi
+            # The always-on picture is not in the APK; the build makes it next to the previews.
+            ambient="$RUNNER_TEMP/previews/$id/preview/ambient.png"
+            if [ ! -f "$ambient" ] || ! square480 "$ambient"; then
+              echo "::error::The build made no 480x480 always-on picture for $id"
+              exit 1
+            fi
+            cp "$ambient" "release/$name-always-on.png"
+            jq -c '{id, version, name, category, package: $package, file: $file, size: $size,
+                sha256: $sha256, preview: $preview, ambient: $ambient}' \
+              --arg package "$package" --arg file "$name.apk" --arg preview "$name.png" \
+              --arg ambient "$name-always-on.png" \
+              --argjson size "$(($(wc -c < "$apk")))" \
+              --arg sha256 "$(sha256sum "$apk" | cut -d ' ' -f 1)" \
+              "$face" >> "$entries"
+          done
+          jq -s '{schema: 1, release: $release, faces: sort_by(.name.en)}' --arg release "$TAG" "$entries" \
+            > release/catalog.json
+          cat release/catalog.json
+
       - name: Create a draft release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
-          (cd release && sha256sum -- *.apk > SHA256SUMS.txt)
+          (cd release && sha256sum -- *.apk *.png catalog.json > SHA256SUMS.txt)
           cat release/SHA256SUMS.txt
           gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" \
-            release/*.apk release/SHA256SUMS.txt
+            release/*.apk release/*.png release/catalog.json release/SHA256SUMS.txt
