@@ -133,10 +133,18 @@ describe('wffFiles', () => {
     expect(out.files['res/values-pl/strings.xml']).toContain('<string name="opt_look_busy">Pełny</string>');
   });
 
-  it('names the package for Watch Face Push, gives it the preview as icon and marks the face editable', () => {
+  it('names the package for Watch Face Push, gives it the round preview as icon and marks the face editable', () => {
     expect(androidPackage('org.example', face)).toBe('org.example.watchfacepush.mini');
     expect(out.files['AndroidManifest.xml']).toContain('package="org.example.watchfacepush.mini"');
-    expect(out.files['AndroidManifest.xml']).toContain('android:icon="@drawable/preview"');
+    expect(out.files['AndroidManifest.xml']).toContain('android:icon="@drawable/icon"');
+    expect(out.files['res/drawable/icon.xml']).toBe(`<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+ <background android:drawable="@android:color/black"/>
+ <foreground>
+  <inset android:drawable="@drawable/preview" android:inset="16.67%"/>
+ </foreground>
+</adaptive-icon>
+`);
     expect(out.files['res/xml/watch_face_info.xml']).toContain('<Editable value="true"/>');
   });
 
