@@ -4,15 +4,19 @@ watchface is an open catalog of faces for Wear OS watches. They are free to wear
 
 ## Same time, another face
 
-![A watch showing 10:08 on seven faces in turn: Tubes, Orbit, Pulsar, Cathode, Redline, Perimeter and Survey.](docs/images/faces.webp)
+![A watch showing 10:08 on six faces in turn: Orbit, Pulsar, Cathode, Redline, Perimeter and Shelter.](docs/images/faces.webp)
 
-Each face has three layouts, so you decide what sits next to the time. On Tubes that is the seconds, the date and battery, or your steps and heart rate. When the watch dims, only the time stays, in thin lines on black.
+Each face has three layouts, so you decide what sits next to the time. On Cathode that is nothing at all, the date and battery, or your steps and heart rate. When the watch dims, only the time stays, in thin lines on black.
 
 ## On your wrist
 
-You need a watch with Wear OS 6 or newer and a computer on the same Wi-Fi. 
+![Twelve screens of the watchface app stand like the hours of a clock. An orange hand goes from one to the next, and the screen it points at plays in the middle.](docs/images/app.webp)
 
-Faces are published under [Releases](https://github.com/Arkazzae/watchface/releases). Tubes will be the first one there, with a step-by-step guide. To hear about it, choose Watch at the top of this page, then Custom, then Releases.
+The watchface app lives on your watch. Turn the bezel or the crown, or circle the dial with a finger, until you see a face you like. Then tap Put on. The app downloads it and puts it on, without a phone or a computer.
+
+You need a watch with Wear OS 6 or newer, and a computer once, to install the app. **[The guide](docs/INSTALL.md)** takes you through it step by step.
+
+New faces come out under [Releases](https://github.com/Arkazzae/watchface/releases), and the app shows them too. To hear about them, choose Watch at the top of this page, then Custom, then Releases.
 
 ## Yours to use and change
 
