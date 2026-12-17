@@ -29,6 +29,7 @@ describe('systemZoneOverlaps', () => {
     id: 'zones',
     version: 1,
     name: { en: 'Zones' },
+    category: 'classic',
     wff: 4,
     size: 480,
     preview: '2033-03-21T10:08:00',

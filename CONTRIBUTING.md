@@ -53,7 +53,9 @@ namespaces or parameter properties) and import local files with the `.ts` extens
 ## Adding a face
 
 1. Create `faces/<id>/face.json`. The id is lowercase letters, digits and underscores; it becomes
-   part of the Android package name, so do not change it later.
+   part of the Android package name, so do not change it later. `category` is one of `gaming`,
+   `sci-fi`, `fantasy`, `useful`, `sport` or `classic`; the watch app and the release group faces
+   by it. It is not written into the watch package.
 2. Create `faces/<id>/art.ts` exporting `art` (one entry per image or hand layer) and `fonts`
    (bitmap fonts for clock digits), drawn with the helpers from `@watchface/render/paint`.
 3. Run `pnpm face build <id>` and look at `dist/<id>/preview/`.

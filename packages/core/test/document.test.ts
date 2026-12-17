@@ -22,6 +22,7 @@ describe('validateFace', () => {
     face.id = 'Tubes!';
     face.wff = 3;
     face.name = { de: 'Röhren' };
+    face.category = 'puzzle';
     face.preview = '20:33';
     face.options[0].default = 'nope';
     face.active[1].slots[0][0] = 'ss_1';
@@ -31,6 +32,7 @@ describe('validateFace', () => {
     expect(errors(face)).toEqual([
       'id: "Tubes!" is not a lowercase id (letters, digits, underscores)',
       'name.en: an English text is required',
+      'category: "puzzle" is not one of gaming, sci-fi, fantasy, useful, sport, classic',
       'wff: only Watch Face Format 4 is supported, got 3',
       'preview: "20:33" is not a local time like 2033-03-21T20:33:38',
       'options[0].default: "nope" is not one of the choices',
