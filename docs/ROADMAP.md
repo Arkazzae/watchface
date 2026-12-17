@@ -39,7 +39,7 @@ It uses Watch Face Push. An app can keep one such face installed at a time, so a
 
 ## The catalog
 
-The catalog is this repository: face sources here, packages under Releases. The watch app and the website only read from it, so there is no server and there are no accounts. It holds the project's own faces. Versions people make for themselves stay with them.
+The catalog is this repository: face sources on the main branch, packages on the `catalog` branch. The watch app and the website only read from it, so there is no server and there are no accounts. It holds the project's own faces. Versions people make for themselves stay with them.
 
 Small changes should not need a new package at all. Watch Face Format 4 lets a face offer colors, layouts and the wearer's own photo in the watch's editor, and faces here should use that where it suits the design.
 

@@ -107,14 +107,26 @@ runs no project code. It signs the faces with the faces' key and the app with th
 checks that each file is signed only by its own certificate in `signingCertSha256` in
 `config.json`. It stops if the `app` digest is empty or the same as `faces`. It also checks that the
 app's package is `appId` and its versionName is the tag without `v`, and writes `catalog.json`,
-which lists every face with the size and SHA-256 of its signed APK. Then it creates a draft
-release with:
+which lists every face with the size and SHA-256 of its signed APK.
 
-- `watchface.apk`, the watch app
-- `<Name>.apk` per face, with `<Name>.png` (the preview inside the APK) and `<Name>-always-on.png`
-- `catalog.json`, and `SHA256SUMS.txt` for all of the above
+The faces do not go into the release. They live on the `catalog` branch, which has its own history
+and which the app reads through raw.githubusercontent.com:
 
-Publish the draft by hand. Running the workflow from the Actions tab only builds.
+- `catalog.json`, whose paths are relative to it (an optional `base`, an https address ending in
+  `/`, would move the files elsewhere without an app update)
+- `<id>/<Name>-<version>.apk` per face, with `<Name>-<version>.png` (the preview inside the APK)
+  and `<Name>-<version>-always-on.png`
+
+The `sign` job commits the new tree on top of the live `catalog` branch and pushes it to
+`catalog-<tag>`. A face version that is already live keeps its live files, so the size and hash a
+watch has saved stay true; a new build of it with other bytes only gives a warning. Files that the
+live catalog names stay for one more release, for watches that still hold it; older ones go. Then
+the job creates a draft release with only `watchface.apk`.
+
+Publish the draft by hand. That runs `.github/workflows/catalog.yml`, which fast-forwards `catalog`
+to `catalog-<tag>` and deletes `catalog-<tag>`, so new faces go live with the release. If another
+release was published in between, it stops: run `release.yml` again for the tag. Running
+`release.yml` from the Actions tab only builds.
 
 The release notes come from `CHANGELOG.md`. Every change that someone wearing a face can notice
 gets a line under `## Unreleased`. To release, rename that heading to the version and date, such as
