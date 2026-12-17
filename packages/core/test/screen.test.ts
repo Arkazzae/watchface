@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BakeMeta, FaceDocument, TextLayer } from '../src/document.ts';
-import { lightReport, lightWarnings, systemZoneOverlaps } from '../src/screen.ts';
+import { lightReport, systemZoneOverlaps } from '../src/screen.ts';
 import { watchData } from '../src/watch-data.ts';
 
 /** A square face, black, with its left half set to one gray level. */
@@ -21,14 +21,6 @@ describe('lightReport', () => {
     // sRGB 128 is about 22% linear light.
     expect(lightReport(face(100, 128), 100).light).toBeCloseTo(0.108, 2);
     expect(lightReport(face(100, 3), 100).black).toBe(1);
-  });
-
-  it('warns below 60 percent black or above 8 percent light', () => {
-    expect(lightWarnings({ black: 0.7, light: 0.05 })).toEqual([]);
-    expect(lightWarnings({ black: 0.5, light: 0.1 })).toEqual([
-      'only 50.0% of the dial is pure black, the target is at least 60.0%',
-      'mean linear light is 10.0%, the target is at most 8.0%',
-    ]);
   });
 });
 

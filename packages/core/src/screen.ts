@@ -1,11 +1,8 @@
-// Checks of how a face sits on a round OLED screen: how much of it stays dark, and whether
-// data lands where the system draws its own icons.
+// How a face sits on a round OLED screen: how much of it stays dark, and whether data lands
+// where the system draws its own icons.
 
 import { allLayers, type BakeMeta, type FaceDocument, type Layer } from './document.ts';
 import { evaluate, expressionSources, parseExpression, type WatchValues } from './expression.ts';
-
-/** Targets for the active view: most of the dial off, little light overall. */
-export const LIGHT_LIMITS = { minBlack: 0.6, maxLight: 0.08 } as const;
 
 export interface LightReport {
   /** Share of dial pixels whose channels are all 3 or less. */
@@ -39,18 +36,6 @@ export function lightReport(rgba: ArrayLike<number>, size: number): LightReport 
     }
   }
   return { black: count ? black / count : 0, light: count ? light / count : 0 };
-}
-
-export function lightWarnings({ black, light }: LightReport): string[] {
-  const out: string[] = [];
-  const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
-  if (black < LIGHT_LIMITS.minBlack) {
-    out.push(`only ${pct(black)} of the dial is pure black, the target is at least ${pct(LIGHT_LIMITS.minBlack)}`);
-  }
-  if (light > LIGHT_LIMITS.maxLight) {
-    out.push(`mean linear light is ${pct(light)}, the target is at most ${pct(LIGHT_LIMITS.maxLight)}`);
-  }
-  return out;
 }
 
 /** Where Wear OS draws status icons, on a 480 px face: a band at the top and a dot on the left. */
