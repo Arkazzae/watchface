@@ -6,7 +6,6 @@ import {
   CATEGORY_NAMES,
   count,
   defaultOptions,
-  faceFile,
   readingsIn,
   sampleNote,
   showFilter,
@@ -25,6 +24,8 @@ export interface PageFace {
   /** View key to still picture URL: full size for the default view, small for every view. */
   stills: { full: Record<string, string>; small: Record<string, string> };
   og: string;
+  /** The face's APK, relative to CATALOG_URL, and its size when the live catalog gives it. */
+  apk: { path: string; size?: number };
 }
 
 export interface Assets {
@@ -224,8 +225,9 @@ export function facePage(site: Site, i: number): string {
   const next = site.faces[(i + 1) % n] as PageFace;
   const doc = f.doc;
   const name = doc.name.en;
-  const file = faceFile(doc);
+  const file = f.apk.path;
   const fileName = file.split('/').pop() ?? file;
+  const apkSize = f.apk.size ? ` <span class="size">${formatSize(f.apk.size)}</span>` : '';
   const options = (doc.options ?? [])
     .map(
       (o) => `<fieldset class="seg">
@@ -271,7 +273,7 @@ export function facePage(site: Site, i: number): string {
     <div class="face-get">
       <p>In the watchface app, turn to ${esc(name)} and tap Put on.</p>
       <p class="hero-actions"><a class="action" href="${BASE}get/">Get the app</a></p>
-      <p class="needs">${NEEDS} Or <a href="${CATALOG_URL}${file}">download ${fileName}</a> on its own, <a href="${BASE}get/#${ONE_FACE_ID}">as the guide shows</a>.</p>
+      <p class="needs">${NEEDS} Or <a href="${CATALOG_URL}${file}">download ${fileName}</a>${apkSize} on its own, <a href="${BASE}get/#${ONE_FACE_ID}">as the guide shows</a>.</p>
     </div>
     <nav class="pager" aria-label="Other faces">
       <a href="${facePath(prev.doc.id)}" rel="prev">${icon('next', 'icon flip')}${esc(prev.doc.name.en)}</a>

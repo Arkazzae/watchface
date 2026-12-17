@@ -3,10 +3,11 @@
 
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, extname, join } from 'node:path';
+import { dirname, extname, join, resolve } from 'node:path';
 import { textFonts } from '@watchface/core';
 import { build } from 'vite';
 import { ROOT } from '../../../packages/cli/src/paths.ts';
+import { faceFile, type LiveFace, parseLiveCatalog } from '../lib/catalog.ts';
 import { faceDescriptions } from '../lib/changelog.ts';
 import { renderGuide } from '../lib/guide.ts';
 import { BASE, type FaceData, type SiteData } from '../lib/site.ts';
@@ -16,7 +17,8 @@ import { REPO, releaseSizes } from './release.ts';
 import { haveWebpTools, losslessWebp } from './webp.ts';
 
 const WEB = join(ROOT, 'apps/web');
-const DIST = join(WEB, 'dist');
+// WEB_OUT builds somewhere else, for example next to a dist that is being served.
+const DIST = process.env.WEB_OUT ? resolve(process.env.WEB_OUT) : join(WEB, 'dist');
 
 const hash = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex').slice(0, 10);
 
@@ -76,8 +78,23 @@ async function bundle(): Promise<Omit<Assets, 'watch'>> {
   };
 }
 
+/**
+ * With CATALOG_JSON (a copy of the live catalog.json), the site shows only the faces that are live
+ * and links their live files. Without it, as in a local build, it shows every face in faces/.
+ */
+function liveFaces(): Map<string, LiveFace> | null {
+  const path = process.env.CATALOG_JSON;
+  if (!path) return null;
+  return parseLiveCatalog(readFileSync(path, 'utf8'));
+}
+
 async function main() {
-  const faces = loadFaces();
+  const live = liveFaces();
+  const faces = loadFaces().filter((f) => !live || live.has(f.id));
+  if (live) {
+    console.log(`Live catalog: ${faces.length} of its ${live.size} faces are in faces/.`);
+    if (faces.length === 0) throw new Error('none of the live faces is in faces/');
+  }
   const baked = await bakeAll(faces);
   const assets = await bundle();
   if (!haveWebpTools()) console.log('cwebp and dwebp not found, so the face pictures stay PNG.');
@@ -112,8 +129,10 @@ async function main() {
       full: Object.fromEntries(b.stills.flatMap((s) => (s.file ? [[s.view, still(s.file)]] : []))),
       small: Object.fromEntries(b.stills.map((s) => [s.view, still(s.small)])),
     };
+    const liveFile = live?.get(face.id);
     pageFaces.push({
       doc: face,
+      apk: liveFile ? { path: liveFile.file, size: liveFile.size } : { path: faceFile(face) },
       description: description ?? '',
       stills,
       og: emit(join(dir, b.og), `f/${face.id}`, 'og'),
