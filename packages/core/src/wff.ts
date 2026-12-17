@@ -106,7 +106,10 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
       }
       case 'text': {
         const [x, y, width, height] = l.box;
-        let body = inline('Template', {}, [l.template, ...l.values.map((v) => el('Parameter', { expression: v }))]);
+        // A Template needs at least one Parameter, so fixed text goes in as it is.
+        let body: XmlElement | string = l.values.length
+          ? inline('Template', {}, [l.template, ...l.values.map((v) => el('Parameter', { expression: v }))])
+          : l.template.replace(/%%/g, '%');
         if (l.upper) body = inline('Upper', {}, body);
         const font = l.bitmap
           ? inline('BitmapFont', { family: l.font, size: l.size, letterSpacing: l.spacing }, body)
@@ -173,19 +176,20 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
           ),
         ),
       ),
-    el(
-      'BitmapFonts',
-      {},
-      Object.entries(meta.fonts).map(([name, f]) =>
-        el(
-          'BitmapFont',
-          { name },
-          Object.entries(f.glyphs).map(([ch, file]) =>
-            el('Character', { name: ch, resource: file, width: f.w, height: f.h }),
+    Object.keys(meta.fonts).length > 0 &&
+      el(
+        'BitmapFonts',
+        {},
+        Object.entries(meta.fonts).map(([name, f]) =>
+          el(
+            'BitmapFont',
+            { name },
+            Object.entries(f.glyphs).map(([ch, file]) =>
+              el('Character', { name: ch, resource: file, width: f.w, height: f.h }),
+            ),
           ),
         ),
       ),
-    ),
     el('Scene', { backgroundColor: '#ff000000' }, [
       group('active', face.active, { alpha: 255 }, [ambientAlpha(0)]),
       group('ambient', face.ambient, { alpha: 0 }, [ambientAlpha(255)]),

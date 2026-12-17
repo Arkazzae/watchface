@@ -30,7 +30,12 @@
         "cornerRadiusY": {
           "required": false
         }
-      }
+      },
+      "required": [
+        [
+          "Scene"
+        ]
+      ]
     },
     {
       "name": "Metadata",
@@ -53,7 +58,16 @@
         "Flavors": 8,
         "PhotosConfiguration": 13
       },
-      "attributes": {}
+      "attributes": {},
+      "required": [
+        [
+          "ListConfiguration",
+          "BooleanConfiguration",
+          "ColorConfiguration",
+          "Flavors",
+          "PhotosConfiguration"
+        ]
+      ]
     },
     {
       "name": "ListConfiguration",
@@ -79,7 +93,12 @@
         "highlight": {
           "required": false
         }
-      }
+      },
+      "required": [
+        [
+          "ListOption"
+        ]
+      ]
     },
     {
       "name": "ListOption",
@@ -147,7 +166,12 @@
         "highlight": {
           "required": false
         }
-      }
+      },
+      "required": [
+        [
+          "ColorOption"
+        ]
+      ]
     },
     {
       "name": "ColorOption",
@@ -179,7 +203,12 @@
         "defaultValue": {
           "required": true
         }
-      }
+      },
+      "required": [
+        [
+          "Flavor"
+        ]
+      ]
     },
     {
       "name": "Flavor",
@@ -200,7 +229,13 @@
         "screenReaderText": {
           "required": false
         }
-      }
+      },
+      "required": [
+        [
+          "Configuration",
+          "ComplicationSlot"
+        ]
+      ]
     },
     {
       "name": "Configuration",
@@ -322,7 +357,12 @@
       "children": {
         "BitmapFont": 15
       },
-      "attributes": {}
+      "attributes": {},
+      "required": [
+        [
+          "BitmapFont"
+        ]
+      ]
     },
     {
       "name": "BitmapFont",
@@ -334,7 +374,13 @@
         "name": {
           "required": true
         }
-      }
+      },
+      "required": [
+        [
+          "Character",
+          "Word"
+        ]
+      ]
     },
     {
       "name": "Character",
@@ -768,7 +814,13 @@
             "XOR"
           ]
         }
-      }
+      },
+      "required": [
+        [
+          "TextCircular",
+          "Text"
+        ]
+      ]
     },
     {
       "name": "ScreenReader",
@@ -844,7 +896,15 @@
             "FALSE"
           ]
         }
-      }
+      },
+      "required": [
+        [
+          "Transform",
+          "Reference",
+          "Font",
+          "BitmapFont"
+        ]
+      ]
     },
     {
       "name": "Font",
@@ -976,7 +1036,12 @@
       "children": {
         "Parameter": 36
       },
-      "attributes": {}
+      "attributes": {},
+      "required": [
+        [
+          "Parameter"
+        ]
+      ]
     },
     {
       "name": "Parameter",
@@ -1124,7 +1189,13 @@
             "FALSE"
           ]
         }
-      }
+      },
+      "required": [
+        [
+          "Font",
+          "BitmapFont"
+        ]
+      ]
     },
     {
       "name": "PartImage",
@@ -1221,14 +1292,26 @@
             "XOR"
           ]
         }
-      }
+      },
+      "required": [
+        [
+          "Image",
+          "Images",
+          "Photos"
+        ]
+      ]
     },
     {
       "name": "ImageFilters",
       "children": {
         "HsbFilter": 47
       },
-      "attributes": {}
+      "attributes": {},
+      "required": [
+        [
+          "HsbFilter"
+        ]
+      ]
     },
     {
       "name": "HsbFilter",
@@ -1276,7 +1359,12 @@
             "RANDOM"
           ]
         }
-      }
+      },
+      "required": [
+        [
+          "Image"
+        ]
+      ]
     },
     {
       "name": "Photos",
@@ -1398,7 +1486,17 @@
             "XOR"
           ]
         }
-      }
+      },
+      "required": [
+        [
+          "AnimationController"
+        ],
+        [
+          "AnimatedImage",
+          "AnimatedImages",
+          "SequenceImages"
+        ]
+      ]
     },
     {
       "name": "Thumbnail",
@@ -1502,7 +1600,13 @@
         "change": {
           "required": false
         }
-      }
+      },
+      "required": [
+        [
+          "AnimatedImage",
+          "SequenceImages"
+        ]
+      ]
     },
     {
       "name": "SequenceImages",
@@ -1519,7 +1623,12 @@
         "frameRate": {
           "required": false
         }
-      }
+      },
+      "required": [
+        [
+          "Image"
+        ]
+      ]
     },
     {
       "name": "PartDraw",
@@ -1617,7 +1726,16 @@
             "XOR"
           ]
         }
-      }
+      },
+      "required": [
+        [
+          "Arc",
+          "Ellipse",
+          "Line",
+          "Rectangle",
+          "RoundRectangle"
+        ]
+      ]
     },
     {
       "name": "DrawElement",
@@ -1929,14 +2047,27 @@
         "Compare": 75,
         "Default": 86
       },
-      "attributes": {}
+      "attributes": {},
+      "required": [
+        [
+          "Expressions"
+        ],
+        [
+          "Compare"
+        ]
+      ]
     },
     {
       "name": "Expressions",
       "children": {
         "Expression": 74
       },
-      "attributes": {}
+      "attributes": {},
+      "required": [
+        [
+          "Expression"
+        ]
+      ]
     },
     {
       "name": "Expression",
@@ -1963,7 +2094,19 @@
         "expression": {
           "required": true
         }
-      }
+      },
+      "required": [
+        [
+          "Group",
+          "PartText",
+          "PartImage",
+          "PartAnimatedImage",
+          "PartDraw",
+          "Condition",
+          "AnalogClock",
+          "DigitalClock"
+        ]
+      ]
     },
     {
       "name": "AnalogClock",
@@ -2202,7 +2345,12 @@
         "tintColor": {
           "required": false
         }
-      }
+      },
+      "required": [
+        [
+          "TimeText"
+        ]
+      ]
     },
     {
       "name": "TimeText",
@@ -2340,7 +2488,19 @@
         "AnalogClock": 76,
         "DigitalClock": 82
       },
-      "attributes": {}
+      "attributes": {},
+      "required": [
+        [
+          "Group",
+          "PartText",
+          "PartImage",
+          "PartAnimatedImage",
+          "PartDraw",
+          "Condition",
+          "AnalogClock",
+          "DigitalClock"
+        ]
+      ]
     },
     {
       "name": "ListConfiguration",
@@ -2351,7 +2511,12 @@
         "id": {
           "required": true
         }
-      }
+      },
+      "required": [
+        [
+          "ListOption"
+        ]
+      ]
     },
     {
       "name": "ListOption",
@@ -2369,7 +2534,19 @@
         "id": {
           "required": true
         }
-      }
+      },
+      "required": [
+        [
+          "PartText",
+          "PartImage",
+          "PartAnimatedImage",
+          "PartDraw",
+          "Group",
+          "Condition",
+          "AnalogClock",
+          "DigitalClock"
+        ]
+      ]
     },
     {
       "name": "BooleanConfiguration",
@@ -2380,7 +2557,12 @@
         "id": {
           "required": true
         }
-      }
+      },
+      "required": [
+        [
+          "BooleanOption"
+        ]
+      ]
     },
     {
       "name": "BooleanOption",
@@ -2402,7 +2584,19 @@
             "FALSE"
           ]
         }
-      }
+      },
+      "required": [
+        [
+          "PartText",
+          "PartImage",
+          "PartAnimatedImage",
+          "PartDraw",
+          "Group",
+          "Condition",
+          "AnalogClock",
+          "DigitalClock"
+        ]
+      ]
     },
     {
       "name": "ComplicationSlot",
@@ -2470,7 +2664,18 @@
             "FALSE"
           ]
         }
-      }
+      },
+      "required": [
+        [
+          "BoundingBox",
+          "BoundingRoundBox",
+          "BoundingOval",
+          "BoundingArc"
+        ],
+        [
+          "Complication"
+        ]
+      ]
     },
     {
       "name": "BoundingShape",

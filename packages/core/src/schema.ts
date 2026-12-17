@@ -11,6 +11,8 @@ export interface TableElement {
   /** Allowed child element name to its declaration index. */
   children: Record<string, number>;
   attributes: Record<string, TableAttribute>;
+  /** Groups of child names; at least one name of each group must appear. */
+  required?: string[][];
 }
 
 /** Generated from third_party/wff-xsd by scripts/wff-schema.ts. */
@@ -33,9 +35,9 @@ export function isWffSource(name: string): boolean {
 }
 
 /**
- * Checks element names, allowed children, required and unknown attributes, and enumerated
- * values against Google's WFF 4 schema. Not a full XSD 1.1 validation: order, counts,
- * patterns and assertions are not checked.
+ * Checks element names, allowed and required children, required and unknown attributes, and
+ * enumerated values against Google's WFF 4 schema. Not a full XSD 1.1 validation: order,
+ * maximum counts, patterns and assertions are not checked.
  */
 export function checkStructure(root: XmlElement, schema: SchemaTable = WFF_SCHEMA): string[] {
   const errors: string[] = [];
@@ -55,7 +57,13 @@ export function checkStructure(root: XmlElement, schema: SchemaTable = WFF_SCHEM
     for (const [name, attr] of Object.entries(decl.attributes)) {
       if (attr.required && node.attrs[name] === undefined) errors.push(`${path}: missing attribute ${name}`);
     }
-    childElements(node).forEach((child, i) => {
+    const kids = childElements(node);
+    for (const names of decl.required ?? []) {
+      if (!kids.some((k) => names.includes(k.name))) {
+        errors.push(`${path}: needs a child ${names.map((n) => `<${n}>`).join(' or ')}`);
+      }
+    }
+    kids.forEach((child, i) => {
       const index = decl.children[child.name];
       const childDecl = index === undefined ? undefined : schema.elements[index];
       if (!childDecl) errors.push(`${path}: <${child.name}> is not allowed here`);
