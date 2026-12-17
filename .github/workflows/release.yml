@@ -24,7 +24,7 @@ defaults:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
@@ -63,7 +63,7 @@ jobs:
 
       - name: Check Chrome and the Android SDK
         run: |
-          chrome='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+          chrome=/usr/bin/google-chrome
           if [ ! -x "$chrome" ]; then
             echo "::error::Google Chrome not found at $chrome"
             exit 1
@@ -114,7 +114,7 @@ jobs:
             exit 1
           fi
           expected=$(curl -fsSL "https://services.gradle.org/distributions/gradle-$version-wrapper.jar.sha256")
-          actual=$(shasum -a 256 gradle/wrapper/gradle-wrapper.jar | cut -d ' ' -f 1)
+          actual=$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d ' ' -f 1)
           if [ "$actual" != "$expected" ]; then
             echo "::error::gradle-wrapper.jar does not match the published checksum for Gradle $version"
             exit 1
@@ -125,7 +125,7 @@ jobs:
       - name: Build the watch app
         working-directory: apps/watch
         run: |
-          export JAVA_HOME="$JAVA_HOME_21_arm64"
+          export JAVA_HOME="$JAVA_HOME_21_X64"
           ./gradlew --no-daemon assembleRelease
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

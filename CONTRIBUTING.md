@@ -101,7 +101,7 @@ The app ID is set only in `config.json`. Each face becomes the package
 ## Releases
 
 Pushing a tag such as `v0.1` runs `.github/workflows/release.yml`. The `build` job builds every
-face on macOS with a throwaway key, checks the Gradle wrapper against Gradle's published checksum,
+face on Linux with a throwaway key, checks the Gradle wrapper against Gradle's published checksum,
 builds the unsigned watch app in `apps/watch`, and uploads the APKs and previews. The `sign` job
 runs no project code. It signs the faces with the faces' key and the app with the app's key, and
 checks that each file is signed only by its own certificate in `signingCertSha256` in
