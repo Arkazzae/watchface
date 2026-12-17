@@ -1,0 +1,181 @@
+{
+  "id": "orbit",
+  "version": 1,
+  "name": {
+    "en": "Orbit",
+    "pl": "Na orbicie"
+  },
+  "category": "sci-fi",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-12-12T10:08:36",
+  "options": [
+    {
+      "id": "layout",
+      "name": {
+        "en": "Lower panel",
+        "pl": "Dolny panel"
+      },
+      "default": "weather",
+      "choices": [
+        {
+          "id": "date",
+          "name": {
+            "en": "Date",
+            "pl": "Data"
+          }
+        },
+        {
+          "id": "weather",
+          "name": {
+            "en": "Temperature and battery",
+            "pl": "Temperatura i bateria"
+          }
+        },
+        {
+          "id": "body",
+          "name": {
+            "en": "Steps and heart rate",
+            "pl": "Kroki i tętno"
+          }
+        }
+      ]
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "sky"
+    },
+    {
+      "type": "image",
+      "art": "rim"
+    },
+    {
+      "type": "arc",
+      "center": [240, 240],
+      "radius": 212,
+      "thickness": 5,
+      "color": "#94c9e8",
+      "start": "244",
+      "end": "244 + 0.52 * clamp([STEP_PERCENT], 0, 100)"
+    },
+    {
+      "type": "arc",
+      "center": [240, 240],
+      "radius": 212,
+      "thickness": 5,
+      "color": "#e45737",
+      "start": "64",
+      "end": "64 + 0.52 * clamp([BATTERY_PERCENT], 0, 100)"
+    },
+    {
+      "type": "image",
+      "art": "satellite",
+      "shift": [
+        "101.334 * sin(rad([SECOND] * 6)) - 13.272 * cos(rad([SECOND] * 6))",
+        "-23.395 * sin(rad([SECOND] * 6)) - 57.488 * cos(rad([SECOND] * 6))"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "colon"
+    },
+    {
+      "type": "digits",
+      "font": "digital",
+      "y": 238,
+      "slots": [["hh_10", 108], ["hh_1", 187], ["mm_10", 293], ["mm_1", 372]]
+    },
+    {
+      "type": "text",
+      "box": [130, 296, 220, 32],
+      "size": 27,
+      "color": "#f3f1e5",
+      "font": "barlow_semi_condensed_bold",
+      "spacing": 0.052,
+      "upper": true,
+      "template": "%s  %s %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[MONTH_S]"]
+    },
+    {
+      "type": "choice",
+      "option": "layout",
+      "cases": {
+        "date": [
+          {
+            "type": "image",
+            "art": "star"
+          }
+        ],
+        "weather": [
+          {
+            "type": "image",
+            "art": "captionsWeather"
+          },
+          {
+            "type": "text",
+            "box": [114, 365, 112, 34],
+            "size": 32,
+            "color": "#f4f4eb",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.031,
+            "template": "%s%s",
+            "values": [
+              "[WEATHER.IS_AVAILABLE] ? [WEATHER.TEMPERATURE] : \"--\"",
+              "[WEATHER.IS_AVAILABLE] ? ([WEATHER.TEMPERATURE_UNIT] == 2 ? \"°F\" : \"°C\") : \"\""
+            ]
+          },
+          {
+            "type": "text",
+            "box": [254, 365, 112, 34],
+            "size": 32,
+            "color": "#fac17e",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.031,
+            "template": "%d%%",
+            "values": ["[BATTERY_PERCENT]"]
+          }
+        ],
+        "body": [
+          {
+            "type": "image",
+            "art": "captionsBody"
+          },
+          {
+            "type": "text",
+            "box": [114, 365, 112, 34],
+            "size": 32,
+            "color": "#f4f4eb",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.031,
+            "template": "%d",
+            "values": ["[STEP_COUNT]"]
+          },
+          {
+            "type": "text",
+            "box": [254, 365, 112, 34],
+            "size": 32,
+            "color": "#fac17e",
+            "font": "barlow_semi_condensed_bold",
+            "spacing": 0.031,
+            "template": "%s",
+            "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+          }
+        ]
+      }
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambientColon"
+    },
+    {
+      "type": "digits",
+      "font": "digital_thin",
+      "y": 238,
+      "slots": [["hh_10", 108], ["hh_1", 187], ["mm_10", 293], ["mm_1", 372]]
+    }
+  ]
+}
