@@ -67,7 +67,7 @@ visible pixels.
 
 ## Signing key
 
-APKs are signed with `.keys/faces.p12`, whose password is in `.keys/password`. The folder is
+Faces are signed with `.keys/faces.p12`, whose password is in `.keys/password`. The folder is
 ignored by git. Keep a backup: an installed face can only be updated with the key that signed it.
 The build never creates a key. To create one for a new setup:
 
@@ -78,6 +78,23 @@ keytool -genkeypair -keystore .keys/faces.p12 -storetype PKCS12 -storepass:file 
   -alias faces -keyalg RSA -keysize 3072 -validity 10950 -dname "CN=Watch Faces"
 ```
 
+The watch app has its own key, `.keys/app.p12` with the password in `.keys/app-password`. Only
+releases use it; local builds of faces do not need it. There are two keys because Google asks that
+faces sent with Watch Face Push are signed with a different key than the app that sends them, and
+because a copy of the app's key may go to Google Play one day, while the faces' key stays here.
+Back it up as well: Android updates an installed app only from a package signed with the same key.
+
+```sh
+openssl rand -hex 24 > .keys/app-password && chmod 600 .keys/app-password
+keytool -genkeypair -keystore .keys/app.p12 -storetype PKCS12 -storepass:file .keys/app-password \
+  -alias app -keyalg RSA -keysize 4096 -validity 10950 -dname "CN=watchface"
+keytool -list -v -keystore .keys/app.p12 -storetype PKCS12 -storepass:file .keys/app-password \
+  | sed -n 's/^[[:space:]]*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f'
+```
+
+The last command prints the certificate's SHA-256 digest. It goes into `signingCertSha256.app` in
+`config.json`; `signingCertSha256.faces` holds the digest of the faces' key.
+
 The app ID is set only in `config.json`. Each face becomes the package
 `<appId>.watchfacepush.<face>`. Use your own app ID if you publish your own builds.
 
@@ -86,8 +103,9 @@ The app ID is set only in `config.json`. Each face becomes the package
 Pushing a tag such as `v0.1` runs `.github/workflows/release.yml`. The `build` job builds every
 face on macOS with a throwaway key, checks the Gradle wrapper against Gradle's published checksum,
 builds the unsigned watch app in `apps/watch`, and uploads the APKs and previews. The `sign` job
-runs no project code. It signs the faces and the app with the release key and checks that each is
-signed only by the certificate in `signingCertSha256` in `config.json`. It also checks that the
+runs no project code. It signs the faces with the faces' key and the app with the app's key, and
+checks that each file is signed only by its own certificate in `signingCertSha256` in
+`config.json`. It stops if the `app` digest is empty or the same as `faces`. It also checks that the
 app's package is `appId` and its versionName is the tag without `v`, and writes `catalog.json`,
 which lists every face with the size and SHA-256 of its signed APK. Then it creates a draft
 release with:
@@ -102,12 +120,14 @@ The release notes come from `CHANGELOG.md`. Every change that someone wearing a 
 gets a line under `## Unreleased`. To release, rename that heading to the version and date, such as
 `## 0.1 - 2026-12-17`, and tag `v0.1`. The workflow fails if that section is missing or empty.
 
-The key lives in the `release` environment, which should allow only `v*` tags. Set its secrets
-from the local key:
+Both keys live in the `release` environment, which should allow only `v*` tags. Set its secrets
+from the local keys:
 
 ```sh
 base64 < .keys/faces.p12 | gh secret set SIGNING_KEY --env release
 gh secret set SIGNING_PASSWORD --env release < .keys/password
+base64 < .keys/app.p12 | gh secret set APP_SIGNING_KEY --env release
+gh secret set APP_SIGNING_PASSWORD --env release < .keys/app-password
 ```
 
 ## Checks
