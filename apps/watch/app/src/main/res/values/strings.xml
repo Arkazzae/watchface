@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">watchface</string>
+
+    <!-- Browse -->
+    <string name="put_on">Put on</string>
+    <string name="putting_on">Putting it on</string>
+    <string name="on_your_watch">On your watch</string>
+    <string name="position">%1$d of %2$d</string>
+    <string name="open_face">Open %1$s</string>
+    <string name="face_dial">%1$s watch face</string>
+    <string name="face_dial_on">%1$s watch face, on your watch</string>
+    <string name="putting_on_progress">Putting on %1$s, %2$d percent done</string>
+    <string name="next_face">Next face</string>
+    <string name="previous_face">Previous face</string>
+
+    <!-- All faces and categories -->
+    <string name="all_faces">All faces</string>
+    <string name="category">Category</string>
+    <string name="choose_category">Choose a category</string>
+    <string name="category_chosen">Category: %1$s. Change</string>
+    <string name="tile_on">%1$s, on your watch</string>
+    <string name="category_gaming">Gaming</string>
+    <string name="category_sci_fi">Sci-fi</string>
+    <string name="category_fantasy">Fantasy</string>
+    <string name="category_useful">Useful</string>
+    <string name="category_sport">Sport</string>
+    <string name="category_classic">Classic</string>
+
+    <!-- Full-size preview -->
+    <string name="preview_full">%1$s full size. Tap for the always-on view</string>
+    <string name="preview_ambient">%1$s, always-on view. Tap for the full view</string>
+    <string name="preview_only">%1$s full size</string>
+
+    <!-- Before the permission, done, by hand -->
+    <string name="explain_title">Your watch will ask</string>
+    <string name="explain_body">This lets the app put %1$s on now. It asks only once.</string>
+    <string name="continue_">Continue</string>
+    <string name="done_title">%1$s is on</string>
+    <string name="done_body">Touch and hold the face to change its layout.</string>
+    <string name="ok">OK</string>
+    <string name="by_hand_title">Set it by hand</string>
+    <string name="by_hand_hold">Touch and hold your face</string>
+    <string name="by_hand_pick">Swipe to %1$s, tap it</string>
+    <string name="show_my_face">Show my face</string>
+
+    <!-- No connection -->
+    <string name="offline_title">No connection</string>
+    <string name="offline_saved">Faces saved on this watch can still go on.</string>
+    <string name="offline_none">No faces are saved on this watch yet.</string>
+
+    <!-- Failures -->
+    <string name="try_again">Try again</string>
+    <string name="failed_title">%1$s didn\'t arrive</string>
+    <string name="not_on_title">%1$s didn\'t go on</string>
+    <string name="fail_dropped">The connection dropped. Your face hasn\'t changed.</string>
+    <string name="fail_server">The server didn\'t send the file. Your face hasn\'t changed. Try again later.</string>
+    <string name="fail_check">The file didn\'t pass the check and was deleted. Your face hasn\'t changed.</string>
+    <string name="fail_space">There isn\'t enough space on this watch. Free some up, then try again.</string>
+    <string name="fail_save">The watch couldn\'t save the file. Your face hasn\'t changed.</string>
+    <string name="fail_not_accepted">It didn\'t pass Google\'s check for watch faces. Your face hasn\'t changed.</string>
+    <string name="fail_install">Your watch didn\'t take it. Your face hasn\'t changed.</string>
+
+    <!-- Catalog states -->
+    <string name="loading">Getting the faces</string>
+    <string name="catalog_broken_title">Faces didn\'t arrive</string>
+    <string name="catalog_broken_body">The list of faces couldn\'t be read. Try again later.</string>
+    <string name="catalog_empty_title">No faces yet</string>
+    <string name="catalog_empty_body">The list of faces is empty. Try again later.</string>
+    <string name="update_title">Update the app</string>
+    <string name="update_body">New faces need a newer version of this app. The guide on GitHub shows how to install it.</string>
+</resources>

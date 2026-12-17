@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One colour: the dot is cut out of the mark through a clip with a hole, instead of painted over it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group>
+        <clip-path android:pathData="M0 0 L108 0 L108 108 L0 108 Z M62.547 65.884 A3.142 3.142 0 1 0 68.831 65.884 A3.142 3.142 0 1 0 62.547 65.884 Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M36.991 65.986 L29 41.256 L31.78 35.833 L37.441 38.08 L47.734 61.943 Z M39.326 62.284 L49.489 38.367 L54.386 35.833 L56.394 40.969 L48.28 65.651 Z M59.597 65.986 L51.606 41.256 L54.386 35.833 L60.048 38.08 L70.34 61.943 Z M61.933 62.284 L72.095 38.367 L76.992 35.833 L79 40.969 L70.886 65.651 Z M36.799 65.884 A6.283 6.283 0 1 1 49.366 65.884 A6.283 6.283 0 1 1 36.799 65.884 Z M59.406 65.884 A6.283 6.283 0 1 1 71.972 65.884 A6.283 6.283 0 1 1 59.406 65.884 Z" />
+    </group>
+</vector>
