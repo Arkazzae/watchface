@@ -83,14 +83,23 @@ export function compose(ctx: CanvasRenderingContext2D, input: ComposeInput) {
           }
           ctx.save();
           ctx.font = `${l.size}px ${l.font}`;
-          ctx.textAlign = 'center';
           ctx.textBaseline = 'alphabetic';
           ctx.fillStyle = l.color ?? '#fff';
-          ctx.letterSpacing = `${(l.spacing ?? 0) * l.size}px`;
           const text = layerText(l, data);
-          // The watch centres the line box, from the font's ascent to its descent, in the part.
+          // The watch centres the line box, from the font's ascent to its descent, in the part,
+          // and puts the baseline on a whole pixel.
           const { fontBoundingBoxAscent: ascent, fontBoundingBoxDescent: descent } = ctx.measureText(text);
-          ctx.fillText(text, x + w / 2, y + (h - ascent - descent) / 2 + ascent);
+          // It moves on by whole pixels per glyph and adds the spacing after every glyph, the last one too.
+          const gap = (l.spacing ?? 0) * l.size;
+          // Seen on a Wear OS 6 emulator: ligatures such as `--` stay at 0.028 em of spacing and break at 0.035.
+          const glyphs = Math.abs(l.spacing ?? 0) < LIGATURE_SPACING ? ligatures(ctx, text) : [...text];
+          const advances = glyphs.map((g) => Math.round(ctx.measureText(g).width) + gap);
+          let left = x + (w - advances.reduce((a, b) => a + b, 0)) / 2;
+          const baseline = Math.round(y + (h - ascent - descent) / 2 + ascent);
+          glyphs.forEach((g, i) => {
+            ctx.fillText(g, left, baseline);
+            left += advances[i] as number;
+          });
           ctx.restore();
           break;
         }
@@ -123,4 +132,32 @@ export function compose(ctx: CanvasRenderingContext2D, input: ComposeInput) {
     }
   };
   paint(ambient ? face.ambient : face.active);
+}
+
+const LIGATURE_SPACING = 0.03;
+
+/**
+ * Splits text into the glyphs the font draws, keeping ligatures such as `--` together.
+ * A run of characters is a ligature when it sets narrower or wider than its parts without kerning.
+ */
+function ligatures(ctx: CanvasRenderingContext2D, text: string): string[] {
+  const kerning = ctx.fontKerning;
+  ctx.fontKerning = 'none';
+  const width = (t: string) => ctx.measureText(t).width;
+  const chars = [...text];
+  const out: string[] = [];
+  for (let i = 0; i < chars.length; ) {
+    let n = 1;
+    for (const k of [3, 2]) {
+      const run = chars.slice(i, i + k);
+      if (run.length === k && Math.abs(width(run.join('')) - run.reduce((a, ch) => a + width(ch), 0)) > 0.01) {
+        n = k;
+        break;
+      }
+    }
+    out.push(chars.slice(i, i + n).join(''));
+    i += n;
+  }
+  ctx.fontKerning = kerning;
+  return out;
 }

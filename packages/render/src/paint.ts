@@ -25,6 +25,14 @@ export function at(x: number, y: number, a: number, fn: () => void) {
   c.restore();
 }
 export const axis = (a: number, fn: () => void) => at(240, 240, a, fn);
+/** Draws `fn` scaled by `k` about the dial centre. */
+export function zoom(k: number, fn: () => void) {
+  at(240, 240, 0, () => {
+    c.scale(k, k);
+    c.translate(-240, -240);
+    fn();
+  });
+}
 
 export function ramp(g: CanvasGradient, stops: Stop[]) {
   stops.forEach((v, i) => {
@@ -162,8 +170,8 @@ export function pixels(size: number, cb: (data: Uint8ClampedArray) => void) {
   return v;
 }
 const textures: { dust?: HTMLCanvasElement } = {};
-/** Noise overlay that roughens flat surfaces. */
-export function grit(level = 0.15, size = 480) {
+/** Noise overlay that roughens flat surfaces. `lighter` adds it as faint grain on black. */
+export function grit(level = 0.15, size = 480, mode: GlobalCompositeOperation = 'overlay') {
   textures.dust ??= pixels(768, (arr) => {
     const r = rng(6431);
     for (let i = 0; i < arr.length; i += 4) {
@@ -174,7 +182,7 @@ export function grit(level = 0.15, size = 480) {
   });
   c.save();
   c.globalAlpha = level;
-  c.globalCompositeOperation = 'overlay';
+  c.globalCompositeOperation = mode;
   c.drawImage(textures.dust, 0, 0, size, size);
   c.restore();
 }

@@ -30,9 +30,14 @@ async function compare(job: CompareJob): Promise<JobResult> {
   );
   const shot = await loadImage(job.screenshotUrl);
   const { naturalWidth: width, naturalHeight: height } = shot;
+  // The screen rounds off the face's outermost pixels in its own way, so both pictures leave them out.
   const pixels = (draw: (ctx: CanvasRenderingContext2D) => void) => {
     const cv = Object.assign(document.createElement('canvas'), { width, height });
     const ctx = cv.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D;
+    ctx.fillRect(0, 0, width, height);
+    ctx.beginPath();
+    ctx.arc(width / 2, height / 2, width / 2 - 2, 0, Math.PI * 2);
+    ctx.clip();
     draw(ctx);
     return { cv, data: ctx.getImageData(0, 0, width, height).data };
   };
