@@ -30,7 +30,7 @@ class FaceFilesTest {
     private val sha = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
     private fun face(size: Long = bytes.size.toLong(), hash: String = sha, version: Long = 1) =
-        Face("orbit", version, mapOf("en" to "Orbit"), null, "a.b.orbit", "Orbit.apk", size, hash, "Orbit.png", null)
+        Face("orbit", version, mapOf("en" to "Orbit"), null, "a.b.orbit", "orbit/Orbit-$version.apk", size, hash, "orbit/Orbit-$version.png", null)
 
     private class FakeFetcher(var body: () -> InputStream) : Fetcher {
         val urls = mutableListOf<String>()
@@ -41,22 +41,32 @@ class FaceFilesTest {
         }
     }
 
-    private fun setup(fetcher: Fetcher) = FaceFiles(tmp.root, fetcher, "https://example.test/releases/")
+    private fun setup(fetcher: Fetcher) = FaceFiles(tmp.root, fetcher, "https://example.test/catalog/")
 
     @Test
-    fun goodFileIsKeptAndComesFromTheNamedRelease() = runTest {
+    fun goodFileIsKeptAndComesFromNextToTheCatalog() = runTest {
         val fetcher = FakeFetcher { ByteArrayInputStream(bytes) }
         val files = setup(fetcher)
         val f = face()
         val progress = mutableListOf<Float>()
-        val apk = files.faceApk(Catalog("v0.1.1", listOf(f)), f) { progress += it }
+        val apk = files.faceApk(Catalog(listOf(f)), f) { progress += it }
         assertTrue(apk.isFile)
         assertTrue(files.isSaved(f))
-        assertEquals("https://example.test/releases/download/v0.1.1/Orbit.apk", fetcher.urls.single())
+        assertEquals("https://example.test/catalog/orbit/Orbit-1.apk", fetcher.urls.single())
         assertEquals(1f, progress.last())
         // Second time: no download.
-        files.faceApk(Catalog("v0.1.1", listOf(f)), f) {}
+        files.faceApk(Catalog(listOf(f)), f) {}
         assertEquals(1, fetcher.urls.size)
+    }
+
+    @Test
+    fun baseInTheCatalogWins() = runTest {
+        val fetcher = FakeFetcher { ByteArrayInputStream(bytes) }
+        val files = setup(fetcher)
+        val f = face()
+        assertEquals("https://example.test/catalog/catalog.json", files.catalogUrl())
+        files.faceApk(Catalog(listOf(f), base = "https://cdn.example.test/faces/"), f) {}
+        assertEquals("https://cdn.example.test/faces/orbit/Orbit-1.apk", fetcher.urls.single())
     }
 
     @Test
@@ -64,7 +74,7 @@ class FaceFilesTest {
         val files = setup(FakeFetcher { ByteArrayInputStream(bytes) })
         val f = face(hash = "0".repeat(64))
         try {
-            files.faceApk(Catalog("v1", listOf(f)), f) {}
+            files.faceApk(Catalog(listOf(f)), f) {}
             fail()
         } catch (e: CheckFailed) {
         }
@@ -77,13 +87,13 @@ class FaceFilesTest {
         val short = setup(FakeFetcher { ByteArrayInputStream(bytes.copyOf(1000)) })
         val f = face()
         try {
-            short.faceApk(Catalog("v1", listOf(f)), f) {}
+            short.faceApk(Catalog(listOf(f)), f) {}
             fail()
         } catch (e: CheckFailed) {
         }
         val long = setup(FakeFetcher { ByteArrayInputStream(bytes + bytes) })
         try {
-            long.faceApk(Catalog("v1", listOf(f)), f) {}
+            long.faceApk(Catalog(listOf(f)), f) {}
             fail()
         } catch (e: CheckFailed) {
         }
@@ -100,7 +110,7 @@ class FaceFilesTest {
         })
         val f = face()
         try {
-            files.faceApk(Catalog("v1", listOf(f)), f) {}
+            files.faceApk(Catalog(listOf(f)), f) {}
             fail()
         } catch (e: NetError.Dropped) {
         }
@@ -112,9 +122,9 @@ class FaceFilesTest {
         val fetcher = FakeFetcher { ByteArrayInputStream(bytes) }
         val files = setup(fetcher)
         val f = face()
-        files.faceApk(Catalog("v1", listOf(f)), f) {}
+        files.faceApk(Catalog(listOf(f)), f) {}
         files.apkFile(f).writeBytes(bytes.copyOf().also { it[5] = 9 })
-        files.faceApk(Catalog("v1", listOf(f)), f) {}
+        files.faceApk(Catalog(listOf(f)), f) {}
         assertEquals(2, fetcher.urls.size)
         assertTrue(FaceFiles.matches(files.apkFile(f), f))
     }
@@ -123,9 +133,9 @@ class FaceFilesTest {
     fun pruneDropsOldVersions() = runTest {
         val files = setup(FakeFetcher { ByteArrayInputStream(bytes) })
         val v1 = face()
-        files.faceApk(Catalog("v1", listOf(v1)), v1) {}
+        files.faceApk(Catalog(listOf(v1)), v1) {}
         val v2 = face(version = 2)
-        files.prune(Catalog("v2", listOf(v2)))
+        files.prune(Catalog(listOf(v2)))
         assertFalse(files.apkFile(v1).exists())
     }
 
@@ -154,18 +164,18 @@ class FaceFilesTest {
         val files = setup(FakeFetcher { stream })
         val v1 = face()
         files.hold(v1)
-        val download = async(Dispatchers.IO) { files.faceApk(Catalog("v1", listOf(v1)), v1) {} }
+        val download = async(Dispatchers.IO) { files.faceApk(Catalog(listOf(v1)), v1) {} }
         withContext(Dispatchers.IO) { stream.reached.await(10, TimeUnit.SECONDS) }
         // A new catalog arrives in the middle: this version is gone from it.
-        files.prune(Catalog("v2", listOf(face(version = 2))))
+        files.prune(Catalog(listOf(face(version = 2))))
         stream.go.countDown()
         val apk = download.await()
         assertTrue(FaceFiles.matches(apk, v1))
         // Still there while it is being checked and installed.
-        files.prune(Catalog("v2", listOf(face(version = 2))))
+        files.prune(Catalog(listOf(face(version = 2))))
         assertTrue(apk.isFile)
         files.release(v1)
-        files.prune(Catalog("v2", listOf(face(version = 2))))
+        files.prune(Catalog(listOf(face(version = 2))))
         assertFalse(apk.exists())
     }
 
@@ -176,7 +186,7 @@ class FaceFilesTest {
         val faces = tmp.newFolder("faces")
         val picture = java.io.File(previews, "orbit-1.png.tmp").apply { writeText("x") }
         val part = java.io.File(faces, "orbit-1.part").apply { writeText("x") }
-        files.prune(Catalog("v2", emptyList()))
+        files.prune(Catalog(emptyList()))
         assertTrue(picture.isFile)
         assertTrue(part.isFile)
         // At start nothing writes yet, so leftovers go.

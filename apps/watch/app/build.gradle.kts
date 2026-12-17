@@ -14,7 +14,7 @@ plugins {
 }
 
 // One setting for both the catalog and the face files, so a debug build can use a local server.
-val releasesBase: String = (findProperty("watchface.releases") as String).let { if (it.endsWith("/")) it else "$it/" }
+val catalogBase: String = (findProperty("watchface.catalog") as String).let { if (it.endsWith("/")) it else "$it/" }
 
 android {
     namespace = "io.github.arkazzae.watchface"
@@ -28,7 +28,7 @@ android {
         targetSdk = 36
         versionCode = 101
         versionName = "0.1.1"
-        buildConfigField("String", "RELEASES_BASE", "\"$releasesBase\"")
+        buildConfigField("String", "CATALOG_BASE", "\"$catalogBase\"")
     }
 
     // The app speaks English (values/) and Polish (values-pl/). Library texts in other languages are

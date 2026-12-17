@@ -26,7 +26,7 @@ sealed interface CatalogState {
     data class Missing(val offline: Boolean) : CatalogState
 }
 
-/** Loads the catalog: the saved copy first, so the app opens offline, then the latest from the release. */
+/** Loads the catalog: the saved copy first, so the app opens offline, then the current one from the network. */
 class CatalogRepository(
     private val files: FaceFiles,
     private val fetcher: Fetcher,
@@ -35,7 +35,7 @@ class CatalogRepository(
     private val _state = MutableStateFlow<CatalogState>(CatalogState.Loading)
     val state: StateFlow<CatalogState> = _state
 
-    /** True when the latest catalog uses a schema this version of the app cannot read. */
+    /** True when the current catalog uses a schema this version of the app cannot read. */
     private val _needsUpdate = MutableStateFlow(false)
     val needsUpdate: StateFlow<Boolean> = _needsUpdate
 
@@ -81,7 +81,7 @@ class CatalogRepository(
         if (_state.value is CatalogState.Loading) _state.value = CatalogState.Missing(offline = !fetcher.online())
     }
 
-    /** Fetches the latest catalog, then missing previews. Does nothing while another refresh is running. */
+    /** Fetches the current catalog, then missing previews. Does nothing while another refresh is running. */
     suspend fun refresh() {
         if (!refreshing.compareAndSet(false, true)) return
         try {

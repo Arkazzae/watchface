@@ -79,7 +79,7 @@ class FeedbackTest {
         // Try again that works: the faces appearing are enough.
         f.catalogRetried()
         f.catalog(CatalogState.Loading)
-        assertEquals(null, f.catalog(CatalogState.Ready(io.github.arkazzae.watchface.catalog.Catalog("v1", emptyList()))))
+        assertEquals(null, f.catalog(CatalogState.Ready(io.github.arkazzae.watchface.catalog.Catalog(emptyList()))))
     }
 
     @Test
