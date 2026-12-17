@@ -73,7 +73,7 @@ describe('validateFace', () => {
       { type: 'image', art: 'moon', shift: ['sin(rad([SECOND] * 6))'] },
       {
         type: 'text',
-        box: [0, 0, 10, 10],
+        box: [0, 0.5, 10, 10],
         size: 12,
         color: '#ffffff',
         font: 'segments',
@@ -88,6 +88,7 @@ describe('validateFace', () => {
       'active[5].box: width and height must be above 0',
       'active[5].width: expression "[BATTERY_PERCENT] *": unexpected end of input at column 20',
       'active[6].shift: expected [x, y] expressions, got ["sin(rad([SECOND] * 6))"]',
+      'active[7].box: expected whole pixels, got [0,0.5,10,10]',
       'active[7].color: a bitmap font has its own colors, leave color out',
     ]);
   });

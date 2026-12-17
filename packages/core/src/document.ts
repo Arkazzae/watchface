@@ -254,7 +254,10 @@ function checkLayer(c: Checker, path: string, l: unknown, options: Map<string, S
       }
       return;
     case 'text': {
-      c.numbers(`${path}.box`, l.box, 4);
+      // The watch places text parts at whole pixels; a fraction moves the text to the top of the screen.
+      if (c.numbers(`${path}.box`, l.box, 4) && !(l.box as number[]).every(Number.isInteger)) {
+        c.error(`${path}.box`, `expected whole pixels, got ${describe(l.box)}`);
+      }
       c.number(`${path}.size`, l.size, 1);
       if (l.bitmap !== undefined && typeof l.bitmap !== 'boolean') c.error(`${path}.bitmap`, 'expected true or false');
       if (l.bitmap === true) {
