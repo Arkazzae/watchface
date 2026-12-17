@@ -211,10 +211,14 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
     { 'xmlns:android': 'http://schemas.android.com/apk/res/android', package: androidPackage(config.appId, face) },
     [
       el('uses-feature', { 'android:name': 'android.hardware.type.watch' }),
-      el('application', { 'android:label': '@string/watch_face_name', 'android:hasCode': 'false' }, [
-        el('meta-data', { 'android:name': 'com.google.android.wearable.standalone', 'android:value': 'true' }),
-        el('property', { 'android:name': 'com.google.wear.watchface.format.version', 'android:value': face.wff }),
-      ]),
+      el(
+        'application',
+        { 'android:label': '@string/watch_face_name', 'android:icon': '@drawable/preview', 'android:hasCode': 'false' },
+        [
+          el('meta-data', { 'android:name': 'com.google.android.wearable.standalone', 'android:value': 'true' }),
+          el('property', { 'android:name': 'com.google.wear.watchface.format.version', 'android:value': face.wff }),
+        ],
+      ),
     ],
   );
   const info = el('WatchFaceInfo', {}, [

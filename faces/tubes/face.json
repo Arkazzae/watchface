@@ -2,6 +2,7 @@
   "id": "tubes",
   "version": 2,
   "name": { "en": "Tubes", "pl": "Lampy" },
+  "category": "gaming",
   "wff": 4,
   "size": 480,
   "preview": "2033-03-21T20:33:38",

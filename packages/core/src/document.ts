@@ -82,10 +82,15 @@ export interface FaceOption {
   choices: { id: string; name: Localized }[];
 }
 
+/** Where a face is listed in the watch app and the release. */
+export const CATEGORIES = ['gaming', 'sci-fi', 'fantasy', 'useful', 'sport', 'classic'] as const;
+export type Category = (typeof CATEGORIES)[number];
+
 export interface FaceDocument {
   id: string;
   version: number;
   name: Localized;
+  category: Category;
   wff: 4;
   size: number;
   /** Local time shown in previews, `YYYY-MM-DDTHH:MM:SS`. */
@@ -325,6 +330,9 @@ export function validateFace(input: unknown): ValidationResult {
   c.string('id', f.id, ID, 'a lowercase id (letters, digits, underscores)');
   c.integer('version', f.version, 1);
   c.localized('name', f.name);
+  if (!CATEGORIES.includes(f.category as Category)) {
+    c.error('category', `${describe(f.category)} is not one of ${CATEGORIES.join(', ')}`);
+  }
   if (f.wff !== 4) c.error('wff', `only Watch Face Format 4 is supported, got ${describe(f.wff)}`);
   c.integer('size', f.size, 1);
   if (c.string('preview', f.preview, LOCAL_TIME, 'a local time like 2033-03-21T20:33:38')) {

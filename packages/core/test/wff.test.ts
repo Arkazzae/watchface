@@ -9,6 +9,7 @@ const face: FaceDocument = {
   id: 'mini',
   version: 3,
   name: { en: "Rock 'n' Roll", pl: 'Mała & zgrabna' },
+  category: 'classic',
   wff: 4,
   size: 450,
   preview: '2033-03-21T10:08:00',
@@ -132,9 +133,10 @@ describe('wffFiles', () => {
     expect(out.files['res/values-pl/strings.xml']).toContain('<string name="opt_look_busy">Pełny</string>');
   });
 
-  it('names the package for Watch Face Push and marks the face editable', () => {
+  it('names the package for Watch Face Push, gives it the preview as icon and marks the face editable', () => {
     expect(androidPackage('org.example', face)).toBe('org.example.watchfacepush.mini');
     expect(out.files['AndroidManifest.xml']).toContain('package="org.example.watchfacepush.mini"');
+    expect(out.files['AndroidManifest.xml']).toContain('android:icon="@drawable/preview"');
     expect(out.files['res/xml/watch_face_info.xml']).toContain('<Editable value="true"/>');
   });
 
