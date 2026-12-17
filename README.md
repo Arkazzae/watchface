@@ -8,6 +8,8 @@ watchface is an open catalog of faces for Wear OS watches. They are free to wear
 
 Each face has three layouts, so you decide what sits next to the time. On Cathode that is nothing at all, the date and battery, or your steps and heart rate. When the watch dims, only the time stays, in thin lines on black.
 
+Try them in your browser on **[the website](https://arkazzae.github.io/watchface/)**: turn the dial there as you would on the watch, and every face shows your own time.
+
 ## On your wrist
 
 ![Twelve screens of the watchface app stand like the hours of a clock. An orange hand goes from one to the next, and the screen it points at plays in the middle.](docs/images/app.webp)
