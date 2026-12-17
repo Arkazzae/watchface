@@ -2,26 +2,19 @@
 
 The goal is a catalog of 50 faces. This page shows what exists, what comes next and why it is built this way.
 
-## Now: Tubes
+## Now: 0.1.1
 
-Tubes builds into a signed package and runs on a Wear OS 6 emulator.
+Six faces, Cathode, Orbit, Perimeter, Pulsar, Redline and Shelter, and an app that puts them on the watch.
 
-| Check on the emulator | Result |
+| Check | Result |
 | --- | --- |
-| Installs over ADB, shows up in the face picker, can be set active | yes |
-| Watch screenshot against the browser preview, inside the dial | mean difference 0.02 of 255, largest 2 |
-| Always-on display | works, about 2.5% of pixels lit |
-| All three bottom panels | reachable in the watch's own editor |
-| 12-hour time, 438×438 screen, no heart rate reading | work |
-| Bitmap memory, our own estimate | 2.2 MB active and 0.9 MB always-on, limits are 100 and 10 |
+| Google's validator for Watch Face Push | all six pass |
+| Emulator screenshot against the browser preview, every layout | mean difference below 0.5 of 255 |
+| Always-on view | thin lines on black, checked on the emulator |
+| Bitmap memory, our own estimate | largest is Shelter with 8.0 MB active and 1.0 MB always-on, limits are 100 and 10 |
+| Making the token and installing on a Galaxy Watch8 | works, 1.3 to 2 s for the check and 2.5 s to install |
 
-Not checked yet: a physical watch, and Google's own validator.
-
-## Next
-
-1. **A real watch.** Tubes on a Galaxy Watch8, to judge color, legibility and the always-on view on the wrist. It comes before the other faces because it may change how artwork is prepared.
-2. **First release.** A signed download and an install guide for a computer.
-3. **The other six faces:** Orbit, Pulsar, Cathode, Redline, Perimeter and Survey. Each has to pass the same checks as Tubes.
+Not checked yet: the always-on view and battery use on a real watch.
 
 Some parts of the designs cannot carry over, because Watch Face Format has no timer, no compass and no list of apps with notifications:
 
@@ -30,13 +23,19 @@ Some parts of the designs cannot carry over, because Watch Face Format has no ti
 | Cathode | no countdown |
 | Redline | no countdown, the colored arc stays as decoration |
 | Perimeter | one count of unread notifications, without app icons |
-| Survey | the arcs show battery and steps, without a compass heading |
+| Orbit | the two side arcs show steps and battery |
+| Pulsar | the right sub-dial scales temperature from -20 to 40 °C and heart rate up to 180 |
+| Shelter | the heart trace moves in three steps and has three speeds, the number is exact |
 
-## Later
+## Next
 
-1. **Watch app.** Browse the catalog on the watch and put a face on with one tap, without a computer. It uses Watch Face Push, which needs a token from Google's validator for every face. On Wear OS 6 an app can keep one such face installed at a time, so a new face replaces the last one.
+1. **More faces.** The catalog should grow to 50.
 2. **Website.** Browse the faces, change colors and layouts with a live preview, download the result.
-3. **Your own version.** Rework a face in the browser, with your images, hands, digits and text, and put it on your watch. Over ADB this needs nothing more. Through the watch app it needs a token made on the device; Google ships the validator as an Android library, and whether it runs on a watch still has to be tested.
+3. **Your own version.** Rework a face in the browser, with your images, hands, digits and text, and send it to your watch. The app already makes the token it needs on the watch itself, so this works without a server.
+
+## The app
+
+It uses Watch Face Push. An app can keep one such face installed at a time, so a new face replaces the last one. An app may make its own face the active one only once. After that, a new face appears right away if the old one was on. Otherwise the person picks it by hand.
 
 ## The catalog
 
