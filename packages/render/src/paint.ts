@@ -5,7 +5,7 @@ export type Paint = string | CanvasGradient | CanvasPattern;
 export type Stop = string | [number, string];
 
 export const TAU = Math.PI * 2;
-export const deg = Math.PI / 180;
+const deg = Math.PI / 180;
 // Order matters: Barlow has no Cyrillic, so Russian lettering falls back to Arimo.
 export const ff = '"Arimo", sans-serif';
 export const tech = '"Barlow Semi Condensed","Arimo",sans-serif';

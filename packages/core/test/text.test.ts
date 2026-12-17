@@ -1,13 +1,10 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { allLayers, type FaceDocument, type TextLayer } from '../src/document.ts';
+import { allLayers, type TextLayer } from '../src/document.ts';
 import { digitAt, formatTemplate, layerText } from '../src/text.ts';
 import { watchData } from '../src/watch-data.ts';
+import { sampleFace } from './sample-face.ts';
 
-const tubes = JSON.parse(
-  readFileSync(new URL('../../../faces/tubes/face.json', import.meta.url), 'utf8'),
-) as FaceDocument;
-const textLayers = [...allLayers(tubes.active)].filter((l): l is TextLayer => l.type === 'text');
+const textLayers = [...allLayers(sampleFace().active)].filter((l): l is TextLayer => l.type === 'text');
 
 describe('watchData', () => {
   const clock = (time: string, hour12: boolean) => {
@@ -36,7 +33,7 @@ describe('watchData', () => {
   });
 });
 
-describe('text layers of Tubes', () => {
+describe('text layers', () => {
   const date = new Date('2033-03-21T20:33:38');
   const body = textLayers.find((l) => l.template.includes('BPM')) as TextLayer;
   const day = textLayers.find((l) => l.upper) as TextLayer;

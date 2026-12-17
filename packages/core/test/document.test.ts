@@ -1,16 +1,17 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { validateFace } from '../src/document.ts';
+import { sampleFace } from './sample-face.ts';
 
-const tubes = () => JSON.parse(readFileSync(new URL('../../../faces/tubes/face.json', import.meta.url), 'utf8'));
+// biome-ignore lint/suspicious/noExplicitAny: the tests break the face on purpose.
+const sample = (): any => sampleFace();
 const errors = (face: unknown) => {
   const result = validateFace(face);
   return result.ok ? [] : result.errors;
 };
 
 describe('validateFace', () => {
-  it('accepts Tubes', () => {
-    expect(errors(tubes())).toEqual([]);
+  it('accepts a valid face', () => {
+    expect(errors(sample())).toEqual([]);
   });
 
   it('rejects something that is not an object', () => {
@@ -18,10 +19,10 @@ describe('validateFace', () => {
   });
 
   it('names the path of each problem', () => {
-    const face = tubes();
-    face.id = 'Tubes!';
+    const face = sample();
+    face.id = 'Sample!';
     face.wff = 3;
-    face.name = { de: 'Röhren' };
+    face.name = { de: 'Probe' };
     face.category = 'puzzle';
     face.preview = '20:33';
     face.options[0].default = 'nope';
@@ -30,7 +31,7 @@ describe('validateFace', () => {
     face.active[3].cases.date[1].color = 'orange';
     face.ambient.push({ type: 'sticker' });
     expect(errors(face)).toEqual([
-      'id: "Tubes!" is not a lowercase id (letters, digits, underscores)',
+      'id: "Sample!" is not a lowercase id (letters, digits, underscores)',
       'name.en: an English text is required',
       'category: "puzzle" is not one of gaming, sci-fi, fantasy, useful, sport, classic',
       'wff: only Watch Face Format 4 is supported, got 3',
@@ -44,7 +45,7 @@ describe('validateFace', () => {
   });
 
   it('checks option references, data sources and template placeholders', () => {
-    const face = tubes();
+    const face = sample();
     face.active[3].option = 'style';
     face.ambient.push(
       {
@@ -68,7 +69,7 @@ describe('validateFace', () => {
   });
 
   it('checks arcs, rectangles, moving images and bitmap text', () => {
-    const face = tubes();
+    const face = sample();
     face.active.push(
       { type: 'arc', center: [240, 240], radius: -4, thickness: 3, color: '#fc7b3b', start: '0', end: '[PULSE]' },
       { type: 'rect', box: [10, 10, 0, 4], color: '#ffffff', width: '[BATTERY_PERCENT] *' },
@@ -96,7 +97,7 @@ describe('validateFace', () => {
   });
 
   it('accepts a moving image and keeps per-second data out of the always-on view', () => {
-    const face = tubes();
+    const face = sample();
     face.active.push({ type: 'image', art: 'moon', shift: ['cos(rad([SECOND] * 6)) * 9', '0'] });
     face.ambient.push({ type: 'hand', art: 'x', pivot: [240, 240], angle: '[MINUTE] * 6 + [SECOND] * 0.1' });
     expect(errors(face)).toEqual([
