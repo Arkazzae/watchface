@@ -1,0 +1,1215 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: the flagged pairs style different components (header links and catalog links, radios and the switch), so their order does not matter. */
+
+/* watchface site. Light paper, as on the app's design canvas, with the drawn watch as the one
+   object on it. Ink for text, orange only for the one main action and for the app's own hand. */
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("./fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #202323;
+  /* At least 4.5:1 even on the darkest corner of the paper (#c2c3c1). */
+  --ink-soft: #464a49;
+  --field: #f8f8f5;
+  --paper: #e4e4e1;
+  --line: rgb(32 35 35 / 14%);
+  --orange: #c55836;
+  --orange-hi: #b44d2d;
+  --page: 1040px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --watch: clamp(260px, 27vw, 380px);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* The paper is lit near the watch and darkens towards the edges of the first screen; further
+     down a long page it stays at the light middle tone, so no dark corner sits under text. */
+  background:
+    linear-gradient(to bottom, rgb(228 228 225 / 0%) 70%, var(--paper)) top / 100% max(100vh, 720px) no-repeat,
+    radial-gradient(ellipse 70% 110% at 36% 42%, #efefec 0, #e4e4e1 40%, #cdcecb 85%, #c2c3c1) top / 100%
+    max(100vh, 720px) no-repeat,
+    var(--paper);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 100%;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  font-size: 1.0625rem;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  padding: 8px 14px;
+  background: var(--field);
+  border-radius: 8px;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+  fill: currentColor;
+}
+
+.icon .mark {
+  fill: var(--orange);
+}
+
+.icon.flip {
+  transform: scaleX(-1);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Header and footer */
+
+.top,
+.foot {
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+}
+
+.brand {
+  display: flex;
+  padding: 8px 0;
+}
+
+.logo {
+  height: 22px;
+  width: auto;
+}
+
+.top nav {
+  display: flex;
+  gap: 24px;
+  font-size: 0.9375rem;
+}
+
+.top nav a {
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+.top nav a:hover,
+.top nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 420px) {
+  .logo {
+    height: 18px;
+  }
+
+  .top nav {
+    gap: 16px;
+  }
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.foot a {
+  color: var(--ink-soft);
+}
+
+.foot p:last-child {
+  display: flex;
+  gap: 18px;
+}
+
+/* Buttons and small type */
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 23px;
+  background: var(--orange);
+  color: var(--field);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.action:hover {
+  background: var(--orange-hi);
+}
+
+.action .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.needs,
+.size,
+.note {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.size {
+  white-space: nowrap;
+}
+
+/* The drawn watch. Its screen sits above the picture, over the picture's black opening. */
+
+.watch {
+  position: relative;
+  width: var(--watch);
+  aspect-ratio: 1360 / 1520;
+  flex: none;
+}
+
+.watch .case {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.watch .screen {
+  position: absolute;
+  left: 7.757%;
+  top: 18.52%;
+  width: 70.294%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+  container-type: inline-size;
+  /* One unit of the app's 480 unit design. */
+  --u: calc(100cqi / 480);
+}
+
+.screen > .still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.screen.is-app > .still,
+.is-live > .still {
+  visibility: hidden;
+}
+
+/* The watch app on the screen, laid out in its own units (apps/watch ui/Browse.kt). */
+
+.app,
+.worn {
+  position: absolute;
+  inset: 0;
+}
+
+.app[hidden],
+.worn[hidden] {
+  display: none;
+}
+
+.app p {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.app-dial {
+  position: absolute;
+  left: 15.8%;
+  top: 2.467%;
+  width: 68.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.app-dial.is-turning {
+  cursor: grabbing;
+}
+
+.app-dial:focus-visible {
+  outline: 2px solid var(--field);
+  outline-offset: -2px;
+}
+
+.app-name {
+  left: 25%;
+  top: 69.583%;
+  width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  color: var(--field);
+  font-size: calc(32 * var(--u));
+  line-height: calc(40 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.app-pos {
+  left: 74.167%;
+  top: 63.54%;
+  color: #b9bcb8;
+  font-size: calc(24 * var(--u));
+  line-height: calc(30 * var(--u));
+}
+
+.app-all {
+  position: absolute;
+  /* Where the design prototype puts it: left of the name, level with "1 of 6". */
+  left: 12.083%;
+  top: 59.583%;
+  width: 12.5%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--field);
+}
+
+.app-all::before {
+  content: "";
+  position: absolute;
+  inset: calc(-18 * var(--u));
+  border-radius: 50%;
+}
+
+.app-all .icon {
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+}
+
+.app-all:focus-visible {
+  outline-color: var(--field);
+  outline-offset: 1px;
+}
+
+.app-edge {
+  position: absolute;
+  left: 16.667%;
+  top: 78.333%;
+  width: 63.333%;
+  height: 20.833%;
+  /* The band is cut by the screen's circle, inset 8 units. */
+  clip-path: circle(calc(232 * var(--u)) at calc(160 * var(--u)) calc(-136 * var(--u)));
+}
+
+.app-put {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--u));
+  width: 100%;
+  height: 100%;
+  padding: 0 0 calc(22 * var(--u));
+  border: 0;
+  border-radius: calc(56 * var(--u)) calc(56 * var(--u)) 0 0;
+  background: var(--orange);
+  color: var(--field);
+  font-size: calc(32 * var(--u));
+  font-weight: 600;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: transform 260ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-put .icon {
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+}
+
+.app-put:hover {
+  background: var(--orange-hi);
+}
+
+.app-put:focus-visible {
+  outline: 2px solid var(--field);
+  outline-offset: -5px;
+}
+
+.app-status {
+  left: 18.75%;
+  top: 82.5%;
+  width: 62.5%;
+  text-align: center;
+  color: #b9bcb8;
+  font-size: calc(28 * var(--u));
+  line-height: calc(34 * var(--u));
+  opacity: 0;
+  transition: opacity 260ms;
+}
+
+.app-bar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.app-bar .track {
+  stroke: #3a3d3c;
+}
+
+.app-bar .thumb {
+  stroke: var(--field);
+}
+
+.app-all,
+.app-pos,
+.app-bar {
+  transition: opacity 200ms;
+}
+
+.is-putting .app-put {
+  transform: scaleY(0);
+}
+
+.is-putting .app-status {
+  opacity: 1;
+}
+
+.is-putting .app-all,
+.is-putting .app-pos,
+.is-putting .app-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Worn: the face grows from the dial's place to the whole screen. */
+.worn {
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.6333);
+  transform-origin: 50% 36.667%;
+  transition:
+    opacity 300ms,
+    transform 380ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.is-worn-in .worn {
+  opacity: 1;
+  transform: none;
+}
+
+.app-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.app-back:focus-visible {
+  outline: 2px solid var(--field);
+  outline-offset: -6px;
+}
+
+/* Home */
+
+.hero {
+  display: grid;
+  gap: 28px;
+  justify-items: center;
+  padding: 12px 0 40px;
+}
+
+.hero-text {
+  max-width: 30rem;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+}
+
+.hero-text > p:not(.needs, .hero-actions) {
+  margin-top: 14px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 22px;
+  margin-top: 22px;
+}
+
+.hero .needs {
+  margin-top: 14px;
+}
+
+.hero-watch {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.turners {
+  display: none;
+  align-items: center;
+  gap: 14px;
+}
+
+.js .turners {
+  display: flex;
+}
+
+.turners button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.turners button:hover {
+  background: rgb(32 35 35 / 7%);
+}
+
+.turners .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: start;
+    gap: 48px;
+    padding: 24px 0 40px;
+  }
+
+  .hero-text {
+    text-align: left;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* The faces */
+
+.faces {
+  padding: 32px 0 24px;
+}
+
+.faces-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: 28px;
+}
+
+.faces-head h2 {
+  font-size: 1.25rem;
+}
+
+.faces-head p {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 148px);
+  justify-content: space-between;
+  gap: 32px 24px;
+}
+
+.grid li[hidden] {
+  display: none;
+}
+
+.grid a {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.disc {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 148px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #000;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgb(20 22 22 / 22%),
+    0 8px 16px -10px rgb(20 22 22 / 40%);
+}
+
+.disc .still {
+  width: 100%;
+  height: 100%;
+}
+
+.grid .name {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.grid a:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.grid a:focus-visible {
+  outline: none;
+}
+
+.grid a:focus-visible .disc {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+  }
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filter[hidden] {
+  display: none;
+}
+
+.filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.filter button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--field);
+}
+
+/* A face's page */
+
+.face-page {
+  display: grid;
+  gap: 28px;
+  justify-items: center;
+  padding: 8px 0 32px;
+}
+
+.face-info {
+  width: 100%;
+  max-width: 30rem;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.face-info h1 {
+  font-size: clamp(1.75rem, 1.4rem + 0.8vw, 2rem);
+}
+
+.lead {
+  color: var(--ink-soft);
+  margin-top: -8px;
+}
+
+.controls {
+  display: none;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 24px;
+}
+
+.js .controls {
+  display: flex;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.seg-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 3px;
+  border-radius: 20px;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.seg label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.seg input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.seg span {
+  display: block;
+  padding: 6px 14px;
+  border-radius: 17px;
+  font-size: 0.9375rem;
+}
+
+.seg input:checked + span {
+  background: var(--ink);
+  color: var(--field);
+}
+
+.seg input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+
+.switch input {
+  appearance: none;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border-radius: 12px;
+  background: #b4b7b4;
+  cursor: pointer;
+  transition: background 160ms;
+}
+
+.switch input::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--field);
+  transition: transform 160ms;
+}
+
+.switch input:checked {
+  background: var(--ink);
+}
+
+.switch input:checked::after {
+  transform: translateX(16px);
+}
+
+.static-views {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.static-views li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+.static-views img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+}
+
+.face-get {
+  display: grid;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.face-get .hero-actions {
+  justify-content: flex-start;
+  margin: 0;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.pager a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  padding: 6px 0;
+}
+
+.pager a:hover {
+  text-decoration: underline;
+}
+
+.pager .icon {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 860px) {
+  .face-page {
+    grid-template-columns: auto minmax(0, 30rem);
+    justify-content: center;
+    align-items: center;
+    gap: 64px;
+    padding: 24px 0 48px;
+  }
+}
+
+/* Guide */
+
+.guide {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 16px 0 32px;
+}
+
+.guide h1 {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  margin-bottom: 16px;
+}
+
+.guide-head p,
+.guide-head ul {
+  margin-bottom: 12px;
+}
+
+.guide-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 24px 0 8px;
+}
+
+.toc {
+  margin: 28px 0 8px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.toc ol {
+  /* The step titles carry their own numbers. */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 24px;
+}
+
+.toc li {
+  padding: 2px 0;
+}
+
+@media (max-width: 560px) {
+  .toc ol {
+    columns: 1;
+  }
+}
+
+.guide-body h2 {
+  font-size: 1.375rem;
+  margin: 40px 0 12px;
+  scroll-margin-top: 16px;
+}
+
+.guide-body p {
+  margin-bottom: 12px;
+}
+
+.guide-body ul,
+.guide-body ol {
+  padding-left: 1.3em;
+  margin: 0 0 12px;
+}
+
+.guide-body li {
+  margin-bottom: 8px;
+}
+
+.guide-body li[id] {
+  scroll-margin-top: 16px;
+}
+
+.guide-body li:target {
+  background: var(--field);
+  border-radius: 6px;
+  box-shadow: 0 0 0 6px var(--field);
+}
+
+.guide strong {
+  font-weight: 600;
+}
+
+.guide code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+
+.guide li > code,
+.guide p > code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--field);
+}
+
+.commands {
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.os + .os {
+  margin-top: 12px;
+}
+
+.os-name {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  margin-bottom: 4px;
+}
+
+.js .commands .os-name {
+  display: none;
+}
+
+.js .commands .os + .os {
+  margin-top: 0;
+}
+
+.js .commands[data-show="unix"] .os[data-os="windows"],
+.js .commands[data-show="windows"] .os[data-os="unix"] {
+  display: none;
+}
+
+.os-switch {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.os-switch button {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.os-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--field);
+}
+
+.guide-body .cmd-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.guide .cmd-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 6px 0;
+}
+
+.guide .cmd-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.guide .cmd-list code {
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 0.875rem;
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: rgb(32 35 35 / 7%);
+  color: var(--ink);
+}
+
+.copy .done {
+  display: none;
+  width: 16px;
+  height: 16px;
+}
+
+.copy.is-done .done {
+  display: block;
+}
+
+.guide table {
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.9375rem;
+}
+
+.guide td,
+.guide th {
+  padding: 6px 12px 6px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Not found */
+
+.missing {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding: 24px 0 48px;
+  text-align: center;
+}
+
+.missing .watch {
+  --watch: 220px;
+}
+
+.missing h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-put,
+  .app-status,
+  .app-all,
+  .app-pos,
+  .app-bar,
+  .worn,
+  .switch input,
+  .switch input::after {
+    transition: none;
+  }
+
+  .worn {
+    transform: none;
+  }
+}
+
+/* The screen sits left of the picture's middle (the crown is on the right): centre the buttons
+   under the screen, not under the picture. */
+.hero-watch .turners {
+  margin-right: calc(var(--watch) * 0.142);
+}
+
+/* On a phone the long layout names stack instead of wrapping in a pill. */
+@media (max-width: 560px) {
+  .seg-row {
+    display: grid;
+    border-radius: 14px;
+  }
+
+  .seg span {
+    border-radius: 11px;
+  }
+}
