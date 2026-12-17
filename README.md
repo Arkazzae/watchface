@@ -14,7 +14,7 @@ Each face has three layouts, so you decide what sits next to the time. On Cathod
 
 The watchface app lives on your watch. Turn the bezel or the crown, or circle the dial with a finger, until you see a face you like. Then tap Put on. The app downloads it and puts it on, without a phone or a computer.
 
-You need a watch with Wear OS 6 or newer, and a computer once, to install the app. **[The guide](docs/INSTALL.md)** takes you through it step by step.
+You need a watch with Wear OS 6 or newer, and a computer once, to install the app. **[The guide](docs/INSTALL.md)** takes you through it step by step. A Google Play version is coming, so later you will not need the computer either.
 
 New faces come out under [Releases](https://github.com/Arkazzae/watchface/releases), and the app shows them too. To hear about them, choose Watch at the top of this page, then Custom, then Releases.
 
