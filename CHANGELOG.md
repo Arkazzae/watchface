@@ -2,7 +2,7 @@
 
 What is new in the faces and the app, release by release.
 
-## Unreleased
+## 0.1.1 - 2026-12-17
 
 The first release: six faces and an app that puts them on your watch. You need Wear OS 6 or newer, and a computer once, to install the app. [The guide](https://github.com/Arkazzae/watchface/blob/main/docs/INSTALL.md) shows how.
 
@@ -13,6 +13,7 @@ The first release: six faces and an app that puts them on your watch. You need W
 - **Put on** downloads the face, checks the file and sets it. The first time, your watch asks for permission.
 - Faces you have already downloaded can go on without a connection.
 - You feel it too: a tick for every face you pass, a bump at the end of the list and a short buzz when the new face is on.
+- English and Polish, following the language of your watch. The faces have names in both.
 
 ### New faces
 
