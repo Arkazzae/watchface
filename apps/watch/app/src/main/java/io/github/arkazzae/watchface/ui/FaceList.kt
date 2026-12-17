@@ -180,12 +180,13 @@ private fun Tile(face: Face, lang: String, on: Boolean, file: File, pictures: In
             FacePicture(file, 140f, pictures)
         }
         Row(
-            Modifier.width(160.u).heightIn(min = 32.u).clearAndSetSemantics { },
+            // Inset, so a name as wide as the tile does not run into its rounded corners.
+            Modifier.width(160.u).heightIn(min = 32.u).padding(horizontal = 8.u).clearAndSetSemantics { },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.u, Alignment.CenterHorizontally),
         ) {
             if (on) Icon(R.drawable.ic_check, 32f)
-            FitText(name, textStyle(26f, 32f, 500), max = 26f, min = 21f, lines = 2, modifier = Modifier.weight(1f, fill = false))
+            FitText(name, textStyle(26f, 32f, 500), max = 26f, min = 21f, lines = 2, wrapAtMax = true, modifier = Modifier.weight(1f, fill = false))
         }
     }
 }

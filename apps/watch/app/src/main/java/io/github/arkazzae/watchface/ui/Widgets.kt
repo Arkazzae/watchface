@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -62,6 +63,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
@@ -135,9 +137,15 @@ fun EdgeButton(
             .padding(bottom = 22.u),
         contentAlignment = Alignment.Center,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.u)) {
+        // The circle narrows the band towards the bottom; 244 is what is left there for icon and label.
+        // A longer label shrinks a little before it would be cut.
+        Row(
+            Modifier.widthIn(max = 244.u),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.u),
+        ) {
             if (icon != null) Icon(icon, 36f)
-            BasicText(text, style = textStyle(32f, 40f, 600), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            FitText(text, textStyle(32f, 40f, 600), max = 32f, min = 25f, lines = 1, modifier = Modifier.weight(1f, fill = false))
         }
     }
 }
@@ -157,10 +165,12 @@ private class EdgeShape(private val d: Design) : Shape {
 
 /**
  * One line of text that shrinks from [max] towards [min] to fit. Face names come from the catalog in
- * the watch's language and can be long ("Czerwona strefa"); if even [min] is too wide, it wraps.
+ * the watch's language and can be long ("Czerwona strefa"); if even [min] is too wide, it wraps, at
+ * [min], or, when [wrapAtMax] is set, at the largest size where no word has to be split (small tiles,
+ * where two lines read better than tiny ones).
  */
 @Composable
-fun FitText(text: String, style: TextStyle, max: Float, min: Float, modifier: Modifier = Modifier, lines: Int = 2) {
+fun FitText(text: String, style: TextStyle, max: Float, min: Float, modifier: Modifier = Modifier, lines: Int = 2, wrapAtMax: Boolean = false) {
     val measurer = rememberTextMeasurer()
     val d = LocalDesign.current
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
@@ -177,10 +187,24 @@ fun FitText(text: String, style: TextStyle, max: Float, min: Float, modifier: Mo
         val oneLine = remember(text, style, width, fitted, d) {
             measurer.measure(text, style.copy(fontSize = d.sp(fitted)), maxLines = 1, softWrap = false).size.width <= width
         }
+        // Wrapping: the largest size at which every word fits on its line and the text in [lines].
+        val size = remember(text, style, width, oneLine, d) {
+            if (oneLine || !wrapAtMax || lines < 2) return@remember fitted
+            val words = text.split(' ')
+            var s = max
+            while (s > min) {
+                val st = style.copy(fontSize = d.sp(s), lineHeight = d.sp(s * 1.25f))
+                val widest = words.maxOf { measurer.measure(it, st, maxLines = 1, softWrap = false).size.width }
+                val wrapped = measurer.measure(text, st, constraints = Constraints(maxWidth = width))
+                if (widest <= width && wrapped.lineCount <= lines) break
+                s -= 1f
+            }
+            s
+        }
         val lh = style.lineHeight.value / style.fontSize.value
         BasicText(
             text,
-            style = style.copy(fontSize = d.sp(fitted), lineHeight = (d.sp(fitted).value * lh).sp),
+            style = style.copy(fontSize = d.sp(size), lineHeight = (d.sp(size).value * lh).sp),
             maxLines = if (oneLine) 1 else lines,
             softWrap = !oneLine,
             overflow = TextOverflow.Ellipsis,

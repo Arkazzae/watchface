@@ -171,7 +171,7 @@ fun OfflineScreen(saved: List<Face>, lang: String, picture: (Face) -> File, pict
                             verticalArrangement = Arrangement.spacedBy(8.u),
                         ) {
                             FacePicture(picture(face), 112f, pictures)
-                            FitText(name, textStyle(26f, 32f, 500), max = 26f, min = 20f, lines = 2, modifier = Modifier.width(120.u).clearAndSetSemantics { })
+                            FitText(name, textStyle(26f, 32f, 500), max = 26f, min = 20f, lines = 2, wrapAtMax = true, modifier = Modifier.width(120.u).clearAndSetSemantics { })
                         }
                     }
                 }
