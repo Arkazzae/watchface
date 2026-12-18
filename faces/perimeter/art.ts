@@ -43,6 +43,7 @@ const glyphs: Record<string, string> = {
   Y: 'M0 0L7.5 12L15 0M7.5 12V24',
   Z: 'M0 0H15L0 24H15',
   '-': 'M2 12H13',
+  '+': 'M0 12H15M7.5 4.5V19.5',
 };
 // Letters with marks, for day names in other languages than English.
 const ACUTE = 'M6 -3L10 -7';
@@ -101,7 +102,7 @@ function icons() {
   shine('#ffffff21', 2.4);
   const side = '#bcbcbc';
   curves('M-173 -78L-166 -85L-159 -78M-173 80L-166 87L-159 80', side, 1.9);
-  curves('M156 -91H169V-81H166V-78L162 -81H156Z M159 -87H166', side, 1.8);
+  curves('M129 -76H142V-66H139V-63L135 -66H129Z M132 -72H139', side, 1.8);
   disc(164, 83, 7.3, null, side, 2.05);
   curves('M164 78V83L167 84', side, 1.8);
   c.restore();

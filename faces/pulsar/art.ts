@@ -142,8 +142,11 @@ export const art: FaceArt['art'] = {
   ambientMarks: () => {
     for (let i = 0; i < 12; i++) axis(i * 30, () => box(-2.2, -200, 4.4, i % 3 ? 11 : 21, 1, '#808b91'));
   },
-  ambientHour: { pivot: [240, 240], draw: () => axis(0, () => box(-5, -117, 10, 110, 1, '#a0afba')) },
-  ambientMinute: { pivot: [240, 240], draw: () => axis(0, () => box(-3.5, -177, 7, 170, 1, '#a0afba')) },
+  ambientHour: { pivot: [240, 240], draw: () => axis(0, () => box(-6, -HOUR.r, 12, HOUR.r - 7, 1, '#a0afba')) },
+  ambientMinute: {
+    pivot: [240, 240],
+    draw: () => axis(0, () => box(-3, -MINUTE.r, 6, MINUTE.r - 7, 1, '#85949e', '#000', 1)),
+  },
   ambientCap: () => dial(5, '#a0afba'),
 };
 

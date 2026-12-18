@@ -1,6 +1,6 @@
 {
   "id": "cathode",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Cathode",
     "pl": "Katoda"
@@ -71,12 +71,12 @@
           {
             "type": "text",
             "box": [149, 358, 182, 38],
-            "size": 28,
+            "size": 26,
             "color": "#f8c685",
             "font": "barlow_semi_condensed_bold",
             "spacing": 0.028,
             "upper": true,
-            "template": "%s %s   %s%%",
+            "template": "%s %s  %s%%",
             "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[BATTERY_PERCENT]"]
           },
           {
@@ -98,11 +98,11 @@
           {
             "type": "text",
             "box": [149, 358, 182, 38],
-            "size": 28,
+            "size": 24,
             "color": "#f8c685",
             "font": "barlow_semi_condensed_bold",
-            "spacing": 0.028,
-            "template": "%s   %s BPM",
+            "spacing": 0.01,
+            "template": "%s  %s BPM",
             "values": ["[STEP_COUNT]", "[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
           },
           {

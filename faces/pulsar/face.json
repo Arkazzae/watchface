@@ -1,6 +1,6 @@
 {
   "id": "pulsar",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Pulsar",
     "pl": "Pulsar"
@@ -169,37 +169,37 @@
       "type": "hand",
       "art": "hourShadow",
       "pivot": [242, 244],
-      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5 + [SECOND] / 120"
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5 + [SECOND_MILLISECOND] / 120"
     },
     {
       "type": "hand",
       "art": "hourHand",
       "pivot": [240, 240],
-      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5 + [SECOND] / 120"
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5 + [SECOND_MILLISECOND] / 120"
     },
     {
       "type": "hand",
       "art": "minuteShadow",
       "pivot": [242, 244],
-      "angle": "[MINUTE] * 6 + [SECOND] * 0.1"
+      "angle": "[MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1"
     },
     {
       "type": "hand",
       "art": "minuteHand",
       "pivot": [240, 240],
-      "angle": "[MINUTE] * 6 + [SECOND] * 0.1"
+      "angle": "[MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1"
     },
     {
       "type": "hand",
       "art": "secondShadow",
       "pivot": [241.2, 242],
-      "angle": "[SECOND] * 6"
+      "angle": "[SECOND_MILLISECOND] * 6"
     },
     {
       "type": "hand",
       "art": "secondHand",
       "pivot": [240, 240],
-      "angle": "[SECOND] * 6"
+      "angle": "[SECOND_MILLISECOND] * 6"
     }
   ],
   "ambient": [

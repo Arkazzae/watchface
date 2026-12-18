@@ -1,6 +1,6 @@
 {
   "id": "redline",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Redline",
     "pl": "Czerwona strefa"
@@ -131,41 +131,41 @@
       "type": "hand",
       "art": "hourShadow",
       "pivot": [242.664, 244.44],
-      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5"
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5 + [SECOND_MILLISECOND] / 120"
     },
     {
       "type": "hand",
       "art": "hourHand",
       "pivot": [240, 240],
-      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5"
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5 + [SECOND_MILLISECOND] / 120"
     },
     {
       "type": "hand",
       "art": "minuteShadow",
       "pivot": [242.664, 244.44],
-      "angle": "[MINUTE] * 6 + [SECOND] * 0.1"
+      "angle": "[MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1"
     },
     {
       "type": "hand",
       "art": "minuteHand",
       "pivot": [240, 240],
-      "angle": "[MINUTE] * 6 + [SECOND] * 0.1"
+      "angle": "[MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1"
     },
     {
       "type": "hand",
       "art": "secondShadow",
       "pivot": [241.11, 241.554],
-      "angle": "[SECOND] * 6"
+      "angle": "[SECOND_MILLISECOND] * 6"
     },
     {
       "type": "hand",
       "art": "secondHand",
       "pivot": [240, 240],
-      "angle": "[SECOND] * 6"
+      "angle": "[SECOND_MILLISECOND] * 6"
     },
     {
       "type": "image",
-      "art": "marker"
+      "art": "cap"
     },
     {
       "type": "image",

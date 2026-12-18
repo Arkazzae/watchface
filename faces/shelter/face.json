@@ -1,6 +1,6 @@
 {
   "id": "shelter",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Shelter",
     "pl": "Schron"
@@ -175,7 +175,7 @@
           },
           {
             "type": "text",
-            "box": [100, 352, 280, 48],
+            "box": [88, 352, 304, 48],
             "size": 48,
             "font": "steps",
             "bitmap": true,
@@ -256,8 +256,11 @@
             "size": 50,
             "font": "outside",
             "bitmap": true,
-            "template": "%s° OUTSIDE",
-            "values": ["[WEATHER.IS_AVAILABLE] ? [WEATHER.TEMPERATURE] : \"--\""]
+            "template": "%s%s OUTSIDE",
+            "values": [
+              "[WEATHER.IS_AVAILABLE] ? [WEATHER.TEMPERATURE] : \"--\"",
+              "[WEATHER.IS_AVAILABLE] ? ([WEATHER.TEMPERATURE_UNIT] == 2 ? \"°F\" : \"°C\") : \"\""
+            ]
           },
           {
             "type": "text",

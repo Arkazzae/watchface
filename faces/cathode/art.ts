@@ -216,7 +216,7 @@ function bare(col: string) {
     at(CELL[0] / 2, CELL[1] / 2, 0, () => {
       c.lineJoin = 'round';
       c.lineCap = 'round';
-      c.scale(K, K);
+      c.scale(0.95 * K, 1.1 * K);
       curves(wireOf(ch), col, 3.4);
     });
 }
