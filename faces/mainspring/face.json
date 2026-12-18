@@ -1,0 +1,2098 @@
+{
+  "id": "mainspring",
+  "version": 1,
+  "name": {
+    "en": "Mainspring",
+    "pl": "Sprężyna"
+  },
+  "category": "gaming",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-12-17T10:08:36",
+  "options": [
+    {
+      "id": "layout",
+      "name": {
+        "en": "Layout",
+        "pl": "Układ"
+      },
+      "default": "game",
+      "choices": [
+        {
+          "id": "game",
+          "name": {
+            "en": "Game",
+            "pl": "Gra"
+          }
+        },
+        {
+          "id": "scene",
+          "name": {
+            "en": "Scene",
+            "pl": "Scena"
+          }
+        },
+        {
+          "id": "data",
+          "name": {
+            "en": "Data",
+            "pl": "Dane"
+          }
+        }
+      ]
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "sky",
+      "frame": "[HOUR_0_23] >= 21 || [HOUR_0_23] < 5 ? 0 : [HOUR_0_23] < 8 ? 1 : [HOUR_0_23] < 17 ? 2 : 3"
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[HOUR_0_23] >= 17 || [HOUR_0_23] < 5",
+          "layers": [
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "![WEATHER.IS_AVAILABLE] || [WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "stars"
+                    }
+                  ]
+                },
+                {
+                  "if": "[WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 14 || [WEATHER.CONDITION] == 15",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "stars",
+                      "frame": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "art": "moon",
+              "frame": "[MOON_PHASE_TYPE]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[WEATHER.IS_AVAILABLE]",
+          "layers": [
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 14 || [WEATHER.CONDITION] == 15 || [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "clouds",
+                      "frame": "[HOUR_0_23] >= 8 && [HOUR_0_23] < 17 ? 1 : 0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "fall"
+                    }
+                  ]
+                },
+                {
+                  "if": "[WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 11",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "fall",
+                      "frame": "1"
+                    }
+                  ]
+                },
+                {
+                  "if": "[WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "fog",
+                      "frame": "[HOUR_0_23] >= 8 && [HOUR_0_23] < 17 ? 1 : 0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "art": "mullions"
+    },
+    {
+      "type": "choice",
+      "option": "layout",
+      "cases": {
+        "game": [
+          {
+            "type": "image",
+            "art": "shafts"
+          }
+        ],
+        "scene": [
+          {
+            "type": "image",
+            "art": "shafts"
+          }
+        ],
+        "data": []
+      }
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[HOUR_0_23] >= 6 && [HOUR_0_23] < 23 && [STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+          "layers": [
+            {
+              "type": "sequence",
+              "art": "great",
+              "fps": 12
+            },
+            {
+              "type": "sequence",
+              "art": "left",
+              "fps": 12
+            },
+            {
+              "type": "sequence",
+              "art": "small",
+              "fps": 12
+            },
+            {
+              "type": "sequence",
+              "art": "right",
+              "fps": 12
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "image",
+          "art": "great"
+        },
+        {
+          "type": "image",
+          "art": "fixedGears"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "option": "layout",
+      "cases": {
+        "game": [
+          {
+            "type": "image",
+            "art": "gamePlatform",
+            "frame": "[BATTERY_PERCENT] <= 10 ? 0 : 1"
+          },
+          {
+            "type": "image",
+            "art": "lamp",
+            "frame": "[BATTERY_PERCENT] <= 10 ? 0 : [BATTERY_PERCENT] <= 30 ? 1 : 2"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[HOUR_0_23] >= 23 || [HOUR_0_23] < 6",
+                "layers": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                        "layers": [
+                          {
+                            "type": "image",
+                            "art": "fallen"
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "image",
+                        "art": "sleepKnot"
+                      },
+                      {
+                        "type": "when",
+                        "cases": [
+                          {
+                            "if": "[STEP_GOAL] > 0 && [STEP_COUNT] * 100 > 67 * [STEP_GOAL]",
+                            "layers": [
+                              {
+                                "type": "image",
+                                "art": "split"
+                              }
+                            ]
+                          },
+                          {
+                            "if": "[STEP_GOAL] > 0 && [STEP_COUNT] * 100 > 34 * [STEP_GOAL]",
+                            "layers": [
+                              {
+                                "type": "image",
+                                "art": "crack"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "sequence",
+                    "art": "sleep",
+                    "fps": 12,
+                    "play": ["visible", "tap"]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "when",
+                "cases": [
+                  {
+                    "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                    "layers": [
+                      {
+                        "type": "sequence",
+                        "art": "collapse",
+                        "fps": 12
+                      },
+                      {
+                        "type": "sequence",
+                        "art": "victory",
+                        "fps": 12
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "sequence",
+                    "art": "knot",
+                    "fps": 12
+                  },
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[HEART_RATE] >= 130",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "sprint",
+                            "fps": 12,
+                            "after": "hide"
+                          }
+                        ]
+                      },
+                      {
+                        "if": "[HEART_RATE] >= 100",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "run",
+                            "fps": 12,
+                            "after": "hide"
+                          }
+                        ]
+                      },
+                      {
+                        "if": "[HEART_RATE] >= 85",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "jog",
+                            "fps": 12,
+                            "after": "hide"
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "sequence",
+                        "art": "idle",
+                        "fps": 12,
+                        "after": "hide"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "sequence",
+                    "art": "welding",
+                    "fps": 12
+                  },
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[STEP_GOAL] > 0 && [STEP_COUNT] * 100 > 67 * [STEP_GOAL]",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "split",
+                            "fps": 12
+                          }
+                        ]
+                      },
+                      {
+                        "if": "[STEP_GOAL] > 0 && [STEP_COUNT] * 100 > 34 * [STEP_GOAL]",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "crack",
+                            "fps": 12
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "when",
+                "cases": [
+                  {
+                    "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                    "layers": [
+                      {
+                        "type": "sequence",
+                        "art": "encore",
+                        "fps": 12,
+                        "play": "tap",
+                        "after": "hide"
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[STEP_GOAL] > 0 && [STEP_COUNT] * 100 > 67 * [STEP_GOAL]",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "strikeSplit",
+                            "fps": 12,
+                            "play": "tap",
+                            "after": "hide"
+                          }
+                        ]
+                      },
+                      {
+                        "if": "[STEP_GOAL] > 0 && [STEP_COUNT] * 100 > 34 * [STEP_GOAL]",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "strikeCracked",
+                            "fps": 12,
+                            "play": "tap",
+                            "after": "hide"
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "sequence",
+                        "art": "strike",
+                        "fps": 12,
+                        "play": "tap",
+                        "after": "hide"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "art": "gameSign",
+            "frame": "[DAY] >= 10 ? 1 : 0"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[DAY] >= 10",
+                "layers": [
+                  {
+                    "type": "text",
+                    "font": "sign",
+                    "bitmap": true,
+                    "box": [57, 195, 108, 36],
+                    "size": 36,
+                    "template": "%s",
+                    "values": [
+                      "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"NIE\" : [DAY_OF_WEEK] == 2 ? \"PON\" : [DAY_OF_WEEK] == 3 ? \"WTO\" : [DAY_OF_WEEK] == 4 ? \"ŚRO\" : [DAY_OF_WEEK] == 5 ? \"CZW\" : [DAY_OF_WEEK] == 6 ? \"PIĄ\" : \"SOB\") : ([DAY_OF_WEEK] == 1 ? \"SUN\" : [DAY_OF_WEEK] == 2 ? \"MON\" : [DAY_OF_WEEK] == 3 ? \"TUE\" : [DAY_OF_WEEK] == 4 ? \"WED\" : [DAY_OF_WEEK] == 5 ? \"THU\" : [DAY_OF_WEEK] == 6 ? \"FRI\" : \"SAT\")"
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "font": "date",
+                    "bitmap": true,
+                    "box": [57, 225, 108, 36],
+                    "size": 36,
+                    "template": "%s %d",
+                    "values": [
+                      "[DAY]",
+                      "[LANGUAGE_CODE] == \"pl\" ? ([MONTH] == 1 ? \"STY\" : [MONTH] == 2 ? \"LUT\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"KWI\" : [MONTH] == 5 ? \"MAJ\" : [MONTH] == 6 ? \"CZE\" : [MONTH] == 7 ? \"LIP\" : [MONTH] == 8 ? \"SIE\" : [MONTH] == 9 ? \"WRZ\" : [MONTH] == 10 ? \"PAŹ\" : [MONTH] == 11 ? \"LIS\" : \"GRU\") : ([MONTH] == 1 ? \"JAN\" : [MONTH] == 2 ? \"FEB\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"APR\" : [MONTH] == 5 ? \"MAY\" : [MONTH] == 6 ? \"JUN\" : [MONTH] == 7 ? \"JUL\" : [MONTH] == 8 ? \"AUG\" : [MONTH] == 9 ? \"SEP\" : [MONTH] == 10 ? \"OCT\" : [MONTH] == 11 ? \"NOV\" : \"DEC\")"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "text",
+                "font": "sign",
+                "bitmap": true,
+                "box": [57, 195, 90, 36],
+                "size": 36,
+                "template": "%s",
+                "values": [
+                  "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"NIE\" : [DAY_OF_WEEK] == 2 ? \"PON\" : [DAY_OF_WEEK] == 3 ? \"WTO\" : [DAY_OF_WEEK] == 4 ? \"ŚRO\" : [DAY_OF_WEEK] == 5 ? \"CZW\" : [DAY_OF_WEEK] == 6 ? \"PIĄ\" : \"SOB\") : ([DAY_OF_WEEK] == 1 ? \"SUN\" : [DAY_OF_WEEK] == 2 ? \"MON\" : [DAY_OF_WEEK] == 3 ? \"TUE\" : [DAY_OF_WEEK] == 4 ? \"WED\" : [DAY_OF_WEEK] == 5 ? \"THU\" : [DAY_OF_WEEK] == 6 ? \"FRI\" : \"SAT\")"
+                ]
+              },
+              {
+                "type": "text",
+                "font": "date",
+                "bitmap": true,
+                "box": [57, 225, 90, 36],
+                "size": 36,
+                "template": "%s %d",
+                "values": [
+                  "[DAY]",
+                  "[LANGUAGE_CODE] == \"pl\" ? ([MONTH] == 1 ? \"STY\" : [MONTH] == 2 ? \"LUT\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"KWI\" : [MONTH] == 5 ? \"MAJ\" : [MONTH] == 6 ? \"CZE\" : [MONTH] == 7 ? \"LIP\" : [MONTH] == 8 ? \"SIE\" : [MONTH] == 9 ? \"WRZ\" : [MONTH] == 10 ? \"PAŹ\" : [MONTH] == 11 ? \"LIS\" : \"GRU\") : ([MONTH] == 1 ? \"JAN\" : [MONTH] == 2 ? \"FEB\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"APR\" : [MONTH] == 5 ? \"MAY\" : [MONTH] == 6 ? \"JUN\" : [MONTH] == 7 ? \"JUL\" : [MONTH] == 8 ? \"AUG\" : [MONTH] == 9 ? \"SEP\" : [MONTH] == 10 ? \"OCT\" : [MONTH] == 11 ? \"NOV\" : \"DEC\")"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "art": "band"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[WEATHER.IS_AVAILABLE]",
+                "layers": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[WEATHER.CONDITION] > 0",
+                        "layers": [
+                          {
+                            "type": "image",
+                            "art": "weather",
+                            "frame": "[WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8 ? ([HOUR_0_23] >= 8 && [HOUR_0_23] < 17 ? 1 : 0) : [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12 ? 3 : [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 11 ? 4 : [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13 ? 5 : [WEATHER.CONDITION] == 9 ? 6 : 2",
+                            "shift": [
+                              "round([WEATHER.TEMPERATURE]) <= -10 || round([WEATHER.TEMPERATURE]) >= 100 ? 30 : 0",
+                              "round([WEATHER.TEMPERATURE]) <= -10 || round([WEATHER.TEMPERATURE]) >= 100 ? -15 : 0"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "round([WEATHER.TEMPERATURE]) <= -100",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "inkw",
+                            "bitmap": true,
+                            "box": [96, 51, 90, 36],
+                            "size": 36,
+                            "template": "%d°",
+                            "values": ["round([WEATHER.TEMPERATURE])"]
+                          }
+                        ]
+                      },
+                      {
+                        "if": "round([WEATHER.TEMPERATURE]) <= -10 || round([WEATHER.TEMPERATURE]) >= 100",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "inkw",
+                            "bitmap": true,
+                            "box": [114, 51, 72, 36],
+                            "size": 36,
+                            "template": "%d°",
+                            "values": ["round([WEATHER.TEMPERATURE])"]
+                          }
+                        ]
+                      },
+                      {
+                        "if": "round([WEATHER.TEMPERATURE]) < 0 || round([WEATHER.TEMPERATURE]) >= 10",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "inkw",
+                            "bitmap": true,
+                            "box": [132, 39, 54, 36],
+                            "size": 36,
+                            "template": "%d°",
+                            "values": ["round([WEATHER.TEMPERATURE])"]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "text",
+                        "font": "inkw",
+                        "bitmap": true,
+                        "box": [132, 39, 36, 36],
+                        "size": 36,
+                        "template": "%d°",
+                        "values": ["round([WEATHER.TEMPERATURE])"]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "text",
+                "font": "ink5",
+                "bitmap": true,
+                "box": [132, 39, 54, 36],
+                "size": 36,
+                "template": "--°",
+                "values": []
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "art": "tube",
+            "frame": "clamp([UNREAD_NOTIFICATION_COUNT], 0, 3)"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[UNREAD_NOTIFICATION_COUNT] <= 0",
+                "layers": [
+                  {
+                    "type": "text",
+                    "font": "ink4",
+                    "bitmap": true,
+                    "box": [342, 30, 18, 36],
+                    "size": 36,
+                    "template": "0",
+                    "values": []
+                  }
+                ]
+              },
+              {
+                "if": "[UNREAD_NOTIFICATION_COUNT] < 10",
+                "layers": [
+                  {
+                    "type": "text",
+                    "font": "inkw",
+                    "bitmap": true,
+                    "box": [342, 30, 18, 36],
+                    "size": 36,
+                    "template": "%d",
+                    "values": ["[UNREAD_NOTIFICATION_COUNT]"]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "text",
+                "font": "inkw",
+                "bitmap": true,
+                "box": [342, 30, 36, 36],
+                "size": 36,
+                "template": "%d",
+                "values": ["clamp([UNREAD_NOTIFICATION_COUNT], 0, 99)"]
+              }
+            ]
+          },
+          {
+            "type": "digits",
+            "font": "brass",
+            "y": 123,
+            "slots": [["hh_10", 159], ["hh_1", 207], ["mm_10", 273], ["mm_1", 321]]
+          },
+          {
+            "type": "image",
+            "art": "colon"
+          },
+          {
+            "type": "image",
+            "art": "gameBar"
+          },
+          {
+            "type": "rect",
+            "box": [105, 174, 225, 3],
+            "color": "#ff9e7a",
+            "width": "[STEP_GOAL] > 0 && [STEP_COUNT] < [STEP_GOAL] ? round(75 * ([STEP_GOAL] - [STEP_COUNT]) / [STEP_GOAL]) * 3 : 0"
+          },
+          {
+            "type": "rect",
+            "box": [105, 177, 225, 3],
+            "color": "#ff5446",
+            "width": "[STEP_GOAL] > 0 && [STEP_COUNT] < [STEP_GOAL] ? round(75 * ([STEP_GOAL] - [STEP_COUNT]) / [STEP_GOAL]) * 3 : 0"
+          },
+          {
+            "type": "rect",
+            "box": [105, 180, 225, 3],
+            "color": "#b0203a",
+            "width": "[STEP_GOAL] > 0 && [STEP_COUNT] < [STEP_GOAL] ? round(75 * ([STEP_GOAL] - [STEP_COUNT]) / [STEP_GOAL]) * 3 : 0"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                "layers": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[LANGUAGE_CODE] == \"pl\"",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "inkk",
+                            "bitmap": true,
+                            "box": [345, 162, 108, 36],
+                            "size": 36,
+                            "template": "GOTOWE",
+                            "values": []
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "text",
+                        "font": "inkk",
+                        "bitmap": true,
+                        "box": [345, 162, 90, 36],
+                        "size": 36,
+                        "template": "FIXED",
+                        "values": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": "[STEP_GOAL] > 0",
+                "layers": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "([STEP_GOAL] - [STEP_COUNT]) < 10",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "inkh",
+                            "bitmap": true,
+                            "box": [345, 162, 18, 36],
+                            "size": 36,
+                            "template": "%d",
+                            "values": ["([STEP_GOAL] - [STEP_COUNT])"]
+                          }
+                        ]
+                      },
+                      {
+                        "if": "([STEP_GOAL] - [STEP_COUNT]) < 100",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "inkh",
+                            "bitmap": true,
+                            "box": [345, 162, 36, 36],
+                            "size": 36,
+                            "template": "%d",
+                            "values": ["([STEP_GOAL] - [STEP_COUNT])"]
+                          }
+                        ]
+                      },
+                      {
+                        "if": "([STEP_GOAL] - [STEP_COUNT]) < 1000",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "inkh",
+                            "bitmap": true,
+                            "box": [345, 162, 54, 36],
+                            "size": 36,
+                            "template": "%d",
+                            "values": ["([STEP_GOAL] - [STEP_COUNT])"]
+                          }
+                        ]
+                      },
+                      {
+                        "if": "([STEP_GOAL] - [STEP_COUNT]) < 10000",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "inkh",
+                            "bitmap": true,
+                            "box": [345, 162, 72, 36],
+                            "size": 36,
+                            "template": "%d",
+                            "values": ["([STEP_GOAL] - [STEP_COUNT])"]
+                          }
+                        ]
+                      },
+                      {
+                        "if": "([STEP_GOAL] - [STEP_COUNT]) < 100000",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "inkh",
+                            "bitmap": true,
+                            "box": [345, 162, 90, 36],
+                            "size": 36,
+                            "template": "%d",
+                            "values": ["([STEP_GOAL] - [STEP_COUNT])"]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "text",
+                        "font": "inkh",
+                        "bitmap": true,
+                        "box": [345, 162, 108, 36],
+                        "size": 36,
+                        "template": "%d",
+                        "values": ["([STEP_GOAL] - [STEP_COUNT])"]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "text",
+                "font": "inkk",
+                "bitmap": true,
+                "box": [345, 162, 36, 36],
+                "size": 36,
+                "template": "--",
+                "values": []
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "art": "gauge",
+            "frame": "[HEART_RATE] > 0 ? clamp(floor([HEART_RATE] / 2) - 19, 1, 81) : 0"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[HEART_RATE] <= 0",
+                "layers": [
+                  {
+                    "type": "rect",
+                    "box": [93, 384, 48, 36],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "inkk",
+                    "bitmap": true,
+                    "box": [99, 387, 36, 36],
+                    "size": 36,
+                    "template": "--",
+                    "values": []
+                  }
+                ]
+              },
+              {
+                "if": "[HEART_RATE] >= 130",
+                "layers": [
+                  {
+                    "type": "rect",
+                    "box": [93, 384, 66, 36],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "inkg",
+                    "bitmap": true,
+                    "box": [99, 387, 54, 36],
+                    "size": 36,
+                    "template": "%d",
+                    "values": ["[HEART_RATE]"]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "when",
+                "cases": [
+                  {
+                    "if": "[HEART_RATE] < 10",
+                    "layers": [
+                      {
+                        "type": "rect",
+                        "box": [93, 384, 30, 36],
+                        "color": "#000000"
+                      },
+                      {
+                        "type": "text",
+                        "font": "inkk",
+                        "bitmap": true,
+                        "box": [99, 387, 18, 36],
+                        "size": 36,
+                        "template": "%d",
+                        "values": ["[HEART_RATE]"]
+                      }
+                    ]
+                  },
+                  {
+                    "if": "[HEART_RATE] < 100",
+                    "layers": [
+                      {
+                        "type": "rect",
+                        "box": [93, 384, 48, 36],
+                        "color": "#000000"
+                      },
+                      {
+                        "type": "text",
+                        "font": "inkk",
+                        "bitmap": true,
+                        "box": [99, 387, 36, 36],
+                        "size": 36,
+                        "template": "%d",
+                        "values": ["[HEART_RATE]"]
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "rect",
+                    "box": [93, 384, 66, 36],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "inkk",
+                    "bitmap": true,
+                    "box": [99, 387, 54, 36],
+                    "size": 36,
+                    "template": "%d",
+                    "values": ["[HEART_RATE]"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "art": "cell",
+            "frame": "round([BATTERY_PERCENT] / 10) + ([BATTERY_PERCENT] > 15 ? 1 : 0)"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[BATTERY_PERCENT] <= 15",
+                "layers": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[BATTERY_PERCENT] < 10",
+                        "layers": [
+                          {
+                            "type": "rect",
+                            "box": [354, 384, 48, 36],
+                            "color": "#000000"
+                          },
+                          {
+                            "type": "text",
+                            "font": "inkg",
+                            "bitmap": true,
+                            "box": [360, 387, 36, 36],
+                            "size": 36,
+                            "template": "%d%%",
+                            "values": ["[BATTERY_PERCENT]"]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "rect",
+                        "box": [336, 384, 66, 36],
+                        "color": "#000000"
+                      },
+                      {
+                        "type": "text",
+                        "font": "inkg",
+                        "bitmap": true,
+                        "box": [342, 387, 54, 36],
+                        "size": 36,
+                        "template": "%d%%",
+                        "values": ["[BATTERY_PERCENT]"]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "when",
+                "cases": [
+                  {
+                    "if": "[BATTERY_PERCENT] < 10",
+                    "layers": [
+                      {
+                        "type": "rect",
+                        "box": [354, 384, 48, 36],
+                        "color": "#000000"
+                      },
+                      {
+                        "type": "text",
+                        "font": "inkk",
+                        "bitmap": true,
+                        "box": [360, 387, 36, 36],
+                        "size": 36,
+                        "template": "%d%%",
+                        "values": ["[BATTERY_PERCENT]"]
+                      }
+                    ]
+                  },
+                  {
+                    "if": "[BATTERY_PERCENT] < 100",
+                    "layers": [
+                      {
+                        "type": "rect",
+                        "box": [336, 384, 66, 36],
+                        "color": "#000000"
+                      },
+                      {
+                        "type": "text",
+                        "font": "inkk",
+                        "bitmap": true,
+                        "box": [342, 387, 54, 36],
+                        "size": 36,
+                        "template": "%d%%",
+                        "values": ["[BATTERY_PERCENT]"]
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "rect",
+                    "box": [318, 384, 84, 36],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "inkk",
+                    "bitmap": true,
+                    "box": [324, 387, 72, 36],
+                    "size": 36,
+                    "template": "%d%%",
+                    "values": ["[BATTERY_PERCENT]"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "art": "seconds",
+            "frame": "[SECOND] % 4"
+          },
+          {
+            "type": "text",
+            "font": "drum",
+            "bitmap": true,
+            "box": [225, 417, 36, 36],
+            "size": 36,
+            "template": "%d%d",
+            "values": ["floor([SECOND] / 10)", "[SECOND] % 10"]
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[STEP_COUNT] < 10",
+                "layers": [
+                  {
+                    "type": "rect",
+                    "box": [264, 414, 30, 36],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "inkd",
+                    "bitmap": true,
+                    "box": [270, 417, 18, 36],
+                    "size": 36,
+                    "template": "%d",
+                    "values": ["[STEP_COUNT]"]
+                  }
+                ]
+              },
+              {
+                "if": "[STEP_COUNT] < 100",
+                "layers": [
+                  {
+                    "type": "rect",
+                    "box": [264, 414, 48, 36],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "inkd",
+                    "bitmap": true,
+                    "box": [270, 417, 36, 36],
+                    "size": 36,
+                    "template": "%d",
+                    "values": ["[STEP_COUNT]"]
+                  }
+                ]
+              },
+              {
+                "if": "[STEP_COUNT] < 1000",
+                "layers": [
+                  {
+                    "type": "rect",
+                    "box": [264, 414, 66, 36],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "inkd",
+                    "bitmap": true,
+                    "box": [270, 417, 54, 36],
+                    "size": 36,
+                    "template": "%d",
+                    "values": ["[STEP_COUNT]"]
+                  }
+                ]
+              },
+              {
+                "if": "[STEP_COUNT] < 10000",
+                "layers": [
+                  {
+                    "type": "rect",
+                    "box": [264, 414, 84, 36],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "inkd",
+                    "bitmap": true,
+                    "box": [270, 417, 72, 36],
+                    "size": 36,
+                    "template": "%d",
+                    "values": ["[STEP_COUNT]"]
+                  }
+                ]
+              },
+              {
+                "if": "[STEP_COUNT] < 100000",
+                "layers": [
+                  {
+                    "type": "rect",
+                    "box": [264, 414, 102, 36],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "inkd",
+                    "bitmap": true,
+                    "box": [270, 417, 90, 36],
+                    "size": 36,
+                    "template": "%d",
+                    "values": ["[STEP_COUNT]"]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "rect",
+                "box": [264, 414, 120, 36],
+                "color": "#000000"
+              },
+              {
+                "type": "text",
+                "font": "inkd",
+                "bitmap": true,
+                "box": [270, 417, 108, 36],
+                "size": 36,
+                "template": "%d",
+                "values": ["[STEP_COUNT]"]
+              }
+            ]
+          }
+        ],
+        "scene": [
+          {
+            "type": "image",
+            "art": "scenePlatform",
+            "frame": "[BATTERY_PERCENT] <= 10 ? 0 : 1"
+          },
+          {
+            "type": "image",
+            "art": "lamp",
+            "frame": "[BATTERY_PERCENT] <= 10 ? 0 : [BATTERY_PERCENT] <= 30 ? 1 : 2"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[HOUR_0_23] >= 23 || [HOUR_0_23] < 6",
+                "layers": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                        "layers": [
+                          {
+                            "type": "image",
+                            "art": "fallen"
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "image",
+                        "art": "sleepKnot"
+                      },
+                      {
+                        "type": "when",
+                        "cases": [
+                          {
+                            "if": "[STEP_GOAL] > 0 && [STEP_COUNT] * 100 > 67 * [STEP_GOAL]",
+                            "layers": [
+                              {
+                                "type": "image",
+                                "art": "split"
+                              }
+                            ]
+                          },
+                          {
+                            "if": "[STEP_GOAL] > 0 && [STEP_COUNT] * 100 > 34 * [STEP_GOAL]",
+                            "layers": [
+                              {
+                                "type": "image",
+                                "art": "crack"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "sequence",
+                    "art": "sleep",
+                    "fps": 12,
+                    "play": ["visible", "tap"]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "when",
+                "cases": [
+                  {
+                    "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                    "layers": [
+                      {
+                        "type": "sequence",
+                        "art": "collapse",
+                        "fps": 12
+                      },
+                      {
+                        "type": "sequence",
+                        "art": "victory",
+                        "fps": 12
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "sequence",
+                    "art": "knot",
+                    "fps": 12
+                  },
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[HEART_RATE] >= 130",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "sprint",
+                            "fps": 12,
+                            "after": "hide"
+                          }
+                        ]
+                      },
+                      {
+                        "if": "[HEART_RATE] >= 100",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "run",
+                            "fps": 12,
+                            "after": "hide"
+                          }
+                        ]
+                      },
+                      {
+                        "if": "[HEART_RATE] >= 85",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "jog",
+                            "fps": 12,
+                            "after": "hide"
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "sequence",
+                        "art": "idle",
+                        "fps": 12,
+                        "after": "hide"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "sequence",
+                    "art": "welding",
+                    "fps": 12
+                  },
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[STEP_GOAL] > 0 && [STEP_COUNT] * 100 > 67 * [STEP_GOAL]",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "split",
+                            "fps": 12
+                          }
+                        ]
+                      },
+                      {
+                        "if": "[STEP_GOAL] > 0 && [STEP_COUNT] * 100 > 34 * [STEP_GOAL]",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "crack",
+                            "fps": 12
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "when",
+                "cases": [
+                  {
+                    "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                    "layers": [
+                      {
+                        "type": "sequence",
+                        "art": "encore",
+                        "fps": 12,
+                        "play": "tap",
+                        "after": "hide"
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[STEP_GOAL] > 0 && [STEP_COUNT] * 100 > 67 * [STEP_GOAL]",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "strikeSplit",
+                            "fps": 12,
+                            "play": "tap",
+                            "after": "hide"
+                          }
+                        ]
+                      },
+                      {
+                        "if": "[STEP_GOAL] > 0 && [STEP_COUNT] * 100 > 34 * [STEP_GOAL]",
+                        "layers": [
+                          {
+                            "type": "sequence",
+                            "art": "strikeCracked",
+                            "fps": 12,
+                            "play": "tap",
+                            "after": "hide"
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "sequence",
+                        "art": "strike",
+                        "fps": 12,
+                        "play": "tap",
+                        "after": "hide"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "digits",
+            "font": "brass",
+            "y": 123,
+            "slots": [["hh_10", 159], ["hh_1", 207], ["mm_10", 273], ["mm_1", 321]]
+          },
+          {
+            "type": "image",
+            "art": "colon"
+          },
+          {
+            "type": "image",
+            "art": "sceneSign",
+            "frame": "[DAY] >= 10 ? 1 : 0"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[DAY] >= 10",
+                "layers": [
+                  {
+                    "type": "text",
+                    "font": "sign",
+                    "bitmap": true,
+                    "box": [147, 183, 180, 36],
+                    "size": 36,
+                    "template": "%s %d %s",
+                    "values": [
+                      "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"NIE\" : [DAY_OF_WEEK] == 2 ? \"PON\" : [DAY_OF_WEEK] == 3 ? \"WTO\" : [DAY_OF_WEEK] == 4 ? \"ŚRO\" : [DAY_OF_WEEK] == 5 ? \"CZW\" : [DAY_OF_WEEK] == 6 ? \"PIĄ\" : \"SOB\") : ([DAY_OF_WEEK] == 1 ? \"SUN\" : [DAY_OF_WEEK] == 2 ? \"MON\" : [DAY_OF_WEEK] == 3 ? \"TUE\" : [DAY_OF_WEEK] == 4 ? \"WED\" : [DAY_OF_WEEK] == 5 ? \"THU\" : [DAY_OF_WEEK] == 6 ? \"FRI\" : \"SAT\")",
+                      "[DAY]",
+                      "[LANGUAGE_CODE] == \"pl\" ? ([MONTH] == 1 ? \"STY\" : [MONTH] == 2 ? \"LUT\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"KWI\" : [MONTH] == 5 ? \"MAJ\" : [MONTH] == 6 ? \"CZE\" : [MONTH] == 7 ? \"LIP\" : [MONTH] == 8 ? \"SIE\" : [MONTH] == 9 ? \"WRZ\" : [MONTH] == 10 ? \"PAŹ\" : [MONTH] == 11 ? \"LIS\" : \"GRU\") : ([MONTH] == 1 ? \"JAN\" : [MONTH] == 2 ? \"FEB\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"APR\" : [MONTH] == 5 ? \"MAY\" : [MONTH] == 6 ? \"JUN\" : [MONTH] == 7 ? \"JUL\" : [MONTH] == 8 ? \"AUG\" : [MONTH] == 9 ? \"SEP\" : [MONTH] == 10 ? \"OCT\" : [MONTH] == 11 ? \"NOV\" : \"DEC\")"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "text",
+                "font": "sign",
+                "bitmap": true,
+                "box": [147, 183, 162, 36],
+                "size": 36,
+                "template": "%s %d %s",
+                "values": [
+                  "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"NIE\" : [DAY_OF_WEEK] == 2 ? \"PON\" : [DAY_OF_WEEK] == 3 ? \"WTO\" : [DAY_OF_WEEK] == 4 ? \"ŚRO\" : [DAY_OF_WEEK] == 5 ? \"CZW\" : [DAY_OF_WEEK] == 6 ? \"PIĄ\" : \"SOB\") : ([DAY_OF_WEEK] == 1 ? \"SUN\" : [DAY_OF_WEEK] == 2 ? \"MON\" : [DAY_OF_WEEK] == 3 ? \"TUE\" : [DAY_OF_WEEK] == 4 ? \"WED\" : [DAY_OF_WEEK] == 5 ? \"THU\" : [DAY_OF_WEEK] == 6 ? \"FRI\" : \"SAT\")",
+                  "[DAY]",
+                  "[LANGUAGE_CODE] == \"pl\" ? ([MONTH] == 1 ? \"STY\" : [MONTH] == 2 ? \"LUT\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"KWI\" : [MONTH] == 5 ? \"MAJ\" : [MONTH] == 6 ? \"CZE\" : [MONTH] == 7 ? \"LIP\" : [MONTH] == 8 ? \"SIE\" : [MONTH] == 9 ? \"WRZ\" : [MONTH] == 10 ? \"PAŹ\" : [MONTH] == 11 ? \"LIS\" : \"GRU\") : ([MONTH] == 1 ? \"JAN\" : [MONTH] == 2 ? \"FEB\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"APR\" : [MONTH] == 5 ? \"MAY\" : [MONTH] == 6 ? \"JUN\" : [MONTH] == 7 ? \"JUL\" : [MONTH] == 8 ? \"AUG\" : [MONTH] == 9 ? \"SEP\" : [MONTH] == 10 ? \"OCT\" : [MONTH] == 11 ? \"NOV\" : \"DEC\")"
+                ]
+              }
+            ]
+          }
+        ],
+        "data": [
+          {
+            "type": "image",
+            "art": "band"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[WEATHER.IS_AVAILABLE]",
+                "layers": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[WEATHER.CONDITION] > 0",
+                        "layers": [
+                          {
+                            "type": "image",
+                            "art": "weather",
+                            "frame": "[WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8 ? ([HOUR_0_23] >= 8 && [HOUR_0_23] < 17 ? 1 : 0) : [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12 ? 3 : [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 11 ? 4 : [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13 ? 5 : [WEATHER.CONDITION] == 9 ? 6 : 2",
+                            "shift": [
+                              "round([WEATHER.TEMPERATURE]) <= -10 || round([WEATHER.TEMPERATURE]) >= 100 ? 30 : 0",
+                              "round([WEATHER.TEMPERATURE]) <= -10 || round([WEATHER.TEMPERATURE]) >= 100 ? -15 : 0"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "round([WEATHER.TEMPERATURE]) <= -100",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "inkw",
+                            "bitmap": true,
+                            "box": [96, 51, 90, 36],
+                            "size": 36,
+                            "template": "%d°",
+                            "values": ["round([WEATHER.TEMPERATURE])"]
+                          }
+                        ]
+                      },
+                      {
+                        "if": "round([WEATHER.TEMPERATURE]) <= -10 || round([WEATHER.TEMPERATURE]) >= 100",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "inkw",
+                            "bitmap": true,
+                            "box": [114, 51, 72, 36],
+                            "size": 36,
+                            "template": "%d°",
+                            "values": ["round([WEATHER.TEMPERATURE])"]
+                          }
+                        ]
+                      },
+                      {
+                        "if": "round([WEATHER.TEMPERATURE]) < 0 || round([WEATHER.TEMPERATURE]) >= 10",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "inkw",
+                            "bitmap": true,
+                            "box": [132, 39, 54, 36],
+                            "size": 36,
+                            "template": "%d°",
+                            "values": ["round([WEATHER.TEMPERATURE])"]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "text",
+                        "font": "inkw",
+                        "bitmap": true,
+                        "box": [132, 39, 36, 36],
+                        "size": 36,
+                        "template": "%d°",
+                        "values": ["round([WEATHER.TEMPERATURE])"]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "text",
+                "font": "ink5",
+                "bitmap": true,
+                "box": [132, 39, 54, 36],
+                "size": 36,
+                "template": "--°",
+                "values": []
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "art": "tube",
+            "frame": "clamp([UNREAD_NOTIFICATION_COUNT], 0, 3)"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[UNREAD_NOTIFICATION_COUNT] <= 0",
+                "layers": [
+                  {
+                    "type": "text",
+                    "font": "ink4",
+                    "bitmap": true,
+                    "box": [342, 30, 18, 36],
+                    "size": 36,
+                    "template": "0",
+                    "values": []
+                  }
+                ]
+              },
+              {
+                "if": "[UNREAD_NOTIFICATION_COUNT] < 10",
+                "layers": [
+                  {
+                    "type": "text",
+                    "font": "inkw",
+                    "bitmap": true,
+                    "box": [342, 30, 18, 36],
+                    "size": 36,
+                    "template": "%d",
+                    "values": ["[UNREAD_NOTIFICATION_COUNT]"]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "text",
+                "font": "inkw",
+                "bitmap": true,
+                "box": [342, 30, 36, 36],
+                "size": 36,
+                "template": "%d",
+                "values": ["clamp([UNREAD_NOTIFICATION_COUNT], 0, 99)"]
+              }
+            ]
+          },
+          {
+            "type": "digits",
+            "font": "brass",
+            "y": 123,
+            "slots": [["hh_10", 159], ["hh_1", 207], ["mm_10", 273], ["mm_1", 321]]
+          },
+          {
+            "type": "image",
+            "art": "colon"
+          },
+          {
+            "type": "image",
+            "art": "pressure",
+            "frame": "[HEART_RATE] > 0 ? clamp(floor([HEART_RATE] / 2) - 19, 1, 81) : 0"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[HEART_RATE] <= 0",
+                "layers": [
+                  {
+                    "type": "rect",
+                    "box": [72, 255, 63, 51],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "mint",
+                    "bitmap": true,
+                    "box": [75, 258, 54, 45],
+                    "size": 45,
+                    "template": "%s",
+                    "values": ["\"--\""]
+                  }
+                ]
+              },
+              {
+                "if": "[HEART_RATE] >= 130",
+                "layers": [
+                  {
+                    "type": "rect",
+                    "box": [60, 255, 90, 51],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "coral",
+                    "bitmap": true,
+                    "box": [63, 258, 81, 45],
+                    "size": 45,
+                    "template": "%s",
+                    "values": ["[HEART_RATE]"]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "when",
+                "cases": [
+                  {
+                    "if": "[HEART_RATE] < 10",
+                    "layers": [
+                      {
+                        "type": "rect",
+                        "box": [87, 255, 36, 51],
+                        "color": "#000000"
+                      },
+                      {
+                        "type": "text",
+                        "font": "mint",
+                        "bitmap": true,
+                        "box": [90, 258, 27, 45],
+                        "size": 45,
+                        "template": "%s",
+                        "values": ["[HEART_RATE]"]
+                      }
+                    ]
+                  },
+                  {
+                    "if": "[HEART_RATE] < 100",
+                    "layers": [
+                      {
+                        "type": "rect",
+                        "box": [72, 255, 63, 51],
+                        "color": "#000000"
+                      },
+                      {
+                        "type": "text",
+                        "font": "mint",
+                        "bitmap": true,
+                        "box": [75, 258, 54, 45],
+                        "size": 45,
+                        "template": "%s",
+                        "values": ["[HEART_RATE]"]
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "rect",
+                    "box": [60, 255, 90, 51],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "mint",
+                    "bitmap": true,
+                    "box": [63, 258, 81, 45],
+                    "size": 45,
+                    "template": "%s",
+                    "values": ["[HEART_RATE]"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "rect",
+            "box": [84, 300, 66, 36],
+            "color": "#000000"
+          },
+          {
+            "type": "text",
+            "font": "ink5",
+            "bitmap": true,
+            "box": [90, 303, 54, 36],
+            "size": 36,
+            "template": "BPM",
+            "values": []
+          },
+          {
+            "type": "image",
+            "art": "energy",
+            "frame": "round([BATTERY_PERCENT] / 10) + ([BATTERY_PERCENT] > 15 ? 1 : 0)"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[BATTERY_PERCENT] <= 15",
+                "layers": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[BATTERY_PERCENT] < 10",
+                        "layers": [
+                          {
+                            "type": "rect",
+                            "box": [363, 255, 36, 51],
+                            "color": "#000000"
+                          },
+                          {
+                            "type": "text",
+                            "font": "coral",
+                            "bitmap": true,
+                            "box": [366, 258, 27, 45],
+                            "size": 45,
+                            "template": "%s",
+                            "values": ["[BATTERY_PERCENT]"]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "rect",
+                        "box": [348, 255, 63, 51],
+                        "color": "#000000"
+                      },
+                      {
+                        "type": "text",
+                        "font": "coral",
+                        "bitmap": true,
+                        "box": [351, 258, 54, 45],
+                        "size": 45,
+                        "template": "%s",
+                        "values": ["[BATTERY_PERCENT]"]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "when",
+                "cases": [
+                  {
+                    "if": "[BATTERY_PERCENT] < 10",
+                    "layers": [
+                      {
+                        "type": "rect",
+                        "box": [363, 255, 36, 51],
+                        "color": "#000000"
+                      },
+                      {
+                        "type": "text",
+                        "font": "mint",
+                        "bitmap": true,
+                        "box": [366, 258, 27, 45],
+                        "size": 45,
+                        "template": "%s",
+                        "values": ["[BATTERY_PERCENT]"]
+                      }
+                    ]
+                  },
+                  {
+                    "if": "[BATTERY_PERCENT] < 100",
+                    "layers": [
+                      {
+                        "type": "rect",
+                        "box": [348, 255, 63, 51],
+                        "color": "#000000"
+                      },
+                      {
+                        "type": "text",
+                        "font": "mint",
+                        "bitmap": true,
+                        "box": [351, 258, 54, 45],
+                        "size": 45,
+                        "template": "%s",
+                        "values": ["[BATTERY_PERCENT]"]
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "rect",
+                    "box": [336, 255, 90, 51],
+                    "color": "#000000"
+                  },
+                  {
+                    "type": "text",
+                    "font": "mint",
+                    "bitmap": true,
+                    "box": [339, 258, 81, 45],
+                    "size": 45,
+                    "template": "%s",
+                    "values": ["[BATTERY_PERCENT]"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "rect",
+            "box": [357, 300, 30, 36],
+            "color": "#000000"
+          },
+          {
+            "type": "text",
+            "font": "ink5",
+            "bitmap": true,
+            "box": [363, 303, 18, 36],
+            "size": 36,
+            "template": "%%",
+            "values": []
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                "layers": [
+                  {
+                    "type": "text",
+                    "font": "inkk",
+                    "bitmap": true,
+                    "box": [63, 192, 360, 36],
+                    "size": 36,
+                    "template": "%s",
+                    "values": ["[LANGUAGE_CODE] == \"pl\" ? \"NAPRAWIONE\" : \"FIXED\""]
+                  }
+                ]
+              },
+              {
+                "if": "[STEP_GOAL] > 0",
+                "layers": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "([STEP_GOAL] - [STEP_COUNT]) < 10",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "coral",
+                            "bitmap": true,
+                            "box": [228, 183, 27, 45],
+                            "size": 45,
+                            "template": "%s",
+                            "values": ["([STEP_GOAL] - [STEP_COUNT])"]
+                          }
+                        ]
+                      },
+                      {
+                        "if": "([STEP_GOAL] - [STEP_COUNT]) < 100",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "coral",
+                            "bitmap": true,
+                            "box": [213, 183, 54, 45],
+                            "size": 45,
+                            "template": "%s",
+                            "values": ["([STEP_GOAL] - [STEP_COUNT])"]
+                          }
+                        ]
+                      },
+                      {
+                        "if": "([STEP_GOAL] - [STEP_COUNT]) < 1000",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "coral",
+                            "bitmap": true,
+                            "box": [201, 183, 81, 45],
+                            "size": 45,
+                            "template": "%s",
+                            "values": ["([STEP_GOAL] - [STEP_COUNT])"]
+                          }
+                        ]
+                      },
+                      {
+                        "if": "([STEP_GOAL] - [STEP_COUNT]) < 10000",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "coral",
+                            "bitmap": true,
+                            "box": [186, 183, 108, 45],
+                            "size": 45,
+                            "template": "%s",
+                            "values": ["([STEP_GOAL] - [STEP_COUNT])"]
+                          }
+                        ]
+                      },
+                      {
+                        "if": "([STEP_GOAL] - [STEP_COUNT]) < 100000",
+                        "layers": [
+                          {
+                            "type": "text",
+                            "font": "coral",
+                            "bitmap": true,
+                            "box": [174, 183, 135, 45],
+                            "size": 45,
+                            "template": "%s",
+                            "values": ["([STEP_GOAL] - [STEP_COUNT])"]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "type": "text",
+                        "font": "coral",
+                        "bitmap": true,
+                        "box": [159, 183, 162, 45],
+                        "size": 45,
+                        "template": "%s",
+                        "values": ["([STEP_GOAL] - [STEP_COUNT])"]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "font": "inkh",
+                    "bitmap": true,
+                    "box": [63, 222, 360, 36],
+                    "size": 36,
+                    "template": "%s",
+                    "values": ["[LANGUAGE_CODE] == \"pl\" ? \"ZOST\" : \"LEFT\""]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "text",
+                "font": "inkk",
+                "bitmap": true,
+                "box": [63, 192, 360, 36],
+                "size": 36,
+                "template": "--",
+                "values": []
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "art": "dataBar"
+          },
+          {
+            "type": "rect",
+            "box": [189, 264, 141, 3],
+            "color": "#ff9e7a",
+            "width": "[STEP_GOAL] > 0 && [STEP_COUNT] < [STEP_GOAL] ? round(47 * ([STEP_GOAL] - [STEP_COUNT]) / [STEP_GOAL]) * 3 : 0"
+          },
+          {
+            "type": "rect",
+            "box": [189, 267, 141, 3],
+            "color": "#ff5446",
+            "width": "[STEP_GOAL] > 0 && [STEP_COUNT] < [STEP_GOAL] ? round(47 * ([STEP_GOAL] - [STEP_COUNT]) / [STEP_GOAL]) * 3 : 0"
+          },
+          {
+            "type": "rect",
+            "box": [189, 270, 141, 3],
+            "color": "#b0203a",
+            "width": "[STEP_GOAL] > 0 && [STEP_COUNT] < [STEP_GOAL] ? round(47 * ([STEP_GOAL] - [STEP_COUNT]) / [STEP_GOAL]) * 3 : 0"
+          },
+          {
+            "type": "text",
+            "font": "inkd",
+            "bitmap": true,
+            "box": [63, 282, 360, 36],
+            "size": 36,
+            "template": "%d/%d",
+            "values": ["[STEP_COUNT]", "[STEP_GOAL]"]
+          },
+          {
+            "type": "text",
+            "font": "ink7",
+            "bitmap": true,
+            "box": [63, 345, 360, 36],
+            "size": 36,
+            "template": "%s %d %s",
+            "values": [
+              "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"NIE\" : [DAY_OF_WEEK] == 2 ? \"PON\" : [DAY_OF_WEEK] == 3 ? \"WTO\" : [DAY_OF_WEEK] == 4 ? \"ŚRO\" : [DAY_OF_WEEK] == 5 ? \"CZW\" : [DAY_OF_WEEK] == 6 ? \"PIĄ\" : \"SOB\") : ([DAY_OF_WEEK] == 1 ? \"SUN\" : [DAY_OF_WEEK] == 2 ? \"MON\" : [DAY_OF_WEEK] == 3 ? \"TUE\" : [DAY_OF_WEEK] == 4 ? \"WED\" : [DAY_OF_WEEK] == 5 ? \"THU\" : [DAY_OF_WEEK] == 6 ? \"FRI\" : \"SAT\")",
+              "[DAY]",
+              "[LANGUAGE_CODE] == \"pl\" ? ([MONTH] == 1 ? \"STY\" : [MONTH] == 2 ? \"LUT\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"KWI\" : [MONTH] == 5 ? \"MAJ\" : [MONTH] == 6 ? \"CZE\" : [MONTH] == 7 ? \"LIP\" : [MONTH] == 8 ? \"SIE\" : [MONTH] == 9 ? \"WRZ\" : [MONTH] == 10 ? \"PAŹ\" : [MONTH] == 11 ? \"LIS\" : \"GRU\") : ([MONTH] == 1 ? \"JAN\" : [MONTH] == 2 ? \"FEB\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"APR\" : [MONTH] == 5 ? \"MAY\" : [MONTH] == 6 ? \"JUN\" : [MONTH] == 7 ? \"JUL\" : [MONTH] == 8 ? \"AUG\" : [MONTH] == 9 ? \"SEP\" : [MONTH] == 10 ? \"OCT\" : [MONTH] == 11 ? \"NOV\" : \"DEC\")"
+            ]
+          },
+          {
+            "type": "image",
+            "art": "seconds",
+            "frame": "[SECOND] % 4",
+            "shift": ["6", "3"]
+          },
+          {
+            "type": "text",
+            "font": "drum",
+            "bitmap": true,
+            "box": [231, 420, 36, 36],
+            "size": 36,
+            "template": "%d%d",
+            "values": ["floor([SECOND] / 10)", "[SECOND] % 10"]
+          }
+        ]
+      }
+    }
+  ],
+  "ambient": [
+    {
+      "type": "digits",
+      "font": "outline",
+      "y": 123,
+      "slots": [["hh_10", 159], ["hh_1", 207], ["mm_10", 273], ["mm_1", 321]]
+    },
+    {
+      "type": "image",
+      "art": "ambient"
+    }
+  ]
+}
