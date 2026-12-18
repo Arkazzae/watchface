@@ -102,7 +102,7 @@ class CatalogRepositoryTest {
     }
 
     @Test
-    fun upgradingSixFacesToFifteenPackagesLoadsNinePagesFirstAndResumesMissingPictures() = runTest {
+    fun upgradingSixFacesLoadsElevenDesignsBeforeExtraColorsAndResumesMissingPictures() = runTest {
         val old = listOf("cathode", "orbit", "perimeter", "pulsar", "redline", "shelter")
         val families = listOf(
             listOf("azymut", "azymutblekit", "azymutmalina"),
@@ -123,16 +123,17 @@ class CatalogRepositoryTest {
         fun current() = (r.state.value as CatalogState.Ready).catalog
         assertEquals(old, current().visibleFaces(emptyMap(), null).map { it.id })
 
-        val pages = families.map { it.first() } + old
-        val all = families.flatten() + old
+        val standalone = old + listOf("buddy", "mainspring")
+        val pages = (families.map { it.first() } + standalone).sorted()
+        val all = (families.flatten() + standalone).sorted()
         server.catalog = catalog(all)
         server.available += pages.map { "$it.png" }
         r.refreshStale()
-        assertEquals(15, current().faces.size)
+        assertEquals(17, current().faces.size)
         assertEquals(pages, current().visibleFaces(emptyMap(), null).map { it.id })
-        assertEquals(pages.map { "$it.png" }, server.pictures.take(9))
-        assertEquals(15, server.pictures.size)
-        assertEquals(9, r.pictures.value)
+        assertEquals(pages.map { "$it.png" }, server.pictures.take(pages.size))
+        assertEquals(17, server.pictures.size)
+        assertEquals(11, r.pictures.value)
 
         server.pictures.clear()
         val missing = (all - pages.toSet()).map { "$it.png" }
@@ -140,7 +141,7 @@ class CatalogRepositoryTest {
         r.refreshStale()
         r.refreshStale()
         assertEquals(missing, server.pictures)
-        assertEquals(15, r.pictures.value)
+        assertEquals(17, r.pictures.value)
         assertEquals(1, server.catalogs)
     }
 

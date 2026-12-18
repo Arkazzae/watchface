@@ -8,7 +8,7 @@ watchface is an open catalog of faces for Wear OS watches. They are free to wear
 
 The first six faces have three layouts each. On Cathode you can leave the area below the time empty, show the date and battery, or see your steps and heart rate. When the watch dims, only the time stays, in thin lines on black.
 
-Try them in your browser on **[the website](https://arkazzae.github.io/watchface/)**. Every face shows your own time.
+Meet Buddy, a lamp keeper who celebrates your step goal, and the mechanic in Mainspring, who repairs a clock as you walk. Try them in your browser on **[the website](https://arkazzae.github.io/watchface/)**. Every face shows your own time.
 
 ## On your wrist
 
