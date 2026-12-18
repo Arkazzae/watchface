@@ -10,9 +10,43 @@ export interface View {
   ambient: boolean;
 }
 
+/** Strip the color suffix only for a named variant. An ordinary title can include a middle dot. */
+export function familyName(face: Pick<FaceDocument, 'name' | 'variant'>): string {
+  const suffix = face.variant && ` · ${face.variant.color.en}`;
+  return suffix && face.name.en.endsWith(suffix) ? face.name.en.slice(0, -suffix.length) : face.name.en;
+}
+
+/** Group only the published faces. The first available color represents its family in the carousel. */
+export function groupFaces<T extends { doc: Pick<FaceDocument, 'id' | 'variant'> }>(faces: readonly T[]) {
+  const groups = new Map<string, T[]>();
+  for (const f of faces) {
+    const key = f.doc.variant ? `family:${f.doc.variant.family}` : `face:${f.doc.id}`;
+    const group = groups.get(key);
+    if (group) group.push(f);
+    else groups.set(key, [f]);
+  }
+  return [...groups.values()].map((variants) => {
+    variants.sort(
+      (a, b) => (a.doc.variant?.order ?? 0) - (b.doc.variant?.order ?? 0) || a.doc.id.localeCompare(b.doc.id),
+    );
+    return { ...(variants[0] as T), variants };
+  });
+}
+
+/** A WebP can stand in for the full-screen first layer, never for a layer above the clock. */
+export function animatedForeground(face: FaceDocument, ambient: boolean): FaceDocument | undefined {
+  const first = face.active[0];
+  if (ambient || !face.animation || first?.type !== 'image' || first.art !== face.animation.art) return;
+  return { ...face, active: face.active.slice(1) };
+}
+
 /** A face's name in file names: the English name, letters and digits only. */
 export function releaseName(face: Pick<FaceDocument, 'name'>): string {
-  return face.name.en.replace(/[^A-Za-z0-9]/g, '');
+  return face.name.en
+    .normalize('NFD')
+    .replaceAll('ł', 'l')
+    .replaceAll('Ł', 'L')
+    .replace(/[^A-Za-z0-9]/g, '');
 }
 
 /**

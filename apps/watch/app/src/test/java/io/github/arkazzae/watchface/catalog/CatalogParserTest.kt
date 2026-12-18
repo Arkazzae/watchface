@@ -19,6 +19,69 @@ class CatalogParserTest {
 
     private fun ok(text: String) = (CatalogParser.parse(text) as ParseResult.Ok).catalog
 
+    private fun color(id: String, order: Int, family: String = "prad", swatch: String = "#38DBE0") =
+        face(id, """, "ambient":"$id/dim.png", "variant":{"family":"$family","color":{"en":"Azure","pl":"Lazur"},"swatch":"$swatch","order":$order}""")
+
+    @Test
+    fun pagesFollowTheFirstFamilyEntryButColorsFollowTheirOwnOrder() {
+        val c = ok(catalog(color("pradirys", 1), face("orbit"), color("prad", 0), color("pradlimonka", 2)))
+        assertEquals(4, c.faces.size)
+        assertEquals(listOf("prad", "orbit"), c.visibleFaces(emptyMap(), null).map { it.id })
+        val options = c.pages.getValue(c.face("prad")!!.pageKey)
+        assertEquals(listOf("prad", "pradirys", "pradlimonka"), options.map { it.id })
+        val variant = options.first().variant!!
+        assertEquals("Lazur", variant.color("pl"))
+        assertEquals("Azure", variant.color("de"))
+        assertEquals(0xff38dbe0.toInt(), variant.swatch)
+    }
+
+    @Test
+    fun choicesAreIndependentAndEachResolvesTheExactPackageAndArtwork() {
+        val c = ok(catalog(color("prad", 0), color("gran", 0, "gran"), color("pradirys", 1), color("granlaguna", 1, "gran")))
+        val colors = listOf("pradirys", "granlaguna").associateBy { c.face(it)!!.pageKey }
+        val selected = c.visibleFaces(colors, onWatchId = "prad")
+        assertEquals(listOf("pradirys", "granlaguna"), selected.map { it.id })
+        val iris = selected.first()
+        assertEquals("pradirys/pradirys-1.apk", iris.file)
+        assertEquals("pradirys/pradirys-1.png", iris.preview)
+        assertEquals("pradirys/dim.png", iris.ambient)
+        assertEquals(iris, c.byPackage("io.github.arkazzae.watchface.watchfacepush.pradirys"))
+        assertEquals("prad", c.visibleFaces(colors, null, installing = "prad").first().id)
+    }
+
+    @Test
+    fun missingDefaultOrSavedVariantFallsBackWithinTheSameFamily() {
+        val c = ok(catalog(color("pradlimonka", 2), color("pradirys", 1)))
+        val saved = mapOf(c.faces.first().pageKey to "prad")
+        assertEquals("pradirys", c.visibleFaces(saved, null).single().id)
+        assertEquals("pradlimonka", c.visibleFaces(saved, "pradlimonka").single().id)
+        val partial = ok(catalog(color("pradlimonka", 2)))
+        assertEquals("pradlimonka", partial.visibleFaces(saved, "pradirys").single().id)
+    }
+
+    @Test
+    fun offlineSuggestionsUseOneAvailablePackagePerDesign() {
+        val c = ok(catalog(
+            color("prad", 0), color("pradirys", 1), color("pradlimonka", 2),
+            color("gran", 0, "gran"), color("granlaguna", 1, "gran"), face("orbit"), face("redline"),
+        ))
+        val colors = listOf("pradirys", "gran").associateBy { c.face(it)!!.pageKey }
+        val suggestions = c.visibleFaces(colors, onWatchId = "prad", available = { it.id != "gran" && it.id != "redline" })
+        assertEquals(listOf("pradirys", "granlaguna", "orbit"), suggestions.map { it.id })
+    }
+
+    @Test
+    fun invalidColorsStayStandaloneAndNeverHideAnotherFace() {
+        val c = ok(catalog(
+            face("prad"), color("pradirys", 1), color("pradlimonka", 2),
+            color("swatch", 3, swatch = "#bad"), color("family", 4, family = "../bad"),
+            color("negative", -1), face("empty", """, "variant":{}"""),
+        ))
+        assertEquals(6, c.pages.size)
+        c.faces.filterNot { it.id in setOf("pradirys", "pradlimonka") }.forEach { assertNull(it.variant) }
+        assertEquals("prad", c.visibleFaces(emptyMap(), null).first().id)
+    }
+
     @Test
     fun readsTheContract() {
         val c = ok(catalog(face("redline", """, "ambient": "redline/redline-1-always-on.png"""")))

@@ -27,8 +27,6 @@ object Ink {
     val Accent = Color(0xFFC55836)
     val Chip = Color(0xFF202323)
     val Track = Color(0xFF3A3D3C)
-    val Hand = Color(0xFFE0623A)
-    val HandEdge = Color(0xFF141616)
     val Outline = Color(0xFF8C908D)
     val Well = Color(0xFF1B1D1D)
 }
@@ -59,10 +57,10 @@ val Number.tu: TextUnit
     @Composable @ReadOnlyComposable
     get() = LocalDesign.current.sp(toFloat())
 
-// Instrument Sans is variable; each weight is its own instance, so fast turning can step from 600 to 700.
+// Each weight is a separate instance of the variable font.
 @OptIn(ExperimentalTextApi::class)
 val Instrument = FontFamily(
-    listOf(400, 500, 600, 625, 650, 675, 700).map {
+    listOf(400, 500, 600, 700).map {
         Font(R.font.instrument_sans, FontWeight(it), variationSettings = FontVariation.Settings(FontVariation.weight(it)))
     },
 )

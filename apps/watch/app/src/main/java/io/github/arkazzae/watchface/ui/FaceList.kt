@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -32,7 +31,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -48,7 +46,6 @@ import io.github.arkazzae.watchface.R
 import io.github.arkazzae.watchface.catalog.Category
 import io.github.arkazzae.watchface.catalog.Face
 import java.io.File
-import kotlin.math.abs
 import kotlin.math.max
 
 fun categoryIcon(c: Category?): Int = when (c) {
@@ -73,22 +70,21 @@ fun categoryName(c: Category): String = stringResource(
     },
 )
 
-/** All faces (S03, S03b): two columns, tiles shrink towards the top and bottom edge of the circle. */
+/** All faces (S03, S03b): fixed-size tiles stay under the finger while scrolling. */
 @Composable
 fun FaceListScreen(
     faces: List<Face>,
     lang: String,
     filter: Category?,
+    state: LazyListState,
     onWatchId: String?,
     picture: (Face) -> File,
     pictures: Int,
     onPick: (Face) -> Unit,
     onCategory: () -> Unit,
 ) {
-    val d = LocalDesign.current
     val shown = faces.filter { filter == null || it.category == filter }
     val rows = shown.chunked(2)
-    val state = rememberLazyListState()
     val focus = remember { FocusRequester() }
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
@@ -104,20 +100,8 @@ fun FaceListScreen(
                     CategoryChip(filter, onCategory)
                 }
             }
-            items(rows.size, key = { rows[it].first().id }) { i ->
+            items(rows.size, key = { "row:${rows[it].first().pageKey}" }) { i ->
                 Row(
-                    Modifier.graphicsLayer {
-                        // Shrink and fade rows away from the middle of the screen, as on the round design.
-                        val info = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == i + 1 }
-                        if (info != null) {
-                            val cy = (info.offset + info.size / 2f) / d.unitPx
-                            val off = max(0f, abs(cy - 240f) - 110f)
-                            val sc = max(0.6f, 1f - off / 300f)
-                            scaleX = sc
-                            scaleY = sc
-                            alpha = max(0.35f, sc * 1.4f - 0.4f)
-                        }
-                    },
                     horizontalArrangement = Arrangement.spacedBy(12.u),
                     verticalAlignment = Alignment.Top,
                 ) {

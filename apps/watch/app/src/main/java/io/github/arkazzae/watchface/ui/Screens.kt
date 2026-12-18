@@ -16,22 +16,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -42,50 +35,6 @@ import io.github.arkazzae.watchface.R
 import io.github.arkazzae.watchface.catalog.Face
 import io.github.arkazzae.watchface.push.Failure
 import java.io.File
-
-/**
- * Full-size preview (S04a). [open] goes 0 to 1: the picture grows from where the dial is on the browse
- * screen to the whole screen, in one continuous zoom. A tap switches to the always-on view when the
- * catalog has one; without it the preview simply does not switch.
- */
-@Composable
-fun PreviewScreen(face: Face, name: String, open: Float, preview: File, ambient: suspend () -> File?, pictures: Int) {
-    val d = LocalDesign.current
-    val reduced = LocalReducedMotion.current
-    var showAmbient by rememberSaveable(face.id) { mutableStateOf(false) }
-    val ambientFile by produceState<File?>(null, face.id) { value = ambient() }
-    val full = rememberPicture(preview, d.px(480f), pictures)
-    val dim = rememberPicture(ambientFile, d.px(480f), pictures)
-    val label = when {
-        ambientFile == null -> stringResource(R.string.preview_only, name)
-        showAmbient -> stringResource(R.string.preview_ambient, name)
-        else -> stringResource(R.string.preview_full, name)
-    }
-    val haptics = LocalHaptics.current
-    val o = open
-    val left = if (reduced) 0f else 88f * (1 - o)
-    val top = if (reduced) 0f else 24f * (1 - o)
-    val size = if (reduced) 480f else 304f + 176f * o
-    Box(
-        Modifier
-            .offset(left.u, top.u)
-            .size(size.u)
-            .graphicsLayer { alpha = if (reduced) o else 1f }
-            .clip(CircleShape)
-            .clickable(role = Role.Button) {
-                if (ambientFile != null && o > 0.98f) {
-                    haptics?.play(Haptic.CLICK)
-                    showAmbient = !showAmbient
-                }
-            }
-            .semantics { contentDescription = label },
-    ) {
-        Canvas(Modifier.fillMaxSize()) {
-            drawCircle(Ink.Black)
-            drawFace(if (showAmbient && dim != null) dim else full, center, this.size.minDimension / 2)
-        }
-    }
-}
 
 /** S06: said before the system permission dialog, which appears only once. */
 @Composable
@@ -181,7 +130,7 @@ fun OfflineScreen(saved: List<Face>, lang: String, picture: (Face) -> File, pict
     }
 }
 
-/** S10: the face did not arrive or did not go on. The hand stops where it was. */
+/** S10: the face did not arrive or did not go on. The lit part shows how far it got. */
 @Composable
 fun FailedScreen(name: String, why: Failure, at: Float, picture: File, pictures: Int, onRetry: () -> Unit) {
     val d = LocalDesign.current
@@ -208,7 +157,6 @@ fun FailedScreen(name: String, why: Failure, at: Float, picture: File, pictures:
                 val r = d.px(70f)
                 drawFace(image, c, r, alpha = 0.28f, dim = true)
                 clipPath(wedge(c, r, 0f, at * 360f)) { drawFace(image, c, r) }
-                drawHand(d, c, at * 360f, 66f, 18f, 1f, hub = true, hubRadius = 8f, hubRing = 8f)
             }
             Gap(12f)
             Heading(title, width = 400f, status = true)
@@ -219,19 +167,18 @@ fun FailedScreen(name: String, why: Failure, at: Float, picture: File, pictures:
     }
 }
 
-/** First start: waiting for the catalog. The hand turns, unless motion is reduced. */
+/** First start while waiting for the catalog. Only the small track needs a redraw. */
 @Composable
 fun LoadingScreen() {
     val d = LocalDesign.current
-    val reduced = LocalReducedMotion.current
-    val t = rememberInfiniteTransition(label = "loading")
-    val turning by t.animateFloat(0f, 360f, infiniteRepeatable(tween(1800, easing = LinearEasing), RepeatMode.Restart), label = "spin")
-    val spin = if (reduced) 0f else turning
+    val spin = if (LocalReducedMotion.current) null else rememberInfiniteTransition(label = "loading")
+        .animateFloat(0f, 360f, infiniteRepeatable(tween(1400, easing = LinearEasing), RepeatMode.Restart), label = "spin")
     Box(Modifier.fillMaxSize()) {
-        Canvas(Modifier.fillMaxSize()) {
-            val c = Offset(d.px(240f), d.px(176f))
-            drawCircle(Color(0xFF2C2F2F), d.px(72f), c, style = Stroke(d.px(6f)))
-            drawHand(d, c, spin, 69f, 20f, 1f, hub = true, hubRadius = 8f, hubRing = 8f)
+        Canvas(Modifier.offset(177.u, 113.u).size(126.u)) {
+            val bounds = Rect(center, d.px(56f))
+            val stroke = Stroke(d.px(7f), cap = StrokeCap.Round)
+            drawCircle(Ink.Track, d.px(56f), style = stroke)
+            drawArc(Ink.Text, (spin?.value ?: 0f) - 90f, 84f, false, bounds.topLeft, bounds.size, style = stroke)
         }
         Column(Modifier.fillMaxSize().offset(0.u, 290.u), horizontalAlignment = Alignment.CenterHorizontally) {
             BasicText(stringResource(R.string.loading), style = textStyle(28f, 34f, 400, Ink.Muted))

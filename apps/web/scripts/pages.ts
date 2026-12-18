@@ -6,6 +6,7 @@ import {
   CATEGORY_NAMES,
   count,
   defaultOptions,
+  familyName,
   readingsIn,
   sampleNote,
   showFilter,
@@ -20,6 +21,7 @@ import { REPO } from './release.ts';
 
 export interface PageFace {
   doc: FaceDocument;
+  data: string;
   description: string;
   /** View key to still picture URL: full size for the default view, small for every view. */
   stills: { full: Record<string, string>; small: Record<string, string> };
@@ -37,8 +39,7 @@ export interface Assets {
 }
 
 export interface Site {
-  faces: PageFace[];
-  data: SiteData;
+  faces: (PageFace & { variants: PageFace[] })[];
   sizes: Map<string, number>;
   assets: Assets;
   guide: Guide;
@@ -80,9 +81,37 @@ interface PageOptions {
   imageAlt: string;
   body: string;
   current?: 'faces' | 'get';
+  variants?: PageFace[];
 }
 
 function layout(site: Site, p: PageOptions): string {
+  const data: SiteData = {
+    faces: (p.variants ?? site.faces).map((f, index) => ({
+      id: f.doc.id,
+      href: facePath(f.doc.id),
+      name: p.variants ? f.doc.name.en : familyName(f.doc),
+      description: f.description,
+      data: f.data,
+      ...(p.variants && { apk: f.apk, og: f.og }),
+      colors:
+        p.path === BASE && (site.faces[index]?.variants.length ?? 0) > 1
+          ? site.faces[index]?.variants.flatMap(({ doc, data }) =>
+              doc.variant
+                ? [
+                    {
+                      id: doc.id,
+                      name: doc.name.en,
+                      href: facePath(doc.id),
+                      data,
+                      color: doc.variant.color.en,
+                      swatch: doc.variant.swatch,
+                    },
+                  ]
+                : [],
+            )
+          : undefined,
+    })),
+  };
   const nav = (href: string, label: string, key?: PageOptions['current']) =>
     `<a href="${href}"${key && key === p.current ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<!doctype html>
@@ -127,10 +156,28 @@ ${p.body}
   <p>Faces under <a href="${GITHUB}/blob/main/faces/LICENSE">CC BY-SA 4.0</a>, code under <a href="${GITHUB}/blob/main/LICENSE">Apache 2.0</a>.</p>
   <p><a href="${GITHUB}/blob/main/CHANGELOG.md">What is new</a> <a href="${GITHUB}/releases">Releases</a></p>
 </footer>
-<script id="site-data" type="application/json">${JSON.stringify(site.data).replace(/</g, '\\u003c')}</script>
+<script id="site-data" type="application/json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 </body>
 </html>
 `;
+}
+
+function smallDial(f: PageFace, className: string): string {
+  return `<span class="${className}" data-catalog-dial data-face="${f.doc.id}"><img class="still" src="${f.stills.small[defaultKey(f.doc)]}" width="288" height="288" alt="" loading="lazy" decoding="async"></span>`;
+}
+
+function swatch(f: PageFace): string {
+  return f.doc.variant ? `<span class="swatch" style="background-color:${esc(f.doc.variant.swatch)}"></span>` : '';
+}
+
+function colors(variants: PageFace[], id: string): string {
+  if (variants.length < 2) return '';
+  return `<nav class="colors" aria-label="Color">${variants
+    .map(
+      (v) =>
+        `<a href="${facePath(v.doc.id)}" data-variant="${v.doc.id}"${v.doc.id === id ? ' aria-current="page"' : ''}>${swatch(v)}${esc(v.doc.variant?.color.en ?? v.doc.name.en)}</a>`,
+    )
+    .join('')}</nav>`;
 }
 
 function catalog(site: Site): string {
@@ -150,8 +197,9 @@ function catalog(site: Site): string {
     .map(
       (f) => `<li data-category="${f.doc.category}">
   <a href="${facePath(f.doc.id)}">
-    <span class="disc" data-catalog-dial data-face="${f.doc.id}"><img class="still" src="${f.stills.small[defaultKey(f.doc)]}" width="288" height="288" alt="" loading="lazy" decoding="async"></span>
-    <span class="name">${esc(f.doc.name.en)}</span>
+    ${smallDial(f, 'disc')}
+    <span class="name">${esc(familyName(f.doc))}</span>
+    ${f.variants.length > 1 ? `<span class="swatches"><span class="sr-only">${f.variants.length} colors</span>${f.variants.map(swatch).join('')}</span>` : ''}
   </a>
 </li>`,
     )
@@ -172,32 +220,38 @@ export function homePage(site: Site): string {
   const [first] = site.faces;
   if (!first) throw new Error('no faces');
   const n = site.faces.length;
-  const name = first.doc.name.en;
+  const name = familyName(first.doc);
+  const pages = site.faces.map((f) => `<div class="app-page">${smallDial(f, 'app-face')}</div>`).join('\n');
   // The watch app's browse screen. Without JavaScript the watch simply wears the first face.
   const app = `${worn(first, `${name} showing 10:08`)}
       <div class="app" data-app hidden>
-        <div class="app-dial" data-app-dial tabindex="0" role="group" aria-roledescription="dial" aria-label="${esc(name)}"></div>
-        <p class="app-name" data-app-name aria-hidden="true">${esc(name)}</p>
+        <div class="app-dial" data-app-dial tabindex="0" role="group" aria-roledescription="carousel" aria-label="${esc(name)}">
+          <div class="app-pages" data-app-pages aria-hidden="true">${pages}</div>
+          <p class="app-name" data-app-name aria-hidden="true">${esc(name)}</p>
+          <span class="app-track" data-app-track aria-hidden="true"></span>
+          <button type="button" class="app-color" data-app-color hidden>
+            <svg viewBox="210 210 60 60" aria-hidden="true"><g fill="none" stroke-width="7"></g><circle cx="240" cy="240" r="13"/></svg>
+          </button>
+        </div>
         <p class="app-pos" data-app-pos aria-hidden="true">1 of ${n}</p>
         <a class="app-all" href="#faces" aria-label="All faces">${icon('all_faces_small')}</a>
         <div class="app-edge"><button type="button" class="app-put" data-app-put>${icon('put_on')}<span>Put on</span></button></div>
-        <p class="app-status" aria-hidden="true">Putting it on</p>
         <svg class="app-bar" viewBox="0 0 480 480" aria-hidden="true"><path class="track" d="${arcPath(APP.bar.r, APP.bar.from, APP.bar.sweep)}"/><path class="thumb" data-app-thumb d=""/></svg>
       </div>
       <div class="worn" data-app-worn hidden><button type="button" class="app-back" data-app-back aria-label="Back to the faces"></button></div>
       <p class="sr-only" aria-live="polite" data-app-live></p>`;
   const turners =
     n > 1
-      ? `<div class="turners" role="group" aria-label="Turn the dial">
+      ? `<div class="turners" role="group" aria-label="Browse faces">
       <button type="button" data-turn="-1" aria-label="Previous face">${icon('next', 'icon flip')}</button>
-      <span class="hint">Drag round the dial</span>
+      <span class="hint">Swipe left or right</span>
       <button type="button" data-turn="1" aria-label="Next face">${icon('next')}</button>
     </div>`
       : '';
   const body = `<section class="hero" data-hero aria-labelledby="hero-title">
   <div class="hero-text">
     <h1 id="hero-title">Free, open source watch faces for Wear OS</h1>
-    <p>Turn the dial to try them on. The watchface app does the same on your wrist: turn to a face, tap Put on, and you are wearing it.</p>
+    <p>Swipe through the faces and tap Put on to try one here.${site.faces.some((f) => f.variants.length > 1) ? ' Tap the colored ring to change colors.' : ''} On your watch, you can also turn the bezel or crown to browse.</p>
     <p class="hero-actions"><a class="action" href="${BASE}get/">Get the app</a> <a class="quiet" href="${BASE}get/">How to install it</a></p>
     <p class="needs">${NEEDS}</p>
   </div>
@@ -210,7 +264,7 @@ ${catalog(site)}`;
   return layout(site, {
     path: BASE,
     title: 'watchface: free watch faces for Wear OS',
-    description: `Free, open source watch faces for Wear OS. ${n} faces, each with its own layouts and always-on view, and an app that puts them on your watch.`,
+    description: `Try ${n} free, open source watch faces for Wear OS. Preview colors, layouts and always-on views, then choose a face on your watch.`,
     image: `${BASE}brand/social.png`,
     imageAlt: 'watchface. Free, open source watch faces for Wear OS.',
     body,
@@ -218,8 +272,8 @@ ${catalog(site)}`;
   });
 }
 
-export function facePage(site: Site, i: number): string {
-  const f = site.faces[i] as PageFace;
+export function facePage(site: Site, i: number, f: PageFace): string {
+  const variants = site.faces[i]?.variants ?? [f];
   const n = site.faces.length;
   const prev = site.faces[(i - 1 + n) % n] as PageFace;
   const next = site.faces[(i + 1) % n] as PageFace;
@@ -227,7 +281,7 @@ export function facePage(site: Site, i: number): string {
   const name = doc.name.en;
   const file = f.apk.path;
   const fileName = file.split('/').pop() ?? file;
-  const apkSize = f.apk.size ? ` <span class="size">${formatSize(f.apk.size)}</span>` : '';
+  const apkSize = f.apk.size ? formatSize(f.apk.size) : '';
   const options = (doc.options ?? [])
     .map(
       (o) => `<fieldset class="seg">
@@ -262,8 +316,9 @@ export function facePage(site: Site, i: number): string {
     ${watch(site, worn(f, ''), ` data-face-dial data-face="${doc.id}" role="img" aria-label="${esc(name)} showing 10:08"`)}
   </div>
   <div class="face-info">
-    <h1>${esc(name)}</h1>
+    <h1>${esc(variants.length > 1 ? familyName(doc) : name)}</h1>
     <p class="lead">${esc(f.description)}</p>
+    ${colors(variants, doc.id)}
     <form class="controls" data-face-controls>
       ${options}
       <label class="switch"><input type="checkbox" name="ambient" role="switch"><span>Always-on</span></label>
@@ -271,18 +326,23 @@ export function facePage(site: Site, i: number): string {
     <noscript>${layouts}</noscript>
     <p class="note" data-face-note${note ? '' : ' hidden'}>${esc(note)}</p>
     <div class="face-get">
-      <p>In the watchface app, turn to ${esc(name)} and tap Put on.</p>
+      <p>In the watchface app, ${variants.length > 1 ? 'choose' : 'turn to'} <span data-selection>${esc(name)}</span> and tap Put on.</p>
       <p class="hero-actions"><a class="action" href="${BASE}get/">Get the app</a></p>
-      <p class="needs">${NEEDS} Or <a href="${CATALOG_URL}${file}">download ${fileName}</a>${apkSize} on its own, <a href="${BASE}get/#${ONE_FACE_ID}">as the guide shows</a>.</p>
+      <p class="needs">${NEEDS} Or <a data-download href="${CATALOG_URL}${file}">download ${fileName}</a> <span class="size" data-apk-size${apkSize ? '' : ' hidden'}>${apkSize}</span> on its own, <a href="${BASE}get/#${ONE_FACE_ID}">as the guide shows</a>.</p>
     </div>
-    <nav class="pager" aria-label="Other faces">
-      <a href="${facePath(prev.doc.id)}" rel="prev">${icon('next', 'icon flip')}${esc(prev.doc.name.en)}</a>
-      <a href="${facePath(next.doc.id)}" rel="next">${esc(next.doc.name.en)}${icon('next')}</a>
-    </nav>
+    ${
+      n > 1
+        ? `<nav class="pager" aria-label="Other faces">
+      <a href="${facePath(prev.doc.id)}" rel="prev">${icon('next', 'icon flip')}${esc(familyName(prev.doc))}</a>
+      <a href="${facePath(next.doc.id)}" rel="next">${esc(familyName(next.doc))}${icon('next')}</a>
+    </nav>`
+        : ''
+    }
   </div>
 </article>`;
   return layout(site, {
     path: facePath(doc.id),
+    variants,
     title: `${name}, a free Wear OS watch face`,
     description: f.description,
     image: f.og,
