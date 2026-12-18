@@ -2,7 +2,15 @@
 // how they are grouped into atlases, and which readings in a view are only samples.
 // Shared by the build (Node) and the page (browser), so no DOM or Node APIs here.
 
-import type { BakeMeta, Category, FaceDocument, Layer } from '@watchface/core';
+import {
+  type BakeMeta,
+  type Category,
+  type FaceDocument,
+  holds,
+  type Layer,
+  restingFrame,
+  type WatchData,
+} from '@watchface/core';
 
 /** One way a face can look: a choice for every option, active or always-on. */
 export interface View {
@@ -95,13 +103,20 @@ export function defaultOptions(face: FaceDocument): Record<string, string> {
   return Object.fromEntries((face.options ?? []).map((o) => [o.id, o.default]));
 }
 
-/** Layers a view draws, with choices resolved. */
-export function* visibleLayers(face: FaceDocument, view: View): Generator<Layer> {
+/** Follow options. Without live readings include all possible branches for baking and sample notes. */
+export function* visibleLayers(face: FaceDocument, view: View, data?: WatchData): Generator<Layer> {
   function* walk(layers: readonly Layer[]): Generator<Layer> {
     for (const l of layers) {
       if (l.type === 'choice') {
         const option = face.options?.find((o) => o.id === l.option);
         yield* walk(l.cases[view.options[l.option] ?? option?.default ?? ''] ?? []);
+      } else if (l.type === 'when') {
+        if (data) yield* walk(l.cases.find((c) => holds(c.if, data))?.layers ?? l.else ?? []);
+        else {
+          yield l;
+          for (const c of l.cases) yield* walk(c.layers);
+          yield* walk(l.else ?? []);
+        }
       } else yield l;
     }
   }
@@ -109,15 +124,22 @@ export function* visibleLayers(face: FaceDocument, view: View): Generator<Layer>
 }
 
 /** Baked files a view needs before compose() can draw it. */
-export function filesFor(face: FaceDocument, meta: BakeMeta, view: View): Set<string> {
+export function filesFor(face: FaceDocument, meta: BakeMeta, view: View, { still = false } = {}): Set<string> {
   const files = new Set<string>();
   const font = (name: string) => {
     for (const f of Object.values(meta.fonts[name]?.glyphs ?? {})) files.add(f);
   };
   for (const l of visibleLayers(face, view)) {
-    if (l.type === 'image' || l.type === 'hand') {
+    if (l.type === 'image' || l.type === 'hand' || l.type === 'sequence') {
       const art = meta.art[l.art];
-      if (art) files.add(art.file);
+      if (!art) continue;
+      const frames = art.frames ?? [art.file];
+      if (l.type === 'sequence' && still) {
+        const index = restingFrame(l, frames.length);
+        if (index !== null) files.add(frames[index] as string);
+      } else if (l.type === 'sequence' || (l.type === 'image' && l.frame !== undefined)) {
+        for (const file of frames) files.add(file);
+      } else files.add(art.file);
     } else if (l.type === 'digits') font(l.font);
     else if (l.type === 'text' && l.bitmap) font(l.font);
   }
@@ -149,6 +171,8 @@ export interface FileGroup {
   /** Views, by viewKey, that need every file of the group. */
   views: string[];
   files: string[];
+  /** Extra frames for one action. Its resting frame stays in the ordinary view atlas. */
+  sequence?: string;
 }
 
 /**
@@ -157,14 +181,21 @@ export interface FileGroup {
  */
 export function fileGroups(face: FaceDocument, meta: BakeMeta): FileGroup[] {
   const usedBy = new Map<string, string[]>();
+  const stills = new Set<string>();
+  const owner = new Map<string, string>();
+  for (const [art, placement] of Object.entries(meta.art)) {
+    for (const file of placement.frames ?? []) owner.set(file, art);
+  }
   for (const view of allViews(face)) {
     const key = viewKey(face, view);
     for (const f of filesFor(face, meta, view)) usedBy.set(f, [...(usedBy.get(f) ?? []), key]);
+    for (const f of filesFor(face, meta, view, { still: true })) stills.add(f);
   }
   const groups = new Map<string, FileGroup>();
   for (const [file, views] of [...usedBy].sort(([a], [b]) => (a < b ? -1 : 1))) {
-    const sig = views.join(' ');
-    const g = groups.get(sig) ?? { views, files: [] };
+    const sequence = stills.has(file) ? undefined : owner.get(file);
+    const sig = `${views.join(' ')}:${sequence ?? ''}`;
+    const g = groups.get(sig) ?? { views, files: [], sequence };
     g.files.push(file);
     groups.set(sig, g);
   }
@@ -192,7 +223,8 @@ export function readingsIn(face: FaceDocument, view: View): string[] {
     else if (l.type === 'hand') sources.push(l.angle);
     else if (l.type === 'arc') sources.push(l.start, l.end);
     else if (l.type === 'rect' && l.width) sources.push(l.width);
-    else if (l.type === 'image' && l.shift) sources.push(...l.shift);
+    else if (l.type === 'image') sources.push(...(l.shift ?? []), l.frame ?? '');
+    else if (l.type === 'when') sources.push(...l.cases.map((c) => c.if));
   }
   const all = sources.join(' ');
   return READINGS.filter(([re]) => re.test(all)).map(([, name]) => name);

@@ -28,6 +28,16 @@ export function initApp(root: HTMLElement) {
   const live = root.querySelector<HTMLElement>('[data-app-live]');
   const buttons = root.querySelectorAll<HTMLButtonElement>('[data-turn]');
   const worn = new Dial(wornHost, { animate: true });
+  const close = root.querySelector<HTMLButtonElement>('[data-preview-back]');
+  const hint = root.querySelector<HTMLElement>('[data-swipe-hint]');
+  // An interactive face uses its screen for the tap action. Back moves below the watch.
+  worn.onPlayback = (playback) => {
+    const reacts = !!playback?.reacts && !!close;
+    if (close) close.hidden = !reacts;
+    if (hint) hint.hidden = reacts;
+    back.setAttribute('aria-label', reacts ? 'Tap the dial' : 'Back to the faces');
+    if (reacts && live) live.textContent = `Wearing ${faces[page]?.name}. Tap the dial for a reaction.`;
+  };
 
   let page = 0;
   let position = 0;
@@ -184,9 +194,14 @@ export function initApp(root: HTMLElement) {
     }
   });
   new IntersectionObserver(([entry]) => keepTime(worn, !!entry?.isIntersecting)).observe(wornHost);
-  back.addEventListener('click', () => {
+  const returnToFaces = () => {
     browse();
     put.focus({ preventScroll: true });
+  };
+  close?.addEventListener('click', returnToFaces);
+  back.addEventListener('click', () => {
+    if (close && !close.hidden) worn.trigger('tap');
+    else returnToFaces();
   });
 
   const turnBy = (dir: number) => {
@@ -204,7 +219,7 @@ export function initApp(root: HTMLElement) {
       e.preventDefault();
       turnBy(e.key === 'ArrowRight' ? 1 : -1);
     } else if (e.key === 'Escape' && (!wornHost.hidden || put.hasAttribute('aria-busy'))) {
-      back.click();
+      returnToFaces();
     }
   });
 

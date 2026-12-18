@@ -1,5 +1,4 @@
-// Loads a face's data and only the pictures and fonts a view needs. Everything is cached, so a
-// face drawn in two places, or shown again, is fetched once.
+// The gallery shares its pictures and fonts. Only the open dial needs animation frames.
 
 import { filesFor, fontsFor, groupsFor, type View, viewKey } from '../lib/catalog.ts';
 import type { FaceData, SiteData, SiteFace } from '../lib/site.ts';
@@ -34,8 +33,8 @@ export function faceData(face: Pick<SiteFace, 'id' | 'data'>): Promise<FaceData>
   return p;
 }
 
-function group(url: string, rects: FaceData['groups'][number]['rects']) {
-  let p = groups.get(url);
+function group(url: string, rects: FaceData['groups'][number]['rects'], cache = groups) {
+  let p = cache.get(url);
   if (!p) {
     p = (async () => {
       const r = await fetch(url);
@@ -50,9 +49,20 @@ function group(url: string, rects: FaceData['groups'][number]['rects']) {
       atlas.close();
       return out;
     })();
-    groups.set(url, p);
+    cache.set(url, p);
+    p.catch(() => {
+      if (cache.get(url) === p) cache.delete(url);
+    });
   }
   return p;
+}
+
+/** A state change releases references to the previous action's decoded frames. */
+export async function sequenceImages(d: FaceData, names: Set<string>, sequences: typeof groups) {
+  const wanted = d.groups.filter((g) => g.sequence && names.has(g.sequence));
+  for (const url of sequences.keys()) if (!wanted.some((g) => g.url === url)) sequences.delete(url);
+  const parts = await Promise.all(wanted.map((g) => group(g.url, g.rects, sequences)));
+  return Object.assign({}, ...parts) as Record<string, ImageBitmap>;
 }
 
 function font(family: string, url: string | undefined) {
@@ -80,15 +90,17 @@ export async function viewImages(
   const key = viewKey(d.face, view);
   const [parts] = await Promise.all([
     Promise.all(
-      groupsFor(d.groups, key).map((i) => {
-        const g = d.groups[i] as FaceData['groups'][number];
-        return small ? group(g.small.url, g.small.rects) : group(g.url, g.rects);
-      }),
+      groupsFor(d.groups, key)
+        .filter((i) => !d.groups[i]?.sequence)
+        .map((i) => {
+          const g = d.groups[i] as FaceData['groups'][number];
+          return small && g.small ? group(g.small.url, g.small.rects) : group(g.url, g.rects);
+        }),
     ),
     Promise.all([...fontsFor(d.face, view)].map((f) => font(f, d.fonts[f]))),
   ]);
   const images = Object.assign({}, ...parts) as Record<string, ImageBitmap>;
-  for (const f of filesFor(d.face, d.meta, view)) {
+  for (const f of filesFor(d.face, d.meta, view, { still: true })) {
     if (!images[f]) throw new Error(`${d.face.id}: ${f} is in no group of ${key}`);
   }
   return images;

@@ -1,15 +1,18 @@
 // A live dial: draws a face with compose(), as the watch does, on the visitor's local time.
 
-import { type FaceDocument, type WatchData, watchData } from '@watchface/core';
+import type { FaceDocument, SequenceLayer, Trigger, WatchData } from '@watchface/core';
 import { compose } from '@watchface/render';
 import { animatedForeground, type View, visibleLayers } from '../lib/catalog.ts';
+import { Playback, readingsAt, type Sample } from '../lib/playback.ts';
 import type { FaceData } from '../lib/site.ts';
+import { sequenceImages } from './load.ts';
 import { onMotionChange, reducedMotion } from './motion.ts';
 
 export interface Shown {
   data: FaceData;
   view: View;
   images: Record<string, ImageBitmap>;
+  sample?: Sample;
 }
 
 interface Slot extends Shown {
@@ -17,6 +20,13 @@ interface Slot extends Shown {
   second: number;
   readings?: WatchData;
   foreground?: FaceDocument;
+  hasSequences: boolean;
+}
+
+interface Scene {
+  layers: SequenceLayer[];
+  images?: Shown['images'];
+  playback?: Playback;
 }
 
 const hour12 = (() => {
@@ -32,6 +42,11 @@ export class Dial {
   private readonly animate: boolean;
   private motion?: HTMLImageElement;
   private sweep = 0;
+  private readonly sequences = new Map<string, Promise<Shown['images']>>();
+  private scene?: Scene;
+  private frame = 0;
+  private playing = false;
+  onPlayback?: (playback?: Playback) => void;
   fade = 0;
   readonly host: HTMLElement;
 
@@ -63,7 +78,43 @@ export class Dial {
 
   private slot(s: Shown): Slot {
     const size = s.data.face.size;
-    return { ...s, canvas: Object.assign(document.createElement('canvas'), { width: size, height: size }), second: -1 };
+    const hasSequences =
+      this.animate && !s.view.ambient && [...visibleLayers(s.data.face, s.view)].some((l) => l.type === 'sequence');
+    return {
+      ...s,
+      canvas: Object.assign(document.createElement('canvas'), { width: size, height: size }),
+      second: -1,
+      hasSequences,
+    };
+  }
+
+  /** Re-evaluate the active branch on each new reading. A new scene wakes once its frames are ready. */
+  private selectScene(slot: Slot, readings: WatchData) {
+    const layers = [...visibleLayers(slot.data.face, slot.view, readings)].filter((l) => l.type === 'sequence');
+    const before = this.scene?.layers;
+    if (before && before.length === layers.length && layers.every((layer, i) => layer === before[i])) return;
+    const scene: Scene = { layers };
+    this.scene = scene;
+    this.onPlayback?.();
+    if (!layers.length) {
+      this.sequences.clear();
+      return;
+    }
+    sequenceImages(slot.data, new Set(layers.map((l) => l.art)), this.sequences)
+      .then((images) => {
+        if (this.scene !== scene || this.cur !== slot) return;
+        scene.images = { ...slot.images, ...images };
+        scene.playback = new Playback(layers, slot.data.meta, performance.now());
+        this.onPlayback?.(scene.playback);
+        this.draw();
+      })
+      .catch(console.error);
+  }
+
+  trigger(event: Trigger) {
+    if (!this.scene?.playback || this.next) return;
+    this.scene.playback.trigger(event, performance.now());
+    this.draw();
   }
 
   /** Keep a working static dial until the browser has decoded this particular view's background. */
@@ -72,6 +123,12 @@ export class Dial {
     const slot = this.cur;
     cancelAnimationFrame(this.sweep);
     this.sweep = 0;
+    cancelAnimationFrame(this.frame);
+    this.frame = 0;
+    this.scene = undefined;
+    this.onPlayback?.();
+    this.playing = !!slot && !slot.view.ambient && ticking.has(this) && !document.hidden && !reducedMotion();
+    if (!this.playing || !slot?.hasSequences) this.sequences.clear();
     if (this.motion) {
       this.motion.remove();
       this.motion.removeAttribute('src');
@@ -82,11 +139,18 @@ export class Dial {
         this.draw();
       }
     }
-    if (!slot || slot.view.ambient || !ticking.has(this) || document.hidden || reducedMotion()) return;
+    if (slot?.hasSequences) {
+      slot.second = -1;
+      this.draw();
+    }
+    if (!slot || !this.playing) return;
     // Only the large dial needs a continuous sweep. Miniatures use the shared one-second timer.
     const smooth = [...visibleLayers(slot.data.face, slot.view)].some((layer) => {
       if (layer.type === 'hand') return layer.angle.includes('[SECOND_MILLISECOND]');
-      return layer.type === 'image' && layer.shift?.some((v) => v.includes('[SECOND_MILLISECOND]'));
+      return (
+        layer.type === 'image' &&
+        (layer.frame?.includes('[SECOND_MILLISECOND]') || layer.shift?.some((v) => v.includes('[SECOND_MILLISECOND]')))
+      );
     });
     if (smooth) {
       const step = () => {
@@ -142,28 +206,43 @@ export class Dial {
 
   private paint(slot: Slot, now: Date) {
     const second = Math.floor(now.getTime() / 1000);
-    if (slot.second !== second || !slot.readings) {
+    const refresh = slot.second !== second;
+    if (refresh || !slot.readings) {
       slot.second = second;
-      slot.readings = watchData(now, { locale: 'en', hour12 });
+      slot.readings = readingsAt(now, hour12, slot.sample);
+      if (slot.hasSequences && this.playing && slot === this.cur) this.selectScene(slot, slot.readings);
     } else if (this.sweep) {
       slot.readings.SECOND_MILLISECOND = now.getSeconds() + now.getMilliseconds() / 1000;
-    } else return;
+    }
+    const scene = slot === this.cur ? this.scene : undefined;
+    const frame = scene?.playback?.frame(performance.now());
+    if (frame?.playing && !this.frame && !this.sweep && !this.next) {
+      this.frame = requestAnimationFrame(() => {
+        this.frame = 0;
+        this.draw(true);
+      });
+    }
+    if (!refresh && !this.sweep && !frame?.changed) return false;
     compose(slot.canvas.getContext('2d') as CanvasRenderingContext2D, {
       face: slot.foreground ?? slot.data.face,
       transparent: !!slot.foreground,
       meta: slot.data.meta,
-      images: slot.images,
+      images: scene?.images ?? slot.images,
       data: slot.readings,
       options: slot.view.options,
       ambient: slot.view.ambient,
+      moment: frame?.moment,
     });
+    return true;
   }
 
-  draw() {
+  draw(onlyChanges = false) {
     const { ctx, canvas } = this;
     const cur = this.cur;
     if (!cur) return;
     const now = new Date();
+    const changed = this.paint(cur, now);
+    if (onlyChanges && !changed && !this.next) return;
     const W = canvas.width;
     const c = W / 2;
     ctx.clearRect(0, 0, W, W);
@@ -172,7 +251,6 @@ export class Dial {
     ctx.beginPath();
     ctx.arc(c, c, c, 0, Math.PI * 2);
     ctx.clip();
-    this.paint(cur, now);
     ctx.drawImage(cur.canvas, 0, 0, W, W);
     const next = this.next;
     if (next) {

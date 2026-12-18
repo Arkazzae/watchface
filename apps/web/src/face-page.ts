@@ -2,6 +2,7 @@
 
 import { CATALOG_URL, readingsIn, sampleNote, type View } from '../lib/catalog.ts';
 import { formatSize } from '../lib/format.ts';
+import { samples } from '../lib/playback.ts';
 import { SITE_URL, type SiteFace } from '../lib/site.ts';
 import { ease } from '../lib/turn.ts';
 import { Dial, keepTime } from './dial.ts';
@@ -52,6 +53,20 @@ export function initFacePage(root: HTMLElement) {
   if (!host || !form || !initial) return;
   let selected = initial;
   const dial = new Dial(host, { animate: true });
+  const scene = root.querySelector<HTMLSelectElement>('[data-scene]');
+  const replay = root.querySelector<HTMLButtonElement>('[data-replay]');
+  const tap = root.querySelector<HTMLButtonElement>('[data-tap]');
+  const hint = root.querySelector<HTMLElement>('[data-tap-hint]');
+  if (replay && tap && hint) {
+    tap.addEventListener('click', () => dial.trigger('tap'));
+    replay.addEventListener('click', () => dial.trigger('visible'));
+    dial.onPlayback = (playback) => {
+      replay.disabled = !playback?.wakes;
+      tap.hidden = !playback?.reacts;
+      host.setAttribute('role', tap.hidden ? 'img' : 'group');
+      hint.textContent = tap.hidden ? '' : 'Tap the dial for a reaction.';
+    };
+  }
   let frame = 0;
   let wanted = 0;
 
@@ -74,7 +89,9 @@ export function initFacePage(root: HTMLElement) {
       ?.map((o) => o.choices.find((c) => c.id === view.options[o.id])?.name.en)
       .join(', ');
     const mode = view.ambient ? 'always-on view' : layout ? `${layout} layout` : 'active view';
-    host.setAttribute('aria-label', `${face.name}, ${mode}, on your local time`);
+    const sample = scene?.value ? samples[face.id]?.[Number(scene.value)] : undefined;
+    const time = sample ? `${sample.name} sample` : 'on your local time';
+    host.setAttribute('aria-label', `${face.name}, ${mode}, ${time}`);
     host.removeAttribute('aria-busy');
     if (note) {
       const text = view.ambient ? '' : sampleNote(readingsIn(data.face, view));
@@ -83,10 +100,10 @@ export function initFacePage(root: HTMLElement) {
     }
     cancelAnimationFrame(frame);
     if (!animate || !dial.current || reducedMotion()) {
-      dial.show({ data, view, images });
+      dial.show({ data, view, images, sample });
       return;
     }
-    dial.setNext({ data, view, images });
+    dial.setNext({ data, view, images, sample });
     const start = performance.now();
     const step = (now: number) => {
       const x = Math.max(0, Math.min(1, (now - start) / FADE_MS));
@@ -117,6 +134,7 @@ export function initFacePage(root: HTMLElement) {
     });
   }
   form.addEventListener('change', () => update(true).catch(console.error));
+  scene?.addEventListener('change', () => update(true).catch(console.error));
   form.addEventListener('submit', (e) => e.preventDefault());
   new IntersectionObserver(([e]) => keepTime(dial, !!e?.isIntersecting)).observe(host);
   update(false).catch(console.error);

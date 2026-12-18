@@ -117,7 +117,8 @@ async function main() {
       url: out(g.file),
       views: g.views,
       rects: g.rects,
-      small: { url: out(g.small.file), rects: g.small.rects },
+      sequence: g.sequence,
+      small: g.small && { url: out(g.small.file), rects: g.small.rects },
     }));
     const fonts = Object.fromEntries(textFonts(face).map((f) => [f, fontUrls[f] as string]));
     const faceData: FaceData = { face, meta: b.meta, groups, fonts };

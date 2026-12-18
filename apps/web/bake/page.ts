@@ -86,6 +86,10 @@ async function bakeOne(
     for (const [f, [x, y]] of Object.entries(rects)) a.drawImage(images[f] as ImageBitmap, x, y);
     const file = `group-${i}.png`;
     await post(`file/${face.id}/${file}`, await encode(atlas, 'image/png'));
+    if (g.sequence) {
+      groups.push({ file, views: g.views, rects, width, height, sequence: g.sequence });
+      continue;
+    }
     // compose() draws every layer at its size from the bake, so smaller pictures draw the same face smaller.
     const scaled = pack(
       g.files.map((f) => {
