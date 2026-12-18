@@ -57,8 +57,9 @@ export interface ResourceReport {
 }
 
 /**
- * Our own estimate, not Google's: every referenced bitmap counts once per group,
- * decoded at 4 bytes per pixel.
+ * Our own estimate, not Google's: bitmaps decode at 4 bytes per pixel. Each animated part decodes
+ * its own frames, as measured on an emulator, even files another part also uses; other images
+ * count once per group.
  */
 export function checkResources(face: XmlElement, images: Readonly<Record<string, ImageSize>>): ResourceReport {
   const errors: string[] = [];
@@ -71,9 +72,9 @@ export function checkResources(face: XmlElement, images: Readonly<Record<string,
       );
     }
   }
-  const resources = (node: XmlElement) => {
+  const resources = (node: XmlElement, skipAnimated = false) => {
     const out = new Set<string>();
-    for (const n of descendants(node)) {
+    for (const n of descendants(node, skipAnimated ? 'PartAnimatedImage' : undefined)) {
       if (['Image', 'AnimatedImage', 'Thumbnail'].includes(n.name) && typeof n.attrs.resource === 'string') {
         out.add(n.attrs.resource);
       }
@@ -93,10 +94,14 @@ export function checkResources(face: XmlElement, images: Readonly<Record<string,
   for (const group of childElements(scene)) {
     if (group.name !== 'Group' || typeof group.attrs.name !== 'string') continue;
     let bytes = 0;
-    for (const r of resources(group)) {
-      const size = images[r];
-      if (size) bytes += size.width * size.height * 4 * (size.frames ?? 1);
-    }
+    const count = (set: Set<string>) => {
+      for (const r of set) {
+        const size = images[r];
+        if (size) bytes += size.width * size.height * 4 * (size.frames ?? 1);
+      }
+    };
+    count(resources(group, true));
+    for (const part of descendants(group)) if (part.name === 'PartAnimatedImage') count(resources(part));
     memory[group.attrs.name] = bytes / 1e6;
   }
   for (const [group, limit] of Object.entries(MEMORY_LIMITS)) {

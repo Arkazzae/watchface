@@ -252,3 +252,8 @@ function run(expr: Expr, values: WatchValues, source: string): Value {
 export function evaluate(source: string, values: WatchValues): Value {
   return run(parseExpression(source), values, source);
 }
+
+/** Whether an expression holds, as a WFF Condition reads it: not 0, NaN or an empty string. */
+export function holds(source: string, values: WatchValues): boolean {
+  return truthy(evaluate(source, values));
+}

@@ -93,7 +93,9 @@ export function buildTable(dir = XSD_DIR): SchemaTable {
       if (kind === 'element') {
         const ref = n.attrs.ref;
         const name = String(ref ?? n.attrs.name);
-        kids.set(name, ref ? required('element', ref) : n);
+        const decl = ref ? required('element', ref) : n;
+        // An abstract head such as AnimatableImageElement never appears itself, only its substitutes.
+        if (decl.attrs.abstract !== 'true') kids.set(name, decl);
         for (const [other, e] of top.element) if (e.attrs.substitutionGroup === name) kids.set(other, e);
       } else if (kind === 'attribute') {
         const ref = n.attrs.ref;

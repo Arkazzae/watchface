@@ -1,6 +1,15 @@
 // Face document and bake results to Watch Face Format files. Shared by the CLI and the studio.
 
-import { allLayers, type BakeMeta, type FaceDocument, type Layer, type Localized } from './document.ts';
+import { beforeState, stillFrame, triggers } from './animation.ts';
+import {
+  type ArtPlacement,
+  allLayers,
+  type BakeMeta,
+  type FaceDocument,
+  type Layer,
+  type Localized,
+  type SequenceLayer,
+} from './document.ts';
 import { evaluate, expressionSources, parseExpression } from './expression.ts';
 import { el, inline, type XmlElement, xmlDocument } from './xml.ts';
 
@@ -14,11 +23,18 @@ export function androidPackage(appId: string, face: Pick<FaceDocument, 'id'>): s
   return `${appId}.watchfacepush.${face.id}`;
 }
 
-/** Names of art and bitmap fonts the face uses that baking did not produce. */
+/** Names of art, frames and bitmap fonts the face uses that baking did not produce. */
 export function missingArtwork(face: FaceDocument, meta: BakeMeta): string[] {
   const missing = new Set<string>();
   for (const l of allLayers([...face.active, ...face.ambient])) {
     if ((l.type === 'image' || l.type === 'hand') && !meta.art[l.art]) missing.add(`art "${l.art}"`);
+    if ((l.type === 'sequence' || (l.type === 'image' && l.frame !== undefined)) && !meta.art[l.art]?.frames) {
+      missing.add(`art "${l.art}" with frames`);
+    }
+    const frames = l.type === 'sequence' ? meta.art[l.art]?.frames : undefined;
+    if (l.type === 'sequence' && frames && stillFrame(l, frames.length) >= frames.length) {
+      missing.add(`frame ${l.still} of art "${l.art}"`);
+    }
     if ((l.type === 'digits' || (l.type === 'text' && l.bitmap)) && !meta.fonts[l.font]) {
       missing.add(`bitmap font "${l.font}"`);
     }
@@ -61,6 +77,18 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
   };
   let groupNo = 0;
 
+  /** A Condition that shows the first case whose expression holds, else `otherwise`. */
+  const condition = (prefix: string, cases: [string, XmlElement][], otherwise?: XmlElement) =>
+    el('Condition', {}, [
+      el(
+        'Expressions',
+        {},
+        cases.map(([expression], i) => el('Expression', { name: `${prefix}${i}` }, expression)),
+      ),
+      cases.map(([, child], i) => el('Compare', { expression: `${prefix}${i}` }, child)),
+      otherwise && el('Default', {}, otherwise),
+    ]);
+
   const layer = (l: Layer): XmlElement => {
     switch (l.type) {
       case 'image': {
@@ -81,11 +109,28 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
             el('Thumbnail', { resource: m.file }),
           ]);
         }
-        const shift = (l.shift ?? []).map((v, i) =>
-          el('Transform', { target: i ? 'y' : 'x', value: `${i ? m.y : m.x} + (${v})` }),
+        const image = (file: string) => {
+          const shift = (l.shift ?? []).map((v, i) =>
+            el('Transform', { target: i ? 'y' : 'x', value: `${i ? m.y : m.x} + (${v})` }),
+          );
+          return el('PartImage', { x: m.x, y: m.y, width: m.w, height: m.h }, [shift, el('Image', { resource: file })]);
+        };
+        const frames = l.frame === undefined ? undefined : m.frames;
+        if (!frames) return image(m.file);
+        return condition(
+          'f',
+          frames.slice(1).map((file, i) => [`(${l.frame}) == ${i + 1}`, image(file)]),
+          image(frames[0] as string),
         );
-        return el('PartImage', { x: m.x, y: m.y, width: m.w, height: m.h }, [shift, el('Image', { resource: m.file })]);
       }
+      case 'sequence':
+        return sequence(l, placement(meta, l.art));
+      case 'when':
+        return condition(
+          'c',
+          l.cases.map((k) => [k.if, group('', k.layers)]),
+          l.else && group('', l.else),
+        );
       case 'hand': {
         const m = placement(meta, l.art);
         const [px, py] = l.pivot;
@@ -171,6 +216,31 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
           Object.entries(l.cases).map(([id, layers]) => el('ListOption', { id }, group(`${l.option}_${id}`, layers))),
         );
     }
+  };
+  const sequence = (l: SequenceLayer, m: ArtPlacement) => {
+    const frames = m.frames ?? [m.file];
+    const still = frames[stillFrame(l, frames.length)];
+    const option = (state: string) =>
+      ({ still: 'THUMBNAIL', first: 'FIRST_FRAME', hide: 'HIDE', last: 'DO_NOTHING' })[state];
+    const forever = l.loops === 'forever';
+    return el('PartAnimatedImage', { x: m.x, y: m.y, width: m.w, height: m.h }, [
+      el('Thumbnail', { resource: still }),
+      el('AnimationController', {
+        play: triggers(l)
+          .map((t) => (t === 'tap' ? 'TAP' : 'ON_VISIBLE'))
+          .join(' '),
+        delayPlay: l.delay || undefined,
+        repeat: forever ? 'TRUE' : undefined,
+        delayRepeat: (forever && l.pause) || undefined,
+        beforePlaying: option(beforeState(l)),
+        afterPlaying: option(l.after ?? 'last'),
+      }),
+      el(
+        'SequenceImages',
+        { frameRate: l.fps, loopCount: forever || (l.loops ?? 1) === 1 ? undefined : l.loops },
+        frames.map((file) => el('Image', { resource: file })),
+      ),
+    ]);
   };
   const group = (name: string, layers: Layer[], attrs = {}, head: XmlElement[] = []) =>
     el('Group', { name: name || `g${++groupNo}`, ...full, ...attrs }, [head, layers.map(layer)]);

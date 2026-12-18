@@ -1,3 +1,4 @@
+export * from './animation.ts';
 export * from './document.ts';
 export * from './expression.ts';
 export * from './memory.ts';

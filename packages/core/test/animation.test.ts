@@ -36,6 +36,7 @@ describe('variant and animation metadata', () => {
     { animation: { ...sample.animation, size: 0 } },
     { animation: { ...sample.animation, art: 'dots' } },
     { active: [{ type: 'image', art: 'sky', shift: ['1', '0'] }] },
+    { active: [{ type: 'image', art: 'sky', frame: '[SECOND] % 2' }] },
   ])('rejects invalid metadata %j', (override) => {
     expect(validateFace({ ...sample, ...override }).ok).toBe(false);
   });

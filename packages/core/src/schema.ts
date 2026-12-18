@@ -25,7 +25,7 @@ export interface SchemaTable {
   sourcePatterns: string[];
 }
 
-export const WFF_SCHEMA = table as SchemaTable;
+export const WFF_SCHEMA = table as unknown as SchemaTable;
 let sourcePatterns: RegExp[] | undefined;
 
 /** Whether a name is a WFF data source, such as SECOND or WEATHER.HOURS.2.TEMPERATURE. */

@@ -139,8 +139,9 @@ export function childElements(node: XmlElement): XmlElement[] {
   return node.children.filter((c): c is XmlElement => typeof c !== 'string');
 }
 
-/** Depth-first, including the node itself. */
-export function* descendants(node: XmlElement): Generator<XmlElement> {
+/** Depth-first, including the node itself. Elements named `skip` are left out with their children. */
+export function* descendants(node: XmlElement, skip?: string): Generator<XmlElement> {
+  if (node.name === skip) return;
   yield node;
-  for (const c of childElements(node)) yield* descendants(c);
+  for (const c of childElements(node)) yield* descendants(c, skip);
 }

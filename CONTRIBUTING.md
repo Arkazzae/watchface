@@ -75,7 +75,7 @@ color represents the family. Set `variant.color` to the translated color name an
 the face name, as in `Grań · Midnight`. The app and site group the packages after filtering
 the catalog, so they can handle a family with only some of its colors published.
 
-An animated face starts with a stationary full-size poster in `active[0]`. The optional
+A looping WebP starts with a stationary full-size poster in `active[0]`. The optional
 `animation` entry names that artwork and a looping WebP in the same folder as `face.json`.
 The builder checks the square canvas size and frame count against the file. The estimate
 counts the poster once and reserves four bytes per pixel for every animation frame. Keep
@@ -87,6 +87,42 @@ The shared painters in `faces/shared` use a 480-unit canvas. For Prąd, sample `
 with quality 0.94. Play Grań at 12 fps for a 20-second loop. Both start at frame zero.
 Use full replacement frames and round the cumulative playback time to milliseconds
 before subtracting successive timestamps to obtain frame durations.
+
+### Characters and short animations
+
+For a character like Buddy, define an art entry with `frames` and a `draw(frame)` function.
+Frames run from zero to `frames - 1`. The builder crops them to one rectangle and stores
+identical frames once. Set `pixel: true` to draw pixel art at the native resolution.
+
+A `when` layer uses the first matching case, then falls back to `else`. For example, a
+character can celebrate when the wearer reaches their step goal.
+
+```json
+{
+  "type": "when",
+  "cases": [{
+    "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+    "layers": [{ "type": "sequence", "art": "cheer", "fps": 12 }]
+  }],
+  "else": [{ "type": "image", "art": "rest" }]
+}
+```
+
+By default, a sequence plays once on waking and holds the last frame. Set `play` to
+`"tap"` for a reaction when the wearer touches the character. Use `["visible", "tap"]`
+for both triggers. The crop sets the touch area. Only the topmost sequence at the touch
+point receives the tap. Keep actions in one sequence when they share the same area.
+
+`delay` and `pause` use seconds. Use `loops` for a fixed number of plays or set it to
+`"forever"` to repeat with an optional pause. Set `still` to the thumbnail frame index.
+`before` and `after` can show the thumbnail (`still`), use the first frame (`first`) or
+hide the layer (`hide`). The default `after` is `last`. Other end states replace the last
+frame. Each sequence decodes its own images, even if another sequence shares the files.
+
+In the always-on view, use a still image. An image can also select a frame with an
+expression like `"frame": "[MINUTE] % 2"`. For an active preview, pass `moment: { visible, tap }`
+to `compose` with elapsed seconds since waking and, optionally, since a tap. Without a
+moment it shows the resting pose. Find the first few seconds in `dist/<id>/preview/play_*.png`.
 
 ## Signing key
 
