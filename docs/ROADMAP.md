@@ -2,9 +2,13 @@
 
 The goal is a catalog of 50 faces. This page shows what exists, what comes next and why it is built this way.
 
-## Now: 0.1.1
+## Version 0.2.0
 
-Six faces, Cathode, Orbit, Perimeter, Pulsar, Redline and Shelter, and an app that puts them on the watch.
+The catalog has nine designs. Azymut, Grań and Prąd each have three colors. Choose the color on the watch or on the website. Each color has its own package, while the catalog shows one entry per design.
+
+The watch and browser use the same animations for the northern lights and the stag in Grań, and for the light trails in Prąd. The time stays on a separate layer. The always-on view shows the time on black.
+
+### Results for the original six faces in 0.1.1
 
 | Check | Result |
 | --- | --- |
@@ -30,7 +34,7 @@ Some parts of the designs cannot carry over, because Watch Face Format has no ti
 ## Next
 
 1. **More faces.** The catalog should grow to 50.
-2. **Website.** Browse the faces, change colors and layouts with a live preview, download the result.
+2. **Website.** Extend the choice of colors and layouts to more designs.
 3. **Your own version.** Rework a face in the browser, with your images, hands, digits and text, and send it to your watch. The app already makes the token it needs on the watch itself, so this works without a server.
 
 ## The app
