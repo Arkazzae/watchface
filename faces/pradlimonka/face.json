@@ -1,0 +1,88 @@
+{
+  "id": "pradlimonka",
+  "version": 1,
+  "name": {
+    "en": "Prąd · Lime",
+    "pl": "Prąd · Limonka"
+  },
+  "variant": {
+    "family": "prad",
+    "color": {
+      "en": "Lime",
+      "pl": "Limonka"
+    },
+    "swatch": "#D6FE58",
+    "order": 2
+  },
+  "category": "classic",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-09-25T10:08:23",
+  "animation": {
+    "art": "poster",
+    "file": "liquid.webp",
+    "frames": 180,
+    "size": 352
+  },
+  "active": [
+    {
+      "type": "image",
+      "art": "poster"
+    },
+    {
+      "type": "image",
+      "art": "dots"
+    },
+    {
+      "type": "digits",
+      "font": "dial",
+      "y": 240,
+      "slots": [["hh_10", 98], ["hh_1", 184], ["mm_10", 296], ["mm_1", 382]]
+    },
+    {
+      "type": "text",
+      "box": [136, 134, 210, 40],
+      "size": 25,
+      "color": "#efffd3",
+      "font": "barlow_semi_condensed_bold",
+      "spacing": 0.08,
+      "template": "%s  %d %s",
+      "values": [
+        "[DAY_OF_WEEK] == 1 ? \"ND\" : [DAY_OF_WEEK] == 2 ? \"PN\" : [DAY_OF_WEEK] == 3 ? \"WT\" : [DAY_OF_WEEK] == 4 ? \"ŚR\" : [DAY_OF_WEEK] == 5 ? \"CZW\" : [DAY_OF_WEEK] == 6 ? \"PT\" : \"SOB\"",
+        "[DAY]",
+        "[MONTH] == 1 ? \"STY\" : [MONTH] == 2 ? \"LUT\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"KWI\" : [MONTH] == 5 ? \"MAJ\" : [MONTH] == 6 ? \"CZE\" : [MONTH] == 7 ? \"LIP\" : [MONTH] == 8 ? \"SIE\" : [MONTH] == 9 ? \"WRZ\" : [MONTH] == 10 ? \"PAŹ\" : [MONTH] == 11 ? \"LIS\" : \"GRU\""
+      ]
+    },
+    {
+      "type": "image",
+      "art": "cell"
+    },
+    {
+      "type": "rect",
+      "box": [208.5, 320.5, 23, 9],
+      "color": "#d6fe58",
+      "width": "[BATTERY_PERCENT] * 0.23"
+    },
+    {
+      "type": "text",
+      "box": [238, 304, 60, 40],
+      "size": 25,
+      "color": "#efffd3",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dotsDim"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 240,
+      "slots": [["hh_10", 91], ["hh_1", 182], ["mm_10", 298], ["mm_1", 389]]
+    }
+  ]
+}

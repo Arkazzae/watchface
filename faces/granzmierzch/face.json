@@ -1,0 +1,69 @@
+{
+  "id": "granzmierzch",
+  "version": 1,
+  "name": {
+    "en": "Grań · Dusk",
+    "pl": "Grań · Zmierzch"
+  },
+  "variant": {
+    "family": "gran",
+    "color": {
+      "en": "Dusk",
+      "pl": "Zmierzch"
+    },
+    "swatch": "#E388AF",
+    "order": 2
+  },
+  "category": "fantasy",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-09-25T10:08:23",
+  "animation": {
+    "art": "poster",
+    "file": "mountains.webp",
+    "frames": 240,
+    "size": 304
+  },
+  "active": [
+    {
+      "type": "image",
+      "art": "poster"
+    },
+    {
+      "type": "text",
+      "box": [128, 64, 224, 28],
+      "size": 23,
+      "color": "#fff6f1",
+      "font": "barlow_semi_condensed_bold",
+      "spacing": 0.087,
+      "template": "%s  %d %s",
+      "values": [
+        "[DAY_OF_WEEK] == 1 ? \"ND\" : [DAY_OF_WEEK] == 2 ? \"PN\" : [DAY_OF_WEEK] == 3 ? \"WT\" : [DAY_OF_WEEK] == 4 ? \"ŚR\" : [DAY_OF_WEEK] == 5 ? \"CZW\" : [DAY_OF_WEEK] == 6 ? \"PT\" : \"SOB\"",
+        "[DAY]",
+        "[MONTH] == 1 ? \"STY\" : [MONTH] == 2 ? \"LUT\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"KWI\" : [MONTH] == 5 ? \"MAJ\" : [MONTH] == 6 ? \"CZE\" : [MONTH] == 7 ? \"LIP\" : [MONTH] == 8 ? \"SIE\" : [MONTH] == 9 ? \"WRZ\" : [MONTH] == 10 ? \"PAŹ\" : [MONTH] == 11 ? \"LIS\" : \"GRU\""
+      ]
+    },
+    {
+      "type": "image",
+      "art": "dots"
+    },
+    {
+      "type": "digits",
+      "font": "dial",
+      "y": 144,
+      "slots": [["hh_10", 120], ["hh_1", 190], ["mm_10", 290], ["mm_1", 360]]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dotsDim"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 237,
+      "slots": [["hh_10", 120], ["hh_1", 190], ["mm_10", 290], ["mm_1", 360]]
+    }
+  ]
+}

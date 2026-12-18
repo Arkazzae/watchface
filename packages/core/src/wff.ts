@@ -65,6 +65,22 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
     switch (l.type) {
       case 'image': {
         const m = placement(meta, l.art);
+        if (face.animation && l === face.active[0]) {
+          if (m.x !== 0 || m.y !== 0 || m.w !== S || m.h !== S) {
+            throw new Error('The animation poster must cover the entire face');
+          }
+          return el('PartAnimatedImage', full, [
+            el('AnimationController', {
+              play: 'ON_VISIBLE',
+              repeat: 'TRUE',
+              resumePlayBack: 'TRUE',
+              beforePlaying: 'THUMBNAIL',
+              afterPlaying: 'THUMBNAIL',
+            }),
+            el('AnimatedImage', { format: 'WEBP', resource: face.animation.file.slice(0, -5), thumbnail: m.file }),
+            el('Thumbnail', { resource: m.file }),
+          ]);
+        }
         const shift = (l.shift ?? []).map((v, i) =>
           el('Transform', { target: i ? 'y' : 'x', value: `${i ? m.y : m.x} + (${v})` }),
         );

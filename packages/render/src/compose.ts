@@ -20,6 +20,7 @@ export interface ComposeInput {
   /** Option id to choice id; defaults apply to the rest. */
   options?: Readonly<Record<string, string>>;
   ambient?: boolean;
+  transparent?: boolean;
 }
 
 export function compose(ctx: CanvasRenderingContext2D, input: ComposeInput) {
@@ -29,8 +30,11 @@ export function compose(ctx: CanvasRenderingContext2D, input: ComposeInput) {
     if (!img) throw new Error(`image ${file} is not loaded`);
     return img;
   };
-  ctx.fillStyle = '#000';
-  ctx.fillRect(0, 0, face.size, face.size);
+  if (input.transparent) ctx.clearRect(0, 0, face.size, face.size);
+  else {
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, face.size, face.size);
+  }
 
   const paint = (layers: readonly Layer[]) => {
     for (const l of layers) {
