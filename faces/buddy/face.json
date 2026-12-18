@@ -1,0 +1,1599 @@
+{
+  "id": "buddy",
+  "version": 1,
+  "name": {
+    "en": "Buddy",
+    "pl": "Latarnik"
+  },
+  "category": "gaming",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-12-17T10:08:36",
+  "options": [
+    {
+      "id": "layout",
+      "name": {
+        "en": "Screen",
+        "pl": "Ekran"
+      },
+      "default": "calm",
+      "choices": [
+        {
+          "id": "calm",
+          "name": {
+            "en": "Battery and messages",
+            "pl": "Bateria i wiadomości"
+          }
+        },
+        {
+          "id": "day",
+          "name": {
+            "en": "Weather",
+            "pl": "Pogoda"
+          }
+        },
+        {
+          "id": "body",
+          "name": {
+            "en": "Heart rate and steps",
+            "pl": "Tętno i kroki"
+          }
+        }
+      ]
+    }
+  ],
+  "active": [
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[HOUR_0_23] >= 23 || [HOUR_0_23] < 6",
+          "layers": [
+            {
+              "type": "image",
+              "art": "groundSleep"
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "flagDone"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "type": "image",
+                  "art": "flagSleep"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "box": [120, 64, 240, 26],
+              "size": 22,
+              "color": "#b9b1a1",
+              "font": "barlow_semi_condensed_bold",
+              "spacing": 0.0909,
+              "upper": true,
+              "template": "%s %s %s",
+              "values": ["[DAY_OF_WEEK_S]", "[DAY]", "[MONTH_S]"]
+            },
+            {
+              "type": "choice",
+              "option": "layout",
+              "cases": {
+                "calm": [
+                  {
+                    "type": "image",
+                    "art": "calmSleep"
+                  },
+                  {
+                    "type": "image",
+                    "art": "mailSleep",
+                    "frame": "clamp([UNREAD_NOTIFICATION_COUNT], 0, 3)"
+                  },
+                  {
+                    "type": "text",
+                    "box": [106, 350, 80, 31],
+                    "size": 26,
+                    "color": "#b9b1a1",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%d%%",
+                    "values": ["[BATTERY_PERCENT]"]
+                  },
+                  {
+                    "type": "text",
+                    "box": [380, 318, 60, 36],
+                    "size": 30,
+                    "color": "#eedbc0",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s",
+                    "values": [
+                      "[UNREAD_NOTIFICATION_COUNT] > 99 ? \"99+\" : [UNREAD_NOTIFICATION_COUNT] > 0 ? [UNREAD_NOTIFICATION_COUNT] : \"\""
+                    ]
+                  }
+                ],
+                "day": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] > 0",
+                        "layers": [
+                          {
+                            "type": "image",
+                            "art": "skySleep",
+                            "frame": "[WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8 ? ([WEATHER.IS_DAY] ? 1 : 2) : [WEATHER.CONDITION] == 14 ? ([WEATHER.IS_DAY] ? 3 : 4) : [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13 ? 5 : [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12 ? 6 : [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 ? 7 : [WEATHER.CONDITION] == 9 ? 8 : [WEATHER.CONDITION] == 15 ? 9 : [WEATHER.CONDITION] == 10 ? 10 : 0"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [58, 276, 120, 50],
+                    "size": 42,
+                    "color": "#b9b1a1",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] ? [WEATHER.TEMPERATURE] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] ? ([WEATHER.TEMPERATURE_UNIT] == 2 ? \"°F\" : \"°C\") : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [316, 260, 112, 29],
+                    "size": 24,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "MAX %s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? [WEATHER.DAYS.0.TEMPERATURE_HIGH] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? \"°\" : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [316, 290, 112, 29],
+                    "size": 24,
+                    "color": "#eedbc0",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "MIN %s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? [WEATHER.DAYS.0.TEMPERATURE_LOW] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? \"°\" : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [174, 410, 80, 26],
+                    "size": 22,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.0455,
+                    "template": "UV %s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.HOURS.0.IS_AVAILABLE] ? [WEATHER.HOURS.0.UV_INDEX] : \"--\""
+                    ]
+                  }
+                ],
+                "body": [
+                  {
+                    "type": "image",
+                    "art": "bodySleep"
+                  },
+                  {
+                    "type": "text",
+                    "box": [62, 276, 100, 50],
+                    "size": 42,
+                    "color": "#b9b1a1",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s",
+                    "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+                  },
+                  {
+                    "type": "text",
+                    "box": [82, 326, 60, 24],
+                    "size": 20,
+                    "color": "#b9b1a1",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.075,
+                    "template": "BPM",
+                    "values": []
+                  },
+                  {
+                    "type": "text",
+                    "box": [354, 302, 80, 31],
+                    "size": 26,
+                    "color": "#eedbc0",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%d%%",
+                    "values": ["[BATTERY_PERCENT]"]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": "[BATTERY_PERCENT] <= 15",
+          "layers": [
+            {
+              "type": "image",
+              "art": "groundTired"
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "flagDone"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "type": "image",
+                  "art": "flagTired"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "box": [120, 64, 240, 26],
+              "size": 22,
+              "color": "#b9b1a1",
+              "font": "barlow_semi_condensed_bold",
+              "spacing": 0.0909,
+              "upper": true,
+              "template": "%s %s %s",
+              "values": ["[DAY_OF_WEEK_S]", "[DAY]", "[MONTH_S]"]
+            },
+            {
+              "type": "choice",
+              "option": "layout",
+              "cases": {
+                "calm": [
+                  {
+                    "type": "image",
+                    "art": "calmTired"
+                  },
+                  {
+                    "type": "image",
+                    "art": "mailTired",
+                    "frame": "clamp([UNREAD_NOTIFICATION_COUNT], 0, 3)"
+                  },
+                  {
+                    "type": "text",
+                    "box": [106, 350, 80, 31],
+                    "size": 26,
+                    "color": "#b9b1a1",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%d%%",
+                    "values": ["[BATTERY_PERCENT]"]
+                  },
+                  {
+                    "type": "text",
+                    "box": [380, 318, 60, 36],
+                    "size": 30,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s",
+                    "values": [
+                      "[UNREAD_NOTIFICATION_COUNT] > 99 ? \"99+\" : [UNREAD_NOTIFICATION_COUNT] > 0 ? [UNREAD_NOTIFICATION_COUNT] : \"\""
+                    ]
+                  }
+                ],
+                "day": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] > 0",
+                        "layers": [
+                          {
+                            "type": "image",
+                            "art": "skyTired",
+                            "frame": "[WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8 ? ([WEATHER.IS_DAY] ? 1 : 2) : [WEATHER.CONDITION] == 14 ? ([WEATHER.IS_DAY] ? 3 : 4) : [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13 ? 5 : [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12 ? 6 : [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 ? 7 : [WEATHER.CONDITION] == 9 ? 8 : [WEATHER.CONDITION] == 15 ? 9 : [WEATHER.CONDITION] == 10 ? 10 : 0"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [58, 276, 120, 50],
+                    "size": 42,
+                    "color": "#b9b1a1",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] ? [WEATHER.TEMPERATURE] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] ? ([WEATHER.TEMPERATURE_UNIT] == 2 ? \"°F\" : \"°C\") : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [316, 260, 112, 29],
+                    "size": 24,
+                    "color": "#ffd6a6",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "MAX %s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? [WEATHER.DAYS.0.TEMPERATURE_HIGH] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? \"°\" : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [316, 290, 112, 29],
+                    "size": 24,
+                    "color": "#eedbc0",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "MIN %s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? [WEATHER.DAYS.0.TEMPERATURE_LOW] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? \"°\" : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [174, 410, 80, 26],
+                    "size": 22,
+                    "color": "#b9b1a1",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.0455,
+                    "template": "UV %s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.HOURS.0.IS_AVAILABLE] ? [WEATHER.HOURS.0.UV_INDEX] : \"--\""
+                    ]
+                  }
+                ],
+                "body": [
+                  {
+                    "type": "image",
+                    "art": "bodyTired"
+                  },
+                  {
+                    "type": "text",
+                    "box": [62, 276, 100, 50],
+                    "size": 42,
+                    "color": "#b9b1a1",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s",
+                    "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+                  },
+                  {
+                    "type": "text",
+                    "box": [82, 326, 60, 24],
+                    "size": 20,
+                    "color": "#b9b1a1",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.075,
+                    "template": "BPM",
+                    "values": []
+                  },
+                  {
+                    "type": "text",
+                    "box": [354, 302, 80, 31],
+                    "size": 26,
+                    "color": "#eedbc0",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%d%%",
+                    "values": ["[BATTERY_PERCENT]"]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+          "layers": [
+            {
+              "type": "image",
+              "art": "groundCheer"
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "flagDone"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "type": "image",
+                  "art": "flagCheer"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "box": [120, 64, 240, 26],
+              "size": 22,
+              "color": "#eedbc0",
+              "font": "barlow_semi_condensed_bold",
+              "spacing": 0.0909,
+              "upper": true,
+              "template": "%s %s %s",
+              "values": ["[DAY_OF_WEEK_S]", "[DAY]", "[MONTH_S]"]
+            },
+            {
+              "type": "choice",
+              "option": "layout",
+              "cases": {
+                "calm": [
+                  {
+                    "type": "image",
+                    "art": "calmCheer"
+                  },
+                  {
+                    "type": "image",
+                    "art": "mailCheer",
+                    "frame": "clamp([UNREAD_NOTIFICATION_COUNT], 0, 3)"
+                  },
+                  {
+                    "type": "text",
+                    "box": [106, 350, 80, 31],
+                    "size": 26,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%d%%",
+                    "values": ["[BATTERY_PERCENT]"]
+                  },
+                  {
+                    "type": "text",
+                    "box": [380, 318, 60, 36],
+                    "size": 30,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s",
+                    "values": [
+                      "[UNREAD_NOTIFICATION_COUNT] > 99 ? \"99+\" : [UNREAD_NOTIFICATION_COUNT] > 0 ? [UNREAD_NOTIFICATION_COUNT] : \"\""
+                    ]
+                  }
+                ],
+                "day": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] > 0",
+                        "layers": [
+                          {
+                            "type": "image",
+                            "art": "skyCheer",
+                            "frame": "[WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8 ? ([WEATHER.IS_DAY] ? 1 : 2) : [WEATHER.CONDITION] == 14 ? ([WEATHER.IS_DAY] ? 3 : 4) : [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13 ? 5 : [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12 ? 6 : [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 ? 7 : [WEATHER.CONDITION] == 9 ? 8 : [WEATHER.CONDITION] == 15 ? 9 : [WEATHER.CONDITION] == 10 ? 10 : 0"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [58, 276, 120, 50],
+                    "size": 42,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] ? [WEATHER.TEMPERATURE] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] ? ([WEATHER.TEMPERATURE_UNIT] == 2 ? \"°F\" : \"°C\") : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [316, 260, 112, 29],
+                    "size": 24,
+                    "color": "#eedbc0",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "MAX %s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? [WEATHER.DAYS.0.TEMPERATURE_HIGH] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? \"°\" : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [316, 290, 112, 29],
+                    "size": 24,
+                    "color": "#eedbc0",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "MIN %s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? [WEATHER.DAYS.0.TEMPERATURE_LOW] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? \"°\" : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [174, 410, 80, 26],
+                    "size": 22,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.0455,
+                    "template": "UV %s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.HOURS.0.IS_AVAILABLE] ? [WEATHER.HOURS.0.UV_INDEX] : \"--\""
+                    ]
+                  }
+                ],
+                "body": [
+                  {
+                    "type": "image",
+                    "art": "bodyCheer"
+                  },
+                  {
+                    "type": "text",
+                    "box": [62, 276, 100, 50],
+                    "size": 42,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s",
+                    "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+                  },
+                  {
+                    "type": "text",
+                    "box": [82, 326, 60, 24],
+                    "size": 20,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.075,
+                    "template": "BPM",
+                    "values": []
+                  },
+                  {
+                    "type": "text",
+                    "box": [354, 302, 80, 31],
+                    "size": 26,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%d%%",
+                    "values": ["[BATTERY_PERCENT]"]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": "[HEART_RATE] >= 100",
+          "layers": [
+            {
+              "type": "image",
+              "art": "groundHeart"
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "flagDone"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "type": "image",
+                  "art": "flagHeart"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "box": [120, 64, 240, 26],
+              "size": 22,
+              "color": "#eedbc0",
+              "font": "barlow_semi_condensed_bold",
+              "spacing": 0.0909,
+              "upper": true,
+              "template": "%s %s %s",
+              "values": ["[DAY_OF_WEEK_S]", "[DAY]", "[MONTH_S]"]
+            },
+            {
+              "type": "choice",
+              "option": "layout",
+              "cases": {
+                "calm": [
+                  {
+                    "type": "image",
+                    "art": "calmHeart"
+                  },
+                  {
+                    "type": "image",
+                    "art": "mailHeart",
+                    "frame": "clamp([UNREAD_NOTIFICATION_COUNT], 0, 3)"
+                  },
+                  {
+                    "type": "text",
+                    "box": [106, 350, 80, 31],
+                    "size": 26,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%d%%",
+                    "values": ["[BATTERY_PERCENT]"]
+                  },
+                  {
+                    "type": "text",
+                    "box": [380, 318, 60, 36],
+                    "size": 30,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s",
+                    "values": [
+                      "[UNREAD_NOTIFICATION_COUNT] > 99 ? \"99+\" : [UNREAD_NOTIFICATION_COUNT] > 0 ? [UNREAD_NOTIFICATION_COUNT] : \"\""
+                    ]
+                  }
+                ],
+                "day": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] > 0",
+                        "layers": [
+                          {
+                            "type": "image",
+                            "art": "skyHeart",
+                            "frame": "[WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8 ? ([WEATHER.IS_DAY] ? 1 : 2) : [WEATHER.CONDITION] == 14 ? ([WEATHER.IS_DAY] ? 3 : 4) : [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13 ? 5 : [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12 ? 6 : [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 ? 7 : [WEATHER.CONDITION] == 9 ? 8 : [WEATHER.CONDITION] == 15 ? 9 : [WEATHER.CONDITION] == 10 ? 10 : 0"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [58, 276, 120, 50],
+                    "size": 42,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] ? [WEATHER.TEMPERATURE] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] ? ([WEATHER.TEMPERATURE_UNIT] == 2 ? \"°F\" : \"°C\") : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [316, 260, 112, 29],
+                    "size": 24,
+                    "color": "#eedbc0",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "MAX %s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? [WEATHER.DAYS.0.TEMPERATURE_HIGH] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? \"°\" : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [316, 290, 112, 29],
+                    "size": 24,
+                    "color": "#eedbc0",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "MIN %s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? [WEATHER.DAYS.0.TEMPERATURE_LOW] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? \"°\" : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [174, 410, 80, 26],
+                    "size": 22,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.0455,
+                    "template": "UV %s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.HOURS.0.IS_AVAILABLE] ? [WEATHER.HOURS.0.UV_INDEX] : \"--\""
+                    ]
+                  }
+                ],
+                "body": [
+                  {
+                    "type": "image",
+                    "art": "bodyHeart"
+                  },
+                  {
+                    "type": "text",
+                    "box": [62, 276, 100, 50],
+                    "size": 42,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s",
+                    "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+                  },
+                  {
+                    "type": "text",
+                    "box": [82, 326, 60, 24],
+                    "size": 20,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.075,
+                    "template": "BPM",
+                    "values": []
+                  },
+                  {
+                    "type": "text",
+                    "box": [354, 302, 80, 31],
+                    "size": 26,
+                    "color": "#eedbc0",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%d%%",
+                    "values": ["[BATTERY_PERCENT]"]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "if": "[STEP_COUNT] > 0 && [MINUTE] % 2 == 1",
+          "layers": [
+            {
+              "type": "image",
+              "art": "groundWalk"
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "flagDone"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "type": "image",
+                  "art": "flagWalk"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "box": [120, 64, 240, 26],
+              "size": 22,
+              "color": "#eedbc0",
+              "font": "barlow_semi_condensed_bold",
+              "spacing": 0.0909,
+              "upper": true,
+              "template": "%s %s %s",
+              "values": ["[DAY_OF_WEEK_S]", "[DAY]", "[MONTH_S]"]
+            },
+            {
+              "type": "choice",
+              "option": "layout",
+              "cases": {
+                "calm": [
+                  {
+                    "type": "image",
+                    "art": "calmWalk"
+                  },
+                  {
+                    "type": "image",
+                    "art": "mailWalk",
+                    "frame": "clamp([UNREAD_NOTIFICATION_COUNT], 0, 3)"
+                  },
+                  {
+                    "type": "text",
+                    "box": [106, 350, 80, 31],
+                    "size": 26,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%d%%",
+                    "values": ["[BATTERY_PERCENT]"]
+                  },
+                  {
+                    "type": "text",
+                    "box": [380, 318, 60, 36],
+                    "size": 30,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s",
+                    "values": [
+                      "[UNREAD_NOTIFICATION_COUNT] > 99 ? \"99+\" : [UNREAD_NOTIFICATION_COUNT] > 0 ? [UNREAD_NOTIFICATION_COUNT] : \"\""
+                    ]
+                  }
+                ],
+                "day": [
+                  {
+                    "type": "when",
+                    "cases": [
+                      {
+                        "if": "[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] > 0",
+                        "layers": [
+                          {
+                            "type": "image",
+                            "art": "skyWalk",
+                            "frame": "[WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8 ? ([WEATHER.IS_DAY] ? 1 : 2) : [WEATHER.CONDITION] == 14 ? ([WEATHER.IS_DAY] ? 3 : 4) : [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13 ? 5 : [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12 ? 6 : [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 ? 7 : [WEATHER.CONDITION] == 9 ? 8 : [WEATHER.CONDITION] == 15 ? 9 : [WEATHER.CONDITION] == 10 ? 10 : 0"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [58, 276, 120, 50],
+                    "size": 42,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] ? [WEATHER.TEMPERATURE] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] ? ([WEATHER.TEMPERATURE_UNIT] == 2 ? \"°F\" : \"°C\") : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [316, 260, 112, 29],
+                    "size": 24,
+                    "color": "#eedbc0",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "MAX %s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? [WEATHER.DAYS.0.TEMPERATURE_HIGH] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? \"°\" : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [316, 290, 112, 29],
+                    "size": 24,
+                    "color": "#eedbc0",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "MIN %s%s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? [WEATHER.DAYS.0.TEMPERATURE_LOW] : \"--\"",
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? \"°\" : \"\""
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "box": [174, 410, 80, 26],
+                    "size": 22,
+                    "color": "#b9b1a1",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.0455,
+                    "template": "UV %s",
+                    "values": [
+                      "[WEATHER.IS_AVAILABLE] && [WEATHER.HOURS.0.IS_AVAILABLE] ? [WEATHER.HOURS.0.UV_INDEX] : \"--\""
+                    ]
+                  }
+                ],
+                "body": [
+                  {
+                    "type": "image",
+                    "art": "bodyWalk"
+                  },
+                  {
+                    "type": "text",
+                    "box": [62, 276, 100, 50],
+                    "size": 42,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%s",
+                    "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+                  },
+                  {
+                    "type": "text",
+                    "box": [82, 326, 60, 24],
+                    "size": 20,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.075,
+                    "template": "BPM",
+                    "values": []
+                  },
+                  {
+                    "type": "text",
+                    "box": [354, 302, 80, 31],
+                    "size": 26,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "%d%%",
+                    "values": ["[BATTERY_PERCENT]"]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "image",
+          "art": "groundIdle"
+        },
+        {
+          "type": "when",
+          "cases": [
+            {
+              "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+              "layers": [
+                {
+                  "type": "image",
+                  "art": "flagDone"
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "type": "image",
+              "art": "flagIdle"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "box": [120, 64, 240, 26],
+          "size": 22,
+          "color": "#eedbc0",
+          "font": "barlow_semi_condensed_bold",
+          "spacing": 0.0909,
+          "upper": true,
+          "template": "%s %s %s",
+          "values": ["[DAY_OF_WEEK_S]", "[DAY]", "[MONTH_S]"]
+        },
+        {
+          "type": "choice",
+          "option": "layout",
+          "cases": {
+            "calm": [
+              {
+                "type": "image",
+                "art": "calmIdle"
+              },
+              {
+                "type": "image",
+                "art": "mailIdle",
+                "frame": "clamp([UNREAD_NOTIFICATION_COUNT], 0, 3)"
+              },
+              {
+                "type": "text",
+                "box": [106, 350, 80, 31],
+                "size": 26,
+                "color": "#d6cdbd",
+                "font": "barlow_semi_condensed_bold",
+                "template": "%d%%",
+                "values": ["[BATTERY_PERCENT]"]
+              },
+              {
+                "type": "text",
+                "box": [380, 318, 60, 36],
+                "size": 30,
+                "color": "#d6cdbd",
+                "font": "barlow_semi_condensed_bold",
+                "template": "%s",
+                "values": [
+                  "[UNREAD_NOTIFICATION_COUNT] > 99 ? \"99+\" : [UNREAD_NOTIFICATION_COUNT] > 0 ? [UNREAD_NOTIFICATION_COUNT] : \"\""
+                ]
+              }
+            ],
+            "day": [
+              {
+                "type": "when",
+                "cases": [
+                  {
+                    "if": "[WEATHER.IS_AVAILABLE] && [WEATHER.CONDITION] > 0",
+                    "layers": [
+                      {
+                        "type": "image",
+                        "art": "skyIdle",
+                        "frame": "[WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8 ? ([WEATHER.IS_DAY] ? 1 : 2) : [WEATHER.CONDITION] == 14 ? ([WEATHER.IS_DAY] ? 3 : 4) : [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13 ? 5 : [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12 ? 6 : [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 ? 7 : [WEATHER.CONDITION] == 9 ? 8 : [WEATHER.CONDITION] == 15 ? 9 : [WEATHER.CONDITION] == 10 ? 10 : 0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "box": [58, 276, 120, 50],
+                "size": 42,
+                "color": "#d6cdbd",
+                "font": "barlow_semi_condensed_bold",
+                "template": "%s%s",
+                "values": [
+                  "[WEATHER.IS_AVAILABLE] ? [WEATHER.TEMPERATURE] : \"--\"",
+                  "[WEATHER.IS_AVAILABLE] ? ([WEATHER.TEMPERATURE_UNIT] == 2 ? \"°F\" : \"°C\") : \"\""
+                ]
+              },
+              {
+                "type": "text",
+                "box": [316, 260, 112, 29],
+                "size": 24,
+                "color": "#eedbc0",
+                "font": "barlow_semi_condensed_bold",
+                "template": "MAX %s%s",
+                "values": [
+                  "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? [WEATHER.DAYS.0.TEMPERATURE_HIGH] : \"--\"",
+                  "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? \"°\" : \"\""
+                ]
+              },
+              {
+                "type": "text",
+                "box": [316, 290, 112, 29],
+                "size": 24,
+                "color": "#eedbc0",
+                "font": "barlow_semi_condensed_bold",
+                "template": "MIN %s%s",
+                "values": [
+                  "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? [WEATHER.DAYS.0.TEMPERATURE_LOW] : \"--\"",
+                  "[WEATHER.IS_AVAILABLE] && [WEATHER.DAYS.0.IS_AVAILABLE] ? \"°\" : \"\""
+                ]
+              },
+              {
+                "type": "text",
+                "box": [174, 410, 80, 26],
+                "size": 22,
+                "color": "#b9b1a1",
+                "font": "barlow_semi_condensed_bold",
+                "spacing": 0.0455,
+                "template": "UV %s",
+                "values": [
+                  "[WEATHER.IS_AVAILABLE] && [WEATHER.HOURS.0.IS_AVAILABLE] ? [WEATHER.HOURS.0.UV_INDEX] : \"--\""
+                ]
+              }
+            ],
+            "body": [
+              {
+                "type": "image",
+                "art": "bodyIdle"
+              },
+              {
+                "type": "text",
+                "box": [62, 276, 100, 50],
+                "size": 42,
+                "color": "#d6cdbd",
+                "font": "barlow_semi_condensed_bold",
+                "template": "%s",
+                "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+              },
+              {
+                "type": "text",
+                "box": [82, 326, 60, 24],
+                "size": 20,
+                "color": "#d6cdbd",
+                "font": "barlow_semi_condensed_bold",
+                "spacing": 0.075,
+                "template": "BPM",
+                "values": []
+              },
+              {
+                "type": "text",
+                "box": [354, 302, 80, 31],
+                "size": 26,
+                "color": "#d6cdbd",
+                "font": "barlow_semi_condensed_bold",
+                "template": "%d%%",
+                "values": ["[BATTERY_PERCENT]"]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "box": [64, 387.4, 31.6, 3.2],
+      "color": "#f29a55",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 0, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [99.6, 387.4, 31.6, 3.2],
+      "color": "#f29a55",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 1, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [135.2, 387.4, 31.6, 3.2],
+      "color": "#f29a55",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 2, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [170.8, 387.4, 31.6, 3.2],
+      "color": "#f29a55",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 3, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [206.4, 387.4, 31.6, 3.2],
+      "color": "#f29a55",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 4, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [242, 387.4, 31.6, 3.2],
+      "color": "#f29a55",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 5, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [277.6, 387.4, 31.6, 3.2],
+      "color": "#f29a55",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 6, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [313.2, 387.4, 31.6, 3.2],
+      "color": "#f29a55",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 7, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [348.8, 387.4, 31.6, 3.2],
+      "color": "#f29a55",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 8, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [384.4, 387.4, 31.6, 3.2],
+      "color": "#f29a55",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 9, 0, 1) : 0"
+    },
+    {
+      "type": "choice",
+      "option": "layout",
+      "cases": {
+        "calm": [
+          {
+            "type": "image",
+            "art": "fuel",
+            "frame": "[BATTERY_PERCENT] > 0 ? clamp(round(29 * [BATTERY_PERCENT] / 100), 2, 29) : 0"
+          }
+        ],
+        "day": [
+          {
+            "type": "image",
+            "art": "uv",
+            "frame": "[WEATHER.IS_AVAILABLE] && [WEATHER.HOURS.0.IS_AVAILABLE] ? clamp([WEATHER.HOURS.0.UV_INDEX], 0, 11) : 0"
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[WEATHER.IS_ERROR]",
+                "layers": [
+                  {
+                    "type": "text",
+                    "box": [129, 226, 28, 30],
+                    "size": 25,
+                    "color": "#f29a55",
+                    "font": "barlow_semi_condensed_bold",
+                    "template": "!",
+                    "values": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "body": [
+          {
+            "type": "image",
+            "art": "fuel",
+            "frame": "[BATTERY_PERCENT] > 0 ? clamp(round(29 * [BATTERY_PERCENT] / 100), 2, 29) : 0",
+            "shift": ["302", "0"]
+          },
+          {
+            "type": "text",
+            "box": [147, 406, 120, 36],
+            "size": 30,
+            "color": "#b9b1a1",
+            "font": "barlow_semi_condensed_bold",
+            "template": "%d",
+            "values": ["[STEP_COUNT]"]
+          },
+          {
+            "type": "when",
+            "cases": [
+              {
+                "if": "[STEP_COUNT] < 10",
+                "layers": [
+                  {
+                    "type": "text",
+                    "box": [205, 416, 100, 24],
+                    "size": 20,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.025,
+                    "template": "/ %s",
+                    "values": ["[STEP_GOAL] > 0 ? [STEP_GOAL] : \"--\""]
+                  }
+                ]
+              },
+              {
+                "if": "[STEP_COUNT] < 100",
+                "layers": [
+                  {
+                    "type": "text",
+                    "box": [213, 416, 100, 24],
+                    "size": 20,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.025,
+                    "template": "/ %s",
+                    "values": ["[STEP_GOAL] > 0 ? [STEP_GOAL] : \"--\""]
+                  }
+                ]
+              },
+              {
+                "if": "[STEP_COUNT] < 1000",
+                "layers": [
+                  {
+                    "type": "text",
+                    "box": [220, 416, 100, 24],
+                    "size": 20,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.025,
+                    "template": "/ %s",
+                    "values": ["[STEP_GOAL] > 0 ? [STEP_GOAL] : \"--\""]
+                  }
+                ]
+              },
+              {
+                "if": "[STEP_COUNT] < 10000",
+                "layers": [
+                  {
+                    "type": "text",
+                    "box": [227, 416, 100, 24],
+                    "size": 20,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.025,
+                    "template": "/ %s",
+                    "values": ["[STEP_GOAL] > 0 ? [STEP_GOAL] : \"--\""]
+                  }
+                ]
+              },
+              {
+                "if": "[STEP_COUNT] < 100000",
+                "layers": [
+                  {
+                    "type": "text",
+                    "box": [235, 416, 100, 24],
+                    "size": 20,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.025,
+                    "template": "/ %s",
+                    "values": ["[STEP_GOAL] > 0 ? [STEP_GOAL] : \"--\""]
+                  }
+                ]
+              },
+              {
+                "if": "[STEP_COUNT] < 1000000",
+                "layers": [
+                  {
+                    "type": "text",
+                    "box": [243, 416, 100, 24],
+                    "size": 20,
+                    "color": "#d6cdbd",
+                    "font": "barlow_semi_condensed_bold",
+                    "spacing": 0.025,
+                    "template": "/ %s",
+                    "values": ["[STEP_GOAL] > 0 ? [STEP_GOAL] : \"--\""]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "type": "text",
+                "box": [251, 416, 100, 24],
+                "size": 20,
+                "color": "#d6cdbd",
+                "font": "barlow_semi_condensed_bold",
+                "spacing": 0.025,
+                "template": "/ %s",
+                "values": ["[STEP_GOAL] > 0 ? [STEP_GOAL] : \"--\""]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[HOUR_0_23] >= 23 || [HOUR_0_23] < 6",
+          "layers": [
+            {
+              "type": "sequence",
+              "art": "sleep",
+              "fps": 12
+            },
+            {
+              "type": "sequence",
+              "art": "tapSleep",
+              "fps": 12,
+              "play": "tap",
+              "after": "hide"
+            },
+            {
+              "type": "image",
+              "art": "colon0"
+            },
+            {
+              "type": "digits",
+              "font": "time0",
+              "y": 143,
+              "slots": [["hh_10", 151], ["hh_1", 203], ["mm_10", 277], ["mm_1", 329]]
+            }
+          ]
+        },
+        {
+          "if": "[BATTERY_PERCENT] <= 15",
+          "layers": [
+            {
+              "type": "sequence",
+              "art": "tired",
+              "fps": 12
+            },
+            {
+              "type": "sequence",
+              "art": "tapTired",
+              "fps": 15,
+              "play": "tap",
+              "after": "hide"
+            },
+            {
+              "type": "image",
+              "art": "colon1"
+            },
+            {
+              "type": "digits",
+              "font": "time1",
+              "y": 143,
+              "slots": [["hh_10", 151], ["hh_1", 203], ["mm_10", 277], ["mm_1", 329]]
+            }
+          ]
+        },
+        {
+          "if": "[STEP_GOAL] > 0 && [STEP_COUNT] >= [STEP_GOAL]",
+          "layers": [
+            {
+              "type": "sequence",
+              "art": "cheer",
+              "fps": 15
+            },
+            {
+              "type": "sequence",
+              "art": "tapCheer",
+              "fps": 15,
+              "play": "tap",
+              "after": "hide"
+            },
+            {
+              "type": "image",
+              "art": "colon3"
+            },
+            {
+              "type": "digits",
+              "font": "time3",
+              "y": 143,
+              "slots": [["hh_10", 151], ["hh_1", 203], ["mm_10", 277], ["mm_1", 329]]
+            }
+          ]
+        },
+        {
+          "if": "[HEART_RATE] >= 100",
+          "layers": [
+            {
+              "type": "sequence",
+              "art": "heart",
+              "fps": 12
+            },
+            {
+              "type": "sequence",
+              "art": "tapHeart",
+              "fps": 15,
+              "play": "tap",
+              "after": "hide"
+            },
+            {
+              "type": "image",
+              "art": "colon3"
+            },
+            {
+              "type": "digits",
+              "font": "time3",
+              "y": 143,
+              "slots": [["hh_10", 151], ["hh_1", 203], ["mm_10", 277], ["mm_1", 329]]
+            }
+          ]
+        },
+        {
+          "if": "[STEP_COUNT] > 0 && [MINUTE] % 2 == 1",
+          "layers": [
+            {
+              "type": "sequence",
+              "art": "walk",
+              "fps": 12
+            },
+            {
+              "type": "sequence",
+              "art": "tapWalk",
+              "fps": 15,
+              "play": "tap",
+              "after": "hide"
+            },
+            {
+              "type": "image",
+              "art": "colon3"
+            },
+            {
+              "type": "digits",
+              "font": "time3",
+              "y": 143,
+              "slots": [["hh_10", 151], ["hh_1", 203], ["mm_10", 277], ["mm_1", 329]]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "sequence",
+          "art": "idle",
+          "fps": 12
+        },
+        {
+          "type": "sequence",
+          "art": "tapIdle",
+          "fps": 15,
+          "play": "tap",
+          "after": "hide"
+        },
+        {
+          "type": "image",
+          "art": "colon3"
+        },
+        {
+          "type": "digits",
+          "font": "time3",
+          "y": 143,
+          "slots": [["hh_10", 151], ["hh_1", 203], ["mm_10", 277], ["mm_1", 329]]
+        }
+      ]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dimGround"
+    },
+    {
+      "type": "rect",
+      "box": [64, 388.5, 31.6, 1],
+      "color": "#997c54",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 0, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [99.6, 388.5, 31.6, 1],
+      "color": "#997c54",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 1, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [135.2, 388.5, 31.6, 1],
+      "color": "#997c54",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 2, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [170.8, 388.5, 31.6, 1],
+      "color": "#997c54",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 3, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [206.4, 388.5, 31.6, 1],
+      "color": "#997c54",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 4, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [242, 388.5, 31.6, 1],
+      "color": "#997c54",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 5, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [277.6, 388.5, 31.6, 1],
+      "color": "#997c54",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 6, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [313.2, 388.5, 31.6, 1],
+      "color": "#997c54",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 7, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [348.8, 388.5, 31.6, 1],
+      "color": "#997c54",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 8, 0, 1) : 0"
+    },
+    {
+      "type": "rect",
+      "box": [384.4, 388.5, 31.6, 1],
+      "color": "#997c54",
+      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 9, 0, 1) : 0"
+    },
+    {
+      "type": "text",
+      "box": [120, 64, 240, 26],
+      "size": 22,
+      "color": "#948e81",
+      "font": "barlow_semi_condensed_bold",
+      "spacing": 0.0909,
+      "upper": true,
+      "template": "%s %s %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY]", "[MONTH_S]"]
+    },
+    {
+      "type": "image",
+      "art": "dimColon"
+    },
+    {
+      "type": "digits",
+      "font": "time_dim",
+      "y": 143,
+      "slots": [["hh_10", 151], ["hh_1", 203], ["mm_10", 277], ["mm_1", 329]]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[HOUR_0_23] >= 23 || [HOUR_0_23] < 6",
+          "layers": [
+            {
+              "type": "image",
+              "art": "dimSleep"
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "image",
+          "art": "dimBuddy"
+        }
+      ]
+    }
+  ]
+}
