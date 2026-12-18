@@ -75,6 +75,13 @@ function plate(slot: Slot) {
   dial(203, radial(223, 238, 218, '#00000000', [0.69, '#00000000'], [0.89, '#00000038'], '#000000cc'));
   grit(0.31);
   patina(313, 0.35);
+  // Keep the fixed pointer on the scale, clear of the calendar and below the hands.
+  axis(-6, () => {
+    shine('#080502d6', 2, 1.4, 2);
+    poly([-3, -185, 0, -200, 3, -185, 2, -105, -2, -105], '#d85140', '#56241b', 0.85);
+    clearShadow();
+    line(1, -186, 1, -106, '#ffb0a0', 0.7);
+  });
 }
 
 const HOUR = { r: 106, w: 13 };
@@ -124,15 +131,7 @@ export const art: FaceArt['art'] = {
     draw: zoomed(() => shadowOnly('#040608a2', 1.8, ...SECOND_SHADOW, () => axis(0, secondBody))),
   },
   secondHand: { pivot: [240, 240], draw: zoomed(() => axis(0, secondBody)) },
-  // A fixed red pointer at the start of the coloured scale, then the centre cap.
-  marker: zoomed(() => {
-    axis(-4, () => {
-      shine('#080502d6', 2, 1.4, 2);
-      line(0, -192, 0, 45, '#a8432c', 3.3);
-      poly([-3, -185, 0, -200, 3, -185, 2, -65, -2, -65], '#d85140', '#56241b', 0.85);
-      clearShadow();
-      line(1, -186, 1, -66, '#ffb0a0', 0.7);
-    });
+  cap: zoomed(() => {
     dial(11, steel(240, 240), '#242321', 1);
     dial(5, '#161818', '#81817b', 1.4);
     dial(3, '#76574c');
@@ -146,8 +145,11 @@ export const art: FaceArt['art'] = {
   ambientMarks: zoomed(() => {
     for (let i = 0; i < 12; i++) axis(i * 30, () => poly([-5, -196, 5, -196, 0, -186], '#899d69'));
   }),
-  ambientHour: { pivot: [240, 240], draw: zoomed(() => axis(0, () => box(-5, -117, 10, 110, 1, '#8fbd83'))) },
-  ambientMinute: { pivot: [240, 240], draw: zoomed(() => axis(0, () => box(-3.5, -177, 7, 170, 1, '#8fbd83'))) },
+  ambientHour: { pivot: [240, 240], draw: zoomed(() => axis(0, () => box(-6, -HOUR.r, 12, HOUR.r - 7, 1, '#8fbd83'))) },
+  ambientMinute: {
+    pivot: [240, 240],
+    draw: zoomed(() => axis(0, () => box(-3, -MINUTE.r, 6, MINUTE.r - 7, 1, '#779c6e', '#000', 1))),
+  },
   ambientCap: zoomed(() => dial(5, '#8fbd83')),
 };
 

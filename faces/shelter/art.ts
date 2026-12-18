@@ -779,7 +779,7 @@ export const art: FaceArt['art'] = {
     haze((o) => {
       headerData(o);
       centred(o, 'WED 16 DEC', 268, 1);
-      centred(o, '12° OUTSIDE', 312, 0.7);
+      centred(o, '12°C OUTSIDE', 312, 0.7);
       centred(o, '2 MESSAGES', 356, 1);
     }),
   stepsMask: { crop: [STEPS_RECT.x - 8, STEPS_RECT.y, STEPS_RECT.w + 16, STEPS_RECT.h], draw: stepsMask },
@@ -820,7 +820,7 @@ export const fonts: FaceArt['fonts'] = {
   pulse: letterFont(322, 268, 1, 24, 259, 52, '0123456789-'),
   steps: letterFont(240, 364, 0.85, 23, 352, 48, '0123456789/-'),
   date: letterFont(240, 268, 1, 24, 244, 78, LETTER_CHARS),
-  outside: letterFont(240, 312, 0.7, 24, 303, 50, '0123456789-° DEIOSTU'),
+  outside: letterFont(240, 312, 0.7, 24, 303, 50, '0123456789-° CDEFIOSTU'),
   messages: letterFont(240, 356, 1, 23, 345, 48, '0123456789 AEGMS'),
   quiet: letterFont(240, 356, 0.45, 23, 345, 48, ' AEGMNOS'),
 };
