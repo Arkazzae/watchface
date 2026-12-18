@@ -2,9 +2,9 @@
 
 The goal is a catalog of 50 faces. This page shows what exists, what comes next and why it is built this way.
 
-## Version 0.2.0
+## Version 0.2.1
 
-The catalog has nine designs. Azymut, Grań and Prąd each have three colors. Choose the color on the watch or on the website. Each color has its own package, while the catalog shows one entry per design.
+The catalog has eleven designs. Buddy and Mainspring have animated characters that respond to your steps. Azymut, Grań and Prąd each have three colors. Choose the color on the watch or on the website. Each color has its own package, while the catalog shows one entry per design.
 
 The watch and browser use the same animations for the northern lights and the stag in Grań, and for the light trails in Prąd. The time stays on a separate layer. The always-on view shows the time on black.
 

@@ -26,8 +26,8 @@ android {
         applicationId = "io.github.arkazzae.watchface"
         minSdk = 36
         targetSdk = 36
-        versionCode = 200
-        versionName = "0.2.0"
+        versionCode = 201
+        versionName = "0.2.1"
         buildConfigField("String", "CATALOG_BASE", "\"$catalogBase\"")
     }
 

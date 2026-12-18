@@ -2,9 +2,9 @@
 
 What is new in the faces and the app, release by release.
 
-## 0.2.0 - 2026-12-18
+## 0.2.1 - 2026-12-18
 
-Three new faces bring the catalog to nine designs. Update the [watch app](https://github.com/Arkazzae/watchface/blob/main/docs/INSTALL.md) to choose colors and try the new gestures. Your current face stays on the watch until you choose another one.
+Five new faces bring the catalog to eleven designs. Update the [watch app](https://github.com/Arkazzae/watchface/blob/main/docs/INSTALL.md) to choose colors and try the new gestures. Your current face stays on the watch until you choose another one.
 
 ### The app and website
 
@@ -12,13 +12,16 @@ Three new faces bring the catalog to nine designs. Update the [watch app](https:
 - A tap leaves the face at its usual size. Hold it to see the always-on view and tap to return.
 - The watch gives a tick when a new face settles into place. A cancelled swipe or a tap at the edge stays quiet.
 - The website demo now uses the same horizontal swipe and fixed controls.
+- On the Buddy and Mainspring pages, choose a sample scene, replay the wake animation or tap the dial to see the character react.
 - Choose a color on the watch or on a face's web page. The watch remembers the color you chose for each face.
 - If a download stops partway through, the app retries missing previews when you come back. Offline suggestions show different designs even when you have saved several colors.
 
 ### New faces
 
 - **Azymut.** Two rotating scales mark the minutes and seconds around a digital clock. Choose Lime, Sky Blue or Raspberry.
+- **Buddy.** A little lamp keeper lights up the track as your steps add up. He reacts to your heart rate, celebrates your step goal, droops when the battery runs low and sleeps at night. Tap him to see him jump.
 - **Grań.** A stag grazes on a ridge under the northern lights. Choose Midnight, Lagoon or Dusk.
+- **Mainspring.** A tiny mechanic repairs a clock as you walk. His pace follows your heart rate. Tap him to swing the hammer or reach your step goal to set the gears turning.
 - **Prąd.** Ribbons of light move around the time, date and battery level. Choose Azure, Iris or Lime.
 
 ### Updates to the original six faces
