@@ -95,6 +95,8 @@ export interface FaceDocument {
   size: number;
   /** Local time shown in previews, `YYYY-MM-DDTHH:MM:SS`. */
   preview: string;
+  variant?: { family: string; color: Localized; swatch: string; order: number };
+  animation?: { art: string; file: string; frames: number; size: number };
   options?: FaceOption[];
   active: Layer[];
   ambient: Layer[];
@@ -337,6 +339,23 @@ export function validateFace(input: unknown): ValidationResult {
   c.integer('size', f.size, 1);
   if (c.string('preview', f.preview, LOCAL_TIME, 'a local time like 2033-03-21T20:33:38')) {
     if (Number.isNaN(new Date(f.preview).getTime())) c.error('preview', `${describe(f.preview)} is not a valid time`);
+  }
+
+  if (f.variant !== undefined && c.object('variant', f.variant)) {
+    c.string('variant.family', f.variant.family, ID, 'a lowercase family id');
+    c.localized('variant.color', f.variant.color);
+    c.string('variant.swatch', f.variant.swatch, /^#[a-fA-F0-9]{6}$/, 'an RGB swatch like #38dbe0');
+    c.integer('variant.order', f.variant.order, 0);
+  }
+  if (f.animation !== undefined && c.object('animation', f.animation)) {
+    c.string('animation.art', f.animation.art, ID, 'the first active image id');
+    c.string('animation.file', f.animation.file, /^[a-z][a-z0-9_]*\.webp$/, 'an animated WebP resource name');
+    c.integer('animation.frames', f.animation.frames, 2);
+    c.integer('animation.size', f.animation.size, 1);
+    const first = Array.isArray(f.active) ? f.active[0] : undefined;
+    if (first?.type !== 'image' || first.art !== f.animation.art || first.shift !== undefined) {
+      c.error('animation.art', 'must reference a stationary image at active[0]');
+    }
   }
 
   const options = new Map<string, Set<string>>();

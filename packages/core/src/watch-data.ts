@@ -28,6 +28,8 @@ export function watchData(
   const h12 = h % 12 || 12;
   return {
     SECOND: date.getSeconds(),
+    SECOND_Z: pad(date.getSeconds()),
+    SECOND_MILLISECOND: date.getSeconds() + date.getMilliseconds() / 1000,
     MINUTE: date.getMinutes(),
     HOUR_0_23: h,
     HOUR_0_11: h % 12,

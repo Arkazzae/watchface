@@ -66,6 +66,28 @@ step bar as a plain rectangle and lays a picture of the screen over it, with a h
 the bar. Artwork is drawn at twice the size and scaled down, and each layer is cropped to its
 visible pixels.
 
+### Colors and motion
+
+Give each color its own face ID, version, localized name and preview. Use a shared
+`variant.family` and distinct `variant.order` numbers starting at zero. The first available
+color represents the family. Set `variant.color` to the translated color name and
+`variant.swatch` to a six-digit RGB hex value. Use the same color after the middle dot in
+the face name, as in `Grań · Midnight`. The app and site group the packages after filtering
+the catalog, so they can handle a family with only some of its colors published.
+
+An animated face starts with a stationary full-size poster in `active[0]`. The optional
+`animation` entry names that artwork and a looping WebP in the same folder as `face.json`.
+The builder checks the square canvas size and frame count against the file. The estimate
+counts the poster once and reserves four bytes per pixel for every animation frame. Keep
+time, date and sensor data in the layers above the poster. Always-on artwork is separate.
+
+The shared painters in `faces/shared` use a 480-unit canvas. For Prąd, sample `liquid` at
+`i / 15` seconds for 180 frames at 352 px with WebP quality 0.965. For Grań, sample
+`landscape` at `26.8 * i / 240` for 240 frames at 304 px, clipped to a circle on black,
+with quality 0.94. Play Grań at 12 fps for a 20-second loop. Both start at frame zero.
+Use full replacement frames and round the cumulative playback time to milliseconds
+before subtracting successive timestamps to obtain frame durations.
+
 ## Signing key
 
 Faces are signed with `.keys/faces.p12`, whose password is in `.keys/password`. The folder is

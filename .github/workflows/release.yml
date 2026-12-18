@@ -204,7 +204,8 @@ jobs:
           for face in faces/*/face.json; do
             id=$(basename "$(dirname "$face")")
             version=$(jq -r .version "$face")
-            name=$(jq -r .name.en "$face" | tr -cd 'A-Za-z0-9')
+            # Keep the letters in Prąd and Grań when forming ASCII download names.
+            name=$(jq -r .name.en "$face" | sed 'y/ąćęłńóśźżĄĆĘŁŃÓŚŹŻ/acelnoszzACELNOSZZ/' | tr -cd 'A-Za-z0-9')
             if [ -z "$name" ] || [[ ! "$version" =~ ^[0-9]+$ ]]; then
               echo "::error::$face needs an English name and a whole-number version"
               exit 1
@@ -331,9 +332,14 @@ jobs:
           : > "$entries"
           for face in faces/*/face.json; do
             id=$(basename "$(dirname "$face")")
-            version=$(jq -r .version "$face")
-            name=$id/$(jq -r .name.en "$face" | tr -cd 'A-Za-z0-9')-$version
-            apk="face-files/$name.apk"
+            files=("face-files/$id/"*.apk)
+            if [ "${#files[@]}" -ne 1 ] || [ ! -f "${files[0]}" ]; then
+              echo "::error::Expected one signed APK for $id"
+              exit 1
+            fi
+            apk=${files[0]}
+            name=${apk#face-files/}
+            name=${name%.apk}
             package=$(manifest "$apk" name)
             if [[ "$package" != "$app_id.watchfacepush."?* ]]; then
               echo "::error::$apk has package $package, expected $app_id.watchfacepush.<face>"
@@ -356,7 +362,7 @@ jobs:
             fi
             cp "$ambient" "face-files/$name-always-on.png"
             jq -c '{id, version, name, category, package: $package, file: $file, size: $size,
-                sha256: $sha256, preview: $preview, ambient: $ambient}' \
+                sha256: $sha256, preview: $preview, ambient: $ambient} + (if .variant then {variant} else {} end)' \
               --arg package "$package" --arg file "$name.apk" --arg preview "$name.png" \
               --arg ambient "$name-always-on.png" \
               --argjson size "$(($(wc -c < "$apk")))" \
@@ -406,7 +412,8 @@ jobs:
                 echo "::warning::$(jq -r '"\(.id) \(.version)"' <<< "$face") is live and the new build differs; the live files stay"
               fi
               take "$live" "$old"
-              face=$(jq -c --argjson f "$face" '. + {name: $f.name, category: $f.category}' <<< "$old")
+              face=$(jq -c --argjson f "$face" 'del(.variant) + {name: $f.name, category: $f.category}
+                + (if $f.variant then {variant: $f.variant} else {} end)' <<< "$old")
             else
               take face-files "$face"
             fi

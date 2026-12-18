@@ -2,6 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { dirname, join } from 'node:path';
 import {
   androidPackage,
+  animatedWebpSize,
   type BakeMeta,
   checkResources,
   checkStructure,
@@ -46,8 +47,11 @@ export function checkProject(src: string): string {
   const drawable = join(src, 'res/drawable-nodpi');
   const images = Object.fromEntries(
     readdirSync(drawable)
-      .filter((f) => f.endsWith('.png'))
-      .map((f) => [f.slice(0, -4), pngSize(readFileSync(join(drawable, f)))]),
+      .filter((f) => f.endsWith('.png') || f.endsWith('.webp'))
+      .map((f) => {
+        const measure = f.endsWith('.webp') ? animatedWebpSize : pngSize;
+        return [f.slice(0, f.lastIndexOf('.')), measure(readFileSync(join(drawable, f)))];
+      }),
   );
   const report = checkResources(watchFace, images);
   const errors = [...checkStructure(watchFace), ...report.errors];
@@ -56,7 +60,8 @@ export function checkProject(src: string): string {
   return `WFF structure matches the schema. Bitmaps: ${mb('active')} MB active, ${mb('ambient')} MB ambient (limits 100 and 10, own estimate).`;
 }
 
-export async function build(id: string) {
+/** Render and validate the WFF project independently of APK signing. */
+export async function prepareFace(id: string) {
   const face = loadFace(id);
   const config = loadConfig();
   const paths = facePaths(id);
@@ -82,6 +87,15 @@ export async function build(id: string) {
     mkdirSync(join(paths.src, 'res/font'), { recursive: true });
     copyFileSync(from, join(paths.src, 'res/font', `${font}.ttf`));
   }
+  if (face.animation) {
+    const { file, size, frames } = face.animation;
+    const from = join(dirname(paths.face), file);
+    const actual = animatedWebpSize(readFileSync(from));
+    if (actual.width !== size || actual.height !== size || actual.frames !== frames) {
+      throw new Error(`${file} must be ${size}×${size} with ${frames} frames`);
+    }
+    copyFileSync(from, join(paths.drawable, file));
+  }
   console.log(checkProject(paths.src));
   const { black, light } = result.light;
   console.log(
@@ -91,6 +105,11 @@ export async function build(id: string) {
     console.warn(`Warning: ${o} reaches where the watch draws its status icons.`);
   }
 
+  return { face, config, paths };
+}
+
+export async function build(id: string) {
+  const { face, config, paths } = await prepareFace(id);
   const apk = apkPath(face);
   const size = packageApk({ src: paths.src, out: apk, version: face.version, wff: face.wff, config });
   console.log(`${apk.replace(`${ROOT}/`, '')}  ${(size / 1024).toFixed(0)} kB  ${androidPackage(config.appId, face)}`);

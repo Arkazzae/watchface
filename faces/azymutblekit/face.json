@@ -1,0 +1,216 @@
+{
+  "id": "azymutblekit",
+  "version": 1,
+  "name": {
+    "en": "Azymut · Sky Blue",
+    "pl": "Azymut · Błękit"
+  },
+  "variant": {
+    "family": "azymut",
+    "color": {
+      "en": "Sky Blue",
+      "pl": "Błękit"
+    },
+    "swatch": "#80D5FF",
+    "order": 1
+  },
+  "category": "classic",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-09-25T10:08:23",
+  "active": [
+    {
+      "type": "hand",
+      "art": "minutes",
+      "pivot": [240, 240],
+      "angle": "[MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1"
+    },
+    {
+      "type": "image",
+      "art": "minutes00",
+      "shift": [
+        "206 * sin(rad(0 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))",
+        "206 * cos(rad(0 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "minutes05",
+      "shift": [
+        "206 * sin(rad(30 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))",
+        "206 * cos(rad(30 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "minutes10",
+      "shift": [
+        "206 * sin(rad(60 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))",
+        "206 * cos(rad(60 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "minutes15",
+      "shift": [
+        "206 * sin(rad(90 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))",
+        "206 * cos(rad(90 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "minutes20",
+      "shift": [
+        "206 * sin(rad(120 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))",
+        "206 * cos(rad(120 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "minutes25",
+      "shift": [
+        "206 * sin(rad(150 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))",
+        "206 * cos(rad(150 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "minutes30",
+      "shift": [
+        "206 * sin(rad(180 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))",
+        "206 * cos(rad(180 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "minutes35",
+      "shift": [
+        "206 * sin(rad(210 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))",
+        "206 * cos(rad(210 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "minutes40",
+      "shift": [
+        "206 * sin(rad(240 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))",
+        "206 * cos(rad(240 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "minutes45",
+      "shift": [
+        "206 * sin(rad(270 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))",
+        "206 * cos(rad(270 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "minutes50",
+      "shift": [
+        "206 * sin(rad(300 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))",
+        "206 * cos(rad(300 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "minutes55",
+      "shift": [
+        "206 * sin(rad(330 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))",
+        "206 * cos(rad(330 - ([MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1)))"
+      ]
+    },
+    {
+      "type": "hand",
+      "art": "seconds",
+      "pivot": [240, 240],
+      "angle": "[SECOND_MILLISECOND] * 6"
+    },
+    {
+      "type": "image",
+      "art": "seconds00",
+      "shift": ["157 * sin(rad(0 - ([SECOND_MILLISECOND] * 6)))", "157 * cos(rad(0 - ([SECOND_MILLISECOND] * 6)))"]
+    },
+    {
+      "type": "image",
+      "art": "seconds10",
+      "shift": ["157 * sin(rad(60 - ([SECOND_MILLISECOND] * 6)))", "157 * cos(rad(60 - ([SECOND_MILLISECOND] * 6)))"]
+    },
+    {
+      "type": "image",
+      "art": "seconds20",
+      "shift": ["157 * sin(rad(120 - ([SECOND_MILLISECOND] * 6)))", "157 * cos(rad(120 - ([SECOND_MILLISECOND] * 6)))"]
+    },
+    {
+      "type": "image",
+      "art": "seconds30",
+      "shift": ["157 * sin(rad(180 - ([SECOND_MILLISECOND] * 6)))", "157 * cos(rad(180 - ([SECOND_MILLISECOND] * 6)))"]
+    },
+    {
+      "type": "image",
+      "art": "seconds40",
+      "shift": ["157 * sin(rad(240 - ([SECOND_MILLISECOND] * 6)))", "157 * cos(rad(240 - ([SECOND_MILLISECOND] * 6)))"]
+    },
+    {
+      "type": "image",
+      "art": "seconds50",
+      "shift": ["157 * sin(rad(300 - ([SECOND_MILLISECOND] * 6)))", "157 * cos(rad(300 - ([SECOND_MILLISECOND] * 6)))"]
+    },
+    {
+      "type": "image",
+      "art": "frame"
+    },
+    {
+      "type": "digits",
+      "font": "dial",
+      "y": 240,
+      "slots": [["hh_10", 141], ["hh_1", 202], ["mm_10", 278], ["mm_1", 339]]
+    },
+    {
+      "type": "text",
+      "box": [180, 116, 120, 60],
+      "size": 60,
+      "font": "weekday",
+      "bitmap": true,
+      "template": "%d",
+      "values": ["[DAY_OF_WEEK]"]
+    },
+    {
+      "type": "text",
+      "box": [230, 139, 74, 36],
+      "size": 24,
+      "color": "#f5f2df",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s.%s",
+      "values": ["[DAY_Z]", "[MONTH_Z]"]
+    },
+    {
+      "type": "text",
+      "box": [209, 297, 62, 60],
+      "size": 45,
+      "color": "#80d5ff",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s",
+      "values": ["[SECOND_Z]"]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 240,
+      "slots": [["hh_10", 141], ["hh_1", 202], ["mm_10", 278], ["mm_1", 339]]
+    },
+    {
+      "type": "rect",
+      "box": [235, 218, 10, 12],
+      "color": "#989a90"
+    },
+    {
+      "type": "rect",
+      "box": [235, 250, 10, 12],
+      "color": "#989a90"
+    }
+  ]
+}
