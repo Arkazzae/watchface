@@ -22,7 +22,7 @@ async function compare(job: CompareJob): Promise<JobResult> {
   const { face, meta } = job;
   await loadFonts();
   const files = [
-    ...Object.values(meta.art).map((a) => a.file),
+    ...new Set(Object.values(meta.art).flatMap((a) => a.frames ?? [a.file])),
     ...Object.values(meta.fonts).flatMap((f) => Object.values(f.glyphs)),
   ];
   const images = Object.fromEntries(

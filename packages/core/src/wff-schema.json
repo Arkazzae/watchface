@@ -447,18 +447,18 @@
       "children": {
         "Group": 19,
         "PartText": 27,
-        "PartImage": 45,
-        "PartAnimatedImage": 52,
-        "PartDraw": 59,
-        "Condition": 72,
-        "ListConfiguration": 87,
-        "BooleanConfiguration": 89,
+        "PartImage": 44,
+        "PartAnimatedImage": 50,
+        "PartDraw": 56,
+        "Condition": 68,
+        "ListConfiguration": 83,
+        "BooleanConfiguration": 85,
         "Variant": 26,
         "Transform": 23,
         "Reference": 25,
-        "ComplicationSlot": 91,
-        "AnalogClock": 76,
-        "DigitalClock": 82
+        "ComplicationSlot": 87,
+        "AnalogClock": 72,
+        "DigitalClock": 78
       },
       "attributes": {
         "backgroundColor": {
@@ -477,15 +477,15 @@
         "Variant": 26,
         "Group": 19,
         "PartText": 27,
-        "PartImage": 45,
-        "PartAnimatedImage": 52,
-        "PartDraw": 59,
+        "PartImage": 44,
+        "PartAnimatedImage": 50,
+        "PartDraw": 56,
         "ScreenReader": 28,
-        "Condition": 72,
-        "ListConfiguration": 87,
-        "BooleanConfiguration": 89,
-        "AnalogClock": 76,
-        "DigitalClock": 82
+        "Condition": 68,
+        "ListConfiguration": 83,
+        "BooleanConfiguration": 85,
+        "AnalogClock": 72,
+        "DigitalClock": 78
       },
       "attributes": {
         "id": {
@@ -731,9 +731,8 @@
         "Gyro": 21,
         "Launch": 22,
         "ScreenReader": 28,
-        "TextElement": 30,
-        "TextCircular": 31,
-        "Text": 44
+        "TextCircular": 30,
+        "Text": 43
       },
       "attributes": {
         "x": {
@@ -843,17 +842,12 @@
       }
     },
     {
-      "name": "TextElement",
-      "children": {},
-      "attributes": {}
-    },
-    {
       "name": "TextCircular",
       "children": {
         "Transform": 23,
         "Reference": 25,
-        "Font": 32,
-        "BitmapFont": 43
+        "Font": 31,
+        "BitmapFont": 42
       },
       "attributes": {
         "startAngle": {
@@ -909,15 +903,15 @@
     {
       "name": "Font",
       "children": {
-        "Shadow": 33,
-        "Outline": 41,
-        "OutGlow": 42,
-        "Underline": 39,
-        "StrikeThrough": 40,
-        "InlineImage": 34,
-        "Template": 35,
-        "Upper": 37,
-        "Lower": 38,
+        "Shadow": 32,
+        "Outline": 40,
+        "OutGlow": 41,
+        "Underline": 38,
+        "StrikeThrough": 39,
+        "InlineImage": 33,
+        "Template": 34,
+        "Upper": 36,
+        "Lower": 37,
         "Transform": 23,
         "Reference": 25
       },
@@ -977,12 +971,12 @@
     {
       "name": "Shadow",
       "children": {
-        "InlineImage": 34,
-        "Template": 35,
-        "Upper": 37,
-        "Lower": 38,
-        "Underline": 39,
-        "StrikeThrough": 40,
+        "InlineImage": 33,
+        "Template": 34,
+        "Upper": 36,
+        "Lower": 37,
+        "Underline": 38,
+        "StrikeThrough": 39,
         "Transform": 23,
         "Reference": 25
       },
@@ -1034,7 +1028,7 @@
     {
       "name": "Template",
       "children": {
-        "Parameter": 36
+        "Parameter": 35
       },
       "attributes": {},
       "required": [
@@ -1055,50 +1049,50 @@
     {
       "name": "Upper",
       "children": {
-        "Template": 35
+        "Template": 34
       },
       "attributes": {}
     },
     {
       "name": "Lower",
       "children": {
-        "Template": 35
+        "Template": 34
       },
       "attributes": {}
     },
     {
       "name": "Underline",
       "children": {
-        "InlineImage": 34,
-        "Template": 35,
-        "Upper": 37,
-        "Lower": 38,
-        "Underline": 39,
-        "StrikeThrough": 40
+        "InlineImage": 33,
+        "Template": 34,
+        "Upper": 36,
+        "Lower": 37,
+        "Underline": 38,
+        "StrikeThrough": 39
       },
       "attributes": {}
     },
     {
       "name": "StrikeThrough",
       "children": {
-        "InlineImage": 34,
-        "Template": 35,
-        "Upper": 37,
-        "Lower": 38,
-        "Underline": 39,
-        "StrikeThrough": 40
+        "InlineImage": 33,
+        "Template": 34,
+        "Upper": 36,
+        "Lower": 37,
+        "Underline": 38,
+        "StrikeThrough": 39
       },
       "attributes": {}
     },
     {
       "name": "Outline",
       "children": {
-        "InlineImage": 34,
-        "Template": 35,
-        "Upper": 37,
-        "Lower": 38,
-        "Underline": 39,
-        "StrikeThrough": 40,
+        "InlineImage": 33,
+        "Template": 34,
+        "Upper": 36,
+        "Lower": 37,
+        "Underline": 38,
+        "StrikeThrough": 39,
         "Transform": 23,
         "Reference": 25
       },
@@ -1114,12 +1108,12 @@
     {
       "name": "OutGlow",
       "children": {
-        "InlineImage": 34,
-        "Template": 35,
-        "Upper": 37,
-        "Lower": 38,
-        "Underline": 39,
-        "StrikeThrough": 40,
+        "InlineImage": 33,
+        "Template": 34,
+        "Upper": 36,
+        "Lower": 37,
+        "Underline": 38,
+        "StrikeThrough": 39,
         "Transform": 23,
         "Reference": 25
       },
@@ -1135,10 +1129,10 @@
     {
       "name": "BitmapFont",
       "children": {
-        "InlineImage": 34,
-        "Template": 35,
-        "Upper": 37,
-        "Lower": 38,
+        "InlineImage": 33,
+        "Template": 34,
+        "Upper": 36,
+        "Lower": 37,
         "Transform": 23,
         "Reference": 25
       },
@@ -1160,8 +1154,8 @@
     {
       "name": "Text",
       "children": {
-        "Font": 32,
-        "BitmapFont": 43
+        "Font": 31,
+        "BitmapFont": 42
       },
       "attributes": {
         "align": {
@@ -1207,11 +1201,10 @@
         "Gyro": 21,
         "Launch": 22,
         "ScreenReader": 28,
-        "ImageFilters": 46,
-        "ImageElement": 48,
-        "Image": 49,
-        "Images": 50,
-        "Photos": 51
+        "ImageFilters": 45,
+        "Image": 47,
+        "Images": 48,
+        "Photos": 49
       },
       "attributes": {
         "x": {
@@ -1304,7 +1297,7 @@
     {
       "name": "ImageFilters",
       "children": {
-        "HsbFilter": 47
+        "HsbFilter": 46
       },
       "attributes": {},
       "required": [
@@ -1329,11 +1322,6 @@
       }
     },
     {
-      "name": "ImageElement",
-      "children": {},
-      "attributes": {}
-    },
-    {
       "name": "Image",
       "children": {},
       "attributes": {
@@ -1345,7 +1333,7 @@
     {
       "name": "Images",
       "children": {
-        "Image": 49
+        "Image": 47
       },
       "attributes": {
         "change": {
@@ -1400,12 +1388,11 @@
         "Gyro": 21,
         "Launch": 22,
         "ScreenReader": 28,
-        "Thumbnail": 53,
-        "AnimationController": 54,
-        "AnimatableImageElement": 55,
-        "AnimatedImage": 56,
-        "AnimatedImages": 57,
-        "SequenceImages": 58
+        "Thumbnail": 51,
+        "AnimationController": 52,
+        "AnimatedImage": 53,
+        "AnimatedImages": 54,
+        "SequenceImages": 55
       },
       "attributes": {
         "x": {
@@ -1558,11 +1545,6 @@
       }
     },
     {
-      "name": "AnimatableImageElement",
-      "children": {},
-      "attributes": {}
-    },
-    {
       "name": "AnimatedImage",
       "children": {},
       "attributes": {
@@ -1585,8 +1567,8 @@
     {
       "name": "AnimatedImages",
       "children": {
-        "AnimatedImage": 56,
-        "SequenceImages": 58
+        "AnimatedImage": 53,
+        "SequenceImages": 55
       },
       "attributes": {
         "changeDirection": {
@@ -1611,7 +1593,7 @@
     {
       "name": "SequenceImages",
       "children": {
-        "Image": 49
+        "Image": 47
       },
       "attributes": {
         "loopCount": {
@@ -1640,12 +1622,11 @@
         "Gyro": 21,
         "Launch": 22,
         "ScreenReader": 28,
-        "DrawElement": 60,
-        "Arc": 61,
-        "Ellipse": 67,
-        "Line": 69,
-        "Rectangle": 70,
-        "RoundRectangle": 71
+        "Arc": 57,
+        "Ellipse": 63,
+        "Line": 65,
+        "Rectangle": 66,
+        "RoundRectangle": 67
       },
       "attributes": {
         "x": {
@@ -1738,15 +1719,10 @@
       ]
     },
     {
-      "name": "DrawElement",
-      "children": {},
-      "attributes": {}
-    },
-    {
       "name": "Arc",
       "children": {
-        "Stroke": 62,
-        "WeightedStroke": 66,
+        "Stroke": 58,
+        "WeightedStroke": 62,
         "Transform": 23,
         "Reference": 25
       },
@@ -1781,9 +1757,9 @@
     {
       "name": "Stroke",
       "children": {
-        "LinearGradient": 63,
-        "RadialGradient": 64,
-        "SweepGradient": 65,
+        "LinearGradient": 59,
+        "RadialGradient": 60,
+        "SweepGradient": 61,
         "Transform": 23,
         "Reference": 25
       },
@@ -1930,8 +1906,8 @@
     {
       "name": "Ellipse",
       "children": {
-        "Stroke": 62,
-        "Fill": 68,
+        "Stroke": 58,
+        "Fill": 64,
         "Transform": 23,
         "Reference": 25
       },
@@ -1953,9 +1929,9 @@
     {
       "name": "Fill",
       "children": {
-        "LinearGradient": 63,
-        "RadialGradient": 64,
-        "SweepGradient": 65,
+        "LinearGradient": 59,
+        "RadialGradient": 60,
+        "SweepGradient": 61,
         "Transform": 23,
         "Reference": 25
       },
@@ -1968,8 +1944,8 @@
     {
       "name": "Line",
       "children": {
-        "Stroke": 62,
-        "WeightedStroke": 66,
+        "Stroke": 58,
+        "WeightedStroke": 62,
         "Transform": 23,
         "Reference": 25
       },
@@ -1991,8 +1967,8 @@
     {
       "name": "Rectangle",
       "children": {
-        "Stroke": 62,
-        "Fill": 68,
+        "Stroke": 58,
+        "Fill": 64,
         "Transform": 23,
         "Reference": 25
       },
@@ -2014,8 +1990,8 @@
     {
       "name": "RoundRectangle",
       "children": {
-        "Stroke": 62,
-        "Fill": 68,
+        "Stroke": 58,
+        "Fill": 64,
         "Transform": 23,
         "Reference": 25
       },
@@ -2043,9 +2019,9 @@
     {
       "name": "Condition",
       "children": {
-        "Expressions": 73,
-        "Compare": 75,
-        "Default": 86
+        "Expressions": 69,
+        "Compare": 71,
+        "Default": 82
       },
       "attributes": {},
       "required": [
@@ -2060,7 +2036,7 @@
     {
       "name": "Expressions",
       "children": {
-        "Expression": 74
+        "Expression": 70
       },
       "attributes": {},
       "required": [
@@ -2083,12 +2059,12 @@
       "children": {
         "Group": 19,
         "PartText": 27,
-        "PartImage": 45,
-        "PartAnimatedImage": 52,
-        "PartDraw": 59,
-        "Condition": 72,
-        "AnalogClock": 76,
-        "DigitalClock": 82
+        "PartImage": 44,
+        "PartAnimatedImage": 50,
+        "PartDraw": 56,
+        "Condition": 68,
+        "AnalogClock": 72,
+        "DigitalClock": 78
       },
       "attributes": {
         "expression": {
@@ -2111,9 +2087,9 @@
     {
       "name": "AnalogClock",
       "children": {
-        "HourHand": 77,
-        "MinuteHand": 78,
-        "SecondHand": 79,
+        "HourHand": 73,
+        "MinuteHand": 74,
+        "SecondHand": 75,
         "Localization": 20,
         "Variant": 26
       },
@@ -2235,8 +2211,8 @@
       "name": "SecondHand",
       "children": {
         "Variant": 26,
-        "Sweep": 80,
-        "Tick": 81
+        "Sweep": 76,
+        "Tick": 77
       },
       "attributes": {
         "resource": {
@@ -2301,7 +2277,7 @@
       "children": {
         "Localization": 20,
         "Variant": 26,
-        "TimeText": 83
+        "TimeText": 79
       },
       "attributes": {
         "x": {
@@ -2356,8 +2332,8 @@
       "name": "TimeText",
       "children": {
         "Variant": 26,
-        "BitmapFont": 84,
-        "Font": 85
+        "BitmapFont": 80,
+        "Font": 81
       },
       "attributes": {
         "format": {
@@ -2481,12 +2457,12 @@
       "children": {
         "Group": 19,
         "PartText": 27,
-        "PartImage": 45,
-        "PartAnimatedImage": 52,
-        "PartDraw": 59,
-        "Condition": 72,
-        "AnalogClock": 76,
-        "DigitalClock": 82
+        "PartImage": 44,
+        "PartAnimatedImage": 50,
+        "PartDraw": 56,
+        "Condition": 68,
+        "AnalogClock": 72,
+        "DigitalClock": 78
       },
       "attributes": {},
       "required": [
@@ -2505,7 +2481,7 @@
     {
       "name": "ListConfiguration",
       "children": {
-        "ListOption": 88
+        "ListOption": 84
       },
       "attributes": {
         "id": {
@@ -2522,13 +2498,13 @@
       "name": "ListOption",
       "children": {
         "PartText": 27,
-        "PartImage": 45,
-        "PartAnimatedImage": 52,
-        "PartDraw": 59,
+        "PartImage": 44,
+        "PartAnimatedImage": 50,
+        "PartDraw": 56,
         "Group": 19,
-        "Condition": 72,
-        "AnalogClock": 76,
-        "DigitalClock": 82
+        "Condition": 68,
+        "AnalogClock": 72,
+        "DigitalClock": 78
       },
       "attributes": {
         "id": {
@@ -2551,7 +2527,7 @@
     {
       "name": "BooleanConfiguration",
       "children": {
-        "BooleanOption": 90
+        "BooleanOption": 86
       },
       "attributes": {
         "id": {
@@ -2568,13 +2544,13 @@
       "name": "BooleanOption",
       "children": {
         "PartText": 27,
-        "PartImage": 45,
-        "PartAnimatedImage": 52,
-        "PartDraw": 59,
+        "PartImage": 44,
+        "PartAnimatedImage": 50,
+        "PartDraw": 56,
         "Group": 19,
-        "Condition": 72,
-        "AnalogClock": 76,
-        "DigitalClock": 82
+        "Condition": 68,
+        "AnalogClock": 72,
+        "DigitalClock": 78
       },
       "attributes": {
         "id": {
@@ -2602,12 +2578,11 @@
       "name": "ComplicationSlot",
       "children": {
         "DefaultProviderPolicy": 12,
-        "BoundingShape": 92,
-        "BoundingBox": 93,
-        "BoundingRoundBox": 94,
-        "BoundingOval": 95,
-        "BoundingArc": 96,
-        "Complication": 97,
+        "BoundingBox": 88,
+        "BoundingRoundBox": 89,
+        "BoundingOval": 90,
+        "BoundingArc": 91,
+        "Complication": 92,
         "Variant": 26,
         "ScreenReader": 28
       },
@@ -2676,11 +2651,6 @@
           "Complication"
         ]
       ]
-    },
-    {
-      "name": "BoundingShape",
-      "children": {},
-      "attributes": {}
     },
     {
       "name": "BoundingBox",
@@ -2796,11 +2766,11 @@
       "name": "Complication",
       "children": {
         "PartText": 27,
-        "PartImage": 45,
-        "PartAnimatedImage": 52,
-        "PartDraw": 59,
+        "PartImage": 44,
+        "PartAnimatedImage": 50,
+        "PartDraw": 56,
         "Group": 19,
-        "Condition": 72
+        "Condition": 68
       },
       "attributes": {
         "type": {

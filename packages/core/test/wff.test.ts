@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BakeMeta, FaceDocument } from '../src/document.ts';
+import type { ArtPlacement, BakeMeta, FaceDocument } from '../src/document.ts';
 import { checkResources } from '../src/memory.ts';
 import { checkStructure } from '../src/schema.ts';
 import { androidPackage, missingArtwork, textFonts, wffFiles } from '../src/wff.ts';
@@ -318,4 +318,157 @@ describe('drawn and moving layers', () => {
     expect(textFonts(analog)).toEqual([]);
     expect(missingArtwork(analog, { art: meta.art, fonts: {} })).toEqual(['bitmap font "big"']);
   });
+});
+
+describe('animation and data-chosen layers', () => {
+  const frames = (name: string, n: number) => Array.from({ length: n }, (_, i) => `art_${name}_${i}`);
+  const animMeta: BakeMeta = {
+    art: {
+      ...meta.art,
+      run: { file: 'art_run_0', x: 100, y: 200, w: 60, h: 50, frames: ['art_run_0', 'art_run_1', 'art_run_0'] },
+      tick: { file: 'art_tick_0', x: 10, y: 10, w: 8, h: 8, frames: frames('tick', 3) },
+    },
+    fonts: {},
+  };
+  const animated: FaceDocument = {
+    ...face,
+    options: [],
+    active: [
+      {
+        type: 'when',
+        cases: [
+          { if: '[STEP_COUNT] >= [STEP_GOAL]', layers: [{ type: 'sequence', art: 'run', fps: 12 }] },
+          { if: '[BATTERY_PERCENT] < 15', layers: [] },
+        ],
+        else: [
+          {
+            type: 'sequence',
+            art: 'run',
+            fps: 8,
+            play: ['visible', 'tap'],
+            delay: 1.5,
+            loops: 'forever',
+            pause: 2,
+            after: 'hide',
+            still: 1,
+          },
+        ],
+      },
+      { type: 'sequence', art: 'run', fps: 15, play: 'tap', loops: 3, before: 'hide', after: 'first' },
+      { type: 'image', art: 'tick', frame: '[SECOND] % 3' },
+    ],
+    ambient: [],
+  };
+  const xml = wffFiles(animated, animMeta, { appId: 'org.example' }).files['res/raw/watchface.xml'] as string;
+
+  it('writes a when layer as a Condition with a group per case', () => {
+    expect(xml).toContain(`<Condition>
+    <Expressions>
+     <Expression name="c0">[STEP_COUNT] &gt;= [STEP_GOAL]</Expression>
+     <Expression name="c1">[BATTERY_PERCENT] &lt; 15</Expression>
+    </Expressions>
+    <Compare expression="c0">
+     <Group name="g1" x="0" y="0" width="450" height="450">`);
+    expect(xml).toContain(`<Compare expression="c1">
+     <Group name="g2" x="0" y="0" width="450" height="450"/>
+    </Compare>
+    <Default>
+     <Group name="g3" x="0" y="0" width="450" height="450">`);
+  });
+
+  it('writes sequences that rest on their still, with the still as thumbnail', () => {
+    expect(xml).toContain(`<PartAnimatedImage x="100" y="200" width="60" height="50">
+       <Thumbnail resource="art_run_0"/>
+       <AnimationController play="ON_VISIBLE" beforePlaying="THUMBNAIL" afterPlaying="DO_NOTHING"/>
+       <SequenceImages frameRate="12">
+        <Image resource="art_run_0"/>
+        <Image resource="art_run_1"/>
+        <Image resource="art_run_0"/>
+       </SequenceImages>
+      </PartAnimatedImage>`);
+    expect(xml).toContain(
+      '<Thumbnail resource="art_run_1"/>\n       <AnimationController play="ON_VISIBLE TAP" delayPlay="1.5" repeat="TRUE" delayRepeat="2" beforePlaying="HIDE" afterPlaying="HIDE"/>\n       <SequenceImages frameRate="8">',
+    );
+    expect(xml).toContain(
+      '<AnimationController play="TAP" beforePlaying="HIDE" afterPlaying="FIRST_FRAME"/>\n    <SequenceImages frameRate="15" loopCount="3">',
+    );
+  });
+
+  it('picks a frame of an image by expression, frame 0 when no other matches', () => {
+    expect(xml).toContain(`<Condition>
+    <Expressions>
+     <Expression name="f0">([SECOND] % 3) == 1</Expression>
+     <Expression name="f1">([SECOND] % 3) == 2</Expression>
+    </Expressions>
+    <Compare expression="f0">
+     <PartImage x="10" y="10" width="8" height="8">
+      <Image resource="art_tick_1"/>
+     </PartImage>
+    </Compare>`);
+    expect(xml).toContain(`<Default>
+     <PartImage x="10" y="10" width="8" height="8">
+      <Image resource="art_tick_0"/>`);
+  });
+
+  it('passes the structural check', () => {
+    expect(checkStructure(parseXml(xml))).toEqual([]);
+  });
+
+  it('reports art without frames and a still past the last frame', () => {
+    const broken: FaceDocument = {
+      ...animated,
+      active: [
+        { type: 'sequence', art: 'dial', fps: 12 },
+        { type: 'sequence', art: 'run', fps: 12, still: 3 },
+      ],
+    };
+    expect(missingArtwork(broken, animMeta)).toEqual(['art "dial" with frames', 'frame 3 of art "run"']);
+  });
+
+  it('counts the frames of each animated part, once per part', () => {
+    const tree = parseXml(xml);
+    const size = { width: 100, height: 100 };
+    const report = checkResources(tree, {
+      art_run_0: size,
+      art_run_1: size,
+      ...Object.fromEntries(frames('tick', 3).map((f) => [f, size])),
+    });
+    // Three parts with two distinct files each, and three tick frames for the whole group.
+    expect(report.memory.active).toBeCloseTo((3 * 2 + 3) * 0.04, 10);
+  });
+});
+
+it('nests a when with sequences inside a choice and passes the structural check', () => {
+  const nested: FaceDocument = {
+    ...face,
+    active: [
+      {
+        type: 'choice',
+        option: 'look',
+        cases: {
+          plain: [],
+          busy: [
+            {
+              type: 'when',
+              cases: [
+                { if: '[HEART_RATE] >= 100', layers: [{ type: 'sequence', art: 'dial', fps: 12, loops: 'forever' }] },
+              ],
+              else: [{ type: 'when', cases: [{ if: '[HOUR_0_23] < 6', layers: [{ type: 'image', art: 'dot' }] }] }],
+            },
+            { type: 'sequence', art: 'dial', fps: 15, play: 'tap', after: 'hide' },
+          ],
+        },
+      },
+    ],
+  };
+  const dialMeta: BakeMeta = {
+    ...meta,
+    art: { ...meta.art, dial: { ...(meta.art.dial as ArtPlacement), frames: ['art_dial', 'art_dial_1'] } },
+  };
+  const text = wffFiles(nested, dialMeta, { appId: 'org.example' }).files['res/raw/watchface.xml'] as string;
+  expect(text).toContain(
+    '<ListOption id="busy">\n     <Group name="look_busy" x="0" y="0" width="450" height="450">\n      <Condition>',
+  );
+  expect(text).toContain('<AnimationController play="TAP" beforePlaying="HIDE" afterPlaying="HIDE"/>');
+  expect(checkStructure(parseXml(text))).toEqual([]);
 });

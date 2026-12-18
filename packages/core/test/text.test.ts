@@ -27,6 +27,11 @@ describe('watchData', () => {
     expect(clock('20:33:38', false)).toBe('20:33');
   });
 
+  it('gives the language of the locale', () => {
+    expect(watchData(new Date('2033-03-21T20:33:38'), { locale: 'pl-PL' }).LANGUAGE_CODE).toBe('pl');
+    expect(watchData(new Date('2033-03-21T20:33:38')).LANGUAGE_CODE).toBe('en');
+  });
+
   it('feeds the digit slots', () => {
     const d = watchData(new Date('2033-03-21T20:33:38'), { hour12: true });
     expect(['hh_10', 'hh_1', 'mm_10', 'mm_1'].map((p) => digitAt(p as 'hh_10', d)).join('')).toBe('0833');

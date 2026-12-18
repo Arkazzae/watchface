@@ -6,8 +6,11 @@ import {
   digitAt,
   evaluate,
   type FaceDocument,
+  holds,
   type Layer,
   layerText,
+  type Moment,
+  sequenceFrame,
   type WatchData,
 } from '@watchface/core';
 
@@ -21,10 +24,15 @@ export interface ComposeInput {
   options?: Readonly<Record<string, string>>;
   ambient?: boolean;
   transparent?: boolean;
+  /**
+   * Seconds since the screen came on, and since a tap, as the watch plays sequences after waking.
+   * Without it sequences show what stays on screen once they have played.
+   */
+  moment?: Moment;
 }
 
 export function compose(ctx: CanvasRenderingContext2D, input: ComposeInput) {
-  const { face, meta, images, data, options = {}, ambient = false } = input;
+  const { face, meta, images, data, options = {}, ambient = false, moment } = input;
   const image = (file: string) => {
     const img = images[file];
     if (!img) throw new Error(`image ${file} is not loaded`);
@@ -43,7 +51,25 @@ export function compose(ctx: CanvasRenderingContext2D, input: ComposeInput) {
           const m = meta.art[l.art];
           if (!m) throw new Error(`art "${l.art}" was not baked`);
           const [dx, dy] = (l.shift ?? ['0', '0']).map((v) => Number(evaluate(v, data)));
-          ctx.drawImage(image(m.file), m.x + (dx as number), m.y + (dy as number), m.w, m.h);
+          let file = m.file;
+          if (l.frame !== undefined && m.frames) {
+            // The watch compares the value with each frame number and falls back to frame 0.
+            const k = Number(evaluate(l.frame, data));
+            file = (Number.isInteger(k) && m.frames[k]) || m.file;
+          }
+          ctx.drawImage(image(file), m.x + (dx as number), m.y + (dy as number), m.w, m.h);
+          break;
+        }
+        case 'sequence': {
+          const m = meta.art[l.art];
+          if (!m) throw new Error(`art "${l.art}" was not baked`);
+          const frames = m.frames ?? [m.file];
+          const k = sequenceFrame(l, frames.length, moment);
+          if (k !== null) ctx.drawImage(image(frames[k] as string), m.x, m.y, m.w, m.h);
+          break;
+        }
+        case 'when': {
+          paint(l.cases.find((k) => holds(k.if, data))?.layers ?? l.else ?? []);
           break;
         }
         case 'digits': {

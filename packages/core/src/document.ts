@@ -12,6 +12,8 @@ export interface ImageLayer {
   art: string;
   /** Moves the image by `[x, y]` face pixels, both expressions. */
   shift?: [string, string];
+  /** For art with frames: which frame to show, an expression such as `[SECOND] % 2`. Others show frame 0. */
+  frame?: string;
 }
 
 /** Clock digits drawn from a baked bitmap font, one cell per slot centred on x. */
@@ -73,7 +75,45 @@ export interface ChoiceLayer {
   cases: Record<string, Layer[]>;
 }
 
-export type Layer = ImageLayer | DigitsLayer | HandLayer | TextLayer | ArcLayer | RectLayer | ChoiceLayer;
+/** Layers chosen by data: the first case whose expression is not 0 is drawn, otherwise `else`. */
+export interface WhenLayer {
+  type: 'when';
+  cases: { if: string; layers: Layer[] }[];
+  else?: Layer[];
+}
+
+export type Trigger = 'visible' | 'tap';
+export const TRIGGERS: readonly Trigger[] = ['visible', 'tap'];
+export const BEFORE = ['still', 'first', 'hide'] as const;
+export const AFTER = ['last', 'still', 'first', 'hide'] as const;
+
+/**
+ * The frames of an art entry played as an animation. By default it plays once when the screen
+ * comes on and then rests on its last frame.
+ */
+export interface SequenceLayer {
+  type: 'sequence';
+  art: string;
+  /** Frames per second, 1 to 60. */
+  fps: number;
+  /** Default `visible`: when the screen comes on, and when a `when` case holding it starts to show. */
+  play?: Trigger | Trigger[];
+  /** Seconds between the trigger and the first frame. */
+  delay?: number;
+  /** Default 1. */
+  loops?: number | 'forever';
+  /** Seconds the last frame stays between loops, with `loops: "forever"`. */
+  pause?: number;
+  /** Shown during `delay` the first time the face loads. Default `hide` or `first` when `after` is, else `still`. */
+  before?: (typeof BEFORE)[number];
+  /** Shown after the last loop. Default `last`, which holds the last frame; the others replace it. */
+  after?: (typeof AFTER)[number];
+  /** The frame that `still` means, also the part's thumbnail. Default the last frame. */
+  still?: number;
+}
+
+export type Layer =
+  ImageLayer | DigitsLayer | HandLayer | TextLayer | ArcLayer | RectLayer | ChoiceLayer | WhenLayer | SequenceLayer;
 
 export interface FaceOption {
   id: string;
@@ -104,11 +144,14 @@ export interface FaceDocument {
 
 /** Where a baked artwork layer sits on the dial, in face pixels. */
 export interface ArtPlacement {
+  /** The picture, or the first frame. */
   file: string;
   x: number;
   y: number;
   w: number;
   h: number;
+  /** Art with frames: one file per frame, all in the same box. Equal frames share a file. */
+  frames?: string[];
 }
 
 export interface BitmapFontMeta {
@@ -240,6 +283,7 @@ function checkLayer(c: Checker, path: string, l: unknown, options: Map<string, S
           c.expression(`${path}.shift[1]`, l.shift[1]);
         }
       }
+      if (l.frame !== undefined) c.expression(`${path}.frame`, l.frame);
       return;
     case 'hand':
       c.string(`${path}.art`, l.art);
@@ -316,10 +360,47 @@ function checkLayer(c: Checker, path: string, l: unknown, options: Map<string, S
       }
       return;
     }
+    case 'when': {
+      if (c.array(`${path}.cases`, l.cases)) {
+        if (l.cases.length === 0) c.error(`${path}.cases`, 'needs at least one case');
+        l.cases.forEach((k, i) => {
+          const p = `${path}.cases[${i}]`;
+          if (!c.object(p, k)) return;
+          c.expression(`${p}.if`, k.if);
+          checkLayers(c, `${p}.layers`, k.layers, options);
+        });
+      }
+      if (l.else !== undefined) checkLayers(c, `${path}.else`, l.else, options);
+      return;
+    }
+    case 'sequence': {
+      if (c.ambient) c.error(path, 'the always-on view does not play sequences, show a still image instead');
+      c.string(`${path}.art`, l.art);
+      if (c.integer(`${path}.fps`, l.fps, 1) && l.fps > 60) c.error(`${path}.fps`, `must be at most 60, got ${l.fps}`);
+      if (l.play !== undefined) {
+        const play = Array.isArray(l.play) ? l.play : [l.play];
+        if (!play.length || play.some((t) => !TRIGGERS.includes(t)) || new Set(play).size !== play.length) {
+          c.error(`${path}.play`, `expected ${TRIGGERS.join(' or ')}, or a list of both, got ${describe(l.play)}`);
+        }
+      }
+      if (l.delay !== undefined) c.number(`${path}.delay`, l.delay, 0);
+      if (l.loops !== undefined && l.loops !== 'forever') c.integer(`${path}.loops`, l.loops, 1);
+      if (l.pause !== undefined && c.number(`${path}.pause`, l.pause, 0) && l.loops !== 'forever') {
+        c.error(`${path}.pause`, 'only a sequence with loops "forever" pauses');
+      }
+      if (l.before !== undefined && !BEFORE.includes(l.before as never)) {
+        c.error(`${path}.before`, `${describe(l.before)} is not one of ${BEFORE.join(', ')}`);
+      }
+      if (l.after !== undefined && !AFTER.includes(l.after as never)) {
+        c.error(`${path}.after`, `${describe(l.after)} is not one of ${AFTER.join(', ')}`);
+      }
+      if (l.still !== undefined) c.integer(`${path}.still`, l.still, 0);
+      return;
+    }
     default:
       c.error(
         `${path}.type`,
-        `unknown layer type ${describe(l.type)}, expected image, digits, hand, text, arc, rect or choice`,
+        `unknown layer type ${describe(l.type)}, expected image, digits, hand, text, arc, rect, choice, when or sequence`,
       );
   }
 }
@@ -353,7 +434,12 @@ export function validateFace(input: unknown): ValidationResult {
     c.integer('animation.frames', f.animation.frames, 2);
     c.integer('animation.size', f.animation.size, 1);
     const first = Array.isArray(f.active) ? f.active[0] : undefined;
-    if (first?.type !== 'image' || first.art !== f.animation.art || first.shift !== undefined) {
+    if (
+      first?.type !== 'image' ||
+      first.art !== f.animation.art ||
+      first.shift !== undefined ||
+      first.frame !== undefined
+    ) {
       c.error('animation.art', 'must reference a stationary image at active[0]');
     }
   }
@@ -392,10 +478,14 @@ export function validateFace(input: unknown): ValidationResult {
   return c.errors.length ? { ok: false, errors: c.errors } : { ok: true, face: input as unknown as FaceDocument };
 }
 
-/** Every layer in draw order, including those inside choices. */
+/** Every layer in draw order, including those inside choices and `when` cases. */
 export function* allLayers(layers: readonly Layer[]): Generator<Layer> {
   for (const l of layers) {
     yield l;
     if (l.type === 'choice') for (const ls of Object.values(l.cases)) yield* allLayers(ls);
+    if (l.type === 'when') {
+      for (const k of l.cases) yield* allLayers(k.layers);
+      yield* allLayers(l.else ?? []);
+    }
   }
 }

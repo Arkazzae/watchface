@@ -40,7 +40,7 @@ describe('validateFace', () => {
       'active[1].slots[0]: unknown digit "ss_1", expected one of hh_10, hh_1, mm_10, mm_1',
       'active[3].cases.date[1].color: "orange" is not a color like #rrggbb or #aarrggbb',
       'active[3].cases.body[1].values[1]: expression "[HEART_RATE] > 0 ? [HEART_RATE]": expected ":", found end of input at column 32',
-      'ambient[2].type: unknown layer type "sticker", expected image, digits, hand, text, arc, rect or choice',
+      'ambient[2].type: unknown layer type "sticker", expected image, digits, hand, text, arc, rect, choice, when or sequence',
     ]);
   });
 
@@ -102,6 +102,79 @@ describe('validateFace', () => {
     face.ambient.push({ type: 'hand', art: 'x', pivot: [240, 240], angle: '[MINUTE] * 6 + [SECOND] * 0.1' });
     expect(errors(face)).toEqual([
       'ambient[2].angle: [SECOND] changes every second, which the always-on view does not show',
+    ]);
+  });
+
+  it('accepts data-chosen layers and sequences', () => {
+    const face = sample();
+    face.active.push({
+      type: 'when',
+      cases: [
+        {
+          if: '[HOUR_0_23] >= 23 || [HOUR_0_23] < 6',
+          layers: [{ type: 'sequence', art: 'sleep', fps: 8, loops: 'forever', pause: 2 }],
+        },
+        { if: '[STEP_COUNT] >= [STEP_GOAL]', layers: [{ type: 'choice', option: 'layout', cases: { seconds: [] } }] },
+      ],
+      else: [
+        {
+          type: 'sequence',
+          art: 'idle',
+          fps: 12,
+          play: ['visible', 'tap'],
+          delay: 0.5,
+          loops: 2,
+          before: 'hide',
+          after: 'still',
+          still: 0,
+        },
+      ],
+    });
+    face.active.push({ type: 'image', art: 'drum', frame: '[SECOND]' });
+    face.ambient.push({ type: 'when', cases: [{ if: '[BATTERY_PERCENT] < 15', layers: [] }] });
+    expect(errors(face)).toEqual([]);
+  });
+
+  it('checks when and sequence layers, and keeps sequences out of the always-on view', () => {
+    const face = sample();
+    face.active.push(
+      { type: 'when', cases: [] },
+      { type: 'when', cases: [{ if: '[PULSE] > 1', layers: [{ type: 'sticker' }] }], else: {} },
+      {
+        type: 'sequence',
+        art: 'run',
+        fps: 61,
+        play: ['visible', 'visible'],
+        delay: -1,
+        loops: 0,
+        pause: 1,
+        before: 'last',
+        after: 'thumbnail',
+        still: 1.5,
+      },
+      { type: 'sequence', art: 'run', fps: 12.5, play: 'wrist' },
+    );
+    face.ambient.push(
+      { type: 'sequence', art: 'run', fps: 12 },
+      { type: 'when', cases: [{ if: '[SECOND] < 30', layers: [] }] },
+    );
+    expect(errors(face)).toEqual([
+      'active[4].cases: needs at least one case',
+      'active[5].cases[0].if: unknown data source [PULSE] in "[PULSE] > 1"',
+      'active[5].cases[0].layers[0].type: unknown layer type "sticker", expected image, digits, hand, text, arc, rect, choice, when or sequence',
+      'active[5].else: expected an array, got {}',
+      'active[6].fps: must be at most 60, got 61',
+      'active[6].play: expected visible or tap, or a list of both, got ["visible","visible"]',
+      'active[6].delay: must be at least 0, got -1',
+      'active[6].loops: must be at least 1, got 0',
+      'active[6].pause: only a sequence with loops "forever" pauses',
+      'active[6].before: "last" is not one of still, first, hide',
+      'active[6].after: "thumbnail" is not one of last, still, first, hide',
+      'active[6].still: expected a whole number, got 1.5',
+      'active[7].fps: expected a whole number, got 12.5',
+      'active[7].play: expected visible or tap, or a list of both, got "wrist"',
+      'ambient[2]: the always-on view does not play sequences, show a still image instead',
+      'ambient[3].cases[0].if: [SECOND] changes every second, which the always-on view does not show',
     ]);
   });
 });
