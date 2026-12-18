@@ -2,94 +2,340 @@
   "schema": 1,
   "faces": [
     {
-      "id": "cathode",
+      "id": "azymut",
       "version": 1,
+      "name": {
+        "en": "Azymut · Lime",
+        "pl": "Azymut · Limonka"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.azymut",
+      "file": "azymut/AzymutLime-1.apk",
+      "size": 254488,
+      "sha256": "8b83761296361d8e3350b56ccde9cd0ae7ae37486482025a30e9b6a38def688a",
+      "preview": "azymut/AzymutLime-1.png",
+      "ambient": "azymut/AzymutLime-1-always-on.png",
+      "variant": {
+        "family": "azymut",
+        "color": {
+          "en": "Lime",
+          "pl": "Limonka"
+        },
+        "swatch": "#D5F565",
+        "order": 0
+      }
+    },
+    {
+      "id": "azymutmalina",
+      "version": 1,
+      "name": {
+        "en": "Azymut · Raspberry",
+        "pl": "Azymut · Malina"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.azymutmalina",
+      "file": "azymutmalina/AzymutRaspberry-1.apk",
+      "size": 254488,
+      "sha256": "ab971e9da04f26726d764ce8aad747d967ee191895d3943959fa11dd13fb3f07",
+      "preview": "azymutmalina/AzymutRaspberry-1.png",
+      "ambient": "azymutmalina/AzymutRaspberry-1-always-on.png",
+      "variant": {
+        "family": "azymut",
+        "color": {
+          "en": "Raspberry",
+          "pl": "Malina"
+        },
+        "swatch": "#FF7793",
+        "order": 2
+      }
+    },
+    {
+      "id": "azymutblekit",
+      "version": 1,
+      "name": {
+        "en": "Azymut · Sky Blue",
+        "pl": "Azymut · Błękit"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.azymutblekit",
+      "file": "azymutblekit/AzymutSkyBlue-1.apk",
+      "size": 254488,
+      "sha256": "4c946efb85e03d1c76a1c833971b08d64a100c836361a8498a150734e655238f",
+      "preview": "azymutblekit/AzymutSkyBlue-1.png",
+      "ambient": "azymutblekit/AzymutSkyBlue-1-always-on.png",
+      "variant": {
+        "family": "azymut",
+        "color": {
+          "en": "Sky Blue",
+          "pl": "Błękit"
+        },
+        "swatch": "#80D5FF",
+        "order": 1
+      }
+    },
+    {
+      "id": "buddy",
+      "version": 1,
+      "name": {
+        "en": "Buddy",
+        "pl": "Latarnik"
+      },
+      "category": "gaming",
+      "package": "io.github.arkazzae.watchface.watchfacepush.buddy",
+      "file": "buddy/Buddy-1.apk",
+      "size": 4077945,
+      "sha256": "04d16d9b15e529fb74841f2f87f98ca979317d7af2380a56e4544a54fc3bff70",
+      "preview": "buddy/Buddy-1.png",
+      "ambient": "buddy/Buddy-1-always-on.png"
+    },
+    {
+      "id": "cathode",
+      "version": 2,
       "name": {
         "en": "Cathode",
         "pl": "Katoda"
       },
       "category": "gaming",
       "package": "io.github.arkazzae.watchface.watchfacepush.cathode",
-      "file": "cathode/Cathode-1.apk",
-      "size": 1556740,
-      "sha256": "3a5478483c3131eaa40ec503ac715a30986b90449948f8dd26c0733739b415d1",
-      "preview": "cathode/Cathode-1.png",
-      "ambient": "cathode/Cathode-1-always-on.png"
+      "file": "cathode/Cathode-2.apk",
+      "size": 1560836,
+      "sha256": "3533aa012262394353f818c62ca2ab067d6e512e3466f8494eba436240314bcf",
+      "preview": "cathode/Cathode-2.png",
+      "ambient": "cathode/Cathode-2-always-on.png"
+    },
+    {
+      "id": "granzmierzch",
+      "version": 1,
+      "name": {
+        "en": "Grań · Dusk",
+        "pl": "Grań · Zmierzch"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.granzmierzch",
+      "file": "granzmierzch/GranDusk-1.apk",
+      "size": 4946481,
+      "sha256": "06840e922882f3b2c2cb4f92dc8332a5bb74d993072884ec0714978f67d75d87",
+      "preview": "granzmierzch/GranDusk-1.png",
+      "ambient": "granzmierzch/GranDusk-1-always-on.png",
+      "variant": {
+        "family": "gran",
+        "color": {
+          "en": "Dusk",
+          "pl": "Zmierzch"
+        },
+        "swatch": "#E388AF",
+        "order": 2
+      }
+    },
+    {
+      "id": "granlaguna",
+      "version": 1,
+      "name": {
+        "en": "Grań · Lagoon",
+        "pl": "Grań · Laguna"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.granlaguna",
+      "file": "granlaguna/GranLagoon-1.apk",
+      "size": 5036593,
+      "sha256": "25667e686293acbe32ea2717c3d3fe07b427b027e527aac966076f84bb9f447b",
+      "preview": "granlaguna/GranLagoon-1.png",
+      "ambient": "granlaguna/GranLagoon-1-always-on.png",
+      "variant": {
+        "family": "gran",
+        "color": {
+          "en": "Lagoon",
+          "pl": "Laguna"
+        },
+        "swatch": "#39C3BB",
+        "order": 1
+      }
+    },
+    {
+      "id": "gran",
+      "version": 1,
+      "name": {
+        "en": "Grań · Midnight",
+        "pl": "Grań · Północ"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.gran",
+      "file": "gran/GranMidnight-1.apk",
+      "size": 5138993,
+      "sha256": "9e4877b03029419406f7c4b8bbb294f3c55404f23bb5884fe21c0cba2efec606",
+      "preview": "gran/GranMidnight-1.png",
+      "ambient": "gran/GranMidnight-1-always-on.png",
+      "variant": {
+        "family": "gran",
+        "color": {
+          "en": "Midnight",
+          "pl": "Północ"
+        },
+        "swatch": "#4565DF",
+        "order": 0
+      }
+    },
+    {
+      "id": "mainspring",
+      "version": 1,
+      "name": {
+        "en": "Mainspring",
+        "pl": "Sprężyna"
+      },
+      "category": "gaming",
+      "package": "io.github.arkazzae.watchface.watchfacepush.mainspring",
+      "file": "mainspring/Mainspring-1.apk",
+      "size": 592433,
+      "sha256": "c70d4018d8ef57b929055d449b6916950b88b85f2a8d70cc27e69077e564bcb1",
+      "preview": "mainspring/Mainspring-1.png",
+      "ambient": "mainspring/Mainspring-1-always-on.png"
     },
     {
       "id": "orbit",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Orbit",
         "pl": "Na orbicie"
       },
       "category": "sci-fi",
       "package": "io.github.arkazzae.watchface.watchfacepush.orbit",
-      "file": "orbit/Orbit-1.apk",
+      "file": "orbit/Orbit-2.apk",
       "size": 408579,
-      "sha256": "467baf5b1c22074f9d3785a1c004e2825d7b8083884e6c7fd8662c155109560b",
-      "preview": "orbit/Orbit-1.png",
-      "ambient": "orbit/Orbit-1-always-on.png"
+      "sha256": "1c85c5b7ac3e80acf6dbe14b421f9e9346c288dfce299e9343b0910140b37b8b",
+      "preview": "orbit/Orbit-2.png",
+      "ambient": "orbit/Orbit-2-always-on.png"
     },
     {
       "id": "perimeter",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Perimeter",
         "pl": "Obwód"
       },
       "category": "sci-fi",
       "package": "io.github.arkazzae.watchface.watchfacepush.perimeter",
-      "file": "perimeter/Perimeter-1.apk",
-      "size": 191649,
-      "sha256": "bd11b7c1701135e1372afbe19f32d77fd7f9f768da6ea992801d951aa9cb7b58",
-      "preview": "perimeter/Perimeter-1.png",
-      "ambient": "perimeter/Perimeter-1-always-on.png"
+      "file": "perimeter/Perimeter-2.apk",
+      "size": 191733,
+      "sha256": "a3e863f885161bacd6053c68485509b7572698bec4ae0be6bf112aedd995d2e8",
+      "preview": "perimeter/Perimeter-2.png",
+      "ambient": "perimeter/Perimeter-2-always-on.png"
+    },
+    {
+      "id": "prad",
+      "version": 1,
+      "name": {
+        "en": "Prąd · Azure",
+        "pl": "Prąd · Lazur"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.prad",
+      "file": "prad/PradAzure-1.apk",
+      "size": 4020862,
+      "sha256": "60c1f45c4337c7d9c6f2e7fdaae5e36b6f1946f6e0c0f6edda631b219ca760c4",
+      "preview": "prad/PradAzure-1.png",
+      "ambient": "prad/PradAzure-1-always-on.png",
+      "variant": {
+        "family": "prad",
+        "color": {
+          "en": "Azure",
+          "pl": "Lazur"
+        },
+        "swatch": "#38DBE0",
+        "order": 0
+      }
+    },
+    {
+      "id": "pradirys",
+      "version": 1,
+      "name": {
+        "en": "Prąd · Iris",
+        "pl": "Prąd · Irys"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.pradirys",
+      "file": "pradirys/PradIris-1.apk",
+      "size": 3820158,
+      "sha256": "c99050eddb67beecd98233528b6277df6462bebff61087e68c1e4bd98ee94742",
+      "preview": "pradirys/PradIris-1.png",
+      "ambient": "pradirys/PradIris-1-always-on.png",
+      "variant": {
+        "family": "prad",
+        "color": {
+          "en": "Iris",
+          "pl": "Irys"
+        },
+        "swatch": "#FF6D9E",
+        "order": 1
+      }
+    },
+    {
+      "id": "pradlimonka",
+      "version": 1,
+      "name": {
+        "en": "Prąd · Lime",
+        "pl": "Prąd · Limonka"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.pradlimonka",
+      "file": "pradlimonka/PradLime-1.apk",
+      "size": 3996286,
+      "sha256": "b2c5672b2bc11b487aef5d5b73abd1861b6c8a66a5f9b62e18cd64e985b48b31",
+      "preview": "pradlimonka/PradLime-1.png",
+      "ambient": "pradlimonka/PradLime-1-always-on.png",
+      "variant": {
+        "family": "prad",
+        "color": {
+          "en": "Lime",
+          "pl": "Limonka"
+        },
+        "swatch": "#D6FE58",
+        "order": 2
+      }
     },
     {
       "id": "pulsar",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Pulsar",
         "pl": "Pulsar"
       },
       "category": "sci-fi",
       "package": "io.github.arkazzae.watchface.watchfacepush.pulsar",
-      "file": "pulsar/Pulsar-1.apk",
+      "file": "pulsar/Pulsar-2.apk",
       "size": 690138,
-      "sha256": "d87a78973ccab7ea57aa5b41c162e07dbe50d60823a26947297bd7b165a67652",
-      "preview": "pulsar/Pulsar-1.png",
-      "ambient": "pulsar/Pulsar-1-always-on.png"
+      "sha256": "0e9af6145db35cdb6fc5bc74a30c336dd4facdb483049ff3de556e92adf59bbf",
+      "preview": "pulsar/Pulsar-2.png",
+      "ambient": "pulsar/Pulsar-2-always-on.png"
     },
     {
       "id": "redline",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Redline",
         "pl": "Czerwona strefa"
       },
       "category": "gaming",
       "package": "io.github.arkazzae.watchface.watchfacepush.redline",
-      "file": "redline/Redline-1.apk",
-      "size": 595922,
-      "sha256": "17b054e5215ea1b64b19dc91db624ee74364679363d17504022dff87786b08e8",
-      "preview": "redline/Redline-1.png",
-      "ambient": "redline/Redline-1-always-on.png"
+      "file": "redline/Redline-2.apk",
+      "size": 587727,
+      "sha256": "9569f210d33d587962f380da42b4f4f1377f5b251498acf3889228ea25fbe7f8",
+      "preview": "redline/Redline-2.png",
+      "ambient": "redline/Redline-2-always-on.png"
     },
     {
       "id": "shelter",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Shelter",
         "pl": "Schron"
       },
       "category": "gaming",
       "package": "io.github.arkazzae.watchface.watchfacepush.shelter",
-      "file": "shelter/Shelter-1.apk",
-      "size": 1685267,
-      "sha256": "973d6c9bdde9c31b1652bc92b2195c503a631d1cd7ee06fbe1603f5058fe5e04",
-      "preview": "shelter/Shelter-1.png",
-      "ambient": "shelter/Shelter-1-always-on.png"
+      "file": "shelter/Shelter-2.apk",
+      "size": 1689527,
+      "sha256": "7680d0b686cb6d23c92ae08cb40e11a8246a82da1264360d22ff83553987c109",
+      "preview": "shelter/Shelter-2.png",
+      "ambient": "shelter/Shelter-2-always-on.png"
     }
   ]
 }
