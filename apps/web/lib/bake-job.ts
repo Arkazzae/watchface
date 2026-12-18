@@ -20,8 +20,9 @@ export interface BakedGroup {
   rects: AtlasRects;
   width: number;
   height: number;
-  /** The same layers at SMALL_SCALE, for small dials. */
-  small: { file: string; rects: AtlasRects };
+  /** Thumbnails draw the resting frame. Only the full dial loads the rest of the sequence. */
+  sequence?: string;
+  small?: { file: string; rects: AtlasRects };
 }
 
 /** Small dials draw from layers at this scale: 288 px across, for a dial of 144 px on a 2x screen. */

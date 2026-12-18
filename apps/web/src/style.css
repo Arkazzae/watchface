@@ -630,6 +630,18 @@ button {
   cursor: pointer;
 }
 
+.turners [data-preview-back] {
+  width: auto;
+  padding-inline: 12px;
+  border-radius: 22px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.turners button[hidden] {
+  display: none;
+}
+
 .turners button[aria-disabled="true"] {
   opacity: 0.35;
   cursor: default;
@@ -806,6 +818,38 @@ button {
   gap: 28px;
   justify-items: center;
   padding: 8px 0 32px;
+}
+
+.scenes {
+  display: none;
+  text-align: center;
+}
+
+.js .scenes {
+  display: block;
+}
+
+.scenes select,
+.scenes button {
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--field);
+  cursor: pointer;
+}
+
+.scenes button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.scenes .hint {
+  margin-top: 6px;
+  min-height: 1.55em;
 }
 
 .face-info {
@@ -1295,7 +1339,8 @@ legend {
 }
 
 @media (min-width: 860px) {
-  .hero-watch .turners {
+  .hero-watch .turners,
+  .face-watch .scenes {
     margin-right: calc(var(--watch) * 0.142);
   }
 }

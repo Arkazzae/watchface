@@ -14,6 +14,7 @@ import {
 } from '../lib/catalog.ts';
 import { formatSize } from '../lib/format.ts';
 import { escapeHtml as esc, type Guide, ONE_FACE_ID } from '../lib/guide.ts';
+import { samples } from '../lib/playback.ts';
 import { BASE, SITE_URL, type SiteData } from '../lib/site.ts';
 import { APP, arcPath } from '../lib/watch.ts';
 import { icon, logo } from './icons.ts';
@@ -240,14 +241,16 @@ export function homePage(site: Site): string {
       </div>
       <div class="worn" data-app-worn hidden><button type="button" class="app-back" data-app-back aria-label="Back to the faces"></button></div>
       <p class="sr-only" aria-live="polite" data-app-live></p>`;
+  const back = '<button type="button" class="hint" data-preview-back hidden>Back to faces</button>';
   const turners =
     n > 1
       ? `<div class="turners" role="group" aria-label="Browse faces">
       <button type="button" data-turn="-1" aria-label="Previous face">${icon('next', 'icon flip')}</button>
-      <span class="hint">Swipe left or right</span>
+      <span class="hint" data-swipe-hint>Swipe left or right</span>
+      ${back}
       <button type="button" data-turn="1" aria-label="Next face">${icon('next')}</button>
     </div>`
-      : '';
+      : `<div class="turners">${back}</div>`;
   const body = `<section class="hero" data-hero aria-labelledby="hero-title">
   <div class="hero-text">
     <h1 id="hero-title">Free watch faces for Wear OS</h1>
@@ -311,9 +314,26 @@ export function facePage(site: Site, i: number, f: PageFace): string {
     )
     .join('')}</ul>`;
   const note = sampleNote(readingsIn(doc, { options: defaultOptions(doc), ambient: false }));
+  const scenes = samples[doc.id];
+  const tap = scenes
+    ? '<button type="button" class="app-back" data-tap aria-label="Tap the dial" hidden></button>'
+    : '';
+  const controls = scenes
+    ? `<div class="scenes">
+      <div>
+        <select data-scene aria-label="Sample scene">
+          <option value="">Local time</option>
+          ${scenes.map((s, i) => `<option value="${i}">${esc(s.name)}</option>`).join('')}
+        </select>
+        <button type="button" data-replay disabled>Replay</button>
+      </div>
+      <p class="hint" data-tap-hint></p>
+    </div>`
+    : '';
   const body = `<article class="face-page" data-face-page>
   <div class="face-watch">
-    ${watch(site, worn(f, ''), ` data-face-dial data-face="${doc.id}" role="img" aria-label="${esc(name)} showing 10:08"`)}
+    ${watch(site, worn(f, '') + tap, ` data-face-dial data-face="${doc.id}" role="img" aria-label="${esc(name)} showing 10:08"`)}
+    ${controls}
   </div>
   <div class="face-info">
     <h1>${esc(variants.length > 1 ? familyName(doc) : name)}</h1>

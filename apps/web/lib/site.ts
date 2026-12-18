@@ -38,7 +38,13 @@ export interface FaceData {
   /** Full-size previews only. Thumbnails keep the static artwork. */
   animationUrl?: string;
   meta: BakeMeta;
-  groups: { url: string; views: string[]; rects: AtlasRects; small: { url: string; rects: AtlasRects } }[];
+  groups: {
+    url: string;
+    views: string[];
+    rects: AtlasRects;
+    sequence?: string;
+    small?: { url: string; rects: AtlasRects };
+  }[];
   /** TrueType family to font file URL. */
   fonts: Record<string, string>;
 }
