@@ -1,339 +1,287 @@
-// The watch app on the home page's watch. Turning the dial, by dragging round it, with the arrow
-// keys or the buttons under the watch, sweeps the orange hand round and wipes the next face in.
-// Put on sweeps the hand once round, as the app does while it puts a face on, and then the watch
-// wears that face full size. A tap on the screen goes back to the faces.
+// Home page preview of BrowseScreen. A single position moves the faces and their names.
+// The buttons stay put, and only Put on opens the full-screen preview.
 
-import { defaultOptions, type View } from '../lib/catalog.ts';
-import type { SiteFace } from '../lib/site.ts';
-import {
-  add,
-  angleDelta,
-  clockAngle,
-  ease,
-  neighbour,
-  settle,
-  shown,
-  snapTarget,
-  type TurnState,
-  wrap,
-} from '../lib/turn.ts';
-import { APP, arcPath } from '../lib/watch.ts';
-import { Dial, keepTime, type Shown } from './dial.ts';
+import { defaultOptions } from '../lib/catalog.ts';
+import { dragPage, pageInRange, snapTarget } from '../lib/turn.ts';
+import { APP, arcPath, colorCycle } from '../lib/watch.ts';
+import { initCatalog, selectThumbnail, thumbnail } from './catalog.ts';
+import { Dial, keepTime } from './dial.ts';
 import { faceData, siteData, viewImages } from './load.ts';
 import { reducedMotion } from './motion.ts';
-
-const WIPE_MS = 720;
-const QUEUED_MS = 420;
-const FADE_MS = 180;
-/** The putting-on sweep; on the watch it follows the download, here it is a steady turn. */
-const PUT_MS = 1300;
-/** From the dial to the whole screen. */
-const WEAR_MS = 380;
-
-async function load(face: SiteFace, small: boolean): Promise<Shown> {
-  const data = await faceData(face);
-  const view: View = { options: defaultOptions(data.face), ambient: false };
-  return { data, view, images: await viewImages(data, view, { small }) };
-}
 
 export function initApp(root: HTMLElement) {
   const screen = root.querySelector<HTMLElement>('[data-home-watch]');
   const app = root.querySelector<HTMLElement>('[data-app]');
   const host = root.querySelector<HTMLElement>('[data-app-dial]');
+  const pages = root.querySelector<HTMLElement>('[data-app-pages]');
   const wornHost = root.querySelector<HTMLElement>('[data-app-worn]');
   const back = root.querySelector<HTMLButtonElement>('[data-app-back]');
   const put = root.querySelector<HTMLButtonElement>('[data-app-put]');
-  const faces = siteData().faces;
-  if (!screen || !app || !host || !wornHost || !back || !put || faces.length === 0) return;
-  const name = root.querySelector<HTMLElement>('[data-app-name]');
+  const families = siteData().faces;
+  const faces = families.map((family) => colorCycle(family)?.current ?? family);
+  const n = faces.length;
+  if (!screen || !app || !host || !pages || !wornHost || !back || !put || !n) return;
   const pos = root.querySelector<HTMLElement>('[data-app-pos]');
+  const color = root.querySelector<HTMLButtonElement>('[data-app-color]');
+  const name = root.querySelector<HTMLElement>('[data-app-name]');
   const thumb = root.querySelector<SVGPathElement>('[data-app-thumb]');
   const live = root.querySelector<HTMLElement>('[data-app-live]');
-  const n = faces.length;
-  let state: TurnState = {
-    idx: Math.max(
-      0,
-      faces.findIndex((f) => f.id === screen.dataset.face),
-    ),
-    turn: 0,
-    count: n,
-  };
-  const dial = new Dial(host, { hand: true });
-  dial.restMark = true;
-  const worn = new Dial(wornHost);
-  const loaded = new Map<number, Shown>();
-  const loading = new Map<number, Promise<Shown>>();
+  const buttons = root.querySelectorAll<HTMLButtonElement>('[data-turn]');
+  const worn = new Dial(wornHost, { animate: true });
 
-  const get = (i: number) => {
-    let p = loading.get(i);
-    if (!p) {
-      p = load(faces[i] as SiteFace, true).then((s) => {
-        loaded.set(i, s);
-        render();
-        return s;
-      });
-      loading.set(i, p);
-    }
-    return p;
-  };
-  const warm = () => {
-    if (n < 2) return;
-    get(wrap(state.idx + 1, n));
-    get(wrap(state.idx - 1, n));
-  };
-
-  let label = -1;
-  const caption = () => {
-    const i = shown(state);
-    if (i === label) return;
-    label = i;
-    const f = faces[i] as SiteFace;
-    if (name) name.textContent = f.name;
-    if (pos) pos.textContent = `${i + 1} of ${n}`;
-    host.setAttribute('aria-label', `${f.name}, ${i + 1} of ${n}. Left and right arrow keys turn to the other faces.`);
-    put.setAttribute('aria-label', `Put on ${f.name}`);
-  };
-
-  // The position bar on the crown side, as in the app.
-  const bar = () => {
-    if (!thumb || n < 2) return;
-    const { r, from, sweep } = APP.bar;
-    const th = Math.max(8, sweep / n);
-    const p = Math.min(n - 1, Math.max(0, state.idx + state.turn / 360));
-    thumb.setAttribute('d', arcPath(r, from + (p / (n - 1)) * (sweep - th), th));
-  };
-
-  function render() {
-    const cur = loaded.get(state.idx);
-    if (!cur) return;
-    if (dial.current?.data !== cur.data) dial.show(cur);
-    const next = neighbour(state);
-    dial.setNext(next === null ? null : (loaded.get(next) ?? null));
-    if (next !== null && !loaded.has(next)) get(next);
-    dial.turn = state.turn;
-    dial.draw();
-    caption();
-    bar();
-  }
-
-  // Animation: towards 0 or a full turn either way. Presses that come during a turn queue up.
-  let anim: { from: number; to: number; start: number; ms: number } | null = null;
-  let queued = 0;
+  let page = 0;
+  let position = 0;
   let frame = 0;
+  let preview = 0;
+  let shown = -1;
+  let draggedColor = false;
 
-  const step = (now: number) => {
-    if (!anim) return;
-    const x = Math.min(1, (now - anim.start) / anim.ms);
-    if (dial.mode === 'fade') {
-      dial.fade = ease(x);
-      state = { ...state, turn: anim.to };
-    } else state = { ...state, turn: anim.from + (anim.to - anim.from) * ease(x) };
-    if (x < 1) {
-      render();
-      frame = requestAnimationFrame(step);
-      return;
-    }
-    const to = anim.to;
-    anim = null;
-    state = settle(state, to);
-    dial.land();
-    render();
-    if (to !== 0 && live) live.textContent = `${(faces[state.idx] as SiteFace).name}, ${state.idx + 1} of ${n}`;
-    warm();
-    if (queued) {
-      const dir = Math.sign(queued);
-      queued -= dir;
-      start(dir * 360, QUEUED_MS);
-    }
+  const measure = document.createElement('canvas').getContext('2d');
+  if (measure) measure.font = '600 32px "Instrument Sans", system-ui, sans-serif';
+  const showName = (index: number) => {
+    if (!name) return;
+    const text = faces[index]?.name ?? '';
+    const width = measure?.measureText(text).width ?? 0;
+    const size = width > 238 ? Math.max(24, (32 * 238) / width) : 32;
+    name.style.fontSize = `calc(${size} * var(--u))`;
+    name.textContent = text;
   };
+  document.fonts.ready.then(() => showName(shown));
 
-  const start = (to: number, ms: number) => {
-    cancelAnimationFrame(frame);
-    // With reduced motion a turn from rest fades; a released drag finishes the wipe it started.
-    dial.mode = reducedMotion() && to !== 0 && Math.abs(state.turn) < 1 ? 'fade' : 'wipe';
-    if (dial.mode === 'fade') {
-      ms = FADE_MS;
-      dial.fade = 0;
-      state = { ...state, turn: to };
-    }
-    anim = { from: state.turn, to, start: performance.now(), ms };
-    const next = neighbour({ ...state, turn: to || state.turn });
-    if (next !== null && !loaded.has(next)) {
-      // The next face is not here yet: wait for it, then turn.
-      const pending = anim;
-      get(next).then(() => {
-        if (anim === pending) {
-          anim.start = performance.now();
-          frame = requestAnimationFrame(step);
-        }
-      });
-      return;
-    }
-    frame = requestAnimationFrame(step);
-  };
-
-  // Putting on, then wearing.
-  let mode: 'browse' | 'putting' | 'worn' = 'browse';
-  let putFrame = 0;
-
-  const wear = async () => {
-    const i = state.idx;
-    const f = faces[i] as SiteFace;
-    mode = 'putting';
-    screen.classList.add('is-putting');
-    if (live) live.textContent = `Putting ${f.name} on`;
-    const full = load(f, false);
-    const sweep = new Promise<void>((done) => {
-      if (reducedMotion()) {
-        dial.putting = 1;
-        dial.draw();
-        window.setTimeout(done, 300);
-        return;
-      }
-      const t0 = performance.now();
-      const tick = (now: number) => {
-        const x = Math.min(1, (now - t0) / PUT_MS);
-        dial.putting = ease(x);
-        dial.draw();
-        if (x < 1) putFrame = requestAnimationFrame(tick);
-        else done();
-      };
-      putFrame = requestAnimationFrame(tick);
-    });
-    const [s] = await Promise.all([full, sweep]);
-    if (mode !== 'putting') return;
-    mode = 'worn';
-    worn.show(s);
-    keepTime(worn, true);
-    wornHost.hidden = false;
-    screen.classList.remove('is-putting');
-    screen.classList.add('is-worn');
-    // Let the worn face grow from the dial's place.
-    requestAnimationFrame(() => screen.classList.add('is-worn-in'));
-    window.setTimeout(
-      () => {
-        if (mode !== 'worn') return;
-        app.hidden = true;
-        keepTime(dial, false);
-        dial.putting = null;
-      },
-      reducedMotion() ? 0 : WEAR_MS,
+  // The target stays fixed during a swipe. Only a settled page can change its action.
+  const showColors = () => {
+    const family = families[page];
+    if (!color || !family) return;
+    const pair = colorCycle(family, faces[page]?.id);
+    if (pos) pos.hidden = !!pair;
+    if (!pair && document.activeElement === color) host.focus({ preventScroll: true });
+    color.hidden = !pair;
+    if (!pair || !family.colors) return;
+    const { current, next } = pair;
+    color.removeAttribute('aria-disabled');
+    color.setAttribute('aria-label', `Color: ${current.color}. Change to ${next.color}`);
+    color.querySelector('circle')?.setAttribute('fill', current.swatch);
+    const sweep = 360 / family.colors.length;
+    const gap = Math.min(10, sweep / 5);
+    color.querySelector('g')?.replaceChildren(
+      ...family.colors.map((c, i) => {
+        const arc = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        arc.setAttribute('stroke', c.swatch);
+        arc.setAttribute('d', arcPath(22, -90 + i * sweep + gap / 2, sweep - gap));
+        return arc;
+      }),
     );
-    if (live) live.textContent = `Wearing ${f.name}. Tap the screen to go back to the faces.`;
-    back.focus({ preventScroll: true });
+    // Warm just the next small picture, never a full-size animation.
+    thumbnail(next).catch(console.error);
   };
 
-  const browse = (focus: boolean) => {
-    if (mode === 'browse') return;
-    cancelAnimationFrame(putFrame);
-    mode = 'browse';
-    dial.putting = null;
-    app.hidden = false;
-    screen.classList.remove('is-putting', 'is-worn', 'is-worn-in');
-    wornHost.hidden = true;
-    keepTime(worn, false);
-    keepTime(dial, true);
-    render();
-    if (focus) put.focus({ preventScroll: true });
-  };
-
-  const turnBy = (dir: 1 | -1) => {
-    if (n < 2) return;
-    browse(false);
-    if (anim && Math.sign(anim.to) === dir) {
-      queued = Math.max(-3, Math.min(3, queued + dir));
-      return;
+  const draw = (value: number) => {
+    position = value;
+    pages.style.transform = `translateX(${-100 * position}%)`;
+    if (thumb && n > 1) {
+      const { r, from, sweep } = APP.bar;
+      const length = Math.max(8, sweep / n);
+      thumb.setAttribute('d', arcPath(r, from + (position / (n - 1)) * (sweep - length), length));
     }
-    if (anim) {
-      // The other way during a turn: send the hand back.
-      queued = 0;
-      const to = anim.to + dir * 360;
-      if (Math.abs(to) <= 360) {
-        start(to, WIPE_MS / 2);
-        return;
+    const nearest = Math.round(position);
+    if (nearest !== shown) {
+      shown = nearest;
+      showName(nearest);
+      if (pos) pos.textContent = `${nearest + 1} of ${n}`;
+    }
+    // The label is half a screen wide. Fade it before it reaches either fixed control.
+    if (name) {
+      const offset = nearest - position;
+      name.style.transform = `translateX(${200 * offset}%)`;
+      name.style.opacity = String(Math.max(0, 1 - 4 * Math.abs(offset)));
+    }
+  };
+
+  const caption = (announce: boolean) => {
+    const face = faces[page];
+    if (!face) return;
+    screen.dataset.face = face.id;
+    showColors();
+    const label = `${face.name}, ${page + 1} of ${n}`;
+    host.setAttribute('aria-label', n > 1 ? `${label}. Use the left and right arrow keys to browse.` : label);
+    put.setAttribute('aria-label', `Put on ${face.name}`);
+    put.removeAttribute('aria-disabled');
+    if (live && announce) live.textContent = label;
+  };
+
+  // Retarget from the current on-screen position, including when a swipe interrupts the snap.
+  const settle = (target: number, announce = true) => {
+    cancelAnimationFrame(frame);
+    page = target;
+    for (const b of buttons) {
+      const next = page + Number(b.dataset.turn);
+      b.setAttribute('aria-disabled', String(next < 0 || next >= n));
+    }
+    const start = performance.now();
+    const from = position;
+    put.setAttribute('aria-disabled', 'true');
+    color?.setAttribute('aria-disabled', 'true');
+    const step = (now: number) => {
+      const t = reducedMotion() || from === page ? 1 : Math.min(1, Math.max(0, now - start) / 210);
+      draw(page + (from - page) * (1 - t) ** 3);
+      if (t < 1) frame = requestAnimationFrame(step);
+      else {
+        frame = 0;
+        caption(announce);
       }
-    }
-    start(dir * 360, WIPE_MS);
+    };
+    step(start);
   };
 
-  put.addEventListener('click', () => {
-    if (mode !== 'browse' || anim || Math.abs(state.turn) >= 1 || !loaded.has(state.idx)) return;
-    wear().catch(console.error);
-  });
-  back.addEventListener('click', () => browse(true));
-  back.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') browse(true);
+  const browse = () => {
+    preview++;
+    put.removeAttribute('aria-busy');
+    if (live) live.textContent = '';
+    wornHost.hidden = true;
+    app.hidden = false;
+    keepTime(worn, false);
+  };
+
+  color?.addEventListener('click', (e) => {
+    if (frame || drag || (e.detail && draggedColor)) return;
+    const family = families[page];
+    const pair = family && colorCycle(family, faces[page]?.id);
+    if (!pair) return;
+    browse();
+    faces[page] = pair.next;
+    // The catalog and the simulated watch share the selection, but not a canvas.
+    for (const el of document.querySelectorAll<HTMLElement>(`[data-catalog-dial][data-face="${pair.current.id}"]`)) {
+      selectThumbnail(el, pair.next);
+    }
+    showName(page);
+    caption(true);
   });
 
-  for (const b of root.querySelectorAll<HTMLButtonElement>('[data-turn]')) {
-    b.addEventListener('click', () => turnBy(Number(b.dataset.turn) > 0 ? 1 : -1));
-    b.addEventListener('pointerenter', warm, { once: true });
-    b.addEventListener('focus', warm, { once: true });
-  }
+  put.addEventListener('click', async () => {
+    const face = faces[page];
+    if (!face || frame || drag || put.hasAttribute('aria-busy')) return;
+    const request = ++preview;
+    put.setAttribute('aria-busy', 'true');
+    if (live) live.textContent = `Putting ${face.name} on`;
+    try {
+      const data = await faceData(face);
+      const view = { options: defaultOptions(data.face), ambient: false };
+      const images = await viewImages(data, view);
+      // A newer preview, browsing or Escape may have superseded the download.
+      if (request !== preview) return;
+      put.removeAttribute('aria-busy');
+      wornHost.dataset.face = face.id;
+      wornHost.hidden = false;
+      app.hidden = true;
+      worn.show({ data, view, images });
+      if (live) live.textContent = `Wearing ${face.name}. Tap the screen to go back to the faces.`;
+      back.focus({ preventScroll: true });
+    } catch (error) {
+      if (request !== preview) return;
+      browse();
+      if (live) live.textContent = `Couldn't load the preview of ${face.name}.`;
+      console.error(error);
+    }
+  });
+  new IntersectionObserver(([entry]) => keepTime(worn, !!entry?.isIntersecting)).observe(wornHost);
+  back.addEventListener('click', () => {
+    browse();
+    put.focus({ preventScroll: true });
+  });
 
-  host.addEventListener('focus', warm);
-  host.addEventListener('keydown', (e) => {
+  const turnBy = (dir: number) => {
+    const target = pageInRange(page + dir, n);
+    if (drag || target === page) return;
+    const returnFocus = document.activeElement === back;
+    browse();
+    if (returnFocus) host.focus({ preventScroll: true });
+    settle(target);
+  };
+  for (const b of buttons) b.addEventListener('click', () => turnBy(Number(b.dataset.turn)));
+  root.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || !(e.target instanceof Element && e.target.closest('.hero-watch'))) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
       turnBy(e.key === 'ArrowRight' ? 1 : -1);
+    } else if (e.key === 'Escape' && (!wornHost.hidden || put.hasAttribute('aria-busy'))) {
+      back.click();
     }
   });
 
-  // Dragging round the dial. The page keeps vertical scrolling on touch (touch-action: pan-y);
-  // when the browser takes a gesture for scrolling, the hand goes back.
-  let drag: { id: number; angle: number } | null = null;
-  const centre = () => {
-    const b = host.getBoundingClientRect();
-    return { x: b.left + b.width / 2, y: b.top + b.height / 2, r: b.width / 2 };
-  };
+  // Only the small track on the right takes vertical drags. The rest can scroll the page.
+  let drag: {
+    id: number;
+    x: number;
+    y: number;
+    width: number;
+    start: number | null;
+    track: boolean;
+    vertical: boolean;
+    lastDistance: number;
+    lastTime: number;
+    velocity: number;
+  } | null = null;
   host.addEventListener('pointerdown', (e) => {
-    if (n < 2 || e.button !== 0 || mode !== 'browse') return;
-    const c = centre();
-    if (Math.hypot(e.clientX - c.x, e.clientY - c.y) > c.r) return;
-    warm();
-    cancelAnimationFrame(frame);
-    if (anim) {
-      if (dial.mode === 'fade') {
-        state = settle(state, anim.to);
-        dial.land();
-      }
-      anim = null;
-    }
-    queued = 0;
-    dial.mode = 'wipe';
-    drag = { id: e.pointerId, angle: clockAngle(c.x, c.y, e.clientX, e.clientY) };
-    host.setPointerCapture(e.pointerId);
-    host.classList.add('is-turning');
+    if (n < 2 || !e.isPrimary || e.button !== 0 || drag) return;
+    const onColor = color && e.target === color;
+    draggedColor = false;
+    drag = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      width: host.getBoundingClientRect().width,
+      start: null,
+      track: !!onColor || (e.target instanceof Element && e.target.hasAttribute('data-app-track')),
+      vertical: false,
+      lastDistance: 0,
+      lastTime: e.timeStamp,
+      velocity: 0,
+    };
+    // A tap must still click the color button. Its captured drag events bubble to the pager.
+    (onColor ? color : host).setPointerCapture(e.pointerId);
   });
   host.addEventListener('pointermove', (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const c = centre();
-    // Near the centre the angle jumps about with every pixel.
-    if (Math.hypot(e.clientX - c.x, e.clientY - c.y) < c.r * 0.18) return;
-    const a = clockAngle(c.x, c.y, e.clientX, e.clientY);
-    // A whole turn during a drag lands on the next face, and the hand starts again from twelve.
-    state = add(state, angleDelta(drag.angle, a));
-    drag.angle = a;
-    render();
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = drag.x - e.clientX;
+    const dy = e.clientY - drag.y;
+    if (drag.start === null) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+      drag.vertical = Math.abs(dy) > Math.abs(dx);
+      if (drag.vertical && !drag.track) {
+        drag = null;
+        return;
+      }
+      browse();
+      cancelAnimationFrame(frame);
+      frame = 0;
+      drag.start = position;
+      draggedColor = true;
+      put.setAttribute('aria-disabled', 'true');
+      color?.setAttribute('aria-disabled', 'true');
+    }
+    const distance = drag.vertical ? dy * 2.5 : dx;
+    drag.velocity = (distance - drag.lastDistance) / Math.max(8, e.timeStamp - drag.lastTime);
+    drag.lastDistance = distance;
+    drag.lastTime = e.timeStamp;
+    if (!reducedMotion()) draw(dragPage(drag.start, distance, drag.width, n));
   });
   const release = (e: PointerEvent) => {
-    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag || drag.id !== e.pointerId) return;
+    const swipe = drag;
     drag = null;
-    host.classList.remove('is-turning');
-    const to = e.type === 'pointercancel' ? 0 : snapTarget(state.turn);
-    start(to, 140 + Math.abs(to - state.turn) * 1.1);
+    if (swipe.start === null) return;
+    const velocity = e.timeStamp - swipe.lastTime > 80 ? 0 : swipe.velocity;
+    const distance = swipe.vertical ? (e.clientY - swipe.y) * 2.5 : swipe.x - e.clientX;
+    const end = dragPage(swipe.start, distance, swipe.width, n);
+    const target = e.type === 'pointerup' ? snapTarget(end, velocity) : page;
+    settle(target, target !== page);
   };
   host.addEventListener('pointerup', release);
   host.addEventListener('pointercancel', release);
+  host.addEventListener('lostpointercapture', release);
 
-  new IntersectionObserver(([entry]) => {
-    const on = !!entry?.isIntersecting;
-    keepTime(mode === 'worn' ? worn : dial, on);
-  }).observe(screen);
-  get(state.idx).then(() => {
-    app.hidden = false;
-    screen.classList.add('is-app');
-    render();
-    keepTime(dial, true);
-  }, console.error);
+  initCatalog(host);
+  app.hidden = false;
+  screen.classList.add('is-app');
+  settle(0, false);
 }

@@ -1,40 +1,31 @@
 import { describe, expect, it } from 'vitest';
-import { add, angleDelta, clockAngle, neighbour, settle, shown, snapTarget } from '../lib/turn.ts';
+import { dragPage, pageInRange, snapTarget } from '../lib/turn.ts';
 
-const s = (idx: number, turn: number, count = 6) => ({ idx, turn, count });
-
-describe('turning', () => {
-  it('shows the next face once the hand is past half way', () => {
-    expect(shown(s(0, 179))).toBe(0);
-    expect(shown(s(0, 180))).toBe(1);
-    expect(shown(s(0, -180))).toBe(5);
+describe('browsing faces', () => {
+  it('keeps the first and last pages at their ends', () => {
+    expect(pageInRange(-1, 6)).toBe(0);
+    expect(pageInRange(6, 6)).toBe(5);
+    expect(dragPage(0, -100, 240, 6)).toBe(0);
+    expect(dragPage(5, 100, 240, 6)).toBe(5);
+    expect(dragPage(0, 100, 240, 1)).toBe(0);
   });
 
-  it('wipes in the face on the side the hand moves to', () => {
-    expect(neighbour(s(2, 0))).toBeNull();
-    expect(neighbour(s(2, 10))).toBe(3);
-    expect(neighbour(s(0, -10))).toBe(5);
-    expect(neighbour(s(0, 10, 1))).toBeNull();
+  it('follows the pointer from the current fractional position in either direction', () => {
+    expect(dragPage(1.25, 60, 240, 6)).toBe(1.5);
+    expect(dragPage(1.25, -60, 240, 6)).toBe(1);
+    expect(dragPage(2, 0, 180, 6)).toBe(2);
   });
 
-  it('moves on a face per whole turn and wraps round the list', () => {
-    expect(add(s(5, 300), 100)).toEqual(s(0, 40));
-    expect(add(s(0, -300), -800)).toEqual(s(3, -20));
+  it('limits one drag to the neighbouring face', () => {
+    expect(dragPage(2, -980, 240, 6)).toBe(1);
+    expect(dragPage(2, 980, 240, 6)).toBe(3);
   });
 
-  it('lets a released hand go on or back', () => {
-    expect(snapTarget(200)).toBe(360);
-    expect(snapTarget(-200)).toBe(-360);
-    expect(snapTarget(90)).toBe(0);
-    expect(settle(s(5, 300), 360)).toEqual(s(0, 0));
-    expect(settle(s(0, -10), 0)).toEqual(s(0, 0));
-  });
-
-  it('measures angles clockwise from twelve and takes the short way', () => {
-    expect(clockAngle(0, 0, 0, -1)).toBeCloseTo(0);
-    expect(clockAngle(0, 0, 1, 0)).toBeCloseTo(90);
-    expect(clockAngle(0, 0, -1, 0)).toBeCloseTo(270);
-    expect(angleDelta(350, 10)).toBe(20);
-    expect(angleDelta(10, 350)).toBe(-20);
+  it('settles slow drags at the nearest page and respects the last direction of a flick', () => {
+    expect(snapTarget(1.4, 0.1)).toBe(1);
+    expect(snapTarget(1.6, -0.1)).toBe(2);
+    expect(snapTarget(1.15, 0.8)).toBe(2);
+    expect(snapTarget(1.85, -0.8)).toBe(1);
+    expect(snapTarget(3, 0.8)).toBe(3);
   });
 });

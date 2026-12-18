@@ -1,6 +1,12 @@
 package io.github.arkazzae.watchface.ui
 
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.BitmapShader
+import android.graphics.Canvas
+import android.graphics.Matrix
+import android.graphics.Paint
+import android.graphics.Shader
 import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -20,22 +26,22 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
@@ -47,9 +53,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.VectorGroup
 import androidx.compose.ui.graphics.vector.VectorPath
@@ -62,16 +65,18 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
 import androidx.wear.compose.foundation.rotary.rotaryScrollable
-import androidx.compose.foundation.text.BasicText
+import java.io.File
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.File
 
 /**
  * An icon from res/drawable. The shape is drawn in [color]; the small orange mark that some icons carry
@@ -116,8 +121,6 @@ fun EdgeButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     icon: Int? = null,
-    alpha: Float = 1f,
-    squash: Float = 0f,
     enabled: Boolean = true,
 ) {
     val d = LocalDesign.current
@@ -126,11 +129,6 @@ fun EdgeButton(
         modifier
             .offset(80.u, 376.u)
             .size(304.u, 100.u)
-            .graphicsLayer {
-                this.alpha = alpha
-                scaleY = 1f - squash
-                transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 1f)
-            }
             .clip(shape)
             .background(Ink.Accent)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
@@ -212,55 +210,71 @@ fun FitText(text: String, style: TextStyle, max: Float, min: Float, modifier: Mo
     }
 }
 
+// FaceFiles includes the face version in the filename and writes each preview once. Cache hits
+// therefore need no disk access, even when the pager reuses a slot for a different face.
+private data class PictureKey(val file: File, val diameter: Int)
+
 /** Decoded previews, sized for where they are shown. A 480 px PNG for a 140 px tile wastes memory. */
 private object Pictures {
-    private val cache = object : LruCache<String, ImageBitmap>(24 * 1024 * 1024) {
-        override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
+    private val cache = object : LruCache<PictureKey, ImageBitmap>(24 * 1024 * 1024) {
+        override fun sizeOf(key: PictureKey, value: ImageBitmap) = value.width * value.height * 4
     }
 
-    suspend fun load(file: File, px: Int): ImageBitmap? {
-        val bucket = listOf(128, 256, 512).firstOrNull { it >= px } ?: 512
-        val key = "${file.path}@${file.lastModified()}@$bucket"
-        cache.get(key)?.let { return it }
-        return withContext(Dispatchers.IO) {
-            if (!file.isFile) return@withContext null
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeFile(file.path, bounds)
-            var sample = 1
-            while (bounds.outWidth / (sample * 2) >= bucket) sample *= 2
-            val bmp = BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return@withContext null
-            bmp.asImageBitmap().also { cache.put(key, it) }
+    fun cached(key: PictureKey): ImageBitmap? = cache.get(key)
+
+    suspend fun load(key: PictureKey): ImageBitmap? = withContext(Dispatchers.IO) {
+        cached(key)?.let { return@withContext it }
+        val (file, diameter) = key
+        if (!file.isFile) return@withContext null
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.path, bounds)
+        var sample = 1
+        while (bounds.outWidth / (sample * 2) >= diameter) sample *= 2
+        val bmp = BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return@withContext null
+        // Scale and crop once off the UI thread, not once per frame of a swipe.
+        val dial = Bitmap.createBitmap(diameter, diameter, Bitmap.Config.ARGB_8888)
+        val size = diameter.toFloat()
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+            shader = BitmapShader(bmp, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+                setLocalMatrix(Matrix().apply { setScale(size / bmp.width, size / bmp.height) })
+            }
+        }
+        Canvas(dial).drawCircle(size / 2, size / 2, size / 2, paint)
+        dial.asImageBitmap().also {
+            it.prepareToDraw()
+            cache.put(key, it)
         }
     }
 }
 
-/** Loads a picture for drawing at [sizePx]. [version] changes when new pictures arrive. */
+/** Changing files replaces the bitmap immediately. [version] retries only missing pictures. */
 @Composable
 fun rememberPicture(file: File?, sizePx: Float, version: Int): ImageBitmap? {
-    val state by produceState<ImageBitmap?>(null, file?.path, version, sizePx.toInt() / 64) {
-        value = file?.let { Pictures.load(it, sizePx.toInt()) }
+    if (file == null) return null
+    val diameter = sizePx.roundToInt().coerceAtLeast(1)
+    val key = remember(file, diameter) { PictureKey(file, diameter) }
+    val image = remember(key) { mutableStateOf(Pictures.cached(key)) }
+    if (image.value == null) {
+        LaunchedEffect(key, version) { image.value = Pictures.load(key) }
     }
-    return state
+    return image.value
 }
 
 private val dimMatrix = ColorMatrix().apply { setToSaturation(0.4f) }
 
 /** The face picture inside a circle; a dark disc stands in until the picture is here. */
 fun DrawScope.drawFace(image: ImageBitmap?, center: Offset, radius: Float, alpha: Float = 1f, dim: Boolean = false) {
-    val dst = Rect(center, radius)
-    val clip = Path().apply { addOval(dst) }
-    clipPath(clip) {
-        if (image == null) {
-            drawCircle(Ink.Chip, radius, center, alpha = alpha)
-        } else {
-            drawImage(
-                image,
-                dstOffset = androidx.compose.ui.unit.IntOffset(dst.left.toInt(), dst.top.toInt()),
-                dstSize = androidx.compose.ui.unit.IntSize(dst.width.toInt(), dst.height.toInt()),
-                alpha = alpha,
-                colorFilter = if (dim) ColorFilter.colorMatrix(dimMatrix) else null,
-            )
-        }
+    if (image == null) {
+        drawCircle(Ink.Chip, radius, center, alpha = alpha)
+    } else {
+        val size = (radius * 2).roundToInt()
+        drawImage(
+            image,
+            dstOffset = IntOffset((center.x - radius).roundToInt(), (center.y - radius).roundToInt()),
+            dstSize = IntSize(size, size),
+            alpha = alpha,
+            colorFilter = if (dim) ColorFilter.colorMatrix(dimMatrix) else null,
+        )
     }
 }
 
@@ -286,28 +300,6 @@ fun wedgeShape(sweepDeg: Float) = when {
     sweepDeg <= 0.05f -> WedgeShape.EMPTY
     sweepDeg >= 359.9f -> WedgeShape.FULL
     else -> WedgeShape.SLICE
-}
-
-/**
- * The orange hand that turns pages and shows progress. It pivots at [pivot], reaches [reach] beyond it
- * to the tip plus 10, and [tail] behind it.
- */
-fun DrawScope.drawHand(d: Design, pivot: Offset, deg: Float, reach: Float, tail: Float, alpha: Float, hub: Boolean, hubRadius: Float = 10f, hubRing: Float = 6f) {
-    if (alpha <= 0f) return
-    val w = d.px(6f)
-    val top = pivot.y - d.px(reach + 10f)
-    val len = d.px(reach + 10f + tail)
-    rotate(deg, pivot) {
-        val edge = d.px(1.5f)
-        drawRoundRect(Color(0xAA000000), Offset(pivot.x - w / 2 - d.px(2f), top + d.px(2f)), Size(w, len), CornerRadius(w / 2), alpha = alpha * 0.6f)
-        drawRoundRect(Ink.HandEdge, Offset(pivot.x - w / 2 - edge, top - edge), Size(w + 2 * edge, len + 2 * edge), CornerRadius(w / 2 + edge), alpha = alpha)
-        drawRoundRect(Ink.Hand, Offset(pivot.x - w / 2, top), Size(w, len), CornerRadius(w / 2), alpha = alpha)
-    }
-    if (hub) {
-        drawCircle(Ink.HandEdge, d.px(hubRadius + 1.5f), pivot, alpha = alpha)
-        drawCircle(Ink.Hand, d.px(hubRadius), pivot, alpha = alpha)
-        drawCircle(Ink.Chip, d.px(hubRadius - hubRing), pivot, alpha = alpha)
-    }
 }
 
 /** A face picture as an image element, for the smaller screens. */

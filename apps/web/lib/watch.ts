@@ -1,3 +1,5 @@
+import type { SiteColor, SiteFace } from './site.ts';
+
 // Where the screen sits in the drawn watch (src/watch/case.webp), as shares of the picture:
 // centre x and y, and the diameter as a share of the picture's width. Measured on the 1360 x 1520
 // original: the black opening is 955 px across, centred at 583.5, 759.5.
@@ -12,6 +14,17 @@ export const APP = {
   /** Position bar: radius, start angle clockwise from twelve, sweep, stroke. */
   bar: { r: 226, from: 62, sweep: 56, width: 7 },
 } as const;
+
+/** Match BrowseScreen's single color target. A one-color family keeps its page number. */
+export function colorCycle(face: SiteFace, id?: string): { current: SiteColor; next: SiteColor } | undefined {
+  const colors = face.colors;
+  if (!colors || colors.length < 2) return;
+  const index = Math.max(
+    0,
+    colors.findIndex((color) => color.id === id),
+  );
+  return { current: colors[index] as SiteColor, next: colors[(index + 1) % colors.length] as SiteColor };
+}
 
 /** An SVG arc round the screen's centre, clockwise from `from` degrees (twelve is 0), in app units. */
 export function arcPath(r: number, from: number, sweep: number): string {

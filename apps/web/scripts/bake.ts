@@ -36,6 +36,7 @@ function files(dir: string): string[] {
 function stamp(id: string): string {
   const inputs = [
     `faces/${id}`,
+    'faces/shared',
     'packages/core/src',
     'packages/render/src',
     'fonts',

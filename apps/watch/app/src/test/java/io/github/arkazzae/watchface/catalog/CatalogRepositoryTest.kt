@@ -25,20 +25,28 @@ class CatalogRepositoryTest {
         {"id": "orbit", "version": 1, "name": {"en": "Orbit"}, "category": "sci-fi", "package": "a.b.orbit",
          "file": "orbit/Orbit-1.apk", "size": 10, "sha256": "${"a".repeat(64)}", "preview": "orbit/Orbit-1.png"}]}"""
 
-    /** Serves the catalog only; pictures fail, which the repository treats as "show less". */
+    /** Pictures fail unless the test explicitly makes them available. */
     private inner class Server : Fetcher {
         var online = true
         var gate: CompletableDeferred<Unit>? = null
         var catalogs = 0
+        var catalog = text
+        val available = mutableSetOf<String>()
+        val pictures = mutableListOf<String>()
         var status: Int? = null
         override fun online() = online
         override suspend fun <T> get(url: String, read: suspend (InputStream) -> T): T {
-            if (!url.endsWith("catalog.json")) throw NetError.Status(404)
+            if (!url.endsWith("catalog.json")) {
+                val file = url.substringAfterLast('/')
+                pictures += file
+                if (file !in available) throw NetError.Status(404)
+                return read(byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A).inputStream())
+            }
             catalogs++
             gate?.await()
             if (!online) throw NetError.NoConnection()
             status?.let { throw NetError.Status(it) }
-            return read(text.byteInputStream())
+            return read(catalog.byteInputStream())
         }
     }
 
@@ -91,6 +99,49 @@ class CatalogRepositoryTest {
         assertEquals(2, server.catalogs)
         // The same catalog again leaves the screen as it is.
         assertSame(first, r.state.value)
+    }
+
+    @Test
+    fun upgradingSixFacesToFifteenPackagesLoadsNinePagesFirstAndResumesMissingPictures() = runTest {
+        val old = listOf("cathode", "orbit", "perimeter", "pulsar", "redline", "shelter")
+        val families = listOf(
+            listOf("azymut", "azymutblekit", "azymutmalina"),
+            listOf("gran", "granlaguna", "granzmierzch"),
+            listOf("prad", "pradirys", "pradlimonka"),
+        )
+        fun catalog(ids: List<String>) = """{"schema":1,"faces":[${ids.joinToString(",") { id ->
+            val family = families.find { id in it }
+            val extra = if (family == null) "" else
+                ""","variant":{"family":"${family.first()}","swatch":"#38DBE0","color":{"en":"Blue"},"order":${family.indexOf(id)}}"""
+            """{"id":"$id","package":"a.b.$id","version":1,"file":"$id.apk","size":10,"sha256":"${"a".repeat(64)}",
+                "preview":"$id.png","ambient":"$id-dim.png"$extra}"""
+        }}]}"""
+        tmp.newFile("catalog.json").writeText(catalog(old))
+        val server = Server()
+        val r = repo(server)
+        r.load()
+        fun current() = (r.state.value as CatalogState.Ready).catalog
+        assertEquals(old, current().visibleFaces(emptyMap(), null).map { it.id })
+
+        val pages = families.map { it.first() } + old
+        val all = families.flatten() + old
+        server.catalog = catalog(all)
+        server.available += pages.map { "$it.png" }
+        r.refreshStale()
+        assertEquals(15, current().faces.size)
+        assertEquals(pages, current().visibleFaces(emptyMap(), null).map { it.id })
+        assertEquals(pages.map { "$it.png" }, server.pictures.take(9))
+        assertEquals(15, server.pictures.size)
+        assertEquals(9, r.pictures.value)
+
+        server.pictures.clear()
+        val missing = (all - pages.toSet()).map { "$it.png" }
+        server.available += missing
+        r.refreshStale()
+        r.refreshStale()
+        assertEquals(missing, server.pictures)
+        assertEquals(15, r.pictures.value)
+        assertEquals(1, server.catalogs)
     }
 
     @Test

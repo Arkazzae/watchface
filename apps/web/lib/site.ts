@@ -6,7 +6,16 @@ import type { AtlasRects } from './bake-job.ts';
 export const BASE = '/watchface/';
 export const SITE_URL = 'https://arkazzae.github.io/watchface/';
 
-/** One entry per face in every page, in catalog order. */
+export interface SiteColor {
+  id: string;
+  name: string;
+  href: string;
+  data: string;
+  color: string;
+  swatch: string;
+}
+
+/** The home page lists families. A face page lists only that family's available colors. */
 export interface SiteFace {
   id: string;
   name: string;
@@ -14,6 +23,9 @@ export interface SiteFace {
   description: string;
   /** URL of the face's FaceData JSON. */
   data: string;
+  apk?: { path: string; size?: number };
+  og?: string;
+  colors?: SiteColor[];
 }
 
 export interface SiteData {
@@ -23,6 +35,8 @@ export interface SiteData {
 /** Everything needed to draw a face live, loaded when the face comes on screen. */
 export interface FaceData {
   face: FaceDocument;
+  /** Full-size previews only. Thumbnails keep the static artwork. */
+  animationUrl?: string;
   meta: BakeMeta;
   groups: { url: string; views: string[]; rects: AtlasRects; small: { url: string; rects: AtlasRects } }[];
   /** TrueType family to font file URL. */

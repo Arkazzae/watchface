@@ -22,7 +22,7 @@ export function siteFace(id: string): SiteFace | undefined {
   return siteData().faces.find((f) => f.id === id);
 }
 
-export function faceData(face: SiteFace): Promise<FaceData> {
+export function faceData(face: Pick<SiteFace, 'id' | 'data'>): Promise<FaceData> {
   let p = data.get(face.id);
   if (!p) {
     p = fetch(face.data).then((r) => {

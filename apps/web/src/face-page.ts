@@ -1,22 +1,57 @@
-// A face's own page: its layouts and the always-on view. A change sweeps the hand round,
-// the same turn as on the home page.
+// A face's own page: its layouts and the always-on view.
 
-import { readingsIn, sampleNote, type View } from '../lib/catalog.ts';
+import { CATALOG_URL, readingsIn, sampleNote, type View } from '../lib/catalog.ts';
+import { formatSize } from '../lib/format.ts';
+import { SITE_URL, type SiteFace } from '../lib/site.ts';
 import { ease } from '../lib/turn.ts';
 import { Dial, keepTime } from './dial.ts';
 import { faceData, siteFace, viewImages } from './load.ts';
 import { reducedMotion } from './motion.ts';
 
-const WIPE_MS = 640;
-const FADE_MS = 180;
+const FADE_MS = 150;
+
+/** Keep the share link, installation instructions and APK in sync with the selected color. */
+function selectColor(root: HTMLElement, face: SiteFace) {
+  history.replaceState(history.state, '', face.href);
+  document.title = `${face.name}, a free Wear OS watch face`;
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (canonical) canonical.href = new URL(face.href, SITE_URL).href;
+  const meta = (selector: string, value: string) => document.querySelector(selector)?.setAttribute('content', value);
+  meta('meta[name="description"]', face.description);
+  meta('[property="og:description"]', face.description);
+  meta('[property="og:title"]', document.title);
+  if (canonical) meta('[property="og:url"]', canonical.href);
+  if (face.og) meta('[property="og:image"]', new URL(face.og, SITE_URL).href);
+  meta('[property="og:image:alt"]', `A watch wearing the ${face.name} face at 10:08.`);
+
+  for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-variant]')) {
+    if (link.dataset.variant === face.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  const selection = root.querySelector('[data-selection]');
+  if (selection) selection.textContent = face.name;
+  const lead = root.querySelector('.lead');
+  if (lead) lead.textContent = face.description;
+  const download = root.querySelector<HTMLAnchorElement>('[data-download]');
+  if (download && face.apk) {
+    download.href = CATALOG_URL + face.apk.path;
+    download.textContent = `download ${face.apk.path.split('/').pop()}`;
+  }
+  const size = root.querySelector<HTMLElement>('[data-apk-size]');
+  if (size) {
+    size.hidden = !face.apk?.size;
+    size.textContent = face.apk?.size ? formatSize(face.apk.size) : '';
+  }
+}
 
 export function initFacePage(root: HTMLElement) {
   const host = root.querySelector<HTMLElement>('[data-face-dial]');
   const form = root.querySelector<HTMLFormElement>('[data-face-controls]');
   const note = root.querySelector<HTMLElement>('[data-face-note]');
-  const face = siteFace(host?.dataset.face ?? '');
-  if (!host || !form || !face) return;
-  const dial = new Dial(host, { hand: true, room: false });
+  const initial = siteFace(host?.dataset.face ?? '');
+  if (!host || !form || !initial) return;
+  let selected = initial;
+  const dial = new Dial(host, { animate: true });
   let frame = 0;
   let wanted = 0;
 
@@ -29,37 +64,33 @@ export function initFacePage(root: HTMLElement) {
 
   const update = async (animate: boolean) => {
     const ticket = ++wanted;
+    const face = selected;
     const data = await faceData(face);
+    if (ticket !== wanted) return;
     const view = read();
     const images = await viewImages(data, view);
     if (ticket !== wanted) return;
     const layout = data.face.options
       ?.map((o) => o.choices.find((c) => c.id === view.options[o.id])?.name.en)
       .join(', ');
-    host.setAttribute(
-      'aria-label',
-      `${face.name}, ${view.ambient ? 'always-on view' : `${layout} layout`}, on your local time`,
-    );
+    const mode = view.ambient ? 'always-on view' : layout ? `${layout} layout` : 'active view';
+    host.setAttribute('aria-label', `${face.name}, ${mode}, on your local time`);
+    host.removeAttribute('aria-busy');
     if (note) {
       const text = view.ambient ? '' : sampleNote(readingsIn(data.face, view));
       note.textContent = text;
       note.hidden = !text;
     }
     cancelAnimationFrame(frame);
-    if (!animate || !dial.current) {
+    if (!animate || !dial.current || reducedMotion()) {
       dial.show({ data, view, images });
-      keepTime(dial, true);
       return;
     }
-    if (dial.turn) dial.land();
     dial.setNext({ data, view, images });
-    dial.mode = reducedMotion() ? 'fade' : 'wipe';
-    const ms = dial.mode === 'fade' ? FADE_MS : WIPE_MS;
     const start = performance.now();
     const step = (now: number) => {
-      const x = Math.min(1, (now - start) / ms);
-      if (dial.mode === 'fade') dial.fade = ease(x);
-      else dial.turn = 360 * ease(x);
+      const x = Math.max(0, Math.min(1, (now - start) / FADE_MS));
+      dial.fade = ease(x);
       if (x < 1) {
         dial.draw();
         frame = requestAnimationFrame(step);
@@ -68,8 +99,25 @@ export function initFacePage(root: HTMLElement) {
     frame = requestAnimationFrame(step);
   };
 
-  form.addEventListener('change', () => update(true));
+  for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-variant]')) {
+    link.addEventListener('click', (e) => {
+      if (e.button || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      const face = siteFace(link.dataset.variant ?? '');
+      if (!face?.apk) return;
+      e.preventDefault();
+      if (selected === face) return;
+      selected = face;
+      host.dataset.face = face.id;
+      host.setAttribute('aria-busy', 'true');
+      selectColor(root, face);
+      update(true).catch(() => {
+        // The destination still has a static preview if its live data couldn't load.
+        if (selected === face) location.href = face.href;
+      });
+    });
+  }
+  form.addEventListener('change', () => update(true).catch(console.error));
   form.addEventListener('submit', (e) => e.preventDefault());
-  new IntersectionObserver(([e]) => dial.current && keepTime(dial, !!e?.isIntersecting)).observe(host);
+  new IntersectionObserver(([e]) => keepTime(dial, !!e?.isIntersecting)).observe(host);
   update(false).catch(console.error);
 }

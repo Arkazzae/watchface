@@ -6,12 +6,12 @@
     <string name="putting_on">Zakładam</string>
     <string name="on_your_watch">Na zegarku</string>
     <string name="position">%1$d z %2$d</string>
-    <string name="open_face">Otwórz tarczę %1$s</string>
     <string name="face_dial">Tarcza %1$s</string>
     <string name="face_dial_on">Tarcza %1$s, założona</string>
     <string name="putting_on_progress">Zakładam tarczę %1$s, gotowe %2$d procent</string>
     <string name="next_face">Następna tarcza</string>
     <string name="previous_face">Poprzednia tarcza</string>
+    <string name="change_color">Kolor: %1$s. Zmień na %2$s</string>
 
     <!-- All faces and categories -->
     <string name="all_faces">Wszystkie tarcze</string>
@@ -26,10 +26,9 @@
     <string name="category_sport">Sport</string>
     <string name="category_classic">Klasyczne</string>
 
-    <!-- Full-size preview -->
-    <string name="preview_full">Tarcza %1$s na cały ekran. Dotknij, żeby zobaczyć ją na przygaszonym ekranie</string>
-    <string name="preview_ambient">Tarcza %1$s na przygaszonym ekranie. Dotknij, żeby wrócić do pełnego widoku</string>
-    <string name="preview_only">Tarcza %1$s na cały ekran</string>
+    <!-- Always-on view in the browser -->
+    <string name="preview_ambient">Pokaż przygaszoną tarczę</string>
+    <string name="preview_normal">Pokaż aktywną tarczę</string>
 
     <!-- Before the permission, done, by hand -->
     <string name="explain_title">Zegarek zapyta o zgodę</string>

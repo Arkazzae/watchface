@@ -62,10 +62,9 @@ class CatalogRepository(
         if (parsed is ParseResult.Ok) _state.value = CatalogState.Ready(parsed.catalog)
     }
 
-    /** Refreshes when the last good catalog was fetched more than an hour ago, or never. */
+    /** A recent catalog can still have missing previews after a lost connection or a cancelled load. */
     suspend fun refreshStale() {
-        if (lastSuccess != 0L && clock() - lastSuccess < STALE_MS) return
-        refresh()
+        refresh(includeCatalog = lastSuccess == 0L || clock() - lastSuccess >= STALE_MS)
     }
 
     /** Try again on a screen without faces: shows that it is working, then the result. */
@@ -81,11 +80,11 @@ class CatalogRepository(
         if (_state.value is CatalogState.Loading) _state.value = CatalogState.Missing(offline = !fetcher.online())
     }
 
-    /** Fetches the current catalog, then missing previews. Does nothing while another refresh is running. */
-    suspend fun refresh() {
+    /** Fetches the catalog if needed, then missing previews. Only one refresh can run at a time. */
+    suspend fun refresh(includeCatalog: Boolean = true) {
         if (!refreshing.compareAndSet(false, true)) return
         try {
-            fetchCatalog()
+            if (includeCatalog) fetchCatalog()
             // Inside the guard too: two runs would write the same picture's .tmp file.
             (_state.value as? CatalogState.Ready)?.let { fetchPreviews(it.catalog) }
         } finally {
@@ -130,20 +129,20 @@ class CatalogRepository(
         }
     }
 
-    /** Previews are small and needed for browsing; get them all, one after another. */
-    private suspend fun fetchPreviews(catalog: Catalog) {
-        for (face in catalog.faces) {
+    /** Fill one preview per page before the additional colors, in catalog order within each pass. */
+    private suspend fun fetchPreviews(catalog: Catalog) = withContext(Dispatchers.IO) {
+        for (face in catalog.faces.sortedBy { it != catalog.pages.getValue(it.pageKey).first() }) {
             val target = files.previewFile(face)
             if (target.isFile) continue
             if (files.picture(catalog, face.preview, target) != null) _pictures.value += 1
         }
     }
 
-    /** The always-on picture, fetched the first time the full-size preview opens. */
+    /** The always-on picture, fetched on demand when the face is held. */
     suspend fun ambient(face: Face): File? {
         val catalog = (_state.value as? CatalogState.Ready)?.catalog ?: return null
         val name = face.ambient ?: return null
-        return files.picture(catalog, name, files.ambientFile(face))
+        return withContext(Dispatchers.IO) { files.picture(catalog, name, files.ambientFile(face)) }
     }
 
     private fun readLimited(input: java.io.InputStream, limit: Int): String {

@@ -1,6 +1,8 @@
 package io.github.arkazzae.watchface.push
 
 import io.github.arkazzae.watchface.catalog.Face
+import io.github.arkazzae.watchface.catalog.Catalog
+import io.github.arkazzae.watchface.catalog.Variant
 import io.github.arkazzae.watchface.files.CheckFailed
 import io.github.arkazzae.watchface.net.NetError
 import kotlinx.coroutines.CompletableDeferred
@@ -134,6 +136,25 @@ class PutOnControllerTest {
         val c = PutOnController(scope, push, object : Validator {
             override suspend fun token(apk: File) = token
         }, source, memory) { this.granted }
+    }
+
+    @Test
+    fun colorSwapInstallsTheExactChosenPackageAndKeepsTheSlotActive() = runTest {
+        val s = Setup(this)
+        val azure = face("prad").copy(variant = Variant("prad", mapOf("en" to "Azure"), 0xff38dbe0.toInt(), 0))
+        val iris = face("pradirys").copy(variant = Variant("prad", mapOf("en" to "Iris"), 0xff8456ff.toInt(), 1))
+        val catalog = Catalog(listOf(azure, iris))
+        s.push.slot = Installed("slot-1", azure.packageName, 1)
+        s.push.active = azure.packageName
+        val pick = catalog.visibleFaces(mapOf(azure.pageKey to iris.id), azure.id).single()
+        assertTrue(s.c.start(pick))
+        assertFalse(s.c.start(azure))
+        assertEquals(iris, s.c.requestedFace)
+        advanceUntilIdle()
+        assertEquals(setOf(iris.id), s.source.saved)
+        assertEquals(iris.packageName, s.c.onWatch.value.installed?.packageName)
+        assertEquals(PutOn.Idle, s.c.state.value)
+        assertTrue(s.c.onWatch.value.active)
     }
 
     @Test

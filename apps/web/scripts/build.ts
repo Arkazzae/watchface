@@ -7,10 +7,10 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { textFonts } from '@watchface/core';
 import { build } from 'vite';
 import { ROOT } from '../../../packages/cli/src/paths.ts';
-import { faceFile, type LiveFace, parseLiveCatalog } from '../lib/catalog.ts';
+import { faceFile, familyName, groupFaces, type LiveFace, parseLiveCatalog } from '../lib/catalog.ts';
 import { faceDescriptions } from '../lib/changelog.ts';
 import { renderGuide } from '../lib/guide.ts';
-import { BASE, type FaceData, type SiteData } from '../lib/site.ts';
+import { BASE, type FaceData } from '../lib/site.ts';
 import { BAKE_DIR, bakeAll, loadFaces } from './bake.ts';
 import { type Assets, facePage, guidePage, homePage, notFoundPage, type PageFace, type Site } from './pages.ts';
 import { REPO, releaseSizes } from './release.ts';
@@ -108,7 +108,6 @@ async function main() {
   }
 
   const pageFaces: PageFace[] = [];
-  const data: SiteData = { faces: [] };
   for (const [i, face] of faces.entries()) {
     const b = baked[i];
     if (!b || b.id !== face.id) throw new Error(`bake result missing for ${face.id}`);
@@ -122,7 +121,10 @@ async function main() {
     }));
     const fonts = Object.fromEntries(textFonts(face).map((f) => [f, fontUrls[f] as string]));
     const faceData: FaceData = { face, meta: b.meta, groups, fonts };
-    const description = descriptions.get(face.name.en);
+    if (face.animation) {
+      faceData.animationUrl = emit(join(ROOT, 'faces', face.id, face.animation.file), `f/${face.id}`, 'motion');
+    }
+    const description = descriptions.get(face.name.en) ?? descriptions.get(familyName(face));
     if (!description) console.warn(`Warning: CHANGELOG.md has no line about ${face.name.en}.`);
     const still = (file: string) => emit(join(dir, file), `f/${face.id}`, file.replace(/\.webp$/, ''));
     const stills = {
@@ -132,17 +134,11 @@ async function main() {
     const liveFile = live?.get(face.id);
     pageFaces.push({
       doc: face,
+      data: emitText(JSON.stringify(faceData), `f/${face.id}`, 'face', '.json'),
       apk: liveFile ? { path: liveFile.file, size: liveFile.size } : { path: faceFile(face) },
       description: description ?? '',
       stills,
       og: emit(join(dir, b.og), `f/${face.id}`, 'og'),
-    });
-    data.faces.push({
-      id: face.id,
-      name: face.name.en,
-      href: `${BASE}faces/${face.id}/`,
-      description: description ?? '',
-      data: emitText(JSON.stringify(faceData), `f/${face.id}`, 'face', '.json'),
     });
   }
 
@@ -151,13 +147,15 @@ async function main() {
     `https://github.com/${REPO}/blob/main/docs/`,
   );
   const watch = emit(join(WEB, 'src/watch/case.webp'), 'assets', 'watch');
-  const site: Site = { faces: pageFaces, data, sizes: releaseSizes(), assets: { ...assets, watch }, guide };
+  const site: Site = { faces: groupFaces(pageFaces), sizes: releaseSizes(), assets: { ...assets, watch }, guide };
 
   for (const f of ['icon.svg', 'icon-512.png', 'social.png']) {
     cpSync(join(ROOT, 'brand', f), join(DIST, 'brand', f));
   }
   write('index.html', homePage(site));
-  for (const [i, f] of pageFaces.entries()) write(`faces/${f.doc.id}/index.html`, facePage(site, i));
+  for (const [i, family] of site.faces.entries()) {
+    for (const f of family.variants) write(`faces/${f.doc.id}/index.html`, facePage(site, i, f));
+  }
   write('get/index.html', guidePage(site));
   write('404.html', notFoundPage(site));
   // /faces/ has no page of its own: the list is on the first page.

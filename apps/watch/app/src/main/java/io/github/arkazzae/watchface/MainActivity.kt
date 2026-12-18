@@ -1,6 +1,7 @@
 package io.github.arkazzae.watchface
 
 import android.animation.ValueAnimator
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -8,37 +9,36 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.lifecycleScope
 import androidx.wear.compose.foundation.BasicSwipeToDismissBox
+import androidx.wear.compose.foundation.pager.PagerState
 import io.github.arkazzae.watchface.catalog.Catalog
 import io.github.arkazzae.watchface.catalog.CatalogState
 import io.github.arkazzae.watchface.catalog.Category
 import io.github.arkazzae.watchface.catalog.Face
 import io.github.arkazzae.watchface.push.PutOn
 import io.github.arkazzae.watchface.ui.BrowseScreen
-import io.github.arkazzae.watchface.ui.BrowseStatus
 import io.github.arkazzae.watchface.ui.ByHandScreen
 import io.github.arkazzae.watchface.ui.CategoryScreen
 import io.github.arkazzae.watchface.ui.Design
@@ -55,11 +55,9 @@ import io.github.arkazzae.watchface.ui.LocalHaptics
 import io.github.arkazzae.watchface.ui.LocalReducedMotion
 import io.github.arkazzae.watchface.ui.MessageScreen
 import io.github.arkazzae.watchface.ui.OfflineScreen
-import io.github.arkazzae.watchface.ui.PreviewScreen
-import io.github.arkazzae.watchface.ui.Turner
-import io.github.arkazzae.watchface.ui.categoryName
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     private val app get() = application as WatchfaceApp
@@ -87,11 +85,12 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Nav { BROWSE, LIST, CATEGORIES, PREVIEW }
+private enum class Nav { BROWSE, LIST, CATEGORIES }
 
 @Composable
 private fun Root(app: WatchfaceApp, onExit: () -> Unit, onShowFace: () -> Unit) {
-    BoxWithConstraints(Modifier.fillMaxSize().background(Ink.Black)) {
+    // The window already supplies the black background, including behind a dismissal.
+    BoxWithConstraints(Modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val side = with(density) { minOf(maxWidth, maxHeight).toPx() }
         val design = remember(side, density.density) { Design(side / 480f, density.density) }
@@ -116,7 +115,13 @@ private fun App(app: WatchfaceApp, onExit: () -> Unit, onShowFace: () -> Unit) {
     val lang = LocalConfiguration.current.locales[0].language
     var updateSeen by rememberSaveable { mutableStateOf(false) }
 
-    val catalog = (catalogState as? CatalogState.Ready)?.catalog
+    val latest = (catalogState as? CatalogState.Ready)?.catalog
+    val pending = app.putOn.requestedFace?.takeUnless { putOn is PutOn.Idle }
+    val catalog = remember(latest, pending) {
+        // A refresh may remove a color while the system is asking to activate it.
+        if (latest == null || pending == null || latest.face(pending.id) == pending) latest
+        else latest.copy(faces = latest.faces.filterNot { it.id == pending.id } + pending)
+    }
     val haptics = LocalHaptics.current
     fun click() = haptics?.play(Haptic.CLICK)
     LaunchedEffect(catalogState) { app.feedback.catalog(catalogState)?.let { haptics?.play(it) } }
@@ -173,40 +178,45 @@ private fun Faces(
     onExit: () -> Unit,
     onShowFace: () -> Unit,
 ) {
-    val scope = rememberCoroutineScope()
-    val reduced = LocalReducedMotion.current
-    val faces = catalog.faces
     var nav by rememberSaveable { mutableStateOf(Nav.BROWSE) }
     var filterKey by rememberSaveable { mutableStateOf<String?>(null) }
     val filter = Category.of(filterKey)
-    var currentId by rememberSaveable { mutableStateOf<String?>(null) }
+    var currentPage by rememberSaveable { mutableStateOf<String?>(null) }
     val haptics = LocalHaptics.current
     fun click() = haptics?.play(Haptic.CLICK)
-    val turner = remember { Turner { haptics?.play(it) } }
-    val open = remember { Animatable(0f) }
 
     // "On your watch" only for the face in the slot, active, and not older than the catalog's version.
     val onWatchId = active?.let { a -> catalog.byPackage(a.packageName)?.takeIf { a.versionCode >= it.version }?.id }
+    val onWatchPage = onWatchId?.let { catalog.face(it)?.pageKey }
+    LaunchedEffect(onWatchPage) {
+        if (currentPage == null) currentPage = onWatchPage
+    }
 
-    // Keep the page and the saved face id in step, across catalog updates and process restarts. A fresh
-    // start opens on the face that is on the watch, once the push service has said which one it is.
-    LaunchedEffect(faces, onWatchId) {
-        turner.count = faces.size
-        val target = currentId ?: onWatchId
-        val i = faces.indexOfFirst { it.id == target }
-        // Only move when the face sits elsewhere in the new list: a jump would cut off a turn in progress.
-        if (i >= 0) {
-            if (i != turner.idx) turner.jump(i)
-        } else if (turner.idx >= faces.size) {
-            turner.jump(faces.size - 1)
-        }
-        if (onWatchId != null && currentId == null) currentId = onWatchId
+    // Keep explicit color picks across swipes, grid visits and process restarts. A tap during
+    // the initial read takes precedence over the earlier preference.
+    val preferences = remember { app.getSharedPreferences("face_colors", Context.MODE_PRIVATE) }
+    var colors by remember { mutableStateOf(emptyMap<String, String?>()) }
+    LaunchedEffect(preferences) {
+        val saved = withContext(Dispatchers.IO) { preferences.all.mapValues { it.value as? String } }
+        colors = saved + colors
     }
-    LaunchedEffect(turner.idx, turner.inputs, faces) {
-        if (turner.inputs > 0 || currentId != null) faces.getOrNull(turner.idx)?.let { currentId = it.id }
+    fun chooseColor(f: Face) {
+        if (f.variant == null || colors[f.pageKey] == f.id) return
+        colors = colors + (f.pageKey to f.id)
+        preferences.edit().putString(f.pageKey, f.id).apply()
     }
-    val face = faces.getOrElse(turner.idx) { faces.first() }
-    fun faceOf(id: String) = catalog.face(id) ?: face
+
+    // A color change keeps the pager in place. A refreshed catalog may insert or remove pages.
+    val working = putOn as? PutOn.Working
+    val faces = remember(catalog, colors, onWatchId, working?.faceId) {
+        catalog.visibleFaces(colors, onWatchId, working?.faceId)
+    }
+    val target = working?.let { catalog.face(it.faceId)?.pageKey } ?: currentPage ?: onWatchPage
+    val start = faces.indexOfFirst { it.pageKey == target }.coerceAtLeast(0)
+    // A pick from the grid should be visible in the very first frame back on the pager.
+    val pager = remember(catalog, nav) { PagerState(start, 0f) { catalog.pages.size } }
+    val listState = key(filter) { rememberLazyListState() }
+    fun faceOf(id: String) = requireNotNull(catalog.face(id))
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         (app.putOn.state.value as? PutOn.NeedPermission)?.let { app.putOn.onPermissionResult(faceOf(it.faceId), granted) }
     }
@@ -216,46 +226,16 @@ private fun Faces(
         if (app.putOn.start(f)) haptics?.play(Haptic.PUT_ON)
     }
     fun pick(f: Face) {
-        currentId = f.id
-        turner.jump(faces.indexOf(f))
+        chooseColor(f)
+        currentPage = f.pageKey
         nav = Nav.BROWSE
     }
-    fun openPreview() {
-        nav = Nav.PREVIEW
-        scope.launch { open.animateTo(1f, tween(if (reduced) 200 else 420)) }
-    }
-    fun closePreview() {
-        scope.launch {
-            open.animateTo(0f, tween(if (reduced) 160 else 300))
-            if (nav == Nav.PREVIEW) nav = Nav.BROWSE
-        }
-    }
 
-    // On a fast watch the whole flow can take under a second. Let the hand finish its sweep before the
-    // result shows, so the person sees that something happened.
-    // [last] is the last progress shown. While it is set and the flow ended well, the hand is shown
-    // completing its turn; the result appears when the effect clears it. Decided in the composition
-    // itself, so the result never flashes for a frame before the sweep.
-    var last by remember { mutableStateOf<PutOn.Working?>(null) }
-    var cancelled by remember { mutableStateOf(false) }
-    val ended = last
-    val holding = putOn !is PutOn.Working && ended != null && !reduced && !cancelled &&
-        putOn !is PutOn.Failed && putOn !is PutOn.Offline
-    LaunchedEffect(putOn) {
-        if (putOn is PutOn.Working) {
-            last = putOn
-            cancelled = false
-        } else if (last != null) {
-            if (holding) delay(900)
-            last = null
-        }
-    }
-    val state = if (holding) ended.copy(progress = 1f) else putOn
     // Success, failure and the rest play as their screen appears; a recreated activity stays silent.
-    LaunchedEffect(state) { app.feedback.putOn(state)?.let { haptics?.play(it) } }
+    LaunchedEffect(putOn) { app.feedback.putOn(putOn)?.let { haptics?.play(it) } }
 
     // Result screens of the put-on flow come first; Back leaves them.
-    when (val s = state) {
+    when (val s = putOn) {
         is PutOn.NeedPermission -> {
             val f = faceOf(s.faceId)
             Dismissable(onBack = { app.putOn.dismiss() }, ownBack = true) {
@@ -287,7 +267,9 @@ private fun Faces(
             return
         }
         is PutOn.Offline -> {
-            val saved = faces.filter { app.files.isSaved(it) }
+            val saved = remember(catalog, colors, onWatchId) {
+                catalog.visibleFaces(colors, onWatchId, available = app.files::isSaved)
+            }
             Dismissable(onBack = { app.putOn.dismiss() }, ownBack = true) {
                 OfflineScreen(saved, lang, { app.files.previewFile(it) }, pictures, { f ->
                     click()
@@ -311,14 +293,9 @@ private fun Faces(
         else -> Unit
     }
 
-    val working = state as? PutOn.Working
     BackHandler {
         when {
-            working != null -> if (app.putOn.cancel()) cancelled = true // Ignored once installing began.
-            nav == Nav.PREVIEW -> {
-                click()
-                closePreview()
-            }
+            working != null -> app.putOn.cancel() // Ignored once installation has begun.
             nav == Nav.CATEGORIES -> nav = Nav.LIST
             nav == Nav.LIST -> nav = Nav.BROWSE
             else -> onExit()
@@ -326,31 +303,33 @@ private fun Faces(
     }
 
     val browse = @Composable {
-        if (working != null && working.faceId != face.id) catalog.face(working.faceId)?.let { turner.jump(faces.indexOf(it)) }
-        Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (nav == Nav.PREVIEW) 1f - open.value else 1f }) {
-            val catNames = Category.entries.associateWith { categoryName(it) }
-            BrowseScreen(
-                faces = faces,
-                lang = lang,
-                turner = turner,
-                picture = { app.files.previewFile(it) },
-                pictures = pictures,
-                status = BrowseStatus(working?.progress, face.id == onWatchId),
-                categoryName = { catNames.getValue(it) },
-                onPutOn = ::putOn,
-                onOpen = {
-                    click()
-                    openPreview()
-                },
-                onList = {
-                    click()
-                    nav = Nav.LIST
-                },
-            )
-        }
+        BrowseScreen(
+            faces = faces,
+            variants = catalog.pages,
+            lang = lang,
+            pager = pager,
+            selected = start,
+            onSelect = { currentPage = it.pageKey },
+            onColor = {
+                chooseColor(it)
+                currentPage = it.pageKey
+                haptics?.play(Haptic.PAGE)
+            },
+            picture = { app.files.previewFile(it) },
+            ambient = { app.catalog.ambient(it) },
+            pictures = pictures,
+            putting = working?.progress,
+            onWatchId = onWatchId,
+            active = nav == Nav.BROWSE,
+            onPutOn = ::putOn,
+            onList = {
+                click()
+                nav = Nav.LIST
+            },
+        )
     }
     val list = @Composable {
-        FaceListScreen(faces, lang, filter, onWatchId, { app.files.previewFile(it) }, pictures, { f ->
+        FaceListScreen(faces, lang, filter, listState, onWatchId, { app.files.previewFile(it) }, pictures, { f ->
             click()
             pick(f)
         }) {
@@ -360,11 +339,10 @@ private fun Faces(
     }
 
     when (nav) {
-        Nav.BROWSE -> Dismissable(onBack = { if (working == null) onExit() }, enabled = working == null) { browse() }
-        Nav.PREVIEW -> {
-            browse()
-            PreviewScreen(face, face.name(lang), open.value, app.files.previewFile(face), { app.catalog.ambient(face) }, pictures)
-        }
+        Nav.BROWSE -> Dismissable(
+            onBack = { if (working == null) onExit() },
+            enabled = working == null && pager.settledPage == 0,
+        ) { browse() }
         Nav.LIST -> Dismissable(onBack = { nav = Nav.BROWSE }, background = browse) { list() }
         Nav.CATEGORIES -> Dismissable(onBack = { nav = Nav.LIST }, background = list) {
             CategoryScreen(catalog.categories, filter) { c ->
@@ -378,7 +356,7 @@ private fun Faces(
 
 /**
  * Swipe right to go back, with the screen behind showing through. The window's own swipe-to-dismiss is
- * off (see the theme), because it would close the app while a finger turns the dial.
+ * off (see the theme) so the Wear pager can reserve the first page’s left edge for Back.
  */
 @Composable
 private fun Dismissable(

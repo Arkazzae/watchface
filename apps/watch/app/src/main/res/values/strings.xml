@@ -7,12 +7,12 @@
     <string name="putting_on">Putting it on</string>
     <string name="on_your_watch">On your watch</string>
     <string name="position">%1$d of %2$d</string>
-    <string name="open_face">Open %1$s</string>
     <string name="face_dial">%1$s watch face</string>
     <string name="face_dial_on">%1$s watch face, on your watch</string>
     <string name="putting_on_progress">Putting on %1$s, %2$d percent done</string>
     <string name="next_face">Next face</string>
     <string name="previous_face">Previous face</string>
+    <string name="change_color">Color: %1$s. Change to %2$s</string>
 
     <!-- All faces and categories -->
     <string name="all_faces">All faces</string>
@@ -27,10 +27,9 @@
     <string name="category_sport">Sport</string>
     <string name="category_classic">Classic</string>
 
-    <!-- Full-size preview -->
-    <string name="preview_full">%1$s full size. Tap for the always-on view</string>
-    <string name="preview_ambient">%1$s, always-on view. Tap for the full view</string>
-    <string name="preview_only">%1$s full size</string>
+    <!-- Always-on view in the browser -->
+    <string name="preview_ambient">Show always-on view</string>
+    <string name="preview_normal">Show active view</string>
 
     <!-- Before the permission, done, by hand -->
     <string name="explain_title">Your watch will ask</string>

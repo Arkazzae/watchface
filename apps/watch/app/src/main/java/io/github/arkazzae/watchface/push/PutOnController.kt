@@ -24,7 +24,7 @@ import java.io.File
 sealed interface PutOn {
     data object Idle : PutOn
 
-    /** Downloading, checking or installing. [progress] drives the hand; only the first two can be cancelled. */
+    /** Downloading, checking or installing. Only the first two can be cancelled. */
     data class Working(val faceId: String, val progress: Float, val stage: Stage) : PutOn
 
     /** Installed, not active, the one attempt is unused: explain before the system asks (S06). */
@@ -109,6 +109,10 @@ class PutOnController(
     private var job: Job? = null
     private val refreshLock = Mutex()
 
+    /** Keep the exact package through a catalog refresh, including the permission and retry screens. */
+    var requestedFace: Face? = null
+        private set
+
     /**
      * Starts putting [face] on. A second call while one runs is ignored, so a double tap does nothing.
      * Returns whether this call started it.
@@ -116,6 +120,7 @@ class PutOnController(
     fun start(face: Face): Boolean {
         synchronized(this) {
             if (job?.isActive == true || _state.value is PutOn.Working) return false
+            requestedFace = face
             _state.value = PutOn.Working(face.id, 0f, Stage.DOWNLOAD)
             launch { run(face) }
             return true

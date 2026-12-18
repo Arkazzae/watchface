@@ -72,6 +72,8 @@ describe('releaseName', () => {
   it('keeps letters and digits of the English name, as the release workflow does', () => {
     expect(releaseName(redline)).toBe('Redline');
     expect(releaseName({ name: { en: 'Deep Space 9!' } })).toBe('DeepSpace9');
+    expect(releaseName({ name: { en: 'Prąd · Azure' } })).toBe('PradAzure');
+    expect(releaseName({ name: { en: 'Grań · Midnight' } })).toBe('GranMidnight');
   });
 });
 

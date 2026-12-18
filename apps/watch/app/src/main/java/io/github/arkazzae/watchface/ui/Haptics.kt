@@ -1,5 +1,6 @@
 package io.github.arkazzae.watchface.ui
 
+import android.os.SystemClock
 import android.util.Log
 import android.view.HapticFeedbackConstants
 import android.view.View
@@ -9,21 +10,18 @@ import io.github.arkazzae.watchface.push.PutOn
 import io.github.arkazzae.watchface.push.Stage
 
 /**
- * Every vibration the app makes. They are played through View.performHapticFeedback, so the watch's
- * own vibration setting decides whether anything is felt. Reduced motion does not change them.
+ * View.performHapticFeedback respects the watch's vibration settings. Reduced motion does not
+ * change them.
  *
- * Scrolling the face list and the text screens with the bezel or crown is not here: the rotary
- * modifier of Wear Compose gives its own tick per step.
+ * Wear Compose handles rotary feedback on list and text screens. The pager disables its built-in
+ * rotary ticks so touch and rotary input share one [PageFeedback].
  */
 enum class Haptic(val constant: Int) {
-    /** The next face is reached while turning. */
+    /** A new face has settled in view. */
     PAGE(HapticFeedbackConstants.SEGMENT_TICK),
 
-    /** The same while turning fast; lighter, so a quick spin does not buzz. */
+    /** Lighter feedback when moving quickly through the catalog. */
     PAGE_FAST(HapticFeedbackConstants.SEGMENT_FREQUENT_TICK),
-
-    /** First or last face, and the person keeps turning. */
-    END(HapticFeedbackConstants.GESTURE_THRESHOLD_ACTIVATE),
 
     /** "Put on" was taken. */
     PUT_ON(HapticFeedbackConstants.VIRTUAL_KEY),
@@ -34,7 +32,7 @@ enum class Haptic(val constant: Int) {
     /** It failed, or there is no connection. */
     FAILURE(HapticFeedbackConstants.REJECT),
 
-    /** Any other button, the preview opening or closing, a pick from a list, Back during a download. */
+    /** Other buttons, a pick from a list, or Back during a download. */
     CLICK(HapticFeedbackConstants.CONTEXT_CLICK),
 }
 
@@ -46,25 +44,28 @@ class Haptics(private val view: View) {
     }
 }
 
-/** One tick per face; the lighter one when the dial has gone into fast turning. */
-fun pageHaptic(fast: Float) = if (fast > 0.3f) Haptic.PAGE_FAST else Haptic.PAGE
-
 /**
- * The bump at the first or last face. It plays when the hand reaches the end of its give, and not
- * again until the hand has come back from it.
+ * Feed this the settled page, including programmatic changes. A cancelled drag returns to the
+ * same page and stays quiet. Drop closely spaced ticks instead of queuing them after the gesture.
  */
-class EndBump {
-    private var atEnd = false
+class PageFeedback(initialPage: Int) {
+    private var page = initialPage
+    private var lastTickMillis: Long? = null
 
-    /** [give] is how far the hand is past the end now (0 when it is not), [max] the most it can go. */
-    fun update(give: Float, max: Float): Boolean {
-        if (give >= max - 0.5f) {
-            if (atEnd) return false
-            atEnd = true
-            return true
-        }
-        if (give < max / 2) atEnd = false
-        return false
+    fun settled(page: Int, userInitiated: Boolean, nowMillis: Long = SystemClock.elapsedRealtime()): Haptic? {
+        if (this.page == page) return null
+        this.page = page
+        if (!userInitiated) return null
+
+        val interval = lastTickMillis?.let { nowMillis - it } ?: Long.MAX_VALUE
+        if (interval < MIN_TICK_INTERVAL_MS) return null
+        lastTickMillis = nowMillis
+        return if (interval < FAST_TURN_MS) Haptic.PAGE_FAST else Haptic.PAGE
+    }
+
+    private companion object {
+        const val MIN_TICK_INTERVAL_MS = 80L
+        const val FAST_TURN_MS = 240L
     }
 }
 
@@ -79,8 +80,8 @@ class Feedback {
     private var retried = false
 
     /**
-     * [next] is the put-on state as it is shown (after the hand finished its sweep), the moment it
-     * appears. Back during a download gives its own click here, as the screen goes back to Idle.
+     * [next] is the put-on state shown on screen. Back during a download gives its own click here
+     * as the screen goes back to Idle.
      */
     fun putOn(next: PutOn): Haptic? {
         val prev = shown
