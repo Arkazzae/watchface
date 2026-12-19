@@ -53,6 +53,13 @@ namespaces or parameter properties) and import local files with the `.ts` extens
 
 ## Adding a face
 
+The [project license](LICENSE) covers everything you add here, so only submit material you have the
+right to share under it. Name any third-party material and keep its license next to it.
+
+Each face package carries the license as `res/raw/face_license.txt`, and the release workflow checks
+it. If you build a face of your own outside this project, put your terms in `faces/<id>/LICENSE` and
+they are packed instead.
+
 1. Create `faces/<id>/face.json`. The id is lowercase letters, digits and underscores; it becomes
    part of the Android package name, so do not change it later. `category` is one of `gaming`,
    `sci-fi`, `fantasy`, `useful`, `sport` or `classic`; the watch app and the release group faces

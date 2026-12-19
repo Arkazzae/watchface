@@ -81,6 +81,8 @@ export async function prepareFace(id: string) {
     mkdirSync(dirname(join(paths.src, path)), { recursive: true });
     writeFileSync(join(paths.src, path), text);
   }
+  const license = join(dirname(paths.face), 'LICENSE');
+  copyFileSync(existsSync(license) ? license : join(ROOT, 'LICENSE'), join(paths.src, 'res/raw/face_license.txt'));
   for (const font of textFonts(face)) {
     const from = join(ROOT, 'fonts', `${font}.ttf`);
     if (!existsSync(from)) throw new Error(`fonts/${font}.ttf not found`);

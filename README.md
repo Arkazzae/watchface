@@ -1,6 +1,6 @@
 ![watchface. Free watch faces for Wear OS.](docs/images/banner.png)
 
-watchface is an open catalog of faces for Wear OS watches. They are free to wear, and everything behind them is open: the designs, the artwork and the tools that put them on a watch.
+watchface is a collection of free watch faces for Wear OS. You can try them in a browser, wear them on your watch and change the designs yourself. The source of the app and the tools for building faces is here too.
 
 ## Same time, another face
 
@@ -24,7 +24,7 @@ You need a watch with Wear OS 6 or newer, and a computer once, to install the ap
 
 New faces come out under [Releases](https://github.com/Arkazzae/watchface/releases), and the app shows them too. To hear about them, choose Watch at the top of this page, then Custom, then Releases.
 
-## Yours to use and change
+## License
 
 [One license](LICENSE) covers everything here: the faces, the app, the website and the tools. Use it, change it and share it for free under the same license. **Just don't sell it.**
 
