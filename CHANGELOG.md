@@ -2,6 +2,14 @@
 
 What is new in the faces and the app, release by release.
 
+## Unreleased
+
+### New faces
+
+- **Kaseta.** Watch the tape reels turn and the seconds flip between them. Tap the cassette window to fast-forward. Choose Stereo, Mint or Chrome.
+- **Koi.** Two koi swim around the time. Tap the lotus to send ripples across the pond. Choose Jade, Indigo or Ink.
+- **Night Train.** A cat watches the city pass through a rainy train window. Tap the cat to make it turn around. Choose Neon, Amber or Polar.
+
 ## 0.2.1 - 2026-12-18
 
 Five new faces bring the catalog to eleven designs. Update the [watch app](https://github.com/Arkazzae/watchface/blob/main/docs/INSTALL.md) to choose colors and try the new gestures. Your current face stays on the watch until you choose another one.

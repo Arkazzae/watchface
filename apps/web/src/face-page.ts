@@ -57,11 +57,11 @@ export function initFacePage(root: HTMLElement) {
   const replay = root.querySelector<HTMLButtonElement>('[data-replay]');
   const tap = root.querySelector<HTMLButtonElement>('[data-tap]');
   const hint = root.querySelector<HTMLElement>('[data-tap-hint]');
-  if (replay && tap && hint) {
+  if (tap && hint) {
     tap.addEventListener('click', () => dial.trigger('tap'));
-    replay.addEventListener('click', () => dial.trigger('visible'));
+    replay?.addEventListener('click', () => dial.trigger('visible'));
     dial.onPlayback = (playback) => {
-      replay.disabled = !playback?.wakes;
+      if (replay) replay.disabled = !playback?.wakes;
       tap.hidden = !playback?.reacts;
       host.setAttribute('role', tap.hidden ? 'img' : 'group');
       hint.textContent = tap.hidden ? '' : 'Tap the dial for a reaction.';

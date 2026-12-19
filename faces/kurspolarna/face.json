@@ -1,0 +1,174 @@
+{
+  "id": "kurspolarna",
+  "version": 1,
+  "name": {
+    "en": "Night Train · Polar",
+    "pl": "Nocny kurs · Polarna"
+  },
+  "variant": {
+    "family": "kurs",
+    "color": {
+      "en": "Polar",
+      "pl": "Polarna"
+    },
+    "swatch": "#66E4CD",
+    "order": 2
+  },
+  "category": "fantasy",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-12-18T10:08:00",
+  "active": [
+    {
+      "type": "image",
+      "art": "sky"
+    },
+    {
+      "type": "image",
+      "art": "horizon",
+      "shift": ["0 - (round([SECOND_MILLISECOND] * 8) % 480)", "0"]
+    },
+    {
+      "type": "image",
+      "art": "horizon",
+      "shift": ["480 - (round([SECOND_MILLISECOND] * 8) % 480)", "0"]
+    },
+    {
+      "type": "image",
+      "art": "skyline",
+      "shift": ["0 - (round([SECOND_MILLISECOND] * 16) % 480)", "0"]
+    },
+    {
+      "type": "image",
+      "art": "skyline",
+      "shift": ["480 - (round([SECOND_MILLISECOND] * 16) % 480)", "0"]
+    },
+    {
+      "type": "image",
+      "art": "waterfront",
+      "shift": ["0 - (round([SECOND_MILLISECOND] * 32) % 480)", "0"]
+    },
+    {
+      "type": "image",
+      "art": "waterfront",
+      "shift": ["480 - (round([SECOND_MILLISECOND] * 32) % 480)", "0"]
+    },
+    {
+      "type": "image",
+      "art": "tracks",
+      "shift": ["0 - (round([SECOND_MILLISECOND] * 104) % 480)", "0"]
+    },
+    {
+      "type": "image",
+      "art": "tracks",
+      "shift": ["480 - (round([SECOND_MILLISECOND] * 104) % 480)", "0"]
+    },
+    {
+      "type": "image",
+      "art": "rain",
+      "shift": ["0", "(round([SECOND_MILLISECOND] * 8) % 480) - 0"]
+    },
+    {
+      "type": "image",
+      "art": "rain",
+      "shift": ["0", "(round([SECOND_MILLISECOND] * 8) % 480) - 480"]
+    },
+    {
+      "type": "image",
+      "art": "carriage"
+    },
+    {
+      "type": "sequence",
+      "art": "tail",
+      "fps": 15,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "cat",
+      "fps": 12,
+      "play": "tap"
+    },
+    {
+      "type": "digits",
+      "font": "dial",
+      "y": 126,
+      "slots": [["hh_10", 115.5], ["hh_1", 187.5], ["mm_10", 292.5], ["mm_1", 364.5]]
+    },
+    {
+      "type": "image",
+      "art": "gauges"
+    },
+    {
+      "type": "text",
+      "font": "calendar",
+      "bitmap": true,
+      "box": [144, 414, 60, 21],
+      "size": 21,
+      "template": "%s %s",
+      "values": [
+        "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"ND\" : [DAY_OF_WEEK] == 2 ? \"PN\" : [DAY_OF_WEEK] == 3 ? \"WT\" : [DAY_OF_WEEK] == 4 ? \"ŚR\" : [DAY_OF_WEEK] == 5 ? \"CZ\" : [DAY_OF_WEEK] == 6 ? \"PT\" : \"SB\") : ([DAY_OF_WEEK] == 1 ? \"SU\" : [DAY_OF_WEEK] == 2 ? \"MO\" : [DAY_OF_WEEK] == 3 ? \"TU\" : [DAY_OF_WEEK] == 4 ? \"WE\" : [DAY_OF_WEEK] == 5 ? \"TH\" : [DAY_OF_WEEK] == 6 ? \"FR\" : \"SA\")",
+        "[DAY_Z]"
+      ]
+    },
+    {
+      "type": "rect",
+      "box": [261, 426, 18, 3],
+      "color": "#83ccff",
+      "width": "round([BATTERY_PERCENT] * 0.06) * 3"
+    },
+    {
+      "type": "text",
+      "font": "battery",
+      "bitmap": true,
+      "box": [294, 414, 48, 21],
+      "size": 21,
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 126,
+      "slots": [["hh_10", 115.5], ["hh_1", 187.5], ["mm_10", 292.5], ["mm_1", 364.5]]
+    },
+    {
+      "type": "image",
+      "art": "gauges"
+    },
+    {
+      "type": "text",
+      "font": "calendar",
+      "bitmap": true,
+      "box": [144, 414, 60, 21],
+      "size": 21,
+      "template": "%s %s",
+      "values": [
+        "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"ND\" : [DAY_OF_WEEK] == 2 ? \"PN\" : [DAY_OF_WEEK] == 3 ? \"WT\" : [DAY_OF_WEEK] == 4 ? \"ŚR\" : [DAY_OF_WEEK] == 5 ? \"CZ\" : [DAY_OF_WEEK] == 6 ? \"PT\" : \"SB\") : ([DAY_OF_WEEK] == 1 ? \"SU\" : [DAY_OF_WEEK] == 2 ? \"MO\" : [DAY_OF_WEEK] == 3 ? \"TU\" : [DAY_OF_WEEK] == 4 ? \"WE\" : [DAY_OF_WEEK] == 5 ? \"TH\" : [DAY_OF_WEEK] == 6 ? \"FR\" : \"SA\")",
+        "[DAY_Z]"
+      ]
+    },
+    {
+      "type": "rect",
+      "box": [261, 426, 18, 3],
+      "color": "#83ccff",
+      "width": "round([BATTERY_PERCENT] * 0.06) * 3"
+    },
+    {
+      "type": "text",
+      "font": "battery",
+      "bitmap": true,
+      "box": [294, 414, 48, 21],
+      "size": 21,
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    }
+  ]
+}

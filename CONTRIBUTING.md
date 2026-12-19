@@ -92,6 +92,9 @@ The shared painters in `faces/shared` use a 480-unit canvas. For Prąd, sample `
 `i / 15` seconds for 180 frames at 352 px with WebP quality 0.965. For Grań, sample
 `landscape` at `26.8 * i / 240` for 240 frames at 304 px, clipped to a circle on black,
 with quality 0.94. Play Grań at 12 fps for a 20-second loop. Both start at frame zero.
+For Koi, draw `swim` at frame indices 0 through 239 on a 960 px canvas with a
+2× transform, clipped to a circle on black. Downsample to 288 px with high-quality
+smoothing and encode WebP at quality 0.94 and 12 fps. Keep the tap ripples separate.
 Use full replacement frames and round the cumulative playback time to milliseconds
 before subtracting successive timestamps to obtain frame durations.
 

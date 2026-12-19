@@ -115,6 +115,22 @@ describe('published colors', () => {
 });
 
 describe('animated foreground', () => {
+  it('lets a color react to taps without requiring a sample scene or a replay button', () => {
+    const reactive: PageFace = {
+      ...iris,
+      doc: { ...iris.doc, active: [...iris.doc.active, { type: 'sequence', art: 'splash', play: 'tap', fps: 12 }] },
+    };
+    const family = site(azure, reactive);
+    for (const color of [azure, reactive]) {
+      const html = facePage(family, 0, color);
+      expect(html).toContain('data-tap aria-label=');
+      expect(html).toContain('data-tap-hint');
+      expect(html).not.toContain('data-scene');
+      expect(html).not.toContain('data-replay');
+    }
+    expect(facePage(site(plain), 0, plain)).not.toContain('data-tap');
+  });
+
   it('draws the clock over the WebP while preserving the original static fallback and ambient layers', () => {
     const foreground = animatedForeground(azure.doc, false);
     expect(foreground?.active).toEqual([{ type: 'image', art: 'dots' }]);

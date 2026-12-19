@@ -1,0 +1,105 @@
+{
+  "id": "kasetachrome",
+  "version": 1,
+  "name": {
+    "en": "Kaseta · Chrome",
+    "pl": "Kaseta · Chrome"
+  },
+  "variant": {
+    "family": "kaseta",
+    "color": {
+      "en": "Chrome",
+      "pl": "Chrome"
+    },
+    "swatch": "#DDFF48",
+    "order": 2
+  },
+  "category": "classic",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-09-25T10:08:23",
+  "active": [
+    {
+      "type": "image",
+      "art": "shell"
+    },
+    {
+      "type": "digits",
+      "font": "dial",
+      "y": 124,
+      "slots": [["hh_10", 119], ["hh_1", 190], ["mm_10", 289], ["mm_1", 360]]
+    },
+    {
+      "type": "hand",
+      "art": "left",
+      "pivot": [127, 261],
+      "angle": "73 - [SECOND_MILLISECOND] * 54"
+    },
+    {
+      "type": "hand",
+      "art": "right",
+      "pivot": [353, 261],
+      "angle": "327 - [SECOND_MILLISECOND] * 60"
+    },
+    {
+      "type": "sequence",
+      "art": "wind",
+      "fps": 24,
+      "play": "tap",
+      "after": "hide"
+    },
+    {
+      "type": "image",
+      "art": "glass"
+    },
+    {
+      "type": "image",
+      "art": "tens",
+      "frame": "floor([SECOND] / 10) * 4 + ([SECOND] % 10 == 9 ? clamp(floor(fract([SECOND_MILLISECOND]) * 20) - 16, 0, 3) : 0)"
+    },
+    {
+      "type": "image",
+      "art": "units",
+      "frame": "[SECOND] % 10 * 4 + clamp(floor(fract([SECOND_MILLISECOND]) * 20) - 16, 0, 3)"
+    },
+    {
+      "type": "text",
+      "box": [120, 331, 106, 40],
+      "size": 28,
+      "color": "#f4f4ee",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s %s",
+      "values": [
+        "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"NIE\" : [DAY_OF_WEEK] == 2 ? \"PON\" : [DAY_OF_WEEK] == 3 ? \"WT\" : [DAY_OF_WEEK] == 4 ? \"ŚR\" : [DAY_OF_WEEK] == 5 ? \"CZW\" : [DAY_OF_WEEK] == 6 ? \"PT\" : \"SOB\") : ([DAY_OF_WEEK] == 1 ? \"SUN\" : [DAY_OF_WEEK] == 2 ? \"MON\" : [DAY_OF_WEEK] == 3 ? \"TUE\" : [DAY_OF_WEEK] == 4 ? \"WED\" : [DAY_OF_WEEK] == 5 ? \"THU\" : [DAY_OF_WEEK] == 6 ? \"FRI\" : \"SAT\")",
+        "[DAY_Z]"
+      ]
+    },
+    {
+      "type": "rect",
+      "box": [234, 345, 22, 10],
+      "color": "#f4f4ee",
+      "width": "[BATTERY_PERCENT] * 0.22"
+    },
+    {
+      "type": "text",
+      "box": [265, 331, 72, 40],
+      "size": 28,
+      "color": "#f4f4ee",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dimShell"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 124,
+      "slots": [["hh_10", 119], ["hh_1", 190], ["mm_10", 289], ["mm_1", 360]]
+    }
+  ]
+}

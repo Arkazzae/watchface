@@ -1,7 +1,8 @@
 // The site's HTML, written at build time. Every page reads and works without JavaScript.
 
-import type { FaceDocument } from '@watchface/core';
+import { type FaceDocument, triggers } from '@watchface/core';
 import {
+  allViews,
   CATALOG_URL,
   CATEGORY_NAMES,
   count,
@@ -11,6 +12,7 @@ import {
   sampleNote,
   showFilter,
   viewKey,
+  visibleLayers,
 } from '../lib/catalog.ts';
 import { formatSize } from '../lib/format.ts';
 import { escapeHtml as esc, type Guide, ONE_FACE_ID } from '../lib/guide.ts';
@@ -315,21 +317,28 @@ export function facePage(site: Site, i: number, f: PageFace): string {
     .join('')}</ul>`;
   const note = sampleNote(readingsIn(doc, { options: defaultOptions(doc), ambient: false }));
   const scenes = samples[doc.id];
-  const tap = scenes
-    ? '<button type="button" class="app-back" data-tap aria-label="Tap the dial" hidden></button>'
-    : '';
-  const controls = scenes
-    ? `<div class="scenes">
-      <div>
+  // A color change keeps this page mounted. Any variant may have a tap reaction.
+  const reacts = variants.some(({ doc }) =>
+    allViews(doc).some(
+      (view) =>
+        !view.ambient &&
+        [...visibleLayers(doc, view)].some((layer) => layer.type === 'sequence' && triggers(layer).includes('tap')),
+    ),
+  );
+  const tap =
+    reacts || scenes
+      ? '<button type="button" class="app-back" data-tap aria-label="Tap the dial" hidden></button>'
+      : '';
+  const picker = scenes
+    ? `<div>
         <select data-scene aria-label="Sample scene">
           <option value="">Local time</option>
           ${scenes.map((s, i) => `<option value="${i}">${esc(s.name)}</option>`).join('')}
         </select>
         <button type="button" data-replay disabled>Replay</button>
-      </div>
-      <p class="hint" data-tap-hint></p>
-    </div>`
+      </div>`
     : '';
+  const controls = tap ? `<div class="scenes">${picker}<p class="hint" data-tap-hint></p></div>` : '';
   const body = `<article class="face-page" data-face-page>
   <div class="face-watch">
     ${watch(site, worn(f, '') + tap, ` data-face-dial data-face="${doc.id}" role="img" aria-label="${esc(name)} showing 10:08"`)}
