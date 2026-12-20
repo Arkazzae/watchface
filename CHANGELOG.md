@@ -11,6 +11,7 @@ What is new in the faces and the app, release by release.
 - **Night Train.** A cat watches the city pass through a rainy train window. Tap the cat to make it turn around. Choose Neon, Amber or Polar.
 - **Nocturne.** Roman numerals frame a black dial with steps at twelve and a weekday hand and date window at six. Hide the step count or show just the time. Choose Champagne, Steel or Rose Gold.
 - **Peloton.** Tap the bars above the time to send a wave of color across the dial. Battery, heart rate and steps can make way for cycling data from compatible apps. Choose Leader, Giro or Road.
+- **Ronin.** A scarf flutters under a setting sun as leaves blow past. Tap the swordsman to draw his katana. Choose Vermilion, Indigo or Sakura.
 
 ## 0.2.1 - 2026-12-18
 

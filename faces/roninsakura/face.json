@@ -1,0 +1,265 @@
+{
+  "id": "roninsakura",
+  "version": 1,
+  "name": {
+    "en": "Ronin · Sakura",
+    "pl": "Ronin · Sakura"
+  },
+  "variant": {
+    "family": "ronin",
+    "color": {
+      "en": "Sakura",
+      "pl": "Sakura"
+    },
+    "swatch": "#A61650",
+    "order": 2
+  },
+  "category": "fantasy",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-12-20T10:08:00",
+  "active": [
+    {
+      "type": "image",
+      "art": "landscape"
+    },
+    {
+      "type": "sequence",
+      "art": "birds",
+      "fps": 12,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "image",
+      "art": "leaf",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 62)))",
+      "shift": [
+        "(99 + [SECOND_MILLISECOND] * 1635 / 60) % 545 - 272",
+        "241 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 62)) - 240"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "broadLeaf",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 52)))",
+      "shift": [
+        "(83 + [SECOND_MILLISECOND] * 2180 / 60) % 545 - 272",
+        "216 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 52)) - 240"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "broadLeaf",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 66)))",
+      "shift": [
+        "(104 + [SECOND_MILLISECOND] * 2725 / 60) % 545 - 272",
+        "248 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 66)) - 240"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "thread",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 222)))",
+      "shift": [
+        "(352 + [SECOND_MILLISECOND] * 2180 / 60) % 545 - 272",
+        "226 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 222)) - 240"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "ink",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 302)))",
+      "shift": [
+        "(480 + [SECOND_MILLISECOND] * 1635 / 60) % 545 - 272",
+        "243 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 302)) - 240"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "leaf",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 332)))",
+      "shift": [
+        "(528 + [SECOND_MILLISECOND] * 1635 / 60) % 545 - 272",
+        "242 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 332)) - 240"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "leaf",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 95)))",
+      "shift": [
+        "(151 + [SECOND_MILLISECOND] * 2180 / 60) % 545 - 272",
+        "212 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 95)) - 240"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "ink",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 126)))",
+      "shift": [
+        "(201 + [SECOND_MILLISECOND] * 1635 / 60) % 545 - 272",
+        "281 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 126)) - 240"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "thread",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 247)))",
+      "shift": [
+        "(392 + [SECOND_MILLISECOND] * 1635 / 60) % 545 - 272",
+        "240 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 247)) - 240"
+      ]
+    },
+    {
+      "type": "sequence",
+      "art": "stance",
+      "fps": 18,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "reeds",
+      "fps": 12,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "katana",
+      "fps": 24,
+      "play": "tap",
+      "after": "hide"
+    },
+    {
+      "type": "image",
+      "art": "ink",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 58)))",
+      "shift": [
+        "(91 + [SECOND_MILLISECOND] * 2180 / 60) % 545 - 272",
+        "368 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 58)) - 240"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "thread",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 286)))",
+      "shift": [
+        "(455 + [SECOND_MILLISECOND] * 1635 / 60) % 545 - 272",
+        "331 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 286)) - 240"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "leaf",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 185)))",
+      "shift": [
+        "(294 + [SECOND_MILLISECOND] * 2180 / 60) % 545 - 272",
+        "331 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 185)) - 240"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "leaf",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 229)))",
+      "shift": [
+        "(364 + [SECOND_MILLISECOND] * 1635 / 60) % 545 - 272",
+        "356 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 229)) - 240"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "leaf",
+      "frame": "round(3 + 3 * sin(rad([SECOND_MILLISECOND] * 114 + 99)))",
+      "shift": [
+        "(157 + [SECOND_MILLISECOND] * 2180 / 60) % 545 - 272",
+        "341 + 14 * sin(rad([SECOND_MILLISECOND] * 96 + 99)) - 240"
+      ]
+    },
+    {
+      "type": "digits",
+      "font": "dial",
+      "y": 111,
+      "slots": [["hh_10", 125], ["hh_1", 191], ["mm_10", 289], ["mm_1", 355]]
+    },
+    {
+      "type": "image",
+      "art": "colon"
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [161, 418, 70, 34],
+      "size": 22,
+      "color": "#FFE8EB",
+      "template": "%s %s",
+      "values": [
+        "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"ND\" : [DAY_OF_WEEK] == 2 ? \"PN\" : [DAY_OF_WEEK] == 3 ? \"WT\" : [DAY_OF_WEEK] == 4 ? \"ŚR\" : [DAY_OF_WEEK] == 5 ? \"CZ\" : [DAY_OF_WEEK] == 6 ? \"PT\" : \"SB\") : ([DAY_OF_WEEK] == 1 ? \"SU\" : [DAY_OF_WEEK] == 2 ? \"MO\" : [DAY_OF_WEEK] == 3 ? \"TU\" : [DAY_OF_WEEK] == 4 ? \"WE\" : [DAY_OF_WEEK] == 5 ? \"TH\" : [DAY_OF_WEEK] == 6 ? \"FR\" : \"SA\")",
+        "[DAY_Z]"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "gauges"
+    },
+    {
+      "type": "rect",
+      "box": [251, 432, 12, 6],
+      "color": "#A61650",
+      "width": "round([BATTERY_PERCENT] * 0.12)"
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [271, 418, 52, 34],
+      "size": 21,
+      "color": "#FFE8EB",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 111,
+      "slots": [["hh_10", 125], ["hh_1", 191], ["mm_10", 289], ["mm_1", 355]]
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [161, 418, 70, 34],
+      "size": 22,
+      "color": "#FFE8EB",
+      "template": "%s %s",
+      "values": [
+        "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"ND\" : [DAY_OF_WEEK] == 2 ? \"PN\" : [DAY_OF_WEEK] == 3 ? \"WT\" : [DAY_OF_WEEK] == 4 ? \"ŚR\" : [DAY_OF_WEEK] == 5 ? \"CZ\" : [DAY_OF_WEEK] == 6 ? \"PT\" : \"SB\") : ([DAY_OF_WEEK] == 1 ? \"SU\" : [DAY_OF_WEEK] == 2 ? \"MO\" : [DAY_OF_WEEK] == 3 ? \"TU\" : [DAY_OF_WEEK] == 4 ? \"WE\" : [DAY_OF_WEEK] == 5 ? \"TH\" : [DAY_OF_WEEK] == 6 ? \"FR\" : \"SA\")",
+        "[DAY_Z]"
+      ]
+    },
+    {
+      "type": "image",
+      "art": "gauges"
+    },
+    {
+      "type": "rect",
+      "box": [251, 432, 12, 6],
+      "color": "#A61650",
+      "width": "round([BATTERY_PERCENT] * 0.12)"
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [271, 418, 52, 34],
+      "size": 21,
+      "color": "#FFE8EB",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    }
+  ]
+}
