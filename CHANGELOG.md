@@ -6,6 +6,8 @@ What is new in the faces and the app, release by release.
 
 ### New faces
 
+- **Liftoff.** A doodled rocket soars over graph paper, with hatched digits, a beating heart and a battery gauge.
+- **Sketch.** A paper plane loops past your battery level as a stick figure runs toward your daily step goal.
 - **Dash.** A runner in lime strides across the dial above the time and your daily steps.
 - **Stadium.** Floodlights pulse over the lanes of a blue and violet stadium.
 - **Split.** Moving slashes and a seconds display keep time next to bold digits.

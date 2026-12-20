@@ -1,0 +1,92 @@
+{
+  "id": "start",
+  "version": 1,
+  "name": {
+    "en": "Liftoff",
+    "pl": "Start"
+  },
+  "category": "sci-fi",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:32",
+  "active": [
+    {
+      "type": "image",
+      "art": "page"
+    },
+    {
+      "type": "sequence",
+      "art": "launch",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "image",
+      "art": "battery",
+      "frame": "clamp(round([BATTERY_PERCENT] / 20), 0, 5)"
+    },
+    {
+      "type": "sequence",
+      "art": "beat",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "text",
+      "box": [238, 122, 182, 42],
+      "size": 35,
+      "color": "#111D60",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s %s",
+      "values": ["[DAY_Z]", "[MONTH_S]"],
+      "upper": true
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 252,
+      "slots": [["hh_10", 94], ["hh_1", 182], ["mm_10", 300], ["mm_1", 388]]
+    },
+    {
+      "type": "text",
+      "box": [96, 382, 90, 38],
+      "size": 33,
+      "color": "#111D60",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    },
+    {
+      "type": "text",
+      "box": [200, 382, 78, 38],
+      "size": 34,
+      "color": "#111D60",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s",
+      "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+    },
+    {
+      "type": "text",
+      "box": [284, 380, 112, 38],
+      "size": 30,
+      "color": "#111D60",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%d",
+      "values": ["[STEP_COUNT]"]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dim"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 252,
+      "slots": [["hh_10", 94], ["hh_1", 182], ["mm_10", 300], ["mm_1", 388]]
+    }
+  ]
+}

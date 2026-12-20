@@ -1,0 +1,117 @@
+{
+  "id": "szkic",
+  "version": 1,
+  "name": {
+    "en": "Sketch",
+    "pl": "Szkic"
+  },
+  "category": "useful",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:32",
+  "active": [
+    {
+      "type": "image",
+      "art": "page"
+    },
+    {
+      "type": "sequence",
+      "art": "sky",
+      "fps": 12,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "run",
+      "fps": 15,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "image",
+      "art": "goal",
+      "frame": "[STEP_GOAL] > 0 ? clamp(floor(20.0 * [STEP_COUNT] / [STEP_GOAL]), 0, 20) : 0"
+    },
+    {
+      "type": "sequence",
+      "art": "flight",
+      "fps": 13,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "text",
+      "box": [226, 86, 184, 39],
+      "size": 36,
+      "color": "#111D60",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s %s",
+      "values": ["[DAY_Z]", "[MONTH_S]"],
+      "upper": true
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 224,
+      "slots": [["hh_10", 91], ["hh_1", 167], ["mm_10", 277], ["mm_1", 353]]
+    },
+    {
+      "type": "text",
+      "box": [395, 163, 66, 50],
+      "size": 44,
+      "color": "#CE5F0A",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s",
+      "values": ["[SECOND_Z]"]
+    },
+    {
+      "type": "text",
+      "box": [162, 295, 136, 42],
+      "size": 34,
+      "color": "#111D60",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%d",
+      "values": ["[STEP_COUNT]"]
+    },
+    {
+      "type": "text",
+      "box": [366, 295, 63, 42],
+      "size": 35,
+      "color": "#111D60",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s",
+      "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+    },
+    {
+      "type": "arc",
+      "center": [174, 414],
+      "radius": 39,
+      "thickness": 6,
+      "color": "#F78A09",
+      "start": "0",
+      "end": "[BATTERY_PERCENT] * 3.6"
+    },
+    {
+      "type": "text",
+      "box": [144, 408, 60, 30],
+      "size": 24,
+      "color": "#111D60",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dim"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 224,
+      "slots": [["hh_10", 91], ["hh_1", 167], ["mm_10", 277], ["mm_1", 353]]
+    }
+  ]
+}
