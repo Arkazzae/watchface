@@ -30,8 +30,8 @@
     },
     {
       "type": "sequence",
-      "art": "noodles",
-      "fps": 15,
+      "art": "meal",
+      "fps": 24,
       "loops": "forever",
       "still": 0
     },
@@ -55,6 +55,14 @@
       "font": "time",
       "y": 112,
       "slots": [["hh_10", 113], ["hh_1", 185], ["mm_10", 295], ["mm_1", 367]]
+    },
+    {
+      "type": "sequence",
+      "art": "happy",
+      "fps": 24,
+      "play": "tap",
+      "before": "hide",
+      "after": "hide"
     },
     {
       "type": "sequence",

@@ -27,7 +27,7 @@ What is new in the faces and the app, release by release.
 - **Dahlia.** White hands and moving points of light trace a flower. Tap the petals for a burst of pollen.
 - **Lighthouse.** A beam sweeps over the water as the sunset shimmers under a sailboat.
 - **Punch.** A comic-book fist breaks through a cloud of speed lines. Tap the burst above the time for stars.
-- **Raccoon.** A raccoon blinks over steaming noodles at a lantern-lit stall. Tap its face to send up hearts.
+- **Raccoon.** A raccoon picks up noodles with chopsticks and slurps them one by one. Tap its face for a blush and a smile.
 - **Red Panda.** A red panda waves hello, then follows a moth with its eyes. Tap for another wave and a shower of hearts.
 - **Retreat.** Snow falls on a glowing cottage under the northern lights. The temperature gives way to the date when weather is unavailable.
 - **Shiba.** A Shiba Inu perks up an ear and looks around between pants. Tap the dog to see it lick its nose.
