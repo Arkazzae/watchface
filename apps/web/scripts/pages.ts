@@ -95,7 +95,7 @@ function layout(site: Site, p: PageOptions): string {
       name: p.variants ? f.doc.name.en : familyName(f.doc),
       description: f.description,
       data: f.data,
-      ...(p.variants && { apk: f.apk, og: f.og }),
+      ...(p.variants && { apk: f.apk, og: f.og, namePl: f.doc.name.pl }),
       colors:
         p.path === BASE && (site.faces[index]?.variants.length ?? 0) > 1
           ? site.faces[index]?.variants.flatMap(({ doc, data }) =>
@@ -345,7 +345,10 @@ export function facePage(site: Site, i: number, f: PageFace): string {
     ${controls}
   </div>
   <div class="face-info">
-    <h1>${esc(variants.length > 1 ? familyName(doc) : name)}</h1>
+    <header>
+      <h1>${esc(variants.length > 1 ? familyName(doc) : name)}</h1>
+      <p class="note" lang="pl" data-name-pl${doc.name.pl && doc.name.pl !== name ? '' : ' hidden'}>${esc(doc.name.pl ?? '')}</p>
+    </header>
     <p class="lead">${esc(f.description)}</p>
     ${colors(variants, doc.id)}
     <form class="controls" data-face-controls>
@@ -354,6 +357,7 @@ export function facePage(site: Site, i: number, f: PageFace): string {
     </form>
     <noscript>${layouts}</noscript>
     <p class="note" data-face-note${note ? '' : ' hidden'}>${esc(note)}</p>
+    ${doc.complications?.length ? '<p class="note">On your watch, edit the face to replace a reading with a short text complication from a compatible app.</p>' : ''}
     <div class="face-get">
       <p>In the watchface app, ${variants.length > 1 ? 'choose' : 'turn to'} <span data-selection>${esc(name)}</span> and tap Put on.</p>
       <p class="hero-actions"><a class="action" href="${BASE}get/">Get the app</a></p>

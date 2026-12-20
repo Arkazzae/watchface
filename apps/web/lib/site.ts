@@ -19,6 +19,7 @@ export interface SiteColor {
 export interface SiteFace {
   id: string;
   name: string;
+  namePl?: string;
   href: string;
   description: string;
   /** URL of the face's FaceData JSON. */

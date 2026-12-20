@@ -55,6 +55,18 @@ function embedded(html: string): SiteData {
 }
 
 describe('published colors', () => {
+  it('keeps the Polish package name with its color and omits a duplicate subtitle', () => {
+    const translated = color('prad', 'Azure', 0, '#38DBE0');
+    translated.doc.name.pl = 'Prąd · Lazur';
+    const family = site(translated, iris);
+    const html = facePage(family, 0, translated);
+    expect(html).toContain('lang="pl" data-name-pl>Prąd · Lazur</p>');
+    expect(embedded(html).faces.map((f) => f.namePl)).toEqual(['Prąd · Lazur', undefined]);
+    expect(facePage(family, 0, iris)).toContain('data-name-pl hidden');
+    translated.doc.name.pl = translated.doc.name.en;
+    expect(facePage(family, 0, translated)).toContain('data-name-pl hidden');
+  });
+
   it('uses the first available color in browse and the catalog, even without the default package', () => {
     const partial = site(lime, plain, iris);
     expect(partial.faces.map((f) => f.doc.id)).toEqual(['pradirys', 'plain']);

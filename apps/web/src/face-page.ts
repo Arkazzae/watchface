@@ -31,6 +31,11 @@ function selectColor(root: HTMLElement, face: SiteFace) {
   }
   const selection = root.querySelector('[data-selection]');
   if (selection) selection.textContent = face.name;
+  const polish = root.querySelector<HTMLElement>('[data-name-pl]');
+  if (polish) {
+    polish.textContent = face.namePl ?? '';
+    polish.hidden = !face.namePl || face.namePl === face.name;
+  }
   const lead = root.querySelector('.lead');
   if (lead) lead.textContent = face.description;
   const download = root.querySelector<HTMLAnchorElement>('[data-download]');
