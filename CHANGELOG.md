@@ -6,6 +6,10 @@ What is new in the faces and the app, release by release.
 
 ### New faces
 
+- **Full Moon.** A golden moon floats above a bank of clouds. Tap the night sky for a meteor.
+- **Petals.** Two layers of petals turn in opposite directions and catch the light. Tap for a spray of dew.
+- **Signal.** A sweeping seconds hand crosses three gauges for heart rate, battery and steps. Tap to light up the dial.
+- **Telescope.** A moon phase window sits below the day and date on a porcelain dial. Tap the stars for a comet.
 - **Liftoff.** A doodled rocket soars over graph paper, with hatched digits, a beating heart and a battery gauge.
 - **Sketch.** A paper plane loops past your battery level as a stick figure runs toward your daily step goal.
 - **Dash.** A runner in lime strides across the dial above the time and your daily steps.

@@ -1,0 +1,79 @@
+{
+  "id": "pelnia",
+  "version": 1,
+  "name": {
+    "pl": "Pełnia",
+    "en": "Full Moon"
+  },
+  "category": "classic",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:37",
+  "active": [
+    {
+      "type": "image",
+      "art": "night"
+    },
+    {
+      "type": "sequence",
+      "art": "blink",
+      "fps": 12,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "image",
+      "art": "moon",
+      "shift": ["0", "-4 * sin([SECOND_MILLISECOND] * 0.62831853)"]
+    },
+    {
+      "type": "image",
+      "art": "clouds"
+    },
+    {
+      "type": "sequence",
+      "art": "meteor",
+      "fps": 24,
+      "play": ["visible", "tap"],
+      "after": "hide"
+    },
+    {
+      "type": "hand",
+      "art": "hour",
+      "pivot": [240, 240],
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5 + [SECOND_MILLISECOND] / 120"
+    },
+    {
+      "type": "hand",
+      "art": "minute",
+      "pivot": [240, 240],
+      "angle": "[MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1"
+    },
+    {
+      "type": "image",
+      "art": "pin"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dim"
+    },
+    {
+      "type": "hand",
+      "art": "dimHour",
+      "pivot": [240, 240],
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5"
+    },
+    {
+      "type": "hand",
+      "art": "dimMinute",
+      "pivot": [240, 240],
+      "angle": "[MINUTE] * 6"
+    },
+    {
+      "type": "image",
+      "art": "dimPin"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "sygnal",
+  "version": 1,
+  "name": {
+    "pl": "Sygnał",
+    "en": "Signal"
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:37",
+  "active": [
+    {
+      "type": "image",
+      "art": "face"
+    },
+    {
+      "type": "sequence",
+      "art": "gleam",
+      "fps": 20,
+      "play": ["visible", "tap"],
+      "after": "hide"
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [177, 93, 126, 36],
+      "size": 31,
+      "color": "#ffffff",
+      "template": "%s %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]"],
+      "upper": true
+    },
+    {
+      "type": "image",
+      "art": "pulseRing",
+      "frame": "clamp(round([HEART_RATE] * 24.0 / 200), 0, 24)"
+    },
+    {
+      "type": "image",
+      "art": "chargeRing",
+      "frame": "clamp(round([BATTERY_PERCENT] * 24.0 / 100), 0, 24)"
+    },
+    {
+      "type": "image",
+      "art": "goalRing",
+      "frame": "[STEP_GOAL] > 0 ? clamp(floor(24.0 * [STEP_COUNT] / [STEP_GOAL]), 0, 24) : 0"
+    },
+    {
+      "type": "image",
+      "art": "heart",
+      "frame": "[HEART_RATE] > 0 ? round(4 * clamp(1 - abs(fract([SECOND_MILLISECOND] * [HEART_RATE] / 60) - 0.24) * 5, 0, 1)) : 0"
+    },
+    {
+      "type": "sequence",
+      "art": "steps",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0,
+      "pause": 2.5
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [81, 238, 80, 40],
+      "size": 34,
+      "color": "#ffffff",
+      "template": "%s",
+      "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [318, 238, 82, 40],
+      "size": 31,
+      "color": "#ffffff",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[STEP_COUNT] > 99999",
+          "layers": [
+            {
+              "type": "text",
+              "font": "barlow_semi_condensed_bold",
+              "box": [189, 349, 102, 38],
+              "size": 23,
+              "color": "#ffffff",
+              "template": "%d",
+              "values": ["[STEP_COUNT]"]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "text",
+          "font": "barlow_semi_condensed_bold",
+          "box": [189, 349, 102, 38],
+          "size": 32,
+          "color": "#ffffff",
+          "template": "%d",
+          "values": ["[STEP_COUNT]"]
+        }
+      ]
+    },
+    {
+      "type": "hand",
+      "art": "hour",
+      "pivot": [240, 240],
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5 + [SECOND_MILLISECOND] / 120"
+    },
+    {
+      "type": "hand",
+      "art": "minute",
+      "pivot": [240, 240],
+      "angle": "[MINUTE] * 6 + [SECOND_MILLISECOND] * 0.1"
+    },
+    {
+      "type": "hand",
+      "art": "second",
+      "pivot": [240, 240],
+      "angle": "[SECOND_MILLISECOND] * 6"
+    },
+    {
+      "type": "image",
+      "art": "pin"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dim"
+    },
+    {
+      "type": "hand",
+      "art": "dimHour",
+      "pivot": [240, 240],
+      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5"
+    },
+    {
+      "type": "hand",
+      "art": "dimMinute",
+      "pivot": [240, 240],
+      "angle": "[MINUTE] * 6"
+    },
+    {
+      "type": "image",
+      "art": "dimPin"
+    }
+  ]
+}
