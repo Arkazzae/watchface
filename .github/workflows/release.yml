@@ -338,6 +338,14 @@ jobs:
               exit 1
             fi
             apk=${files[0]}
+            license="faces/$id/LICENSE"
+            if [ ! -f "$license" ]; then
+              license=LICENSE
+            fi
+            if [ ! -s "$license" ] || ! unzip -p "$apk" res/raw/face_license.txt | cmp -s "$license" -; then
+              echo "::error::$apk is missing the notice from $license or contains different terms"
+              exit 1
+            fi
             name=${apk#face-files/}
             name=${name%.apk}
             package=$(manifest "$apk" name)
@@ -423,6 +431,7 @@ jobs:
             take "$live" "$old"
           done < <(jq -c '.faces[]' "$live/catalog.json")
           jq -s '{schema: 1, faces: .}' "$entries" > "$next/catalog.json"
+          cp LICENSE "$next/"
           cat "$next/catalog.json"
 
           git -C "$stage" rm -q -r --ignore-unmatch .
