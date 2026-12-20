@@ -47,6 +47,12 @@ function weekday(accent: string): BitmapFontArt {
   };
 }
 
+// Split the reading index like the facets of a compass needle.
+function readingIndex(accent: string) {
+  poly([230, 359, 240, 362, 250, 359, 240, 376], null, accent, 2);
+  poly([230, 359, 240, 362, 240, 376], accent);
+}
+
 function frame(accent: string) {
   dial(189, null, '#3c3e38', 1.5);
   dial(142, null, '#33352f', 1.5);
@@ -63,20 +69,44 @@ function frame(accent: string) {
       at(84, 87, -45, () => c.fillRect(-4, -1, 8, 2));
     });
   }
-  poly([232, 362, 248, 362, 240, 375], accent);
+  readingIndex(accent);
   const span = (0.085 * 360) / TAU;
   for (const r of [142, 189, 237]) arc(240, 240, r, 180 - span, 180 + span, accent, 3);
+}
+
+function mark(i: number, count: number, radius: number, color: string) {
+  const major = i % (count / 12) === 0;
+  c.fillStyle = major ? color : '#77796e';
+  if (i % (count / 4) === 0) {
+    // The pair leaves room for the corners of upright numerals as they orbit.
+    for (const x of [-4, 1]) c.fillRect(x, radius - 11, 3, 11);
+    return;
+  }
+  const width = major ? 3.5 : 1.7;
+  const length = major ? 12 : i % 2 ? 5 : 8;
+  c.fillRect(-width / 2, radius - length, width, length);
 }
 
 function ticks(count: number, radius: number, color: string) {
   c.translate(240, 240);
   for (let i = 0; i < count; i++) {
-    const major = i % (count / 12) === 0;
-    const width = major ? 3.5 : 1.7;
-    const length = major ? 12 : i % 2 ? 5 : 8;
-    c.fillStyle = major ? color : '#77796e';
-    c.fillRect(-width / 2, radius - length, width, length);
+    mark(i, count, radius, color);
     c.rotate(-TAU / count);
+  }
+}
+
+// Only the two fixed sections of the bezel stay lit in ambient mode.
+function bezel(accent: string) {
+  readingIndex(`${accent}a0`);
+  for (const angle of [0, 180]) {
+    arc(240, 240, 142, angle - 55, angle + 55, '#43473d', 1.7);
+    arc(240, 240, 142, angle - 5, angle + 5, `${accent}9a`, 2.6);
+    for (let i = -10; i <= 10; i++) {
+      at(240, 240, angle + i * 6, () => {
+        c.globalAlpha = i === 0 ? 0.68 : 0.6;
+        mark(i, 60, 166, i === 0 ? accent : ivory);
+      });
+    }
   }
 }
 
@@ -85,6 +115,7 @@ export function azymut(accent: string): FaceArt {
     minutes: { pivot: [240, 240], draw: () => ticks(120, 234, ivory) },
     seconds: { pivot: [240, 240], draw: () => ticks(60, 185, accent) },
     frame: () => frame(accent),
+    bezel: () => bezel(accent),
   };
   for (const name of ['minutes', 'seconds']) {
     const minutes = name === 'minutes';

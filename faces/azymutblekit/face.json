@@ -1,6 +1,6 @@
 {
   "id": "azymutblekit",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Azymut · Sky Blue",
     "pl": "Azymut · Błękit"
@@ -196,6 +196,10 @@
     }
   ],
   "ambient": [
+    {
+      "type": "image",
+      "art": "bezel"
+    },
     {
       "type": "digits",
       "font": "dim",

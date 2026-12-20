@@ -1,8 +1,9 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
-import { box, c, curves } from '@watchface/render/paint';
+import { box, c, curves, grad } from '@watchface/render/paint';
 import { liquid, type PradColor } from './prad-liquid.ts';
 
 const accents = { azure: '#56fadf', iris: '#ff6d9e', lime: '#d6fe58' };
+const shadows = { azure: '#4762cf', iris: '#8755d7', lime: '#20988c' };
 const digits = [
   'M28 0H43Q65 0 65 22V61Q65 83 43 83H22Q0 83 0 61V22Q0 0 22 0Z',
   'M7 21L31 1H38V83',
@@ -37,13 +38,28 @@ function colon(color: string, width: number) {
   for (const y of [-17, 17]) box(-7, y - 7, 14, 14, 4, color);
 }
 
+// Two quiet, open contours recall the ridges of the live liquid ribbon.
+function currents(color: PradColor) {
+  const rim = accents[color];
+  const fold = shadows[color];
+  const light = grad(92, 0, 388, 0, `${fold}00`, `${fold}c0`, `${rim}a8`, `${fold}c0`, `${fold}00`);
+  const shade = grad(146, 0, 355, 0, `${rim}00`, `${fold}9c`, `${fold}cd`, `${rim}00`);
+  curves('M92 166 C147 108 171 162 226 119 S324 90 388 164', light, 2.7);
+  curves('M146 148 C195 151 211 116 240 102 S310 78 355 128', shade, 1.8);
+  curves('M92 314 C148 362 186 294 222 339 S332 351 388 313', light, 2.7);
+  curves('M146 348 C196 322 198 331 222 355 S296 377 355 334', shade, 1.8);
+}
+
 export function prad(color: PradColor): FaceArt {
   const accent = accents[color];
   return {
     art: {
       poster: { crop: [0, 0, 480, 480], draw: () => liquid(c, color, 0) },
       dots: () => colon(accent, 0.987),
-      dotsDim: () => colon('#758491', 1.035),
+      dotsDim() {
+        currents(color);
+        colon('#758491', 1.035);
+      },
       cell() {
         box(205, 317, 30, 16, 4, null, accent, 2.5);
         c.fillStyle = accent;
