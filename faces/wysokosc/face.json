@@ -1,0 +1,142 @@
+{
+  "id": "wysokosc",
+  "version": 1,
+  "name": {
+    "en": "Altitude",
+    "pl": "Wysokość"
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:07",
+  "complications": [
+    {
+      "slotId": 1,
+      "name": {
+        "en": "Heart rate",
+        "pl": "Tętno"
+      },
+      "box": [297, 187, 121, 48],
+      "color": "#ff8b0b"
+    },
+    {
+      "slotId": 2,
+      "name": {
+        "en": "Temperature",
+        "pl": "Temperatura"
+      },
+      "box": [297, 245, 124, 48],
+      "color": "#ff990e"
+    },
+    {
+      "slotId": 3,
+      "name": {
+        "en": "Bottom",
+        "pl": "Na dole"
+      },
+      "box": [161, 376, 158, 44],
+      "color": "#ff990e"
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "face"
+    },
+    {
+      "type": "sequence",
+      "art": "sunrise",
+      "fps": 17,
+      "still": 72,
+      "loops": "forever",
+      "pause": 1
+    },
+    {
+      "type": "image",
+      "art": "sky",
+      "frame": "[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR] ? [WEATHER.CONDITION] : 0"
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 167,
+      "slots": [["hh_10", 130], ["hh_1", 226]]
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 269,
+      "slots": [["mm_10", 130], ["mm_1", 226]]
+    },
+    {
+      "type": "text",
+      "box": [162, 73, 156, 39],
+      "size": 31,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s %s",
+      "values": ["[DAY_Z]", "[MONTH_S]"],
+      "upper": true
+    },
+    {
+      "type": "text",
+      "box": [296, 143, 99, 42],
+      "size": 32,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    },
+    {
+      "type": "rect",
+      "box": [316, 127, 23, 10],
+      "color": "#ff990e",
+      "width": "round(0.23 * [BATTERY_PERCENT])"
+    },
+    {
+      "type": "text",
+      "box": [346, 188, 68, 46],
+      "size": 36,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s",
+      "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+    },
+    {
+      "type": "text",
+      "box": [342, 246, 78, 46],
+      "size": 33,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s°",
+      "values": ["[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR] ? round([WEATHER.TEMPERATURE]) : \"--\""]
+    },
+    {
+      "type": "text",
+      "box": [206, 376, 110, 44],
+      "size": 33,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s",
+      "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 167,
+      "slots": [["hh_10", 130], ["hh_1", 226]]
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 269,
+      "slots": [["mm_10", 130], ["mm_1", 226]]
+    }
+  ]
+}

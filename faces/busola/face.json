@@ -1,0 +1,93 @@
+{
+  "id": "busola",
+  "version": 1,
+  "name": {
+    "en": "Bearing",
+    "pl": "Busola"
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:07",
+  "complications": [
+    {
+      "slotId": 1,
+      "name": {
+        "en": "Top",
+        "pl": "Na górze"
+      },
+      "box": [148, 71, 184, 43],
+      "color": "#1eff57"
+    },
+    {
+      "slotId": 2,
+      "name": {
+        "en": "Bottom",
+        "pl": "Na dole"
+      },
+      "box": [157, 363, 166, 43],
+      "color": "#1eff57"
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "dial"
+    },
+    {
+      "type": "hand",
+      "art": "needle",
+      "pivot": [240, 240],
+      "angle": "[SECOND_MILLISECOND] * 6"
+    },
+    {
+      "type": "image",
+      "art": "info"
+    },
+    {
+      "type": "sequence",
+      "art": "pulse",
+      "fps": 20,
+      "still": 25,
+      "loops": "forever",
+      "pause": 1
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 240,
+      "slots": [["hh_10", 109], ["hh_1", 187], ["mm_10", 292], ["mm_1", 370]]
+    },
+    {
+      "type": "text",
+      "box": [151, 72, 178, 42],
+      "size": 32,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s  %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]"],
+      "upper": true
+    },
+    {
+      "type": "text",
+      "box": [207, 363, 108, 41],
+      "size": 31,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s",
+      "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 240,
+      "slots": [["hh_10", 109], ["hh_1", 187], ["mm_10", 292], ["mm_1", 370]]
+    }
+  ]
+}

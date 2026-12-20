@@ -1,0 +1,114 @@
+{
+  "id": "lodowiec",
+  "version": 1,
+  "name": {
+    "en": "Glacier",
+    "pl": "Lodowiec"
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:07",
+  "active": [
+    {
+      "type": "image",
+      "art": "glacier"
+    },
+    {
+      "type": "sequence",
+      "art": "powder",
+      "fps": 18,
+      "still": 45,
+      "loops": "forever"
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 121,
+      "slots": [["hh_10", 202], ["hh_1", 279]]
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 235,
+      "slots": [["mm_10", 202], ["mm_1", 279]]
+    },
+    {
+      "type": "text",
+      "box": [57, 157, 72, 48],
+      "size": 38,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#052659",
+      "template": "%s",
+      "values": ["[DAY_Z]"]
+    },
+    {
+      "type": "image",
+      "art": "weather",
+      "frame": "[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR] ? [WEATHER.CONDITION] : 0"
+    },
+    {
+      "type": "text",
+      "box": [344, 183, 86, 44],
+      "size": 33,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#052659",
+      "template": "%s°",
+      "values": ["[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR] ? round([WEATHER.TEMPERATURE]) : \"--\""]
+    },
+    {
+      "type": "text",
+      "box": [152, 391, 176, 49],
+      "size": 38,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s",
+      "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+    },
+    {
+      "type": "text",
+      "box": [150, 434, 180, 28],
+      "size": 22,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#d6ecff",
+      "template": "%s",
+      "values": ["[LANGUAGE_CODE] == \"pl\" ? \"KROKI\" : \"STEPS\""]
+    },
+    {
+      "type": "arc",
+      "center": [240, 240],
+      "radius": 222,
+      "thickness": 9,
+      "color": "#297bdc",
+      "start": "274",
+      "end": "274 + clamp(1.4 * [BATTERY_PERCENT], 0, 70)"
+    },
+    {
+      "type": "arc",
+      "center": [240, 240],
+      "radius": 222,
+      "thickness": 9,
+      "color": "#297bdc",
+      "start": "16",
+      "end": "16 + clamp(1.4 * ([BATTERY_PERCENT] - 50), 0, 70)"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 121,
+      "slots": [["hh_10", 202], ["hh_1", 279]]
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 235,
+      "slots": [["mm_10", 202], ["mm_1", 279]]
+    }
+  ]
+}

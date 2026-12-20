@@ -1,0 +1,112 @@
+{
+  "id": "slalom",
+  "version": 1,
+  "name": {
+    "en": "Slalom",
+    "pl": "Slalom"
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:07",
+  "complications": [
+    {
+      "slotId": 1,
+      "name": {
+        "en": "Top",
+        "pl": "Na górze"
+      },
+      "box": [159, 64, 165, 40],
+      "color": "#00f3ff"
+    },
+    {
+      "slotId": 2,
+      "name": {
+        "en": "Bottom left",
+        "pl": "Dół po lewej"
+      },
+      "box": [104, 383, 130, 44],
+      "color": "#00f3ff"
+    },
+    {
+      "slotId": 3,
+      "name": {
+        "en": "Bottom right",
+        "pl": "Dół po prawej"
+      },
+      "box": [248, 383, 117, 44],
+      "color": "#00f3ff"
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "slope"
+    },
+    {
+      "type": "sequence",
+      "art": "carve",
+      "fps": 20,
+      "still": 73,
+      "loops": "forever"
+    },
+    {
+      "type": "image",
+      "art": "gauges"
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 311,
+      "slots": [["hh_10", 104], ["hh_1", 184], ["mm_10", 296], ["mm_1", 376]]
+    },
+    {
+      "type": "text",
+      "box": [200, 64, 116, 40],
+      "size": 32,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s",
+      "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+    },
+    {
+      "type": "text",
+      "box": [151, 383, 82, 44],
+      "size": 34,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s°",
+      "values": ["[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR] ? round([WEATHER.TEMPERATURE]) : \"--\""]
+    },
+    {
+      "type": "text",
+      "box": [296, 383, 63, 44],
+      "size": 33,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s",
+      "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+    },
+    {
+      "type": "arc",
+      "center": [240, 240],
+      "radius": 230,
+      "thickness": 5,
+      "color": "#00f3ff",
+      "start": "141",
+      "end": "141 + [BATTERY_PERCENT] * 0.78"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 311,
+      "slots": [["hh_10", 104], ["hh_1", 184], ["mm_10", 296], ["mm_1", 376]]
+    }
+  ]
+}

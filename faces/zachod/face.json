@@ -1,0 +1,76 @@
+{
+  "id": "zachod",
+  "version": 1,
+  "name": {
+    "en": "Sunset",
+    "pl": "Zachód"
+  },
+  "category": "useful",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:07",
+  "complications": [
+    {
+      "slotId": 1,
+      "name": {
+        "en": "Bottom",
+        "pl": "Na dole"
+      },
+      "box": [164, 413, 152, 48],
+      "color": "#ffb568"
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "landscape"
+    },
+    {
+      "type": "sequence",
+      "art": "reflection",
+      "fps": 12,
+      "still": 16,
+      "loops": "forever"
+    },
+    {
+      "type": "sequence",
+      "art": "birds",
+      "fps": 16,
+      "still": 49,
+      "loops": "forever",
+      "pause": 1
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 126,
+      "slots": [["hh_10", 102], ["hh_1", 184], ["mm_10", 296], ["mm_1", 378]]
+    },
+    {
+      "type": "image",
+      "art": "sky",
+      "frame": "[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR] ? [WEATHER.CONDITION] : 0"
+    },
+    {
+      "type": "text",
+      "box": [223, 413, 90, 48],
+      "size": 38,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s°",
+      "values": ["[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR] ? round([WEATHER.TEMPERATURE]) : \"--\""]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 126,
+      "slots": [["hh_10", 102], ["hh_1", 184], ["mm_10", 296], ["mm_1", 378]]
+    }
+  ]
+}

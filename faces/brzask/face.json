@@ -1,0 +1,151 @@
+{
+  "id": "brzask",
+  "version": 1,
+  "name": {
+    "en": "Dawn",
+    "pl": "Brzask"
+  },
+  "category": "useful",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:07",
+  "complications": [
+    {
+      "slotId": 1,
+      "name": {
+        "en": "Bottom left",
+        "pl": "Dół po lewej"
+      },
+      "box": [105, 384, 129, 44],
+      "color": "#ffd785"
+    },
+    {
+      "slotId": 2,
+      "name": {
+        "en": "Bottom right",
+        "pl": "Dół po prawej"
+      },
+      "box": [248, 384, 145, 44],
+      "color": "#ffd785"
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "forestDawn"
+    },
+    {
+      "type": "sequence",
+      "art": "mist",
+      "fps": 12,
+      "still": 19,
+      "loops": "forever"
+    },
+    {
+      "type": "sequence",
+      "art": "swifts",
+      "fps": 16,
+      "still": 38,
+      "loops": "forever",
+      "pause": 2
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR] ? [WEATHER.IS_DAY] : ([HOUR_0_23] >= 6 && [HOUR_0_23] < 18)",
+          "layers": [
+            {
+              "type": "hand",
+              "art": "sun",
+              "pivot": [240, 219],
+              "angle": "clamp(([HOUR_0_23] + [MINUTE] / 60.0 - 12) * 7.5, -45, 45)"
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "hand",
+          "art": "moon",
+          "pivot": [240, 219],
+          "angle": "clamp(([HOUR_0_23] + [MINUTE] / 60.0 - ([HOUR_0_23] < 12 ? 0 : 24)) * 7.5, -45, 45)"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "art": "gauges"
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 326,
+      "slots": [["hh_10", 103], ["hh_1", 185], ["mm_10", 295], ["mm_1", 377]]
+    },
+    {
+      "type": "text",
+      "box": [50, 95, 88, 41],
+      "size": 31,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s°",
+      "values": [
+        "[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR] && [WEATHER.DAYS.0.IS_AVAILABLE] ? round([WEATHER.DAYS.0.TEMPERATURE_LOW]) : \"--\""
+      ]
+    },
+    {
+      "type": "text",
+      "box": [342, 95, 88, 41],
+      "size": 31,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s°",
+      "values": [
+        "[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR] && [WEATHER.DAYS.0.IS_AVAILABLE] ? round([WEATHER.DAYS.0.TEMPERATURE_HIGH]) : \"--\""
+      ]
+    },
+    {
+      "type": "rect",
+      "box": [118, 401, 23, 10],
+      "color": "#ffbe53",
+      "width": "round(0.23 * [BATTERY_PERCENT])"
+    },
+    {
+      "type": "text",
+      "box": [153, 383, 82, 46],
+      "size": 33,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    },
+    {
+      "type": "text",
+      "box": [280, 383, 112, 46],
+      "size": 31,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s",
+      "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+    },
+    {
+      "type": "rect",
+      "box": [136, 439, 208, 5],
+      "color": "#ffbf52",
+      "width": "[STEP_GOAL] > 0 ? round(clamp([STEP_COUNT] * 208.0 / [STEP_GOAL], 0, 208)) : 0"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 326,
+      "slots": [["hh_10", 103], ["hh_1", 185], ["mm_10", 295], ["mm_1", 377]]
+    }
+  ]
+}

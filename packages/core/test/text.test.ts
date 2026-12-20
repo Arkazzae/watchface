@@ -27,6 +27,20 @@ describe('watchData', () => {
     expect(clock('20:33:38', false)).toBe('20:33');
   });
 
+  it('previews five hourly forecasts and accepts missing hours independently', () => {
+    const date = new Date('2033-03-21T20:33:38');
+    const forecast = watchData(date);
+    for (let hour = 0; hour < 5; hour++) {
+      const key = `WEATHER.HOURS.${hour}`;
+      expect(forecast[`${key}.IS_AVAILABLE`]).toBe(1);
+      expect(forecast[`${key}.CONDITION`]).toBeTypeOf('number');
+      expect(forecast[`${key}.TEMPERATURE`]).toBeTypeOf('number');
+    }
+    const partlyMissing = watchData(date, { values: { 'WEATHER.HOURS.2.IS_AVAILABLE': 0 } });
+    expect(partlyMissing['WEATHER.HOURS.2.IS_AVAILABLE']).toBe(0);
+    expect(partlyMissing['WEATHER.HOURS.3.IS_AVAILABLE']).toBe(1);
+  });
+
   it('gives the language of the locale', () => {
     expect(watchData(new Date('2033-03-21T20:33:38'), { locale: 'pl-PL' }).LANGUAGE_CODE).toBe('pl');
     expect(watchData(new Date('2033-03-21T20:33:38')).LANGUAGE_CODE).toBe('en');

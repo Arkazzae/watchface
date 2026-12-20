@@ -6,6 +6,14 @@ What is new in the faces and the app, release by release.
 
 ### New faces
 
+- **Altitude.** Light travels over a rugged ridge below the clock. Customize the step readout with a complication.
+- **Bearing.** A green compass needle sweeps the seconds over an illuminated ridge.
+- **Dawn.** Birds fly through the mist above a pine forest. The day’s low and high flank the sky.
+- **Glacier.** A skier cuts through powder beneath an ice-blue clock, with the weather and your daily steps.
+- **Slalom.** Follow a skier down a bright blue trail with heart rate, steps and temperature in view.
+- **Storm.** Lightning flashes above a five-hour weather forecast and the chance of rain.
+- **Sunset.** Birds cross an orange sun reflected in a winding river.
+- **Trail.** A marker follows a winding route across a contour map above your step count.
 - **Full Moon.** A golden moon floats above a bank of clouds. Tap the night sky for a meteor.
 - **Petals.** Two layers of petals turn in opposite directions and catch the light. Tap for a spray of dew.
 - **Signal.** A sweeping seconds hand crosses three gauges for heart rate, battery and steps. Tap to light up the dial.

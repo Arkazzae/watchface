@@ -1,0 +1,326 @@
+{
+  "id": "burza",
+  "version": 1,
+  "name": {
+    "en": "Storm",
+    "pl": "Burza"
+  },
+  "category": "useful",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:07",
+  "active": [
+    {
+      "type": "image",
+      "art": "thunderhead"
+    },
+    {
+      "type": "sequence",
+      "art": "shower",
+      "fps": 20,
+      "still": 8,
+      "loops": "forever"
+    },
+    {
+      "type": "sequence",
+      "art": "lightning",
+      "fps": 20,
+      "still": 8,
+      "loops": "forever",
+      "pause": 2
+    },
+    {
+      "type": "text",
+      "box": [290, 68, 124, 80],
+      "size": 62,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#c693ff",
+      "template": "%s°",
+      "values": ["[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR] ? round([WEATHER.TEMPERATURE]) : \"--\""]
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 223,
+      "slots": [["hh_10", 89], ["hh_1", 181], ["mm_10", 299], ["mm_1", 391]]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR]",
+          "layers": [
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[WEATHER.HOURS.0.IS_AVAILABLE] && [WEATHER.HOURS.1.IS_AVAILABLE]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "first",
+                      "frame": "6 + clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.1.TEMPERATURE]), -3, 3) - clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.0.TEMPERATURE]), -3, 3)",
+                      "shift": ["0", "4 * clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.0.TEMPERATURE]), -3, 3)"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[WEATHER.HOURS.1.IS_AVAILABLE] && [WEATHER.HOURS.2.IS_AVAILABLE]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "second",
+                      "frame": "6 + clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.2.TEMPERATURE]), -3, 3) - clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.1.TEMPERATURE]), -3, 3)",
+                      "shift": ["0", "4 * clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.1.TEMPERATURE]), -3, 3)"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[WEATHER.HOURS.2.IS_AVAILABLE] && [WEATHER.HOURS.3.IS_AVAILABLE]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "third",
+                      "frame": "6 + clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.3.TEMPERATURE]), -3, 3) - clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.2.TEMPERATURE]), -3, 3)",
+                      "shift": ["0", "4 * clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.2.TEMPERATURE]), -3, 3)"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[WEATHER.HOURS.3.IS_AVAILABLE] && [WEATHER.HOURS.4.IS_AVAILABLE]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "fourth",
+                      "frame": "6 + clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.4.TEMPERATURE]), -3, 3) - clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.3.TEMPERATURE]), -3, 3)",
+                      "shift": ["0", "4 * clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.3.TEMPERATURE]), -3, 3)"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "art": "outlook",
+              "frame": "[WEATHER.HOURS.0.IS_AVAILABLE] ? [WEATHER.HOURS.0.CONDITION] : 0",
+              "shift": ["-148", "0"]
+            },
+            {
+              "type": "text",
+              "box": [56, 333, 72, 40],
+              "size": 28,
+              "font": "barlow_semi_condensed_bold",
+              "color": "#ffffff",
+              "template": "%s°",
+              "values": ["[WEATHER.HOURS.0.IS_AVAILABLE] ? round([WEATHER.HOURS.0.TEMPERATURE]) : \"--\""]
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[WEATHER.HOURS.0.IS_AVAILABLE]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "dot",
+                      "frame": "0",
+                      "shift": [
+                        "-148",
+                        "4 * clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.0.TEMPERATURE]), -3, 3)"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "art": "outlook",
+              "frame": "[WEATHER.HOURS.1.IS_AVAILABLE] ? [WEATHER.HOURS.1.CONDITION] : 0",
+              "shift": ["-74", "0"]
+            },
+            {
+              "type": "text",
+              "box": [130, 333, 72, 40],
+              "size": 28,
+              "font": "barlow_semi_condensed_bold",
+              "color": "#ffffff",
+              "template": "%s°",
+              "values": ["[WEATHER.HOURS.1.IS_AVAILABLE] ? round([WEATHER.HOURS.1.TEMPERATURE]) : \"--\""]
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[WEATHER.HOURS.1.IS_AVAILABLE]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "dot",
+                      "frame": "1",
+                      "shift": ["-74", "4 * clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.1.TEMPERATURE]), -3, 3)"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "art": "outlook",
+              "frame": "[WEATHER.HOURS.2.IS_AVAILABLE] ? [WEATHER.HOURS.2.CONDITION] : 0",
+              "shift": ["0", "0"]
+            },
+            {
+              "type": "text",
+              "box": [204, 333, 72, 40],
+              "size": 28,
+              "font": "barlow_semi_condensed_bold",
+              "color": "#ffffff",
+              "template": "%s°",
+              "values": ["[WEATHER.HOURS.2.IS_AVAILABLE] ? round([WEATHER.HOURS.2.TEMPERATURE]) : \"--\""]
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[WEATHER.HOURS.2.IS_AVAILABLE]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "dot",
+                      "frame": "2",
+                      "shift": ["0", "4 * clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.2.TEMPERATURE]), -3, 3)"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "art": "outlook",
+              "frame": "[WEATHER.HOURS.3.IS_AVAILABLE] ? [WEATHER.HOURS.3.CONDITION] : 0",
+              "shift": ["74", "0"]
+            },
+            {
+              "type": "text",
+              "box": [278, 333, 72, 40],
+              "size": 28,
+              "font": "barlow_semi_condensed_bold",
+              "color": "#ffffff",
+              "template": "%s°",
+              "values": ["[WEATHER.HOURS.3.IS_AVAILABLE] ? round([WEATHER.HOURS.3.TEMPERATURE]) : \"--\""]
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[WEATHER.HOURS.3.IS_AVAILABLE]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "dot",
+                      "frame": "3",
+                      "shift": ["74", "4 * clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.3.TEMPERATURE]), -3, 3)"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "art": "outlook",
+              "frame": "[WEATHER.HOURS.4.IS_AVAILABLE] ? [WEATHER.HOURS.4.CONDITION] : 0",
+              "shift": ["148", "0"]
+            },
+            {
+              "type": "text",
+              "box": [352, 333, 72, 40],
+              "size": 28,
+              "font": "barlow_semi_condensed_bold",
+              "color": "#ffffff",
+              "template": "%s°",
+              "values": ["[WEATHER.HOURS.4.IS_AVAILABLE] ? round([WEATHER.HOURS.4.TEMPERATURE]) : \"--\""]
+            },
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[WEATHER.HOURS.4.IS_AVAILABLE]",
+                  "layers": [
+                    {
+                      "type": "image",
+                      "art": "dot",
+                      "frame": "4",
+                      "shift": ["148", "4 * clamp(round([WEATHER.TEMPERATURE] - [WEATHER.HOURS.4.TEMPERATURE]), -3, 3)"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "art": "drop"
+            },
+            {
+              "type": "text",
+              "box": [210, 414, 98, 44],
+              "size": 34,
+              "font": "barlow_semi_condensed_bold",
+              "color": "#ffffff",
+              "template": "%d%%",
+              "values": ["round([WEATHER.CHANCE_OF_PRECIPITATION])"]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "text",
+          "box": [71, 307, 338, 42],
+          "size": 32,
+          "font": "barlow_semi_condensed_bold",
+          "color": "#c693ff",
+          "template": "%s",
+          "values": ["[LANGUAGE_CODE] == \"pl\" ? \"Pogoda niedostępna\" : \"Weather unavailable\""]
+        },
+        {
+          "type": "text",
+          "box": [103, 366, 274, 42],
+          "size": 30,
+          "font": "barlow_semi_condensed_bold",
+          "color": "#ffffff",
+          "template": "%s %s %s",
+          "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[MONTH_S]"],
+          "upper": true
+        }
+      ]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 223,
+      "slots": [["hh_10", 89], ["hh_1", 181], ["mm_10", 299], ["mm_1", 391]]
+    }
+  ]
+}

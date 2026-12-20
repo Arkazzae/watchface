@@ -1,0 +1,75 @@
+{
+  "id": "szlak",
+  "version": 1,
+  "name": {
+    "en": "Trail",
+    "pl": "Szlak"
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:07",
+  "complications": [
+    {
+      "slotId": 1,
+      "name": {
+        "en": "Bottom",
+        "pl": "Na dole"
+      },
+      "box": [153, 380, 174, 44],
+      "color": "#c8ff00"
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "chart"
+    },
+    {
+      "type": "sequence",
+      "art": "hike",
+      "fps": 18,
+      "still": 78,
+      "loops": "forever"
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 174,
+      "slots": [["hh_10", 101], ["hh_1", 191]]
+    },
+    {
+      "type": "digits",
+      "font": "minutes",
+      "y": 300,
+      "slots": [["mm_10", 101], ["mm_1", 191]]
+    },
+    {
+      "type": "text",
+      "box": [205, 380, 113, 44],
+      "size": 31,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ffffff",
+      "template": "%s",
+      "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 174,
+      "slots": [["hh_10", 101], ["hh_1", 191]]
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 300,
+      "slots": [["mm_10", 101], ["mm_1", 191]]
+    }
+  ]
+}
