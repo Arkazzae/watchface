@@ -1,5 +1,6 @@
 import type { BitmapFontArt } from '@watchface/render';
 import { c, rng, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { cycle, glow, once, painting } from '../shared/illustration.ts';
 
 const masks = [
@@ -234,6 +235,23 @@ function warming(t: number) {
 // The visor and the tap reward share the knight's touch target, including his hand.
 const tapBox: [number, number, number, number] = [84, 200, 120, 156];
 export const art = {
+  etch: etching(
+    [
+      '#7a8793',
+      'M178 347 V272 H190 V253 H210 V243 H264 V253 H284 V272 H296 V347 H282 V359 H257 V369 H217 V359 H192 V347 Z M179 293 H295 M182 310 H225 V328 H249 V310 H292 M199 328 V344 M213 333 V350 M261 333 V350 M275 328 V344',
+      4,
+    ],
+    [
+      '#af763a',
+      'M229 243 V225 H240 V215 H271 V221 H291 V229 H314 V245 H325 V273 H313 V260 H303 V248 H285 V238 H261 V243 M101 371 H134 V359 H116 V345 H126 V331 H137 V310 H148 V331 H160 V344 H167 V361 H152 V371 H176 M310 372 H366',
+      4,
+    ],
+    [
+      '#a19769',
+      'M346 270 H376 M361 255 V285 M96 261 H115 M106 251 V271 M333 360 V321 H327 V312 H350 V321 H344 V360 L339 370 Z M318 321 H359 M339 312 V300 M333 300 H345 M134 345 H148',
+      3,
+    ],
+  ),
   watch() {
     watch();
     behindKnight();

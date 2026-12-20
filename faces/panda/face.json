@@ -1,6 +1,6 @@
 {
   "id": "panda",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Red Panda",
     "pl": "Panda"
@@ -72,6 +72,10 @@
     {
       "type": "image",
       "art": "dots"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

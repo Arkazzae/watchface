@@ -1,6 +1,6 @@
 {
   "id": "start",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Liftoff",
     "pl": "Start"
@@ -81,6 +81,10 @@
     {
       "type": "image",
       "art": "dim"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

@@ -1,6 +1,6 @@
 {
   "id": "cios",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Punch",
     "pl": "Cios"
@@ -84,6 +84,10 @@
     {
       "type": "image",
       "art": "dim"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

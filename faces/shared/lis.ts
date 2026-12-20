@@ -1,5 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { c, curves, grad, type Paint, rng } from '@watchface/render/paint';
+import { etching } from './etching.ts';
 
 const colors = [
   // night, fir, fog, rim, sparks, body, shadow, fur, sun, cream, blush, dark, eyes
@@ -424,6 +425,7 @@ export function lis(variant: 0 | 1 | 2): FaceArt {
 
   return {
     art: {
+      etch: etching([p.rim, 'M102 211 L116 207 L106 225 L122 221 M137 186 L159 181 L143 206 L165 201', 2.6]),
       forest,
       left: { frames: 40, draw: (i) => lights(0, i) },
       right: { frames: 40, draw: (i) => lights(1, i) },

@@ -1,5 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { at, c, curves } from '@watchface/render/paint';
+import { etching } from './etching.ts';
 
 // Fixed advance, soft bends and square terminals, drawn on a 100 × 130 grid.
 const digits = [
@@ -84,6 +85,7 @@ export function wiraz(variant: 0 | 1 | 2): FaceArt {
     minute = p[4];
   return {
     art: {
+      etch: etching([minute, 'M335 142 L342 115 H354 L347 142 Z M326 129 H359 M325 142 H360 L367 115 H331 Z', 2.1]),
       edge() {
         at(199, 438, 0, () => curves(shoe, null, 0, minute));
         // Leave room for live text under the touch-operated shutters.

@@ -1,6 +1,6 @@
 {
   "id": "szkic",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Sketch",
     "pl": "Szkic"
@@ -106,6 +106,10 @@
     {
       "type": "image",
       "art": "dim"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

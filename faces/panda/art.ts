@@ -1,4 +1,5 @@
 import { at, box, c, curves, disc, grad, line, radial, rng, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { colon, cycle, figures, once, painting } from '../shared/illustration.ts';
 import { affection, blink, lights } from '../shared/pets.ts';
 
@@ -70,6 +71,32 @@ function wave(t: number) {
 const paw = once(46, wave);
 const hearts = affection(248, 168, 108);
 export const art = {
+  etch: etching(
+    [
+      '#ad5835',
+      'M151 141 Q122 96 147 73 Q164 61 202 103 Q240 91 278 103 Q317 60 334 75 Q357 95 330 141 L343 183 L352 191 L342 194 Q340 227 298 238 M182 238 Q139 227 138 194 L128 191 L137 183 L151 141',
+      3,
+    ],
+    [
+      '#96603f',
+      'M153 115 Q139 72 176 102 M303 102 Q340 72 327 115 M200 107 L216 131 L225 110 M255 110 L264 131 L280 107',
+    ],
+    [
+      '#af926a',
+      'M148 183 Q169 180 177 147 Q184 127 202 142 M278 142 Q296 127 303 147 Q311 180 332 183 M164 186 Q182 189 200 212 M280 212 Q298 189 316 186 M214 193 Q240 176 266 193',
+      3,
+    ],
+    [
+      '#edbd8c',
+      'M181 171 Q193 184 206 171 M274 171 Q287 184 299 171 M232 197 Q240 193 248 197 L240 204 Z M240 204 Q232 217 224 209 M240 204 Q248 217 256 209',
+      3,
+    ],
+    [
+      '#985032',
+      'M90 253 H145 M335 253 H390 M194 253 H286 M144 253 C144 222 196 222 196 253 Q170 261 144 253 M284 253 C284 222 336 222 336 253 Q310 261 284 253 M157 252 V246 M171 253 V246 M297 252 V246 M311 253 V246',
+      3,
+    ],
+  ),
   portrait() {
     scene();
     box(186, 65, 108, 32, 16, '#052629bb');

@@ -1,4 +1,5 @@
 import { at, c, curves, disc, line, poly, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { cycle, star } from '../shared/illustration.ts';
 import {
   battery,
@@ -45,6 +46,14 @@ function rocket(flame: number) {
   for (let i = 0; i < 6; i++) line(-31 + 4 * i, 9, -27 + 4 * i, 13, ink, 1);
 }
 export const art = {
+  etch: etching(
+    [
+      '#838fa8',
+      'M214 124 Q232 78 290 68 Q284 116 236 145 Z M220 111 L198 113 L181 135 L211 130 M254 137 L253 155 L229 168 L231 146 M267 97 A10 10 0 1 1 247 97 A10 10 0 1 1 267 97 M163 86 H179 M171 78 V94 M315 132 H331 M323 124 V140',
+      2.6,
+    ],
+    ['#a6863b', 'M206 137 L181 158 M219 145 L202 163 M261 79 L281 98', 3],
+  ),
   page() {
     notebook(true);
     planet();

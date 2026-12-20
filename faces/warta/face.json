@@ -1,6 +1,6 @@
 {
   "id": "warta",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Vigil",
     "pl": "Warta"
@@ -61,6 +61,10 @@
     {
       "type": "image",
       "art": "dim"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

@@ -1,4 +1,5 @@
 import { at, box, c, clearShadow, curves, disc, grad, line, radial, rng, shine, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { cycle, figures, glow, once, painting } from '../shared/illustration.ts';
 import { affection } from '../shared/pets.ts';
 
@@ -285,6 +286,24 @@ const hearts = affection(331, 190, 70);
 const kiss = once(26, lick);
 
 export const art = {
+  etch: etching(
+    [
+      '#ad6b37',
+      'M238 205 Q238 145 259 117 Q267 108 302 157 Q328 150 355 157 Q391 108 400 119 Q420 145 420 203 Q451 276 404 310 Q379 329 350 331 M303 331 Q274 327 249 308 Q208 274 238 205',
+      3,
+    ],
+    [
+      '#966342',
+      'M253 179 Q255 156 264 143 L281 165 M379 165 L395 143 Q402 155 405 177 M251 262 Q277 267 298 249 Q328 223 358 249 Q374 264 406 261',
+    ],
+    [
+      '#c5ac83',
+      'M262 226 Q274 208 290 223 M366 223 Q383 208 395 226 M276 197 L285 194 M371 194 L380 197 M317 253 Q328 248 339 253 Q328 270 317 253Z M328 262 V273 Q316 288 298 273 M328 273 Q341 288 358 273',
+      3.6,
+    ],
+    ['#bd6351', 'M306 280 Q306 319 329 318 Q350 318 350 280 M329 285 V297', 3],
+    ['#b98851', 'M209 159 V183 M197 171 H221 M409 332 V352 M399 342 H419'],
+  ),
   portrait: await painting('shiba'),
   perk: once(30, ear),
   glance: once(50, glance),

@@ -1,6 +1,6 @@
 {
   "id": "wirazimpuls",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Chicane · Pulse",
     "pl": "Wiraż · Impuls"
@@ -103,6 +103,10 @@
     {
       "type": "image",
       "art": "dim"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

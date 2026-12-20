@@ -1,6 +1,6 @@
 {
   "id": "shiba",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Shiba",
     "pl": "Shiba"
@@ -122,6 +122,10 @@
     }
   ],
   "ambient": [
+    {
+      "type": "image",
+      "art": "etch"
+    },
     {
       "type": "digits",
       "font": "dim",

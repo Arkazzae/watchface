@@ -1,6 +1,6 @@
 {
   "id": "liswrzos",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Fox · Heather",
     "pl": "Lis · Wrzos"
@@ -86,6 +86,10 @@
     {
       "type": "image",
       "art": "dim"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

@@ -1,9 +1,22 @@
 import { at, c, disc, grad, line, poly, rng, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { colon, cycle, figures, glow, painting, star } from '../shared/illustration.ts';
 
 const print = await painting('latarnia');
 const sand = '#ffe4b2';
 export const art = {
+  etch: etching(
+    [
+      '#928565',
+      'M205 361 L220 263 H260 L275 362 M207 261 H273 V253 H207 Z M220 251 V225 L240 210 L260 225 V251 M221 226 H259 M240 210 V200 M216 289 L264 279 M211 321 L268 309 M233 357 V344 Q240 331 247 344 V358 M121 376 L165 358 L195 364 L222 355 L265 362 L284 355 L330 376',
+      2.4,
+    ],
+    ['#b28743', 'M239 235 V243 M271 232 L382 209 M271 242 L406 269 M208 238 L122 232', 3],
+    [
+      '#547f8c',
+      'M90 364 Q104 368 118 360 T146 360 M313 348 H387 L371 360 H334 Z M351 338 V289 L379 338 Z M345 338 H327 L345 309 Z M150 388 H276 M287 388 H332 M221 402 H298',
+    ],
+  ),
   coast() {
     print();
     colon(234, 118, 9, 20, sand);

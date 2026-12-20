@@ -13,6 +13,7 @@ import {
   shine,
   TAU,
 } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { colon, cycle, figures, glow, once, painting } from '../shared/illustration.ts';
 import { affection } from '../shared/pets.ts';
 
@@ -333,6 +334,28 @@ function eyelids(k: number, smile: boolean) {
 }
 
 export const art = {
+  etch: etching(
+    [
+      '#898581',
+      'M163 245 C128 211 161 173 198 217 Q240 203 282 217 C319 173 352 211 317 245 Q352 281 339 310 Q325 328 302 332 M178 332 Q155 328 141 310 Q128 281 163 245',
+      3,
+    ],
+    [
+      '#645f5a',
+      'M159 224 Q157 201 178 219 M302 219 Q323 201 321 224 M146 264 C179 229 206 242 226 277 M254 277 C274 242 301 229 334 264 M152 284 Q170 318 195 303 L218 288 M262 288 L285 303 Q310 318 328 284',
+      3,
+    ],
+    [
+      '#b6a582',
+      'M175 278 Q185 265 197 278 M283 278 Q295 265 305 278 M231 286 Q240 281 249 286 Q240 300 231 286Z M225 299 Q232 309 240 298 Q248 309 255 299',
+      3.5,
+    ],
+    [
+      '#a45939',
+      'M160 345 H320 Q304 388 258 393 H222 Q176 388 160 345 Z M178 362 H302 M193 345 L119 300 M212 345 L137 297 M232 310 Q222 320 232 339 M246 310 Q236 320 246 339',
+      3,
+    ],
+  ),
   stall() {
     scene();
     undercoat();
