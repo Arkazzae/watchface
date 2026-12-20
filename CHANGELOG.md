@@ -9,6 +9,7 @@ What is new in the faces and the app, release by release.
 - **Kaseta.** Watch the tape reels turn and the seconds flip between them. Tap the cassette window to fast-forward. Choose Stereo, Mint or Chrome.
 - **Koi.** Two koi swim around the time. Tap the lotus to send ripples across the pond. Choose Jade, Indigo or Ink.
 - **Night Train.** A cat watches the city pass through a rainy train window. Tap the cat to make it turn around. Choose Neon, Amber or Polar.
+- **Nocturne.** Roman numerals frame a black dial with steps at twelve and a weekday hand and date window at six. Hide the step count or show just the time. Choose Champagne, Steel or Rose Gold.
 
 ## 0.2.1 - 2026-12-18
 

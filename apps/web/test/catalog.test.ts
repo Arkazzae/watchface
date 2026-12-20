@@ -116,6 +116,15 @@ describe('views and files', () => {
 });
 
 describe('sample readings', () => {
+  it('shows sample steps on the default Nocturne dial and hides them in the simpler layouts', () => {
+    const dial = face('nokturn');
+    expect(defaultOptions(dial)).toEqual({ layout: 'steps' });
+    expect(readingsIn(dial, { options: defaultOptions(dial), ambient: false })).toEqual(['steps']);
+    expect(readingsIn(dial, { options: { layout: 'plain' }, ambient: false })).toEqual([]);
+    expect(readingsIn(dial, { options: { layout: 'date' }, ambient: false })).toEqual([]);
+    expect(readingsIn(dial, { options: { layout: 'steps' }, ambient: true })).toEqual([]);
+  });
+
   it('names what a layout shows from the sensors', () => {
     expect(readingsIn(redline, { options: { layout: 'plain' }, ambient: false })).toEqual([]);
     expect(readingsIn(redline, { options: { layout: 'weather' }, ambient: false })).toEqual([
