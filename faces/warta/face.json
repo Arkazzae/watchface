@@ -23,11 +23,27 @@
     },
     {
       "type": "sequence",
-      "art": "steel",
-      "fps": 15,
+      "art": "knight",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "visor",
+      "fps": 16,
+      "play": ["visible", "tap"],
       "loops": "forever",
       "still": 0,
-      "pause": 1
+      "pause": 3
+    },
+    {
+      "type": "sequence",
+      "art": "courage",
+      "fps": 16,
+      "play": "tap",
+      "before": "hide",
+      "after": "hide"
     },
     {
       "type": "image",

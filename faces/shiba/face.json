@@ -16,6 +16,23 @@
     },
     {
       "type": "sequence",
+      "art": "perk",
+      "fps": 24,
+      "loops": "forever",
+      "play": ["visible", "tap"],
+      "still": 0,
+      "pause": 3.2
+    },
+    {
+      "type": "sequence",
+      "art": "glance",
+      "fps": 20,
+      "loops": "forever",
+      "still": 0,
+      "pause": 2.3
+    },
+    {
+      "type": "sequence",
       "art": "blink",
       "fps": 24,
       "loops": "forever",

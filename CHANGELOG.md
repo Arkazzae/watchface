@@ -30,8 +30,8 @@ What is new in the faces and the app, release by release.
 - **Raccoon.** A raccoon blinks over steaming noodles at a lantern-lit stall. Tap its face to send up hearts.
 - **Red Panda.** A red panda waves hello, then follows a moth with its eyes. Tap for another wave and a shower of hearts.
 - **Retreat.** Snow falls on a glowing cottage under the northern lights. The temperature gives way to the date when weather is unavailable.
-- **Shiba.** A Shiba Inu pants and blinks beside the clock. Tap the portrait for hearts.
-- **Vigil.** A knight keeps watch beside a crackling campfire. Three hearts show the battery level.
+- **Shiba.** A Shiba Inu perks up an ear and looks around between pants. Tap the dog to see it lick its nose.
+- **Vigil.** A knight lifts the visor and warms a hand by the fire. Tap the knight for a heart. The three hearts below show battery level.
 - **Dot.** A yellow dot marks the seconds. Tap to send a stream of dots around the clock.
 - **Foam.** A floating orange bubble accompanies the sculpted digits. Tap for more bubbles.
 - **Pace.** A flash travels along a red and orange scale above the heartbeat and the time.
