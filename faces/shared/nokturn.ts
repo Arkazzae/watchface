@@ -16,6 +16,7 @@ import {
   shine,
   tech,
 } from '@watchface/render/paint';
+import { etching } from './etching.ts';
 
 const finishes = {
   champagne: { light: '#fff6e8', metal: '#dfc2a1', shade: '#946e54', deep: '#4b392f', pearl: '#f6eee4' },
@@ -163,6 +164,11 @@ export function nokturn(finish: keyof typeof finishes): FaceArt {
     minute = 211;
   return {
     art: {
+      etch: etching([
+        f.shade,
+        'M209 61 Q240 73 271 61 M217 72 Q240 79 263 72 M217 408 Q240 401 263 408 M209 419 Q240 407 271 419',
+        1.8,
+      ]),
       dial: () => indices(f, false),
       calendar: { frames: 2, draw: (i) => calendar(f, i) },
       weekday: hand(() => weekday(f), weekY),

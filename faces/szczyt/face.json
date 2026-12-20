@@ -1,6 +1,6 @@
 {
   "id": "szczyt",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Summit · Magma",
     "pl": "Szczyt · Magma"
@@ -148,6 +148,10 @@
     {
       "type": "image",
       "art": "outline"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

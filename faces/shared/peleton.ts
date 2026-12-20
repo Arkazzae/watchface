@@ -1,5 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { at, c, disc, grad, line, poly, TAU, tech } from '@watchface/render/paint';
+import { etching } from './etching.ts';
 
 const palettes = {
   leader: ['#ffe600', '#ff8421', '#9d6115'],
@@ -129,6 +130,10 @@ export function peleton(palette: keyof typeof palettes): FaceArt {
   }
   return {
     art: {
+      etch: etching(
+        [ink, 'M213 89 Q204 74 221 66 L240 62 Q255 61 255 74 Q257 87 243 89 L225 93 Q218 94 213 89 Z', 2.6],
+        [accent, 'M244 77 L265 73 Q282 70 282 85 Q283 96 269 100 L250 103 Q236 105 234 92', 2.6],
+      ),
       dial,
       dim,
       wave: { frames: 36, draw: (i) => bars((TAU * i) / 36) },

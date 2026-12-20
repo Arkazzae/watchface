@@ -1,6 +1,6 @@
 {
   "id": "szczytlodowiec",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Summit · Glacier",
     "pl": "Szczyt · Lodowiec"
@@ -148,6 +148,10 @@
     {
       "type": "image",
       "art": "outline"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

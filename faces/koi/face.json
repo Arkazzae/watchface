@@ -1,6 +1,6 @@
 {
   "id": "koi",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Koi · Jade",
     "pl": "Koi · Jadeit"
@@ -63,6 +63,10 @@
     {
       "type": "image",
       "art": "outline"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

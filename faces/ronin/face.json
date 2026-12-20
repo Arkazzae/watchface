@@ -1,6 +1,6 @@
 {
   "id": "ronin",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Ronin · Vermilion",
     "pl": "Ronin · Cynober"
@@ -223,6 +223,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

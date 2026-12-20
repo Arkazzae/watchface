@@ -1,6 +1,6 @@
 {
   "id": "sprintzar",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Sprint · Blaze",
     "pl": "Sprint · Żar"
@@ -167,6 +167,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

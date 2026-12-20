@@ -1,6 +1,6 @@
 {
   "id": "peleton",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Peloton · Leader",
     "pl": "Peleton · Lider"
@@ -177,6 +177,10 @@
     {
       "type": "image",
       "art": "dim"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

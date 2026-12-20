@@ -1,6 +1,6 @@
 {
   "id": "roninindygo",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Ronin · Indigo",
     "pl": "Ronin · Indygo"
@@ -223,6 +223,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

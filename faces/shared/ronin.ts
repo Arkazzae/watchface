@@ -1,5 +1,6 @@
 import type { ArtEntry, BitmapFontArt, FaceArt } from '@watchface/render';
 import { type Paint, c as target, TAU as tau } from '@watchface/render/paint';
+import { etching } from './etching.ts';
 
 // Hand-cut figures, 60 × 94 units. The counters stay open at wrist size.
 const numbers = [
@@ -715,6 +716,11 @@ export function ronin(variant: 0 | 1 | 2): FaceArt {
 
   return {
     art: {
+      etch: etching([
+        p.red,
+        'M322 206 Q351 211 353 189 Q336 188 322 206 M366 243 Q359 222 381 217 Q385 233 366 243 M379 271 Q402 274 400 257 Q382 258 379 271',
+        2.2,
+      ]),
       landscape: layer(landscape),
       birds: layer(birds, birdFrames),
       leaf: leaf(p.red, 5),

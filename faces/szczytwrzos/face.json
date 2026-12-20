@@ -1,6 +1,6 @@
 {
   "id": "szczytwrzos",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Summit · Heather",
     "pl": "Szczyt · Wrzos"
@@ -148,6 +148,10 @@
     {
       "type": "image",
       "art": "outline"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

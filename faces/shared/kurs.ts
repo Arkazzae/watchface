@@ -1,5 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { c, TAU } from '@watchface/render/paint';
+import { etching } from './etching.ts';
 
 const palettes = [
   [
@@ -546,6 +547,14 @@ export function kurs(variant: 0 | 1 | 2): FaceArt {
   }
   return {
     art: {
+      etch: etching(
+        [
+          p[14],
+          'M78 329 H153 V317 H180 M120 336 H177 M303 325 H357 V313 H393 M312 337 H366 M87 284 H123 M342 283 H369',
+          3,
+        ],
+        [p[12], 'M132 284 H153 M153 301 H169 M310 301 H326 M366 337 H373', 3],
+      ),
       sky: layer(sky),
       horizon: layer(horizon, true),
       skyline: layer(skyline, true),

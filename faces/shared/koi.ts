@@ -1,5 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { c as dial, type Paint, tech } from '@watchface/render/paint';
+import { etching } from './etching.ts';
 
 type Point = [number, number];
 type Canvas = CanvasRenderingContext2D;
@@ -555,6 +556,10 @@ export function koi(color: KoiColor): FaceArt {
   const p = palettes[color];
   return {
     art: {
+      etch: etching([
+        p.gold,
+        'M92 101 C61 76 56 113 99 118 C140 123 161 105 145 95 M88 135 Q111 142 134 132 M100 92 Q111 68 117 92 Q121 107 109 107 Q95 106 100 92Z',
+      ]),
       poster: { crop: [0, 0, 480, 480], draw: () => swim(dial, color, 0) },
       ripples: { crop: [0, 0, 480, 480], frames: 17, draw: (frame) => ripple(dial, p, frame) },
       detail() {

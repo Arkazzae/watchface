@@ -1,5 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { at, box, c, cone, disc, draw, ff, grad, poly, rng, TAU, tech } from '@watchface/render/paint';
+import { etching } from './etching.ts';
 
 const styles = {
   stereo: {
@@ -297,6 +298,11 @@ export function kaseta(color: keyof typeof styles): FaceArt {
   const p = styles[color];
   return {
     art: {
+      etch: etching([
+        p.led,
+        'M148 361 Q173 376 198 365 T244 377 T289 370 Q307 354 332 360 M223 367 C244 338 253 373 232 367',
+        2.4,
+      ]),
       shell: () => background(p),
       left: { pivot: [127, 261], draw: () => at(127, 261, 0, () => wheel(p)) },
       right: { pivot: [353, 261], draw: () => at(353, 261, 0, () => wheel(p)) },

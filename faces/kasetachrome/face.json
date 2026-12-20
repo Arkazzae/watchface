@@ -1,6 +1,6 @@
 {
   "id": "kasetachrome",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Kaseta · Chrome",
     "pl": "Kaseta · Chrome"
@@ -94,6 +94,10 @@
     {
       "type": "image",
       "art": "dimShell"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

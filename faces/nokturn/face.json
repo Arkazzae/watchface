@@ -1,6 +1,6 @@
 {
   "id": "nokturn",
-  "version": 3,
+  "version": 4,
   "name": {
     "en": "Nocturne · Champagne",
     "pl": "Nokturn · Szampan"
@@ -154,6 +154,10 @@
     {
       "type": "image",
       "art": "dim"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "hand",

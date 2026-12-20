@@ -1,6 +1,6 @@
 {
   "id": "kaseta",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Kaseta · Stereo",
     "pl": "Kaseta · Stereo"
@@ -94,6 +94,10 @@
     {
       "type": "image",
       "art": "dimShell"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

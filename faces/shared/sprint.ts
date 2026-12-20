@@ -1,5 +1,6 @@
 import type { ArtEntry, BitmapFontArt, FaceArt } from '@watchface/render';
 import { box, c, grad, label, line, type Paint, poly, tech } from '@watchface/render/paint';
+import { etching } from './etching.ts';
 
 const styles = {
   volt: { minutes: '#ccff00', start: '#0cdb7d', dim: '#20361f' },
@@ -211,6 +212,11 @@ export function sprint(color: keyof typeof styles): FaceArt {
   const style = styles[color];
   return {
     art: {
+      etch: etching([
+        style.minutes,
+        'M165 376 H209 L231 356 M179 392 H216 L235 373 M242 373 L259 391 H296 M250 356 L269 376 H315',
+        2.8,
+      ]),
       track: () => track(style),
       progress: { frames: 12, draw: (frame) => progress(style, frame) },
       sweep: { frames: 38, draw: sweep },

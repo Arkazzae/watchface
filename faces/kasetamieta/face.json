@@ -1,6 +1,6 @@
 {
   "id": "kasetamieta",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Kaseta · Mint",
     "pl": "Kaseta · Mięta"
@@ -94,6 +94,10 @@
     {
       "type": "image",
       "art": "dimShell"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

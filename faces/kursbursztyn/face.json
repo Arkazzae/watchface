@@ -1,6 +1,6 @@
 {
   "id": "kursbursztyn",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Night Train · Amber",
     "pl": "Nocny kurs · Bursztyn"
@@ -132,6 +132,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

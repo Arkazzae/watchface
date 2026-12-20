@@ -1,6 +1,6 @@
 {
   "id": "roninsakura",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Ronin · Sakura",
     "pl": "Ronin · Sakura"
@@ -223,6 +223,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

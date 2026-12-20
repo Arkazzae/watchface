@@ -1,6 +1,6 @@
 {
   "id": "nokturnstal",
-  "version": 3,
+  "version": 4,
   "name": {
     "en": "Nocturne · Steel",
     "pl": "Nokturn · Stal"
@@ -154,6 +154,10 @@
     {
       "type": "image",
       "art": "dim"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "hand",

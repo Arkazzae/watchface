@@ -1,6 +1,6 @@
 {
   "id": "peletonszosa",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Peloton · Road",
     "pl": "Peleton · Szosa"
@@ -177,6 +177,10 @@
     {
       "type": "image",
       "art": "dim"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

@@ -1,6 +1,6 @@
 {
   "id": "koiatrament",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Koi · Ink",
     "pl": "Koi · Atrament"
@@ -63,6 +63,10 @@
     {
       "type": "image",
       "art": "outline"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

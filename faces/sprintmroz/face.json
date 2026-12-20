@@ -1,6 +1,6 @@
 {
   "id": "sprintmroz",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Sprint · Frost",
     "pl": "Sprint · Mróz"
@@ -167,6 +167,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

@@ -1,5 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { box, c, disc, grad, TAU } from '@watchface/render/paint';
+import { etching } from './etching.ts';
 
 const palettes = {
   magma: { bright: '#ffb632', mid: '#ff4720', light: '#ffe7a7', shadow: '#b61b1c', digits: '#ff7b26' },
@@ -328,6 +329,11 @@ export function szczyt(color: keyof typeof palettes): FaceArt {
 
   return {
     art: {
+      etch: etching([
+        p.light,
+        'M178 93 L212 64 L225 78 L249 53 L295 93 M209 94 L225 78 M240 64 L250 72 L257 66 L269 76 M249 53 V28 L270 34 L250 40',
+        2.5,
+      ]),
       ridge() {
         patch(0, 266, 480, 160);
       },

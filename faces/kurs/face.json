@@ -1,6 +1,6 @@
 {
   "id": "kurs",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Night Train · Neon",
     "pl": "Nocny kurs · Neon"
@@ -132,6 +132,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",
