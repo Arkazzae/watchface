@@ -6,6 +6,8 @@ What is new in the faces and the app, release by release.
 
 ### New faces
 
+- **Dot.** A yellow dot marks the seconds. Tap to send a stream of dots around the clock.
+- **Foam.** A floating orange bubble accompanies the sculpted digits. Tap for more bubbles.
 - **Pace.** A flash travels along a red and orange scale above the heartbeat and the time.
 - **Pulse.** Two white markers race along red arcs around the clock, steps, battery and weather.
 - **Finish.** A streak of light follows the bend of the running track above moving bars.

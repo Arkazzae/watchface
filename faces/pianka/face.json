@@ -1,0 +1,58 @@
+{
+  "id": "pianka",
+  "version": 1,
+  "name": {
+    "pl": "Pianka",
+    "en": "Foam"
+  },
+  "category": "useful",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:37",
+  "active": [
+    {
+      "type": "digits",
+      "font": "pearl",
+      "y": 156,
+      "slots": [["hh_10", 152], ["hh_1", 310]]
+    },
+    {
+      "type": "digits",
+      "font": "iris",
+      "y": 334,
+      "slots": [["mm_10", 152], ["mm_1", 310]]
+    },
+    {
+      "type": "sequence",
+      "art": "float",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "bubbles",
+      "fps": 20,
+      "play": "tap",
+      "after": "hide"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "digits",
+      "font": "dimpearl",
+      "y": 156,
+      "slots": [["hh_10", 152], ["hh_1", 310]]
+    },
+    {
+      "type": "digits",
+      "font": "dimiris",
+      "y": 334,
+      "slots": [["mm_10", 152], ["mm_1", 310]]
+    },
+    {
+      "type": "image",
+      "art": "dim"
+    }
+  ]
+}

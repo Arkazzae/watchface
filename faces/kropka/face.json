@@ -1,0 +1,87 @@
+{
+  "id": "kropka",
+  "version": 1,
+  "name": {
+    "pl": "Kropka",
+    "en": "Dot"
+  },
+  "category": "useful",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:37",
+  "active": [
+    {
+      "type": "digits",
+      "font": "white",
+      "y": 155,
+      "slots": [["hh_10", 147], ["hh_1", 300]]
+    },
+    {
+      "type": "digits",
+      "font": "white",
+      "y": 331,
+      "slots": [["mm_10", 147], ["mm_1", 300]]
+    },
+    {
+      "type": "image",
+      "art": "calendar"
+    },
+    {
+      "type": "sequence",
+      "art": "ripple",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0,
+      "pause": 2.5
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [385, 219, 66, 56],
+      "size": 48,
+      "color": "#000000",
+      "template": "%s",
+      "values": ["[DAY_Z]"]
+    },
+    {
+      "type": "sequence",
+      "art": "orbit",
+      "play": "tap",
+      "fps": 24,
+      "after": "hide"
+    },
+    {
+      "type": "hand",
+      "art": "dot",
+      "pivot": [240, 240],
+      "angle": "[SECOND_MILLISECOND] * 6"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "digits",
+      "font": "outline",
+      "y": 155,
+      "slots": [["hh_10", 147], ["hh_1", 300]]
+    },
+    {
+      "type": "digits",
+      "font": "outline",
+      "y": 331,
+      "slots": [["mm_10", 147], ["mm_1", 300]]
+    },
+    {
+      "type": "image",
+      "art": "dim"
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [385, 219, 66, 56],
+      "size": 40,
+      "color": "#bdb745",
+      "template": "%s",
+      "values": ["[DAY_Z]"]
+    }
+  ]
+}
