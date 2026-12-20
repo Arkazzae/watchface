@@ -106,7 +106,17 @@ function board(panel: boolean) {
         '#121211',
         1,
       );
-      for (let j = 0; j < 20; j++) box(-37 + 3.75 * j, -14, 2, 27, 0, '#b7a68825');
+      // Copper turns catch the light across the ceramic former. The panel
+      // option places a blue indicator between the two banks of windings.
+      for (const side of [-1, 1]) {
+        for (let turn = 0; turn < 5; turn++) {
+          const u = side * (21 + turn * 4);
+          const coil = `M${u - 1} -14 Q${u + 4} -4 ${u + 1} 14`;
+          curves(coil, '#2d1207', 4.4);
+          curves(coil, grad(0, -14, 0, 14, '#5d280d', '#ffa259', '#bc5824', '#571e0d', '#d28241'), 3.3);
+          line(u + 0.6, -10, u + 1, -6, '#ffe8bde6', 1.25);
+        }
+      }
       for (const j of [-44, 44])
         box(j - 4, -16, 8, 31, 2, grad(0, -16, 0, 16, '#21201d', '#b0af95', '#777766', '#171813'));
       line(-40, -9, 40, -9, '#c8d1c24a', 1);
@@ -177,6 +187,8 @@ function glass() {
       draw(null, '#fff6bb5e', 0.42);
       c.restore();
       curves('M-28 -29V-44Q-28 -63 -11 -65', '#ece5cd60', 2.9);
+      curves('M-24 -53Q-19 -66 -2 -66', '#fff8dc99', 1.4);
+      disc(-26, -47, 1.8, '#fff8ddbb');
       curves('M28 25V41Q28 59 12 62', '#fff2c834', 1.5);
       for (const a of [-1, 1]) box(a * 32 - 1.6, -40, 3.2, 80, 1.5, '#b79f6a56');
     });
@@ -211,9 +223,11 @@ function glow(light: string, core: string) {
       curves(d, core, 2.9);
     });
 }
+// No halo in ambient mode, so only store pixels inside the tube.
+const WIRE_CELL: [number, number] = [80, 136];
 function bare(col: string) {
   return (ch: string) =>
-    at(CELL[0] / 2, CELL[1] / 2, 0, () => {
+    at(WIRE_CELL[0] / 2, WIRE_CELL[1] / 2, 0, () => {
       c.lineJoin = 'round';
       c.lineCap = 'round';
       c.scale(0.95 * K, 1.1 * K);
@@ -227,11 +241,22 @@ export const art: FaceArt['art'] = {
   lamp: { crop: [192, 27, 96, 97], draw: () => zoom(K, () => board(true)) },
   readout: { crop: [138, 350, 204, 55], draw: () => zoom(K, () => board(true)) },
   glass: () => zoom(K, glass),
+  tubeEnds: () =>
+    zoom(K, () => {
+      // Leave the wire centres black. Two faint reflections and the contact
+      // pins preserve the outline of each tube without lighting the board.
+      for (const x of tubesX)
+        at(x, 240, 0, () => {
+          curves('M-34 -25V-42Q-34 -68 -8 -68H8Q34 -68 34 -42 M34 25V42Q34 68 8 68H-8Q-34 68 -34 42', '#715936', 1.4);
+          curves('M-29 -45Q-28 -61 -14 -63', '#8b7954', 1.6);
+          for (const pin of [-9, 0, 9]) line(pin, 69, pin, 75, '#736044', 2.4);
+        });
+    }),
 };
 
 export const fonts: FaceArt['fonts'] = {
   amber: { cell: CELL, chars: '0123456789', draw: glow('#ffb817', '#ffffae') },
   orange: { cell: CELL, chars: '0123456789', draw: glow('#ff6023', '#ffde91') },
-  amber_wire: { cell: CELL, chars: '0123456789', draw: bare('#b09a57') },
-  orange_wire: { cell: CELL, chars: '0123456789', draw: bare('#c9663a') },
+  amber_wire: { cell: WIRE_CELL, chars: '0123456789', draw: bare('#b09a57') },
+  orange_wire: { cell: WIRE_CELL, chars: '0123456789', draw: bare('#c9663a') },
 };

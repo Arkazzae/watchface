@@ -1,6 +1,6 @@
 {
   "id": "perimeter",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Perimeter",
     "pl": "Obwód"
@@ -180,7 +180,16 @@
   "ambient": [
     {
       "type": "image",
-      "art": "ambientColon"
+      "art": "ambientTrack"
+    },
+    {
+      "type": "arc",
+      "center": [240, 240],
+      "radius": 138,
+      "thickness": 4,
+      "color": "#949494",
+      "start": "270 - 1.8 * clamp([STEP_PERCENT], 0, 100)",
+      "end": "270"
     },
     {
       "type": "digits",

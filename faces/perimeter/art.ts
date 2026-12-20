@@ -141,9 +141,19 @@ function base() {
 /** A marker on the rim, turned by the watch. */
 function marker(w: number, body: string, tip: string) {
   inGrid(() => {
-    box(-w / 2, -201, w, 30, 0, body);
+    // A clipped shoulder and chevrons distinguish the broad hour cursor
+    // from the single minute pointer and narrow seconds dash.
+    const half = w / 2;
+    curves(`M${-half} -201 H${half}V-178L0 -171L${-half} -178Z`, '#000', 1, body);
+    if (w > 7) {
+      const notch = half - 2;
+      for (let j = 0; j < (w > 13 ? 2 : 1); j++) {
+        const y = -177 - j * 5;
+        curves(`M${-notch} ${y - 5}L0 ${y}L${notch} ${y - 5}`, '#131313', 1.9);
+      }
+    }
     shine(tip, 3);
-    box(-w / 2, -201, w, 9, 0, tip);
+    box(-w / 2, -201, w, 8, 1, tip);
     clearShadow();
   });
 }
@@ -185,7 +195,14 @@ export const art: FaceArt['art'] = {
     colon('#ffffff');
     c.restore();
   },
-  ambientColon: () => colon('#9d9d9d'),
+  ambientTrack: () => {
+    colon('#9d9d9d');
+    arc(240, 240, 138, 90, 270, '#383838', 2);
+    for (let i = 1; i < 4; i++) at(240, 240, 90 + i * 45, () => line(0, -144, 0, -150, '#737373', 2));
+    disc(102, 230, 3.8, '#959595');
+    for (let i = 0; i < 5; i++)
+      for (let j = 0; j < 3; j++) if ((i + j) % 2 === 0) box(366 + i * 5, 218 + j * 4, 5, 4, 0, '#979797');
+  },
 };
 
 export const fonts: FaceArt['fonts'] = {

@@ -1,6 +1,6 @@
 {
   "id": "cathode",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Cathode",
     "pl": "Katoda"
@@ -120,6 +120,10 @@
     }
   ],
   "ambient": [
+    {
+      "type": "image",
+      "art": "tubeEnds"
+    },
     {
       "type": "choice",
       "option": "layout",

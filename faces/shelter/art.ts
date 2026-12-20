@@ -244,15 +244,35 @@ function walker(out: Seg[], pose: string) {
 
 /** Battery cell outline and the header rule, the parts that never change. */
 function header(out: Seg[]) {
-  const x = 150;
+  cell(out, 150);
+  out.push([140, 120, 200, 0.45]);
+}
+
+function cell(out: Seg[], x: number) {
   const y = 76;
   out.push([x, y, 52, 0.55], [x, y + 30, 52, 0.55]);
   for (let r = 1; r < 6; r++) out.push([x, y + r * 5, 3, 0.55], [x + 49, y + r * 5, 3, 0.55]);
   for (let r = 2; r < 5; r++) out.push([x + 52, y + r * 5, 4, 0.55]);
-  out.push([140, y + 44, 200, 0.45]);
 }
-function batteryBars(out: Seg[], bars: number) {
-  for (let i = 0; i < bars; i++) for (let r = 1; r < 6; r++) out.push([155 + i * 4.4, 76 + r * 5, 3.2, 0.9]);
+function batteryBars(out: Seg[], bars: number, x = 150) {
+  for (let i = 0; i < bars; i++) for (let r = 1; r < 6; r++) out.push([x + 5 + i * 4.4, 76 + r * 5, 3.2, 0.9]);
+}
+
+// Small alignment marks from a CRT test raster surround the four clock digits.
+// Keep them on the same curved scanlines as the phosphor and its reflections.
+function brackets(out: Seg[]) {
+  for (const side of [-1, 1]) {
+    const x = 240 + side * 188;
+    const left = side === 1 ? x - 20 : x;
+    for (const [y, dy] of [
+      [121, 5],
+      [261, -5],
+    ] as const) {
+      out.push([left, y, 25, 0.5]);
+      for (let j = 1; j <= 4; j++) out.push([x, y + dy * j, 5, 0.55 - 0.06 * j]);
+    }
+    out.push([x - 3, 191, 11, 0.48], [x, 186, 5, 0.23], [x, 196, 5, 0.23]);
+  }
 }
 
 /** One heartbeat as a function of seconds since it started. */
@@ -763,7 +783,23 @@ const BEATS: [string, number][] = [
 ];
 
 export const art: FaceArt['art'] = {
-  tube,
+  tube: () => {
+    tube();
+    lit(build(brackets));
+  },
+  cellThin: {
+    frames: 11,
+    draw(bars) {
+      thin(
+        build((o) => cell(o, 212)),
+        '#348c4b',
+      );
+      thin(
+        build((o) => batteryBars(o, bars, 212)),
+        '#35ad5b',
+      );
+    },
+  },
   header: () => lit(build(header)),
   colon: () => lit(build((o) => colon(o, CLOCK_Y))),
   colonPlain: () => lit(build((o) => colon(o, CLOCK_Y - PLAIN_LIFT))),
@@ -784,6 +820,7 @@ export const art: FaceArt['art'] = {
     }),
   stepsMask: { crop: [STEPS_RECT.x - 8, STEPS_RECT.y, STEPS_RECT.w + 16, STEPS_RECT.h], draw: stepsMask },
   ground: () => lit(build(ground)),
+  groundThin: () => thin(build(ground), '#205632', 1.45),
   ...Object.fromEntries(
     BEATS.flatMap(([name, bpm]) =>
       [0, 1, 2].map((phase) => [`${name}${phase}`, () => lit(build((o) => trace(o, bpm, phase)))]),

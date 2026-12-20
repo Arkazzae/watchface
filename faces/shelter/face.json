@@ -1,6 +1,6 @@
 {
   "id": "shelter",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Shelter",
     "pl": "Schron"
@@ -393,6 +393,11 @@
         "body": [
           {
             "type": "image",
+            "art": "cellThin",
+            "frame": "round(clamp([BATTERY_PERCENT], 0, 100) * 0.1)"
+          },
+          {
+            "type": "image",
             "art": "colonThin"
           },
           {
@@ -423,6 +428,11 @@
         "day": [
           {
             "type": "image",
+            "art": "cellThin",
+            "frame": "round(clamp([BATTERY_PERCENT], 0, 100) * 0.1)"
+          },
+          {
+            "type": "image",
             "art": "colonThin"
           },
           {
@@ -451,6 +461,10 @@
           }
         ],
         "plain": [
+          {
+            "type": "image",
+            "art": "groundThin"
+          },
           {
             "type": "image",
             "art": "standThin",

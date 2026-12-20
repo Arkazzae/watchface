@@ -1,6 +1,6 @@
 {
   "id": "orbit",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Orbit",
     "pl": "Na orbicie"
@@ -169,7 +169,15 @@
   "ambient": [
     {
       "type": "image",
-      "art": "ambientColon"
+      "art": "ambientSky"
+    },
+    {
+      "type": "image",
+      "art": "minuteSatellite",
+      "shift": [
+        "101.334 * sin(rad([MINUTE] * 6)) - 13.272 * cos(rad([MINUTE] * 6))",
+        "-23.395 * sin(rad([MINUTE] * 6)) - 57.488 * cos(rad([MINUTE] * 6))"
+      ]
     },
     {
       "type": "digits",

@@ -26,6 +26,19 @@ const tomato = '#de452e';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
+// Two tapered wing bars around the existing compass rose, like a pilot's badge.
+function wings(ambient: boolean) {
+  const ink = ambient ? '#698291' : navy;
+  const r = ambient ? 17 : 23;
+  compassStar(240, 104, r, ink);
+  for (const s of [-1, 1]) {
+    const x = 240 + s * (r + 6);
+    poly([x, 101, x + s * 29, 98, x + s * 24, 103, x, 105], ink);
+    poly([x, 108, x + s * 18, 106, x + s * 13, 110, x, 111], ink);
+  }
+  disc(240, 104, 3.8, ambient ? '#ae6248' : tomato);
+}
+
 /** The dial without data; the cream runs to the edge of the screen. */
 function plate() {
   dial(240, '#eee9d9');
@@ -60,7 +73,7 @@ function plate() {
     );
   }
   for (let i = 0; i < 4; i++) box(217 + i * 11.5, 267, 11.65, 143, 0, ['#335d78', '#eda73a', '#ed6d2c', '#bb4131'][i]);
-  compassStar(240, 104, 23, navy);
+  wings(false);
   label('CONSTELLATION', 240, 149, 15, navy, 700, ff, 2.1);
   line(195, 165, 285, 165, navy, 1.3);
   arc(240, 240, 224, 29, 79, tomato, 5);
@@ -94,7 +107,11 @@ function hand(size: typeof HOUR) {
   const { r, w } = size;
   axis(0, () => {
     handBody(size);
-    box(-w * 0.54, -r + 5, w * 1.08, r - 38, 1.3, ivory);
+    // A polished spine catches the edge of the luminous inlay.
+    poly([0, -r - 9, w - 1, -r + 6, w - 1, 26, 0, 26], '#385268');
+    poly([0, -r + 1, w * 0.54, -r + 8, w * 0.54, -33, -w * 0.54, -33, -w * 0.54, -r + 8], ivory);
+    line(0, -r + 2, 0, -34, '#c6c7bf', 0.95);
+    line(-w + 1.4, -r + 7, -w + 1.4, 25, '#accaeb', 0.9);
   });
 }
 function secondHand() {
@@ -140,7 +157,9 @@ export const art: FaceArt['art'] = {
   },
   secondHand: { pivot: [240, 240], draw: () => axis(0, secondHand) },
   ambientMarks: () => {
-    for (let i = 0; i < 12; i++) axis(i * 30, () => box(-2.2, -200, 4.4, i % 3 ? 11 : 21, 1, '#808b91'));
+    axis(0, () => poly([-10, -197, 10, -197, 0, -180], '#ad5139'));
+    for (let i = 1; i < 12; i++) axis(i * 30, () => box(-2.2, -200, 4.4, i % 3 ? 11 : 21, 1, '#808b91'));
+    wings(true);
   },
   ambientHour: { pivot: [240, 240], draw: () => axis(0, () => box(-6, -HOUR.r, 12, HOUR.r - 7, 1, '#a0afba')) },
   ambientMinute: {

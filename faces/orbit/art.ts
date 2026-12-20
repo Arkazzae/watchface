@@ -162,8 +162,18 @@ function sky() {
   c.drawImage(planet(), 176, 57, 128, 128);
   arc(240, 121, 64, 200, 371, '#c7e9ffac', 1.4);
   path(137, 39, '#d7e4f893', 1.14, 2.1);
-  disc(111, 137, 6, '#c8d2dc33', '#9ac1df', 1);
-  disc(111, 137, 2.8, '#d3dbe5');
+  // A small research station sits on the outer orbit. Leave the bright
+  // orange moving satellite alone on the inner ellipse.
+  at(111, 137, -26, () => {
+    line(-20, 0, 20, 0, '#c4d6e4', 1.8);
+    for (const sign of [-1, 1]) {
+      box(sign * 14.5 - 6, -4.5, 12, 9, 1, '#235172', '#a3ccdd', 1.1);
+      for (const n of [-2, 2]) line(sign * 14.5 + n, -4, sign * 14.5 + n, 4, '#7cabc9', 0.85);
+      line(sign * 14.5 - 5, 0, sign * 14.5 + 5, 0, '#8eb6cb', 0.8);
+    }
+    disc(0, 0, 5.6, '#162a46', '#b2cfe7', 1.35);
+    disc(-1, -1, 2.7, '#e1ebee');
+  });
   arcText('CONSTELLATION', 204, 4.41, 0, ivory, 14);
   for (const x of [65, 415]) {
     line(x - 7, 169, x + 7, 169, '#e1eaf2', 1.5);
@@ -226,7 +236,24 @@ export const art: FaceArt['art'] = {
     label('STEPS', 170, 353, 15, '#a1bccd', 600, ff, 1.65);
     label('PULSE', 310, 353, 15, '#a1bccd', 600, ff, 1.65);
   },
-  ambientColon: () => colon('#9aa7ad'),
+  ambientSky: () => {
+    colon('#9aa7ad');
+    path(104, 59, '#3f596a');
+    disc(240, 121, 63, '#000', '#374f67', 1.35);
+    arc(240, 121, 63, 208, 382, '#86a3bd', 2.5);
+    arc(240, 121, 57, 236, 346, '#486f91', 1.2);
+    // Only the front leg of the orbit crosses the dark hemisphere.
+    path(104, 59, '#7d97ac', 1.04, 2.1);
+    for (const [x, y] of [
+      [121, 159],
+      [347, 92],
+      [364, 103],
+    ] as const) {
+      line(x - 3, y, x + 3, y, '#86949f', 1.3);
+      line(x, y - 3, x, y + 3, '#86949f', 1.3);
+    }
+  },
+  minuteSatellite: () => disc(240, 121, 5, '#c88a50', '#000', 1.4),
 };
 
 export const fonts: FaceArt['fonts'] = {
