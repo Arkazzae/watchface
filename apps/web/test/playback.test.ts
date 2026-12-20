@@ -77,6 +77,36 @@ describe('sample readings', () => {
   });
 });
 
+describe('character gestures', () => {
+  it.each([
+    ['panda', 'gaze', 'wave'],
+    ['szop', 'meal', 'happy'],
+    ['shiba', 'pant', 'love'],
+    ['warta', 'knight', 'visor'],
+  ] as const)(
+    'keeps %s moving and tappable without sensor readings, with no animation in AOD',
+    (id, idle, reaction) => {
+      const doc = face(id);
+      const data = { ...readingsAt(now, false), HEART_RATE: 0, 'WEATHER.IS_AVAILABLE': 0, 'WEATHER.IS_ERROR': 1 };
+      const tracks = (ambient: boolean) =>
+        [...visibleLayers(doc, { options: defaultOptions(doc), ambient }, data)].filter((l) => l.type === 'sequence');
+      const active = tracks(false);
+      expect(active.some((l) => l.art === idle && l.loops === 'forever' && triggers(l).includes('visible'))).toBe(true);
+      expect(active.filter((l) => triggers(l).includes('tap')).map((l) => l.art)).toContain(reaction);
+      expect(tracks(true)).toEqual([]);
+    },
+  );
+
+  it.each(['panda', 'szop', 'lis', 'lisszron', 'liswrzos'])(
+    'keeps the %s portrait reaction on one tap target',
+    (id) => {
+      const doc = face(id);
+      const active = visibleLayers(doc, { options: defaultOptions(doc), ambient: false }, readingsAt(now, false));
+      expect([...active].filter((l) => l.type === 'sequence' && triggers(l).includes('tap'))).toHaveLength(1);
+    },
+  );
+});
+
 const idle: SequenceLayer = { type: 'sequence', art: 'idle', fps: 12 };
 const tap: SequenceLayer = { type: 'sequence', art: 'tap', fps: 15, play: 'tap', after: 'hide' };
 const art = (...frames: string[]) => ({ file: frames[0] as string, x: 0, y: 0, w: 1, h: 1, frames });
