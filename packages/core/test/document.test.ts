@@ -10,6 +10,20 @@ const errors = (face: unknown) => {
 };
 
 describe('validateFace', () => {
+  it('checks short-text slots and their bounds', () => {
+    const face = sample();
+    const slot = { slotId: 1, name: { en: 'Pace' }, box: [50, 20, 120, 35], color: '#ffac22' };
+    face.complications = [slot];
+    expect(errors(face)).toEqual([]);
+    face.complications.push({ ...slot, box: [0, 0, face.size + 1, 42] });
+    expect(errors(face)).toEqual([
+      'complications[1].slotId: duplicate slot id',
+      'complications[1].box: expected a nonempty rectangle in whole pixels inside the face',
+    ]);
+    face.complications = Array.from({ length: 9 }, (_, slotId) => ({ ...slot, slotId }));
+    expect(errors(face)).toEqual(['complications: at most 8 slots are supported']);
+  });
+
   it('accepts a valid face', () => {
     expect(errors(sample())).toEqual([]);
   });

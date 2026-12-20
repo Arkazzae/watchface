@@ -62,6 +62,37 @@ const meta: BakeMeta = {
 const out = wffFiles(face, meta, { appId: 'org.example' });
 
 describe('wffFiles', () => {
+  it('exports localized, initially empty short-text slots over the active readings', () => {
+    const { files } = wffFiles(
+      {
+        ...face,
+        options: [],
+        active: face.active.slice(0, 1),
+        complications: [
+          { slotId: 1, box: [105, 80, 120, 48], name: { en: 'Top', pl: 'Góra' }, color: '#ffee33' },
+          { slotId: 2, box: [140, 320, 145, 90], name: { en: 'Bottom' }, color: '#ffee33' },
+        ],
+      },
+      meta,
+      { appId: 'org.example' },
+    );
+    const xml = files['res/raw/watchface.xml'] as string;
+    expect(checkStructure(parseXml(xml))).toEqual([]);
+    expect(xml).toContain(
+      '<ComplicationSlot x="105" y="80" width="120" height="48" slotId="1" displayName="slot_1" supportedTypes="SHORT_TEXT"',
+    );
+    expect(xml).toContain('<BoundingBox x="0" y="0" width="120" height="48"/>');
+    expect(xml).toContain('<PartText x="18" y="58" width="109" height="32">');
+    expect(xml).toContain('<DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>');
+    expect(xml.match(/\[COMPLICATION\.TEXT\]/g)).toHaveLength(2);
+    expect(xml.match(/\[COMPLICATION\.TITLE\]/g)).toHaveLength(1);
+    expect(xml.match(/<Variant mode="AMBIENT" target="alpha" value="0"\/>/g)).toHaveLength(3);
+    expect(files['res/xml/watch_face_info.xml']).toContain('<Editable value="true"/>');
+    expect(files['res/values/strings.xml']).toContain('<string name="slot_1">Top</string>');
+    expect(files['res/values-pl/strings.xml']).toContain('<string name="slot_1">Góra</string>');
+    expect(files['res/values-pl/strings.xml']).toContain('<string name="slot_2">Bottom</string>');
+  });
+
   it('writes the watch face', () => {
     expect(out.files['res/raw/watchface.xml']).toBe(`<?xml version="1.0" encoding="utf-8"?>
 <WatchFace width="450" height="450" clipShape="CIRCLE">

@@ -122,6 +122,14 @@ export interface FaceOption {
   choices: { id: string; name: Localized }[];
 }
 
+/** A user-selected short text replaces the underlying active reading in this rectangle. */
+export interface ShortTextSlot {
+  slotId: number;
+  name: Localized;
+  box: [number, number, number, number];
+  color: string;
+}
+
 /** Where a face is listed in the watch app and the release. */
 export const CATEGORIES = ['gaming', 'sci-fi', 'fantasy', 'useful', 'sport', 'classic'] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -138,6 +146,7 @@ export interface FaceDocument {
   variant?: { family: string; color: Localized; swatch: string; order: number };
   animation?: { art: string; file: string; frames: number; size: number };
   options?: FaceOption[];
+  complications?: ShortTextSlot[];
   active: Layer[];
   ambient: Layer[];
 }
@@ -444,6 +453,33 @@ export function validateFace(input: unknown): ValidationResult {
     }
   }
 
+  if (f.complications !== undefined && c.array('complications', f.complications)) {
+    if (f.complications.length > 8) c.error('complications', 'at most 8 slots are supported');
+    const ids = new Set<number>();
+    for (const [i, slot] of f.complications.entries()) {
+      const p = `complications[${i}]`;
+      if (!c.object(p, slot)) continue;
+      if (c.integer(`${p}.slotId`, slot.slotId, 0)) {
+        if (ids.has(slot.slotId)) c.error(`${p}.slotId`, 'duplicate slot id');
+        ids.add(slot.slotId);
+      }
+      c.localized(`${p}.name`, slot.name);
+      c.string(`${p}.color`, slot.color, COLOR, 'a color like #rrggbb or #aarrggbb');
+      if (c.numbers(`${p}.box`, slot.box, 4)) {
+        const [x, y, w, h] = slot.box as ShortTextSlot['box'];
+        if (
+          ![x, y, w, h].every(Number.isInteger) ||
+          x < 0 ||
+          y < 0 ||
+          w <= 0 ||
+          h <= 0 ||
+          (isNumber(f.size) && (x + w > f.size || y + h > f.size))
+        ) {
+          c.error(`${p}.box`, 'expected a nonempty rectangle in whole pixels inside the face');
+        }
+      }
+    }
+  }
   const options = new Map<string, Set<string>>();
   if (f.options !== undefined && c.array('options', f.options)) {
     f.options.forEach((o, i) => {

@@ -9,6 +9,7 @@ import {
   type Layer,
   type Localized,
   type SequenceLayer,
+  type ShortTextSlot,
 } from './document.ts';
 import { evaluate, expressionSources, parseExpression } from './expression.ts';
 import { el, inline, type XmlElement, xmlDocument } from './xml.ts';
@@ -247,6 +248,51 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
 
   const analog = ![...allLayers([...face.active, ...face.ambient])].some((l) => l.type === 'digits');
   const ambientAlpha = (value: number) => el('Variant', { mode: 'AMBIENT', target: 'alpha', value });
+  const complication = ({ slotId, name, box: [x, y, width, height], color }: ShortTextSlot) => {
+    const bounds = { x: 0, y: 0, width, height };
+    const label = (field: 'TEXT' | 'TITLE', top: number, h: number, ink: string) => {
+      // Lower rows sit near the curved bezel. Inset the caption without shrinking the mask.
+      const inset = field === 'TITLE' ? Math.round(width / 8) : 0;
+      const textWidth = width - 2 * inset;
+      const size = Math.max(1, Math.floor(Math.min(textWidth / 4.2, h * 0.76)));
+      const template = inline('Template', {}, ['%s', el('Parameter', { expression: `[COMPLICATION.${field}]` })]);
+      return el(
+        'PartText',
+        { x: inset, y: top, width: textWidth, height: h },
+        el(
+          'Text',
+          { align: 'CENTER', maxLines: 1, ellipsis: 'TRUE' },
+          inline('Font', { family: 'SYNC_TO_DEVICE', size, color: ink, weight: 'BOLD' }, template),
+        ),
+      );
+    };
+    const titleHeight = height >= 80 ? Math.round(height * 0.36) : 0;
+    // Keep the watch's own reading visible when the wearer clears a provider.
+    return el(
+      'ComplicationSlot',
+      {
+        x,
+        y,
+        width,
+        height,
+        slotId,
+        displayName: str(`slot_${slotId}`, name),
+        supportedTypes: 'SHORT_TEXT',
+        isCustomizable: 'TRUE',
+        alpha: 255,
+      },
+      [
+        ambientAlpha(0),
+        el('DefaultProviderPolicy', { defaultSystemProvider: 'EMPTY', defaultSystemProviderType: 'EMPTY' }),
+        el('BoundingBox', bounds),
+        el('Complication', { type: 'SHORT_TEXT' }, [
+          el('PartDraw', bounds, el('Rectangle', bounds, el('Fill', { color: '#ff000000' }))),
+          label('TEXT', 0, height - titleHeight, titleHeight ? '#ffffff' : color),
+          titleHeight && label('TITLE', height - titleHeight, titleHeight, color),
+        ]),
+      ],
+    );
+  };
   const watchFace = el('WatchFace', { width: S, height: S, clipShape: 'CIRCLE' }, [
     el('Metadata', { key: 'CLOCK_TYPE', value: analog ? 'ANALOG' : 'DIGITAL' }),
     el('Metadata', { key: 'PREVIEW_TIME', value: face.preview.slice(11, 19) }),
@@ -279,6 +325,7 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
     el('Scene', { backgroundColor: '#ff000000' }, [
       group('active', face.active, { alpha: 255 }, [ambientAlpha(0)]),
       group('ambient', face.ambient, { alpha: 0 }, [ambientAlpha(255)]),
+      (face.complications ?? []).map(complication),
     ]),
   ]);
 
@@ -315,7 +362,7 @@ export function wffFiles(face: FaceDocument, meta: BakeMeta, config: AppConfig):
   const info = el('WatchFaceInfo', {}, [
     el('Preview', { value: '@drawable/preview' }),
     el('MultipleInstancesAllowed', { value: 'true' }),
-    el('Editable', { value: face.options?.length ? 'true' : 'false' }),
+    el('Editable', { value: face.options?.length || face.complications?.length ? 'true' : 'false' }),
   ]);
 
   const translations = new Set([...strings.values()].flatMap((text) => Object.keys(text)).filter((l) => l !== 'en'));
