@@ -67,6 +67,8 @@ function wave(t: number) {
   });
 }
 
+const paw = once(46, wave);
+const hearts = affection(248, 168, 108);
 export const art = {
   portrait() {
     scene();
@@ -127,8 +129,16 @@ export const art = {
       box(-1.6, -7, 3.2, 15, 2, '#462119');
     });
   }),
-  wave: once(46, wave),
-  love: affection(248, 168, 108),
+  // Wear sends a tap to the animated element. Keep the paw and the hearts
+  // together so a touch on the nose or the raised paw replays both.
+  wave: {
+    ...paw,
+    draw(frame: number) {
+      paw.draw(frame);
+      const heartFrame = Math.round(((frame - 6) * 20) / 24);
+      if (heartFrame >= 0 && heartFrame < 26) hearts.draw(heartFrame);
+    },
+  },
   dots() {
     colon(240, 341, 6, 16, '#805d21');
   },

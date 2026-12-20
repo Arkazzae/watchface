@@ -17,6 +17,7 @@ import { colon, cycle, figures, glow, once, painting } from '../shared/illustrat
 import { affection } from '../shared/pets.ts';
 
 const scene = await painting('szop');
+const hearts = affection(233, 201, 84);
 
 // Paint the exposed cheek, collar, sleeve and soup behind the moving hand once.
 // The fur is static here. The fingers, sticks and noodles are drawn from their joints.
@@ -348,7 +349,11 @@ export const art = {
     glow(441, 205, 44 - 6 * Math.sin(t * TAU), '#ffb72b90');
   }),
   meal: cycle(96, meal),
-  happy: once(32, (t) => eyelids(smooth(t, 0, 0.16) - smooth(t, 0.72, 0.98), true)),
+  // One hit area covers both the eyes and the hearts floating above the head.
+  happy: once(32, (t) => {
+    eyelids(smooth(t, 0, 0.16) - smooth(t, 0.72, 0.98), true);
+    hearts.draw(Math.round(t * 25));
+  }),
   steam: cycle(32, (t) => {
     for (let i = 0; i < 2; i++) {
       const u = (t + i / 2) % 1;
@@ -363,7 +368,6 @@ export const art = {
       c.stroke();
     }
   }),
-  love: affection(233, 201, 84),
   dim() {
     colon(240, 112, 6, 19, '#92886d');
   },

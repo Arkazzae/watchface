@@ -63,14 +63,6 @@
       "play": "tap",
       "before": "hide",
       "after": "hide"
-    },
-    {
-      "type": "sequence",
-      "art": "love",
-      "fps": 20,
-      "play": "tap",
-      "before": "hide",
-      "after": "hide"
     }
   ],
   "ambient": [
