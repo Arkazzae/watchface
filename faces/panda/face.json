@@ -16,6 +16,13 @@
     },
     {
       "type": "sequence",
+      "art": "gaze",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
       "art": "blink",
       "fps": 24,
       "loops": "forever",
@@ -51,6 +58,14 @@
       "font": "time",
       "y": 341,
       "slots": [["hh_10", 94], ["hh_1", 178], ["mm_10", 302], ["mm_1", 386]]
+    },
+    {
+      "type": "sequence",
+      "art": "wave",
+      "fps": 24,
+      "play": ["visible", "tap"],
+      "before": "hide",
+      "after": "hide"
     },
     {
       "type": "sequence",

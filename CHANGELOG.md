@@ -28,7 +28,7 @@ What is new in the faces and the app, release by release.
 - **Lighthouse.** A beam sweeps over the water as the sunset shimmers under a sailboat.
 - **Punch.** A comic-book fist breaks through a cloud of speed lines. Tap the burst above the time for stars.
 - **Raccoon.** A raccoon blinks over steaming noodles at a lantern-lit stall. Tap its face to send up hearts.
-- **Red Panda.** A red panda watches a moth flutter above its tail. Tap its face for hearts.
+- **Red Panda.** A red panda waves hello, then follows a moth with its eyes. Tap for another wave and a shower of hearts.
 - **Retreat.** Snow falls on a glowing cottage under the northern lights. The temperature gives way to the date when weather is unavailable.
 - **Shiba.** A Shiba Inu pants and blinks beside the clock. Tap the portrait for hearts.
 - **Vigil.** A knight keeps watch beside a crackling campfire. Three hearts show the battery level.

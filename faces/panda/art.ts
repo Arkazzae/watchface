@@ -1,14 +1,96 @@
-import { at, box, c, curves, disc, grad } from '@watchface/render/paint';
-import { colon, cycle, figures, painting } from '../shared/illustration.ts';
+import { at, box, c, curves, disc, grad, line, radial, rng, TAU } from '@watchface/render/paint';
+import { colon, cycle, figures, once, painting } from '../shared/illustration.ts';
 import { affection, blink, lights } from '../shared/pets.ts';
 
 const scene = await painting('panda');
+
+// Each toe bends a little later than the wrist. Short guard hairs follow the
+// outline of each joint, with the same seed across poses to keep the fur still.
+function fur(rx: number, ry: number, seed: number) {
+  const random = rng(seed);
+  c.beginPath();
+  c.ellipse(0, 0, rx, ry, 0, 0, TAU);
+  c.fillStyle = grad(0, -ry, 0, ry, '#624940', '#342725', '#130d0e');
+  c.fill();
+  c.lineCap = 'round';
+  for (let i = 0; i < rx * 42; i++) {
+    const theta = TAU * random();
+    const u = Math.cos(theta),
+      v = Math.sin(theta);
+    const k = 0.24 + 0.81 * random();
+    const x = rx * u * k,
+      y = ry * v * k;
+    const length = 3 + 9 * random();
+    const color = i % 3 === 0 ? '#15090870' : v < -0.5 ? '#ffcfb432' : '#dec9bc2b';
+    line(x - u * length, y - v * length, x + v * 2.4, y - u * 2.4, color, 0.35 + random() * 0.64);
+  }
+}
+
+function wave(t: number) {
+  const ease = (v: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, v)));
+  const lift = ease(t / 0.23) * ease((1 - t) / 0.27);
+  if (!lift) return;
+  const swing = Math.sin(TAU * (t - 0.23) * 2.8) * lift;
+  const wrist = 144 - (17 + swing * 11) * lift;
+  const y = 266 - 57 * lift;
+  c.globalAlpha = Math.min(1, lift * 4);
+  // The elbow stays on the ledge while the paw comes up to face the viewer.
+  at(146, 264, 0, () => fur(55, 30, 365));
+  const a = (Math.atan2(wrist - 146, 264 - y) * 180) / Math.PI;
+  at((wrist + 146) / 2, (y + 264) / 2, a, () => fur(39, 21 + 31 * lift, 72));
+  at(wrist, y, -13 - swing * 14, () => {
+    fur(42, 33, 54);
+    for (let i = -2; i <= 2; i++) {
+      const bend = ease((t - (i + 2) * 0.011) / 0.23) * ease((1 - t) / 0.24);
+      const stretch = bend * (0.94 + 0.06 * Math.sin(TAU * t * 3 - i * 0.7));
+      at(i * (16 + stretch * 3), (i * i * 5 - 31) * stretch, i * (10 + stretch * 9), () => {
+        curves('M-3 -14 Q0 -26 3 -14Z', '#2a1914', 1, '#c59973');
+        fur(12.8, 15, 123 + i);
+        c.save();
+        c.globalAlpha *= bend;
+        c.beginPath();
+        c.ellipse(0, 0, 7.7, 9.1, 0, 0, TAU);
+        c.fillStyle = radial(-1, -4, 14, '#f6bc93', '#b56954', '#643128');
+        c.fill();
+        disc(-2.2, -4, 1.8, '#ffe4baaa');
+        c.restore();
+      });
+    }
+    c.globalAlpha *= lift;
+    curves(
+      'M-23 11 C-23 4 -14 2 -12 -3 Q-7 -10 0 -9 Q9 -10 14 -1 C17 4 25 6 22 15 C19 25 8 19 0 19 C-10 18 -23 27 -23 11Z',
+      '#170f0b',
+      1.5,
+      radial(-5, 0, 27, '#ffc59e', '#b6654f', '#67382a'),
+    );
+    curves('M-10 1 Q-6 -6 -1 -5', '#fff1be80', 1.5);
+  });
+}
+
 export const art = {
   portrait() {
     scene();
     box(186, 65, 108, 32, 16, '#052629bb');
     colon(240, 341, 10, 17, '#ffdc4f');
   },
+  // Saccades lag the moth slightly. Keep the specular highlights on the
+  // cornea in place as the pupil looks from side to side.
+  gaze: cycle(40, (t) => {
+    const a = TAU * (t - 0.04);
+    for (const side of [-1, 1]) {
+      at(252 + side * 42.5, 179 - side * 10, -13, () => {
+        disc(0, 0, 13.9, '#1b0905');
+        c.clip();
+        const x = 4.1 * Math.sin(a) - side * 0.7;
+        const y = 1.1 + 1.7 * Math.sin(2 * a);
+        disc(x, y, 13.8, radial(x, y, 13.8, '#24120a', '#9c511b', '#391304'));
+        disc(x, y, 10.9, radial(x, y + 12, 17, '#452413', '#150706', '#070305'));
+        disc(-4, -5, 3.2, '#fffce9ed');
+        disc(3, -6.5, 1.1, '#ffefc2b9');
+        disc(6, 6, 1.8, '#ffda905e');
+      });
+    }
+  }),
   blink: blink(
     [
       [209, 190, 17, 17, -16],
@@ -45,6 +127,7 @@ export const art = {
       box(-1.6, -7, 3.2, 15, 2, '#462119');
     });
   }),
+  wave: once(46, wave),
   love: affection(248, 168, 108),
   dots() {
     colon(240, 341, 6, 16, '#805d21');
