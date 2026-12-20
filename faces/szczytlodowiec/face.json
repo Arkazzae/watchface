@@ -1,0 +1,174 @@
+{
+  "id": "szczytlodowiec",
+  "version": 1,
+  "name": {
+    "en": "Summit · Glacier",
+    "pl": "Szczyt · Lodowiec"
+  },
+  "variant": {
+    "family": "szczyt",
+    "color": {
+      "en": "Glacier",
+      "pl": "Lodowiec"
+    },
+    "swatch": "#25EAFF",
+    "order": 1
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-12-20T10:08:00",
+  "complications": [
+    {
+      "slotId": 1,
+      "name": {
+        "en": "Upper left",
+        "pl": "U góry po lewej"
+      },
+      "box": [88, 64, 150, 44],
+      "color": "#25eaff"
+    },
+    {
+      "slotId": 2,
+      "name": {
+        "en": "Upper right",
+        "pl": "U góry po prawej"
+      },
+      "box": [250, 64, 144, 44],
+      "color": "#25eaff"
+    },
+    {
+      "slotId": 3,
+      "name": {
+        "en": "Bottom",
+        "pl": "Na dole"
+      },
+      "box": [156, 394, 168, 50],
+      "color": "#25eaff"
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "ridge"
+    },
+    {
+      "type": "sequence",
+      "art": "pulse",
+      "fps": 10,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "image",
+      "art": "goal"
+    },
+    {
+      "type": "text",
+      "box": [263, 330, 141, 40],
+      "size": 24,
+      "color": "#ffffff",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s %s",
+      "values": ["[LANGUAGE_CODE] == \"pl\" ? \"CEL\" : \"GOAL\"", "[STEP_GOAL] > 0 ? [STEP_GOAL] : \"--\""]
+    },
+    {
+      "type": "sequence",
+      "art": "climb",
+      "fps": 20,
+      "play": "tap",
+      "before": "still",
+      "after": "still",
+      "still": 0
+    },
+    {
+      "type": "image",
+      "art": "colon"
+    },
+    {
+      "type": "digits",
+      "font": "hours",
+      "y": 181,
+      "slots": [["hh_10", 87], ["hh_1", 181]]
+    },
+    {
+      "type": "digits",
+      "font": "minutes",
+      "y": 181,
+      "slots": [["mm_10", 299], ["mm_1", 393]]
+    },
+    {
+      "type": "image",
+      "art": "gauges"
+    },
+    {
+      "type": "text",
+      "box": [135, 64, 59, 42],
+      "size": 35,
+      "color": "#ffffff",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s",
+      "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+    },
+    {
+      "type": "text",
+      "box": [194, 70, 42, 33],
+      "size": 21,
+      "color": "#25eaff",
+      "font": "barlow_semi_condensed_bold",
+      "template": "bpm",
+      "values": []
+    },
+    {
+      "type": "rect",
+      "box": [266, 78, 26, 13],
+      "color": "#25eaff",
+      "width": "round([BATTERY_PERCENT] * 0.26)"
+    },
+    {
+      "type": "text",
+      "box": [305, 64, 85, 42],
+      "size": 35,
+      "color": "#ffffff",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    },
+    {
+      "type": "text",
+      "box": [205, 395, 118, 48],
+      "size": 35,
+      "color": "#ffffff",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s",
+      "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "outline"
+    },
+    {
+      "type": "digits",
+      "font": "dimhours",
+      "y": 181,
+      "slots": [["hh_10", 87], ["hh_1", 181]]
+    },
+    {
+      "type": "digits",
+      "font": "dimminutes",
+      "y": 181,
+      "slots": [["mm_10", 299], ["mm_1", 393]]
+    },
+    {
+      "type": "text",
+      "box": [205, 395, 118, 48],
+      "size": 35,
+      "color": "#adb2b8",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s",
+      "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+    }
+  ]
+}
