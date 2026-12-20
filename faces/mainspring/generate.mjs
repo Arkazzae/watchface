@@ -186,7 +186,7 @@ const tools = [
       [`${unread} <= 0`, [line('ink4', 114, 12, 1, '0')]],
       [`${unread} < 10`, [line('inkw', 114, 12, 1, '%d', unread)]],
     ],
-    [line('inkw', 114, 12, 2, '%d', `clamp(${unread}, 0, 99)`)],
+    [line('inkw', 112, 13, 2, '%d', `clamp(${unread}, 0, 99)`)],
   ),
 ];
 function bar(which, x, y, w) {
@@ -270,7 +270,7 @@ const data = [
 const gears = ['left', 'small', 'right'];
 const face = {
   id: 'mainspring',
-  version: 1,
+  version: 2,
   name: { en: 'Mainspring', pl: 'Sprężyna' },
   category: 'gaming',
   wff: 4,

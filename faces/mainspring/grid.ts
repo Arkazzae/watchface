@@ -2010,18 +2010,50 @@ export function layoutData(t: Data, A: Act) {
   escapement(t.s, 64, 147);
   drum(76, 142, t.s);
 }
-/** Always-on: the thin outline of the time and one line of the dial's ring. */
+/** The barrel in cross section. The strip runs from the arbor to a hook on
+ * the inner wall. Only the leading edges of the steel teeth catch light. */
+function barrel() {
+  const cx = 80;
+  const cy = 98;
+  const wheel = ['2', '2', '3', '4', '5'];
+  gear(cx, cy, 24, 16, -0.09, wheel, { tooth: 3, ring: 2, win: false, ink: false });
+  for (let y = -22; y < 22; y++)
+    for (let x = -22; x < 22; x++) if (Math.hypot(x + 0.5, y + 0.5) <= 22) P(cx + x, cy + y, '0');
+
+  // Two and a half turns. Sample to sub-cell precision so there are no
+  // breaks where the strip bends back on itself.
+  for (let i = 0; i <= 560; i++) {
+    const u = i / 560;
+    const angle = Math.PI * (5 * u + 0.67);
+    const r = 3 + u * 17;
+    const dx = Math.floor(r * Math.cos(angle));
+    const dy = Math.floor(r * Math.sin(angle));
+    P(cx + dx, cy + dy, dx + dy < 0 ? 'b' : 'a');
+  }
+  sprite(['.44.', '4bb3', '4a93', '.33.'], cx + 9, cy - 20);
+  sprite(
+    ['..4444..', '.45..43.', '45....43', '4..ba..3', '4..a9..3', '34....32', '.33..32.', '..3322..'],
+    cx - 4,
+    cy - 4,
+  );
+  gear(cx + 30, cy + 18, 8, 8, 0.24, wheel, { win: true, tooth: 2, spokes: 4, hub: 1, ring: 2, ink: false });
+  R(cx + 29, cy + 17, 2, 2, 'a');
+}
+
+/** Always-on: outline time above the exposed mainspring. */
 export function layoutAmbient(t: Data) {
   time(t.hh, t.mm, TIME_Y, 'outline');
-  ambientRing();
+  ambientDial();
 }
-export function ambientRing() {
+export function ambientDial() {
   const { cx, cy, r } = DIAL;
-  for (let a = 0.62; a < Math.PI - 0.62; a += 0.01) {
+  // Keep the glass rim clear of the top row of the large clock digits.
+  for (let a = 0.82; a < Math.PI - 0.82; a += 0.01) {
     const x = Math.round(cx + Math.cos(a) * (r + 2));
-    const y = Math.round(cy + Math.sin(a) * (r + 2));
-    if (y >= 0) P(x, y, '2');
+    const y = Math.round(cy - 11 + Math.sin(a) * (r + 2));
+    if (y >= 0) P(x, y, '3');
   }
+  barrel();
 }
 export function layout(m: Layout, t: Data, A: Act) {
   if (m === 'game') layoutGame(t, A);

@@ -1,6 +1,6 @@
 {
   "id": "mainspring",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Mainspring",
     "pl": "Sprężyna"
@@ -652,7 +652,7 @@
                 "type": "text",
                 "font": "inkw",
                 "bitmap": true,
-                "box": [342, 30, 36, 36],
+                "box": [336, 33, 36, 36],
                 "size": 36,
                 "template": "%d",
                 "values": ["clamp([UNREAD_NOTIFICATION_COUNT], 0, 99)"]
@@ -1620,7 +1620,7 @@
                 "type": "text",
                 "font": "inkw",
                 "bitmap": true,
-                "box": [342, 30, 36, 36],
+                "box": [336, 33, 36, 36],
                 "size": 36,
                 "template": "%d",
                 "values": ["clamp([UNREAD_NOTIFICATION_COUNT], 0, 99)"]

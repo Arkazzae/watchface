@@ -667,6 +667,11 @@ function eyes(g: G, P: Pose, aod: boolean, I: number) {
       g.strokeStyle = ink;
       g.lineWidth = 1.1;
       g.stroke();
+      // The unlit hub keeps Buddy's gaze, even when only the rim is visible.
+      g.beginPath();
+      g.arc(0, 0, 1.9, 0, TAU);
+      g.fillStyle = rgb(COL.teal, 0.6);
+      g.fill();
       g.restore();
       continue;
     }
@@ -688,6 +693,10 @@ function eyes(g: G, P: Pose, aod: boolean, I: number) {
     g.beginPath();
     g.arc(P.lx * 2.3 * sx + d * 1.4, P.ly * 2.8, pr, 0, TAU);
     g.fillStyle = COL.pupil;
+    g.fill();
+    g.beginPath();
+    g.arc(P.lx * 2.3 * sx + d * 1.4 + (P.antA > 0 ? 1 : -1), P.ly * 2.8 - 1, 0.95, 0, TAU);
+    g.fillStyle = rgb([255, 219, 170], Math.min(1, I));
     g.fill();
     g.restore();
     if (open < 1 || P.eye === 'lid') {
@@ -890,41 +899,73 @@ function rig(g: G, P: Pose, { aod = false, pool: only }: Look) {
   }
   eyes(g, P, aod, I);
   g.restore();
-  // The lamp: a counterweight ring around an orange glass, and the needle's short tip beyond it.
-  const tip: Vec = [L[0] + Math.sin(An.a) * 11, L[1] - Math.cos(An.a) * 11];
+  // The lantern's guard follows the tip of the spring, but the flame stays upright.
+  g.save();
+  g.translate(...L);
+  g.rotate(An.a);
+  const brass = aod ? '#98603b' : rgb(mix(COL.lampDeep, [255, 201, 125], clamp(I, 0, 1)));
   g.beginPath();
-  g.moveTo(L[0], L[1]);
-  g.lineTo(tip[0], tip[1]);
-  g.strokeStyle = aod ? rgb(COL.teal, 0.8) : rgb(mix(COL.tealShade, [120, 226, 208], clamp(0.4 + 0.5 * I, 0, 1)));
-  g.lineWidth = aod ? 1.1 : 1.5;
+  g.arc(0, -10.6, 2.8, Math.PI, TAU);
+  g.strokeStyle = brass;
+  g.lineWidth = aod ? 1 : 1.5;
   g.stroke();
-  if (aod) {
+  g.beginPath();
+  g.moveTo(-7, -6.5);
+  g.lineTo(-3, -10);
+  g.lineTo(3, -10);
+  g.lineTo(7, -6.5);
+  g.closePath();
+  g.moveTo(-6.2, 8);
+  g.lineTo(6.2, 8);
+  g.moveTo(-3.5, 10.4);
+  g.lineTo(3.5, 10.4);
+  g.lineWidth = aod ? 1.1 : 1.9;
+  g.strokeStyle = brass;
+  g.stroke();
+  // A pair of short and long rays on either side respond to the lamp's brightness.
+  if (!aod && I > 0.48) {
+    const power = clamp((I - 0.48) * 1.5, 0, 1.5);
     g.beginPath();
-    g.arc(L[0], L[1], 7.5, 0, TAU);
-    g.fillStyle = '#000';
-    g.fill();
-    g.strokeStyle = 'rgba(255,122,46,.75)';
-    g.lineWidth = 1.2;
+    for (const sign of [-1, 1]) {
+      for (const tilt of [-0.5, 0, 0.5]) {
+        const x = sign * Math.cos(tilt);
+        const y = Math.sin(tilt);
+        const r = 11 + (tilt === 0 ? 7 : 4) * power;
+        g.moveTo(x * 11, y * 11);
+        g.lineTo(x * r, y * r);
+      }
+    }
+    g.strokeStyle = rgb([255, 171, 82], Math.min(0.95, power));
+    g.lineWidth = 1.6;
     g.stroke();
-    g.beginPath();
-    g.arc(L[0], L[1], 2, 0, TAU);
-    g.fillStyle = 'rgba(255,122,46,.6)';
-    g.fill();
-    return;
   }
+  g.restore();
   g.beginPath();
-  g.arc(L[0], L[1], 8.2, 0, TAU);
-  g.fillStyle = rgb(mix(COL.tealDark, COL.tealShade, clamp(0.3 + 0.4 * I, 0, 1)));
+  g.arc(L[0], L[1], 7.8, 0, TAU);
+  g.fillStyle = aod ? '#000' : rgb(mix(COL.tealDark, COL.tealShade, clamp(0.3 + 0.4 * I, 0, 1)));
   g.fill();
-  const glass = I >= 1 ? COL.lamp : rgb(mix(COL.lampDeep, [255, 122, 46], clamp(I, 0, 1)));
+  g.strokeStyle = brass;
+  g.lineWidth = aod ? 1 : 1.25;
+  g.stroke();
+  if (!aod) {
+    const glass = I >= 1 ? COL.lamp : rgb(mix(COL.lampDeep, [255, 122, 46], clamp(I, 0, 1)));
+    g.beginPath();
+    g.arc(L[0], L[1], 6.1, 0, TAU);
+    g.fillStyle = glass;
+    g.fill();
+  }
+  g.save();
+  g.translate(...L);
+  const lean = 1 - 2 * Math.sin(An.a);
+  const height = aod ? 4 : clamp(1.5 + 3.2 * I, 1.5, 5.7);
   g.beginPath();
-  g.arc(L[0], L[1], 5.5, 0, TAU);
-  g.fillStyle = glass;
+  g.moveTo(lean, -height);
+  g.bezierCurveTo(lean - 1, 0, 3.3, -1, 3.3, 1.8);
+  g.bezierCurveTo(3.3, 5.4, -3.4, 5.4, -3.4, 1.6);
+  g.quadraticCurveTo(-3.4, -1, lean, -height);
+  g.fillStyle = aod ? '#a64b1b' : I >= 0.5 ? COL.hot : rgb([255, 170, 110], I * 1.6);
   g.fill();
-  g.beginPath();
-  g.arc(L[0], L[1], clamp(1.2 + 1.6 * I, 1, 4), 0, TAU);
-  g.fillStyle = I >= 0.5 ? COL.hot : rgb([255, 170, 110], I * 1.6);
-  g.fill();
+  g.restore();
 }
 
 // ---- sequences

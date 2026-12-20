@@ -168,7 +168,7 @@ export const art: FaceArt['art'] = {
   colon: picture(() => g.colon(g.TIME_Y, 'brass')),
   ambient: picture(() => {
     g.colon(g.TIME_Y, 'outline');
-    g.ambientRing();
+    g.ambientDial();
   }),
 };
 
@@ -188,6 +188,14 @@ const digits = '0123456789';
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZĄŚŹ ';
 const tiny = (k: string, chars: string, shadow: string | null = 'm') =>
   font(6, 12, chars, (ch) => g.text(ch, 0, 2, k, shadow));
+// The two upper readouts sit on the moving sky. Give the type a continuous
+// enamel backing, as wide as the current number, clear of the window bars.
+const enamel = (k: string, chars: string) =>
+  font(6, 12, chars, (ch) => {
+    g.R(0, 1, 6, 9, '1');
+    g.R(0, 10, 6, 1, '4');
+    g.glyph(ch, 0, 2, k);
+  });
 export const fonts: FaceArt['fonts'] = {
   brass: font(16, 26, digits, (ch) => g.digit(ch, 1, 1, 2, 'brass')),
   outline: font(16, 26, digits, (ch) => g.digit(ch, 1, 1, 2, 'outline')),
@@ -196,8 +204,8 @@ export const fonts: FaceArt['fonts'] = {
   sign: tiny('w', digits + alphabet, '1'),
   date: tiny('7', digits + alphabet, '1'),
   drum: tiny('w', digits, null),
-  ink4: tiny('4', '0'),
-  inkw: tiny('w', `${digits}-°`),
+  ink4: enamel('5', '0'),
+  inkw: enamel('w', `${digits}-°`),
   ink5: tiny('5', 'BPM%-°'),
   ink7: tiny('7', `${digits + alphabet}-°`),
   inkd: tiny('d', `${digits}/`),
