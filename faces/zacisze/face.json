@@ -1,0 +1,95 @@
+{
+  "id": "zacisze",
+  "version": 1,
+  "name": {
+    "en": "Retreat",
+    "pl": "Zacisze"
+  },
+  "category": "fantasy",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:32",
+  "active": [
+    {
+      "type": "image",
+      "art": "hills"
+    },
+    {
+      "type": "sequence",
+      "art": "snowLeft",
+      "fps": 12,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "snowRight",
+      "fps": 13,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "hearth",
+      "fps": 12,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[WEATHER.IS_AVAILABLE] == 1 && [WEATHER.IS_ERROR] == 0",
+          "layers": [
+            {
+              "type": "sequence",
+              "art": "crystal",
+              "fps": 10,
+              "loops": "forever",
+              "still": 0
+            },
+            {
+              "type": "text",
+              "box": [222, 65, 84, 38],
+              "size": 34,
+              "color": "#FFFFFF",
+              "font": "barlow_semi_condensed_bold",
+              "template": "%d°",
+              "values": ["[WEATHER.TEMPERATURE]"]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "text",
+          "box": [167, 65, 146, 38],
+          "size": 30,
+          "color": "#ffffff",
+          "font": "barlow_semi_condensed_bold",
+          "template": "%s %s",
+          "values": ["[DAY_Z]", "[MONTH_S]"],
+          "upper": true
+        }
+      ]
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 153,
+      "slots": [["hh_10", 106], ["hh_1", 181], ["mm_10", 299], ["mm_1", 374]]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dim"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 153,
+      "slots": [["hh_10", 106], ["hh_1", 181], ["mm_10", 299], ["mm_1", 374]]
+    }
+  ]
+}

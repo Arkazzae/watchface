@@ -1,0 +1,121 @@
+{
+  "id": "shiba",
+  "version": 1,
+  "name": {
+    "en": "Shiba",
+    "pl": "Shiba"
+  },
+  "category": "fantasy",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:32",
+  "active": [
+    {
+      "type": "image",
+      "art": "portrait"
+    },
+    {
+      "type": "sequence",
+      "art": "blink",
+      "fps": 24,
+      "loops": "forever",
+      "still": 0,
+      "pause": 3
+    },
+    {
+      "type": "sequence",
+      "art": "pant",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[WEATHER.IS_AVAILABLE] == 1 && [WEATHER.IS_ERROR] == 0",
+          "layers": [
+            {
+              "type": "when",
+              "cases": [
+                {
+                  "if": "[WEATHER.CONDITION] == 8 || [WEATHER.CONDITION] == 1",
+                  "layers": [
+                    {
+                      "type": "sequence",
+                      "art": "sun",
+                      "fps": 12,
+                      "loops": "forever",
+                      "still": 0
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "type": "image",
+                  "art": "cloud"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "box": [271, 65, 92, 42],
+              "size": 39,
+              "color": "#FFF9E6",
+              "font": "barlow_semi_condensed_bold",
+              "template": "%d°",
+              "values": ["[WEATHER.TEMPERATURE]"]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "text",
+          "box": [208, 65, 140, 43],
+          "size": 33,
+          "color": "#FFF9E6",
+          "font": "barlow_semi_condensed_bold",
+          "template": "%s %s",
+          "values": ["[DAY_Z]", "[MONTH_S]"],
+          "upper": true
+        }
+      ]
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 167,
+      "slots": [["hh_10", 68], ["hh_1", 151]]
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 297,
+      "slots": [["mm_10", 68], ["mm_1", 151]]
+    },
+    {
+      "type": "sequence",
+      "art": "love",
+      "fps": 20,
+      "play": "tap",
+      "before": "hide",
+      "after": "hide"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 167,
+      "slots": [["hh_10", 68], ["hh_1", 151]]
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 297,
+      "slots": [["mm_10", 68], ["mm_1", 151]]
+    }
+  ]
+}

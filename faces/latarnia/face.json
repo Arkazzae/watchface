@@ -1,0 +1,57 @@
+{
+  "id": "latarnia",
+  "version": 1,
+  "name": {
+    "en": "Lighthouse",
+    "pl": "Latarnia"
+  },
+  "category": "fantasy",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:32",
+  "active": [
+    {
+      "type": "image",
+      "art": "coast"
+    },
+    {
+      "type": "sequence",
+      "art": "beam",
+      "fps": 12,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "shimmer",
+      "fps": 10,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "north",
+      "fps": 10,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 118,
+      "slots": [["hh_10", 120], ["hh_1", 185], ["mm_10", 284], ["mm_1", 349]]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dim"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 118,
+      "slots": [["hh_10", 120], ["hh_1", 185], ["mm_10", 284], ["mm_1", 349]]
+    }
+  ]
+}

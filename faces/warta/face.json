@@ -1,0 +1,56 @@
+{
+  "id": "warta",
+  "version": 1,
+  "name": {
+    "en": "Vigil",
+    "pl": "Warta"
+  },
+  "category": "gaming",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:32",
+  "active": [
+    {
+      "type": "image",
+      "art": "watch"
+    },
+    {
+      "type": "sequence",
+      "art": "flame",
+      "fps": 14,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "steel",
+      "fps": 15,
+      "loops": "forever",
+      "still": 0,
+      "pause": 1
+    },
+    {
+      "type": "image",
+      "art": "lives",
+      "frame": "[BATTERY_PERCENT] > 66 ? 3 : [BATTERY_PERCENT] > 33 ? 2 : [BATTERY_PERCENT] > 0 ? 1 : 0"
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 148,
+      "slots": [["hh_10", 124], ["hh_1", 187], ["mm_10", 293], ["mm_1", 356]]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dim"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 148,
+      "slots": [["hh_10", 124], ["hh_1", 187], ["mm_10", 293], ["mm_1", 356]]
+    }
+  ]
+}

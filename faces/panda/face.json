@@ -1,0 +1,76 @@
+{
+  "id": "panda",
+  "version": 1,
+  "name": {
+    "en": "Red Panda",
+    "pl": "Panda"
+  },
+  "category": "fantasy",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:32",
+  "active": [
+    {
+      "type": "image",
+      "art": "portrait"
+    },
+    {
+      "type": "sequence",
+      "art": "blink",
+      "fps": 24,
+      "loops": "forever",
+      "still": 0,
+      "pause": 2.5
+    },
+    {
+      "type": "sequence",
+      "art": "fireflies",
+      "fps": 12,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "moth",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "text",
+      "box": [182, 65, 116, 32],
+      "size": 24,
+      "color": "#FFF7E0",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]"],
+      "upper": true
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 341,
+      "slots": [["hh_10", 94], ["hh_1", 178], ["mm_10", 302], ["mm_1", 386]]
+    },
+    {
+      "type": "sequence",
+      "art": "love",
+      "fps": 20,
+      "play": "tap",
+      "before": "hide",
+      "after": "hide"
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dots"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 341,
+      "slots": [["hh_10", 94], ["hh_1", 178], ["mm_10", 302], ["mm_1", 386]]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "cios",
+  "version": 1,
+  "name": {
+    "en": "Punch",
+    "pl": "Cios"
+  },
+  "category": "gaming",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:32",
+  "active": [
+    {
+      "type": "image",
+      "art": "cover"
+    },
+    {
+      "type": "sequence",
+      "art": "impact",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0,
+      "pause": 1
+    },
+    {
+      "type": "sequence",
+      "art": "flash",
+      "fps": 20,
+      "play": "tap",
+      "before": "hide",
+      "after": "hide"
+    },
+    {
+      "type": "sequence",
+      "art": "heart",
+      "fps": 14,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 269,
+      "slots": [["hh_10", 106]]
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 264,
+      "slots": [["hh_1", 180]]
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 255,
+      "slots": [["mm_10", 299]]
+    },
+    {
+      "type": "digits",
+      "font": "time",
+      "y": 250,
+      "slots": [["mm_1", 379]]
+    },
+    {
+      "type": "text",
+      "box": [176, 392, 58, 43],
+      "size": 37,
+      "color": "#17151A",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%s",
+      "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+    },
+    {
+      "type": "text",
+      "box": [276, 392, 73, 43],
+      "size": 33,
+      "color": "#17151A",
+      "font": "barlow_semi_condensed_bold",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dim"
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 269,
+      "slots": [["hh_10", 106]]
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 264,
+      "slots": [["hh_1", 180]]
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 255,
+      "slots": [["mm_10", 299]]
+    },
+    {
+      "type": "digits",
+      "font": "dim",
+      "y": 250,
+      "slots": [["mm_1", 379]]
+    }
+  ]
+}
