@@ -1,6 +1,6 @@
 {
   "id": "stadion",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Stadium",
     "pl": "Stadion"
@@ -92,6 +92,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

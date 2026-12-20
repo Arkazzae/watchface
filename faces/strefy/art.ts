@@ -1,4 +1,5 @@
 import { arc, at, c, curves, grad, line, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { bolt, clock, colon, footprints, ice, white } from '../shared/sport13.ts';
 
 const inks = ['#0095ff', '#00e944', '#ffe500', '#ff790e', '#ff123c'];
@@ -66,6 +67,13 @@ function ambient() {
 }
 
 export const art = {
+  etch: etching(
+    ['#407dae', 'M173 380 V370 H192 V380'],
+    ['#36945e', 'M201 380 V362 H220 V380'],
+    ['#ba9f39', 'M230 380 V354 H249 V380'],
+    ['#ba6f38', 'M259 380 V346 H278 V380'],
+    ['#a73539', 'M288 380 V338 H307 V380'],
+  ),
   dial,
   ambient,
   horizon: { frames: 48, draw: horizon },

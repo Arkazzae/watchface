@@ -1,4 +1,5 @@
 import { arc, at, box, c, curves, disc, grad, line, type Paint, poly, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { clock, colon, heartbeat, white } from '../shared/sport13.ts';
 
 const lime = '#dbff00';
@@ -107,6 +108,14 @@ function ambient() {
 }
 
 export const art = {
+  etch: etching(
+    [
+      '#859b32',
+      'M272 93 A9 9 0 1 1 290 93 A9 9 0 1 1 272 93 M200 110 L234 95 L267 105 L281 123 L307 109 M264 106 L235 130 L264 144 L247 165 M236 130 L206 153 L172 149',
+      4,
+    ],
+    ['#646d43', 'M176 122 H225 M160 132 H194'],
+  ),
   dial,
   ambient,
   rim: { frames: 23, draw: rim },

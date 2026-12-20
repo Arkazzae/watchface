@@ -1,9 +1,14 @@
 import type { FaceArt } from '@watchface/render';
 import { arc, c, disc, radial, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { figures } from '../shared/warsztat-type.ts';
 
 const lemon = '#fff900';
 export const art: FaceArt['art'] = {
+  etch: etching(
+    ['#a0903b', 'M401 192 A6 6 0 1 0 413 192 A6 6 0 1 0 401 192 M404 302 A3 3 0 1 0 410 302 A3 3 0 1 0 404 302', 2.8],
+    ['#756d38', 'M395 165 L399 172 M390 333 L397 318', 2.4],
+  ),
   calendar() {
     disc(418, 247, 39, lemon);
   },

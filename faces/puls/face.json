@@ -1,6 +1,6 @@
 {
   "id": "puls",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Pulse",
     "pl": "Puls"
@@ -152,6 +152,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

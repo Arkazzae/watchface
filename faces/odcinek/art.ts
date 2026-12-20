@@ -1,4 +1,5 @@
 import { at, box, c, curves, disc, line, poly } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { clock, colon, heartbeat, ice, stopwatch, white } from '../shared/sport13.ts';
 
 const lime = '#daff04';
@@ -65,6 +66,7 @@ function ambient() {
 }
 
 export const art = {
+  etch: etching(['#96aa46', 'M193 333 L203 339 L193 345 M287 333 L277 339 L287 345 M214 339 H266 M240 328 V350', 2.6]),
   dial,
   ambient,
   seconds: {

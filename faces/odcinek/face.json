@@ -1,6 +1,6 @@
 {
   "id": "odcinek",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Split",
     "pl": "Odcinek"
@@ -125,6 +125,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

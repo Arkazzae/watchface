@@ -1,5 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { c, disc, radial, rng, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { figures } from '../shared/warsztat-type.ts';
 
 // One separable box-blur pass in each direction. All relief work happens at bake time.
@@ -83,6 +84,10 @@ function ball(x: number, y: number, r: number) {
   disc(x, y, r, radial(x - r * 0.42, y - r * 0.56, r * 1.65, '#fff8cb', '#ffa340', '#ff6900', '#a92800'));
 }
 export const art: FaceArt['art'] = {
+  etch: etching(
+    ['#a6643e', 'M397 291 A10 10 0 1 0 417 291 A10 10 0 1 0 397 291 M424 230 Q415 232 414 241'],
+    ['#5d6596', 'M425 309 A5 5 0 1 0 435 309 A5 5 0 1 0 425 309 M398 200 A7 7 0 1 0 412 200 A7 7 0 1 0 398 200'],
+  ),
   float: {
     frames: 60,
     draw(frame) {

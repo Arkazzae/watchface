@@ -1,6 +1,6 @@
 {
   "id": "zryw",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Dash",
     "pl": "Zryw"
@@ -123,6 +123,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

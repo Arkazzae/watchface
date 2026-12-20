@@ -1,4 +1,5 @@
 import { arc, at, c, grad, line, radial, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { bolt, clock, heartbeat, ice } from '../shared/sport13.ts';
 
 const violet = '#ab60ff';
@@ -48,6 +49,11 @@ function ambient() {
 }
 
 export const art = {
+  etch: etching([
+    '#8858ae',
+    'M170 82 L176 65 L210 60 L215 77 Z M265 77 L270 60 L304 65 L310 82 Z M195 63 L196 79 M284 79 L285 63 M179 83 L174 95 M301 83 L306 95',
+    2.5,
+  ]),
   dial,
   ambient,
   meter: { frames: 21, draw: power },

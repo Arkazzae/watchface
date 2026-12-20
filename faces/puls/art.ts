@@ -1,4 +1,5 @@
 import { arc, at, c, curves, disc, grad, line, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { battery, clock, footprints, heartbeat, ice, white } from '../shared/sport13.ts';
 
 const red = '#ff3b22';
@@ -65,6 +66,7 @@ function ambient() {
 }
 
 export const art = {
+  etch: etching(['#964336', 'M139 344 H189 L201 334 L215 350 L228 306 L247 371 L261 331 L272 348 L283 340 H341', 2.5]),
   dial,
   rise: { frames: 48, draw: ribbon },
   fall: {

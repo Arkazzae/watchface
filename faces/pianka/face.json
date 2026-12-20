@@ -1,6 +1,6 @@
 {
   "id": "pianka",
-  "version": 1,
+  "version": 2,
   "name": {
     "pl": "Pianka",
     "en": "Foam"
@@ -38,6 +38,10 @@
     }
   ],
   "ambient": [
+    {
+      "type": "image",
+      "art": "etch"
+    },
     {
       "type": "digits",
       "font": "dimpearl",

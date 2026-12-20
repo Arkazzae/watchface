@@ -1,4 +1,5 @@
 import { c, grad, line, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { clock, footprints, heartbeat, white } from '../shared/sport13.ts';
 
 const tracks = [
@@ -44,6 +45,10 @@ function ambient() {
 }
 
 export const art = {
+  etch: etching(
+    ['#a2a3a2', 'M31 297 H76 M76 277 H122 M122 256 H159', 3],
+    ['#ac6328', 'M53 268 L53 246 M45 252 L53 243 L61 252', 2.7],
+  ),
   dial,
   ambient,
   relay: { frames: 48, draw: (frame: number) => lanes(frame / 47) },

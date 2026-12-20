@@ -1,6 +1,6 @@
 {
   "id": "kropka",
-  "version": 1,
+  "version": 2,
   "name": {
     "pl": "Kropka",
     "en": "Dot"
@@ -58,6 +58,10 @@
     }
   ],
   "ambient": [
+    {
+      "type": "image",
+      "art": "etch"
+    },
     {
       "type": "digits",
       "font": "outline",

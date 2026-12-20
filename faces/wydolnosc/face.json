@@ -1,6 +1,6 @@
 {
   "id": "wydolnosc",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Endurance",
     "pl": "Wydolność"
@@ -186,6 +186,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

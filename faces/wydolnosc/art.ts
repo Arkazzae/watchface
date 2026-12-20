@@ -1,4 +1,5 @@
 import { arc, at, c, curves, disc, grad, line, poly, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { battery, chase, clock, colon, footprints, heartbeat, ice, white } from '../shared/sport13.ts';
 
 const blue = '#0b83ff';
@@ -82,6 +83,11 @@ function ambient() {
 }
 
 export const art = {
+  etch: etching([
+    '#376da9',
+    'M240 300 V323 L220 346 M240 323 L260 346 M226 327 Q203 300 193 354 Q188 379 210 369 L229 360 V340 M254 327 Q277 300 287 354 Q292 379 270 369 L251 360 V340',
+    2.8,
+  ]),
   dial,
   ambient,
   rings: { frames: 42, draw: rings },

@@ -1,4 +1,5 @@
 import { c, curves, grad, line, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { battery, clock, footprints, heartbeat, ice, white } from '../shared/sport13.ts';
 
 const magenta = '#ff00a3';
@@ -63,6 +64,14 @@ function ambient() {
 }
 
 export const art = {
+  etch: etching(
+    [
+      '#b33684',
+      'M214 384 L230 302 Q258 314 283 304 L275 340 Q251 347 223 335 M226 318 Q251 331 279 321 M243 307 L236 340 M264 307 L256 341',
+      2.6,
+    ],
+    ['#624784', 'M188 384 H255 M204 396 H227'],
+  ),
   dial,
   ambient,
   race: {

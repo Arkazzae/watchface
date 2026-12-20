@@ -1,4 +1,5 @@
 import { at, c, curves, grad, line, poly } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { clock, colon, footprints, heartbeat, ice, white } from '../shared/sport13.ts';
 
 const red = '#ff181a';
@@ -64,5 +65,11 @@ function ambient() {
   for (let x = 208; x <= 272; x += 16) poly([x, 330, x + 6, 330, x - 10, 352, x - 16, 352], red);
 }
 
-export const art = { dial, crown: { frames: 40, draw: crown }, heart: heartbeat(159, 124, 41, red), ambient };
+export const art = {
+  etch: etching(['#913232', 'M151 99 H185 M196 99 H263 M116 111 H144 M155 111 H254', 2.4]),
+  dial,
+  crown: { frames: 40, draw: crown },
+  heart: heartbeat(159, 124, 41, red),
+  ambient,
+};
 export const fonts = clock({ width: 84, height: 124, slant: slope, cut: 'speed' }, red);

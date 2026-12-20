@@ -1,6 +1,6 @@
 {
   "id": "bieznia",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Track",
     "pl": "Bieżnia"
@@ -122,6 +122,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

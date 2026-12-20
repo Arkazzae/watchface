@@ -1,4 +1,5 @@
 import { at, c, grad, line, poly, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { clock, heartbeat } from '../shared/sport13.ts';
 
 const lime = '#cdff00';
@@ -34,6 +35,7 @@ function ambient() {
 }
 
 export const art = {
+  etch: etching(['#91a538', 'M258 39 L270 50 L252 59 M230 39 L242 50 L224 59 M202 39 L214 50 L196 59', 3.3]),
   ambient,
   left: { frames: 36, draw: streaks },
   right: {
