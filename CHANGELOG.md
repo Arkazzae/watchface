@@ -6,6 +6,10 @@ What is new in the faces and the app, release by release.
 
 ### New faces
 
+- **Dash.** A runner in lime strides across the dial above the time and your daily steps.
+- **Stadium.** Floodlights pulse over the lanes of a blue and violet stadium.
+- **Split.** Moving slashes and a seconds display keep time next to bold digits.
+- **Endurance.** Two rings turn in opposite directions as a glint travels along the step goal scale.
 - **Dahlia.** White hands and moving points of light trace a flower. Tap the petals for a burst of pollen.
 - **Lighthouse.** A beam sweeps over the water as the sunset shimmers under a sailboat.
 - **Punch.** A comic-book fist breaks through a cloud of speed lines. Tap the burst above the time for stars.

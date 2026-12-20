@@ -1,0 +1,134 @@
+{
+  "id": "zryw",
+  "version": 1,
+  "name": {
+    "en": "Dash",
+    "pl": "Zryw"
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:23",
+  "complications": [
+    {
+      "slotId": 1,
+      "name": {
+        "en": "Lower left",
+        "pl": "Dół po lewej"
+      },
+      "box": [84, 304, 129, 48],
+      "color": "#ceff00"
+    },
+    {
+      "slotId": 2,
+      "name": {
+        "en": "Lower right",
+        "pl": "Dół po prawej"
+      },
+      "box": [240, 304, 155, 48],
+      "color": "#fbfcfc"
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "dial"
+    },
+    {
+      "type": "image",
+      "art": "rim",
+      "frame": "[STEP_GOAL] > 0 ? ([STEP_COUNT] >= [STEP_GOAL] ? 22 : clamp(round([STEP_COUNT] * 22.0 / [STEP_GOAL]), 0, 21)) : 0"
+    },
+    {
+      "type": "sequence",
+      "art": "runner",
+      "fps": 25,
+      "loops": "forever",
+      "still": 1
+    },
+    {
+      "type": "image",
+      "art": "heart",
+      "frame": "[HEART_RATE] > 0 ? round(5 * clamp(1 - abs(fract([SECOND_MILLISECOND] * [HEART_RATE] / 60) - 0.24) * 5, 0, 1)) : 0"
+    },
+    {
+      "type": "text",
+      "box": [127, 304, 78, 48],
+      "size": 43,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#fbfcfc",
+      "template": "%s",
+      "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+    },
+    {
+      "type": "text",
+      "box": [286, 304, 92, 48],
+      "size": 40,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#fbfcfc",
+      "template": "%s%s",
+      "values": [
+        "[STEP_GOAL] > 0 && [STEP_COUNT] >= 0 ? floor(clamp([STEP_COUNT] * 100.0 / [STEP_GOAL], 0, 100)) : \"--\"",
+        "[STEP_GOAL] > 0 && [STEP_COUNT] >= 0 ? \"%\" : \"\""
+      ]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[STEP_COUNT] > 99999",
+          "layers": [
+            {
+              "type": "text",
+              "box": [178, 369, 125, 44],
+              "size": 34,
+              "font": "barlow_semi_condensed_bold",
+              "color": "#000000",
+              "template": "%s",
+              "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "text",
+          "box": [178, 369, 125, 44],
+          "size": 41,
+          "font": "barlow_semi_condensed_bold",
+          "color": "#000000",
+          "template": "%s",
+          "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "box": [159, 146, 163, 39],
+      "size": 34,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#fbfcfc",
+      "upper": true,
+      "template": "%d %s",
+      "values": ["[DAY]", "[MONTH_S]"]
+    },
+    {
+      "type": "digits",
+      "font": "hours",
+      "y": 242,
+      "slots": [["hh_10", 93], ["hh_1", 178], ["mm_10", 302], ["mm_1", 387]]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "outline",
+      "y": 242,
+      "slots": [["hh_10", 93], ["hh_1", 178], ["mm_10", 302], ["mm_1", 387]]
+    }
+  ]
+}
