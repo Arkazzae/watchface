@@ -1,0 +1,194 @@
+{
+  "id": "peletongiro",
+  "version": 1,
+  "name": {
+    "en": "Peloton · Giro",
+    "pl": "Peleton · Giro"
+  },
+  "variant": {
+    "family": "peleton",
+    "color": {
+      "en": "Giro",
+      "pl": "Giro"
+    },
+    "swatch": "#FF4896",
+    "order": 1
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-09-25T10:08:23",
+  "complications": [
+    {
+      "slotId": 1,
+      "name": {
+        "en": "Top",
+        "pl": "U góry"
+      },
+      "box": [149, 64, 178, 46],
+      "color": "#FF4896"
+    },
+    {
+      "slotId": 2,
+      "name": {
+        "en": "Lower left",
+        "pl": "Na dole po lewej"
+      },
+      "box": [90, 331, 136, 104],
+      "color": "#FF4896"
+    },
+    {
+      "slotId": 3,
+      "name": {
+        "en": "Lower right",
+        "pl": "Na dole po prawej"
+      },
+      "box": [262, 331, 144, 104],
+      "color": "#FF4896"
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "dial"
+    },
+    {
+      "type": "sequence",
+      "art": "wave",
+      "fps": 12,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "attack",
+      "fps": 20,
+      "play": "tap",
+      "before": "hide",
+      "after": "hide",
+      "still": 0
+    },
+    {
+      "type": "digits",
+      "font": "hours",
+      "y": 250,
+      "slots": [["hh_10", 83], ["hh_1", 177]]
+    },
+    {
+      "type": "digits",
+      "font": "minutes",
+      "y": 250,
+      "slots": [["mm_10", 303], ["mm_1", 397]]
+    },
+    {
+      "type": "text",
+      "font": "charge",
+      "bitmap": true,
+      "box": [185, 64, 106, 46],
+      "size": 46,
+      "spacing": -0.174,
+      "template": "%s",
+      "values": ["[BATTERY_PERCENT]"]
+    },
+    {
+      "type": "text",
+      "font": "readings",
+      "bitmap": true,
+      "box": [90, 333, 136, 68],
+      "size": 68,
+      "spacing": -0.147,
+      "template": "%s",
+      "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[STEP_COUNT] >= 1000000",
+          "layers": [
+            {
+              "type": "text",
+              "font": "readings",
+              "bitmap": true,
+              "box": [263, 333, 140, 68],
+              "size": 36,
+              "spacing": -0.147,
+              "template": "%s",
+              "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+            }
+          ]
+        },
+        {
+          "if": "[STEP_COUNT] >= 100000",
+          "layers": [
+            {
+              "type": "text",
+              "font": "readings",
+              "bitmap": true,
+              "box": [263, 333, 140, 68],
+              "size": 43,
+              "spacing": -0.147,
+              "template": "%s",
+              "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+            }
+          ]
+        },
+        {
+          "if": "[STEP_COUNT] >= 10000",
+          "layers": [
+            {
+              "type": "text",
+              "font": "readings",
+              "bitmap": true,
+              "box": [263, 333, 140, 68],
+              "size": 51,
+              "spacing": -0.147,
+              "template": "%s",
+              "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "text",
+          "font": "readings",
+          "bitmap": true,
+          "box": [263, 333, 140, 68],
+          "size": 68,
+          "spacing": -0.147,
+          "template": "%s",
+          "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "size": 27,
+      "color": "#FF4896",
+      "spacing": 0.05,
+      "box": [270, 401, 118, 34],
+      "template": "%s",
+      "values": ["[LANGUAGE_CODE] == \"pl\" ? \"KROKI\" : \"STEPS\""]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dim"
+    },
+    {
+      "type": "digits",
+      "font": "hours_dim",
+      "y": 250,
+      "slots": [["hh_10", 83], ["hh_1", 177]]
+    },
+    {
+      "type": "digits",
+      "font": "minutes_dim",
+      "y": 250,
+      "slots": [["mm_10", 303], ["mm_1", 397]]
+    }
+  ]
+}

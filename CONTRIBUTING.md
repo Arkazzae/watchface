@@ -73,6 +73,16 @@ step bar as a plain rectangle and lays a picture of the screen over it, with a h
 the bar. Artwork is drawn at twice the size and scaled down, and each layer is cropped to its
 visible pixels.
 
+### Optional readings
+
+On a black dial, place up to eight `complications` over active readings. Each entry needs
+a stable numeric `slotId`, a localized `name`, a `box` of `[x, y, width, height]` and a text
+`color`. See `faces/peleton/face.json`. The built-in reading is visible in previews and on
+the watch until the wearer selects a short text provider. Its text replaces the entire
+rectangle, including any units and icons. Leave room for the longest value in each language.
+Slots at least 80 pixels tall also show the provider's title. Keep slots clear of tap targets.
+The always-on view omits provider data.
+
 ### Colors and motion
 
 Give each color its own face ID, version, localized name and preview. Use a shared
