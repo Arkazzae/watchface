@@ -1,0 +1,184 @@
+{
+  "id": "sprint",
+  "version": 1,
+  "name": {
+    "en": "Sprint · Volt",
+    "pl": "Sprint · Volt"
+  },
+  "variant": {
+    "family": "sprint",
+    "color": {
+      "en": "Volt",
+      "pl": "Volt"
+    },
+    "swatch": "#CCFF00",
+    "order": 0
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-09-25T10:08:23",
+  "complications": [
+    {
+      "slotId": 1,
+      "name": {
+        "en": "Upper left",
+        "pl": "Góra po lewej"
+      },
+      "box": [109, 91, 102, 44],
+      "color": "#CCFF00"
+    },
+    {
+      "slotId": 2,
+      "name": {
+        "en": "Upper right",
+        "pl": "Góra po prawej"
+      },
+      "box": [230, 90, 139, 44],
+      "color": "#0CDB7D"
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "track"
+    },
+    {
+      "type": "image",
+      "art": "progress",
+      "frame": "[STEP_GOAL] > 0 ? ([STEP_COUNT] >= [STEP_GOAL] ? 11 : clamp(round([STEP_COUNT] * 11.0 / [STEP_GOAL]), 0, 10)) : 0"
+    },
+    {
+      "type": "sequence",
+      "art": "sweep",
+      "fps": 10,
+      "loops": "forever",
+      "pause": 1
+    },
+    {
+      "type": "image",
+      "art": "heart",
+      "frame": "[HEART_RATE] > 0 ? round(4 * clamp(1 - abs(fract([SECOND_MILLISECOND] * [HEART_RATE] / 60) - 0.24) * 5, 0, 1)) : 0"
+    },
+    {
+      "type": "text",
+      "bitmap": true,
+      "font": "readings",
+      "box": [144, 92, 66, 40],
+      "size": 40,
+      "template": "%s",
+      "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+    },
+    {
+      "type": "image",
+      "art": "battery",
+      "frame": "clamp(round([BATTERY_PERCENT] / 25.0), 0, 4)"
+    },
+    {
+      "type": "text",
+      "bitmap": true,
+      "font": "readings",
+      "box": [276, 92, 88, 40],
+      "size": 40,
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    },
+    {
+      "type": "digits",
+      "font": "hours",
+      "y": 233,
+      "slots": [["hh_10", 87], ["hh_1", 178]]
+    },
+    {
+      "type": "digits",
+      "font": "minutes",
+      "y": 233,
+      "slots": [["mm_10", 303], ["mm_1", 394]]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[STEP_COUNT] > 99999",
+          "layers": [
+            {
+              "type": "text",
+              "bitmap": true,
+              "font": "readings",
+              "box": [175, 324, 176, 68],
+              "size": 40,
+              "template": "%d",
+              "values": ["[STEP_COUNT]"]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "text",
+          "bitmap": true,
+          "font": "steps",
+          "box": [175, 324, 176, 68],
+          "size": 58,
+          "template": "%d",
+          "values": ["[STEP_COUNT]"]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "box": [148, 393, 184, 30],
+      "size": 23,
+      "font": "barlow_semi_condensed_bold",
+      "spacing": 0.034,
+      "color": "#0CDB7D",
+      "template": "%s %s",
+      "values": [
+        "[LANGUAGE_CODE] == \"pl\" ? ([STEP_GOAL] > 0 ? \"CEL\" : \"BRAK CELU\") : ([STEP_GOAL] > 0 ? \"GOAL\" : \"NO GOAL\")",
+        "[STEP_GOAL] > 0 ? [STEP_GOAL] : \"\""
+      ]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[LANGUAGE_CODE] == \"pl\"",
+          "layers": [
+            {
+              "type": "sequence",
+              "art": "finishPl",
+              "fps": 20,
+              "play": "tap"
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "sequence",
+          "art": "finishEn",
+          "fps": 20,
+          "play": "tap"
+        }
+      ]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "dimhours",
+      "y": 233,
+      "slots": [["hh_10", 87], ["hh_1", 178]]
+    },
+    {
+      "type": "digits",
+      "font": "dimminutes",
+      "y": 233,
+      "slots": [["mm_10", 303], ["mm_1", 394]]
+    }
+  ]
+}

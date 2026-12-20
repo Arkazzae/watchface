@@ -12,6 +12,7 @@ What is new in the faces and the app, release by release.
 - **Nocturne.** Roman numerals frame a black dial with steps at twelve and a weekday hand and date window at six. Hide the step count or show just the time. Choose Champagne, Steel or Rose Gold.
 - **Peloton.** Tap the bars above the time to send a wave of color across the dial. Battery, heart rate and steps can make way for cycling data from compatible apps. Choose Leader, Giro or Road.
 - **Ronin.** A scarf flutters under a setting sun as leaves blow past. Tap the swordsman to draw his katana. Choose Vermilion, Indigo or Sakura.
+- **Sprint.** Follow your step goal around the rim. Tap the time to see the goal beneath your step count. Choose Volt, Blaze or Frost.
 
 ## 0.2.1 - 2026-12-18
 
