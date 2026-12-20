@@ -6,6 +6,8 @@ What is new in the faces and the app, release by release.
 
 ### New faces
 
+- **Chicane.** Tap the winding track to uncover the steps remaining to your goal. Choose Relay, Wave or Pulse.
+- **Fox.** Fireflies dance around a sleeping fox. Tap its head to wake it up. Choose Woodland, Frost or Heather.
 - **Kaseta.** Watch the tape reels turn and the seconds flip between them. Tap the cassette window to fast-forward. Choose Stereo, Mint or Chrome.
 - **Koi.** Two koi swim around the time. Tap the lotus to send ripples across the pond. Choose Jade, Indigo or Ink.
 - **Night Train.** A cat watches the city pass through a rainy train window. Tap the cat to make it turn around. Choose Neon, Amber or Polar.

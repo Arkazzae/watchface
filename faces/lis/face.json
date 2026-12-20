@@ -1,0 +1,97 @@
+{
+  "id": "lis",
+  "version": 1,
+  "name": {
+    "en": "Fox · Woodland",
+    "pl": "Lis · Knieja"
+  },
+  "variant": {
+    "family": "lis",
+    "color": {
+      "en": "Woodland",
+      "pl": "Knieja"
+    },
+    "swatch": "#FF7928",
+    "order": 0
+  },
+  "category": "fantasy",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:37",
+  "active": [
+    {
+      "type": "image",
+      "art": "forest"
+    },
+    {
+      "type": "sequence",
+      "art": "left",
+      "fps": 10,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "right",
+      "fps": 10,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "image",
+      "art": "body",
+      "shift": ["0", "-2.8 * sin([SECOND_MILLISECOND] * 1.57079633)"]
+    },
+    {
+      "type": "sequence",
+      "art": "wake",
+      "fps": 16,
+      "play": "tap",
+      "still": 0,
+      "before": "still",
+      "after": "still"
+    },
+    {
+      "type": "image",
+      "art": "brush",
+      "shift": ["0", "-1.2 * sin([SECOND_MILLISECOND] * 1.57079633 - 0.6)"]
+    },
+    {
+      "type": "image",
+      "art": "garden"
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [103, 64, 274, 25],
+      "size": 21,
+      "color": "#fff3c9",
+      "template": "%s  %s  %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]", "[MONTH_S]"],
+      "upper": true,
+      "spacing": 0.07
+    },
+    {
+      "type": "image",
+      "art": "colon"
+    },
+    {
+      "type": "digits",
+      "font": "clock",
+      "y": 132,
+      "slots": [["hh_10", 132], ["hh_1", 194], ["mm_10", 286], ["mm_1", 348]]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dim"
+    },
+    {
+      "type": "digits",
+      "font": "dimclock",
+      "y": 132,
+      "slots": [["hh_10", 132], ["hh_1", 194], ["mm_10", 286], ["mm_1", 348]]
+    }
+  ]
+}

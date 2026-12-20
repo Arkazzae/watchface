@@ -1,0 +1,120 @@
+{
+  "id": "wirazimpuls",
+  "version": 1,
+  "name": {
+    "en": "Chicane · Pulse",
+    "pl": "Wiraż · Impuls"
+  },
+  "variant": {
+    "family": "wiraz",
+    "color": {
+      "en": "Pulse",
+      "pl": "Impuls"
+    },
+    "swatch": "#FF3ED0",
+    "order": 2
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:37",
+  "active": [
+    {
+      "type": "image",
+      "art": "edge"
+    },
+    {
+      "type": "sequence",
+      "art": "left",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0,
+      "pause": 1
+    },
+    {
+      "type": "sequence",
+      "art": "right",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0,
+      "pause": 1
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [117, 214, 105, 52],
+      "size": 28,
+      "color": "#fff9ed",
+      "template": "%s",
+      "values": ["[LANGUAGE_CODE] == \"pl\" ? \"DO CELU\" : \"TO GO\""]
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [222, 214, 143, 52],
+      "size": 36,
+      "color": "#FF92B7",
+      "template": "%s",
+      "values": ["[STEP_GOAL] > 0 ? ([STEP_COUNT] >= [STEP_GOAL] ? 0 : [STEP_GOAL] - [STEP_COUNT]) : \"--\""]
+    },
+    {
+      "type": "sequence",
+      "art": "gate",
+      "fps": 20,
+      "play": "tap",
+      "still": 0,
+      "before": "still",
+      "after": "still"
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [108, 64, 205, 29],
+      "size": 26,
+      "color": "#fff9ed",
+      "template": "%s  %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY_Z]"],
+      "upper": true,
+      "spacing": 0.03
+    },
+    {
+      "type": "text",
+      "font": "barlow_semi_condensed_bold",
+      "box": [228, 420, 120, 37],
+      "size": 32,
+      "color": "#fff9ed",
+      "template": "%d",
+      "values": ["[STEP_COUNT]"]
+    },
+    {
+      "type": "digits",
+      "font": "hours",
+      "y": 151,
+      "slots": [["hh_10", 148], ["hh_1", 256]]
+    },
+    {
+      "type": "digits",
+      "font": "minutes",
+      "y": 345,
+      "slots": [["mm_10", 224], ["mm_1", 332]]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "dim"
+    },
+    {
+      "type": "digits",
+      "font": "dimhours",
+      "y": 151,
+      "slots": [["hh_10", 148], ["hh_1", 256]]
+    },
+    {
+      "type": "digits",
+      "font": "dimminutes",
+      "y": 345,
+      "slots": [["mm_10", 224], ["mm_1", 332]]
+    }
+  ]
+}
