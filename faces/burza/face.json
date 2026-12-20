@@ -1,6 +1,6 @@
 {
   "id": "burza",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Storm",
     "pl": "Burza"
@@ -315,6 +315,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

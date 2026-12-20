@@ -1,6 +1,6 @@
 {
   "id": "sygnal",
-  "version": 1,
+  "version": 2,
   "name": {
     "pl": "Sygnał",
     "en": "Signal"
@@ -134,6 +134,10 @@
     {
       "type": "image",
       "art": "dim"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "hand",

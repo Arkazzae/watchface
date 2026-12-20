@@ -1,6 +1,6 @@
 {
   "id": "pelnia",
-  "version": 1,
+  "version": 2,
   "name": {
     "pl": "Pełnia",
     "en": "Full Moon"
@@ -58,6 +58,10 @@
     {
       "type": "image",
       "art": "dim"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "hand",

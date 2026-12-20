@@ -1,5 +1,6 @@
 import type { FaceArt } from '@watchface/render';
 import { c, clearShadow, curves, disc, grad, line, pixels, radial, rng, shine } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { alpha, clamp, colon, figures, forecast, mix } from '../shared/teren.ts';
 import { noise } from '../shared/teren-mountains.ts';
 
@@ -131,6 +132,10 @@ function drop() {
 
 export const { art, fonts }: FaceArt = {
   art: {
+    etch: etching(
+      ['#7463a0', 'M194 303 L171 345 M231 308 L197 369 M266 308 L249 337 M301 307 L270 363 M319 340 L308 358', 2.8],
+      ['#555977', 'M151 383 H200 M211 383 H272 M221 396 H242 M291 373 H330'],
+    ),
     thunderhead,
     shower: { frames: 30, draw: shower },
     lightning: { frames: 52, draw: lightning },

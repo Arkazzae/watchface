@@ -16,6 +16,7 @@ import {
   shine,
   TAU,
 } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { dimPin, gold, moon, needle, numerals, pivot, raised, sparkle, stardust } from '../shared/warsztat-sky.ts';
 
 const navy = '#061e40';
@@ -114,6 +115,13 @@ function hand(length: number, w: number, r: number) {
   };
 }
 export const art: FaceArt['art'] = {
+  etch: etching(
+    [
+      '#856f49',
+      'M240 87 L246 118 L270 124 L246 130 L240 161 L234 130 L210 124 L234 118 Z M185 137 H195 M190 132 V142 M281 90 V106 M273 98 H289',
+    ],
+    ['#655336', 'M215 105 Q229 88 253 95 M267 139 Q254 156 229 153'],
+  ),
   porcelain,
   twinkle: { frames: 48, draw: twinkle },
   comet: { frames: 27, draw: comet },

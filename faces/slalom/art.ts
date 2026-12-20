@@ -1,5 +1,6 @@
 import type { FaceArt } from '@watchface/render';
 import { arc, box, c, clearShadow, curves, grad, line, shine, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { clamp, colon, feet, figures, heart, type Point, track } from '../shared/teren.ts';
 import { mountains, ridgeLine } from '../shared/teren-mountains.ts';
 import { plume, skier } from '../shared/teren-skier.ts';
@@ -113,6 +114,11 @@ function gauges() {
 }
 export const { art, fonts }: FaceArt = {
   art: {
+    etch: etching([
+      '#527a8e',
+      'M215 170 L211 145 H232 L236 169 M212 157 H234 M271 227 L267 201 H286 L290 227 M270 213 H287',
+      2.4,
+    ]),
     slope,
     carve: { frames: 90, draw: carve },
     gauges,

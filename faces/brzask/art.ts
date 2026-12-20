@@ -15,6 +15,7 @@ import {
   shine,
   TAU,
 } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { alpha, battery, clamp, colon, feet, figures, flock, type Point } from '../shared/teren.ts';
 import { ridgeLine } from '../shared/teren-mountains.ts';
 
@@ -221,6 +222,13 @@ function gauges() {
 
 export const { art, fonts }: FaceArt = {
   art: {
+    etch: etching(
+      [
+        '#aa7b50',
+        'M242 88 A17 17 0 1 0 276 88 A17 17 0 1 0 242 88 M259 58 V63 M233 64 L238 69 M281 68 L286 63 M227 88 H232 M287 88 H293',
+      ],
+      ['#74583f', 'M149 107 Q159 103 166 112 Q171 102 182 103 M184 89 Q193 86 199 95 Q202 87 213 87'],
+    ),
     forestDawn,
     mist: { frames: 62, draw: floatingMist },
     swifts: {

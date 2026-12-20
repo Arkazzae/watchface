@@ -1,6 +1,6 @@
 {
   "id": "slalom",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Slalom",
     "pl": "Slalom"
@@ -101,6 +101,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

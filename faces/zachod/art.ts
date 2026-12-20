@@ -1,5 +1,6 @@
 import type { FaceArt } from '@watchface/render';
 import { c, curves, disc, grad, radial, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { clamp, colon, figures, flock, forecast } from '../shared/teren.ts';
 
 const banks = new Path2D(
@@ -58,6 +59,10 @@ function reflection(i: number) {
 
 export const { art, fonts }: FaceArt = {
   art: {
+    etch: etching(
+      ['#925539', 'M264 344 H311 M273 352 H340 M259 389 H304 M249 397 H282 M182 367 H244 M159 358 H184'],
+      ['#603a48', 'M111 352 H144 M270 407 H293 M327 393 H351'],
+    ),
     landscape,
     birds: {
       frames: 96,

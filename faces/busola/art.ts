@@ -1,5 +1,6 @@
 import type { FaceArt } from '@watchface/render';
 import { axis, c, clearShadow, curves, disc, grad, label, line, poly, shine, tech } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { alpha, clamp, colon, feet, figures, glint, mix, type Point } from '../shared/teren.ts';
 
 const green = '#1eff57';
@@ -95,6 +96,10 @@ function pointer() {
 
 export const { art, fonts }: FaceArt = {
   art: {
+    etch: etching(
+      ['#4e8c60', 'M218 144 L240 82 L262 144 L240 129 Z M240 82 V129', 2.5],
+      ['#446350', 'M231 153 L240 166 L249 153 M185 130 H198 M282 130 H295'],
+    ),
     dial,
     needle: { draw: pointer, pivot: [240, 240] },
     info() {

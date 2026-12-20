@@ -1,6 +1,6 @@
 {
   "id": "lodowiec",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Glacier",
     "pl": "Lodowiec"
@@ -97,6 +97,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

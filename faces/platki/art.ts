@@ -1,5 +1,6 @@
 import type { FaceArt } from '@watchface/render';
 import { at, axis, c, clearShadow, curves, disc, grad, line, radial, shine, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 
 const dyes = [
   ['#ff4f79', '#ed142c', '#5e0425'],
@@ -49,6 +50,12 @@ function hand(length: number, width: number, dim = false) {
 
 export const fonts: FaceArt['fonts'] = {};
 export const art: FaceArt['art'] = {
+  etch: etching(
+    ['#814858', 'M240 194 Q220 154 240 125 Q260 154 240 194 M217 200 Q180 176 182 141 M263 200 Q300 176 298 141'],
+    ['#396379', 'M240 286 Q220 326 240 355 Q260 326 240 286 M217 280 Q180 304 182 339 M263 280 Q300 304 298 339'],
+    ['#614780', 'M194 240 Q154 220 125 240 Q154 260 194 240'],
+    ['#807235', 'M286 240 Q326 220 355 240 Q326 260 286 240'],
+  ),
   even: {
     pivot: [240, 240],
     draw() {

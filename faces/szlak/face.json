@@ -1,6 +1,6 @@
 {
   "id": "szlak",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Trail",
     "pl": "Szlak"
@@ -58,6 +58,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

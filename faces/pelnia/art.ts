@@ -17,6 +17,7 @@ import {
   shine,
   TAU,
 } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { dimPin, gold, moon, needle, numerals, pivot, raised, sparkle, stardust } from '../shared/warsztat-sky.ts';
 
 function night() {
@@ -120,6 +121,14 @@ function spear(length: number, w: number) {
   };
 }
 export const art: FaceArt['art'] = {
+  etch: etching(
+    ['#64523d', 'M157 111 L190 115 L211 141 L241 128 L257 95 L309 90 L327 119'],
+    [
+      '#ae905c',
+      'M156 105 V117 M150 111 H162 M208 141 H213 M210 138 V144 M252 95 H262 M257 90 V100 M303 90 H315 M309 84 V96 M324 119 H330 M327 116 V122',
+      2.3,
+    ],
+  ),
   night,
   clouds,
   moon() {

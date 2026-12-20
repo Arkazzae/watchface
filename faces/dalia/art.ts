@@ -1,5 +1,6 @@
 import type { ArtEntry } from '@watchface/render';
 import { axis, box, c, clearShadow, disc, line, shine, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { cycle, glow, painting, star } from '../shared/illustration.ts';
 
 const hand = (draw: () => void): ArtEntry => ({ pivot: [240, 240], draw });
@@ -24,6 +25,13 @@ function dew(angle: number, phase: number) {
   });
 }
 export const art = {
+  etch: etching(
+    [
+      '#87465f',
+      'M240 184 C185 112 240 102 240 56 C240 102 295 112 240 184 Z M240 296 C185 368 240 378 240 424 C240 378 295 368 240 296 Z M184 240 C112 185 102 240 56 240 C102 240 112 295 184 240 Z M296 240 C368 185 378 240 424 240 C378 240 368 295 296 240 Z',
+    ],
+    ['#604051', 'M240 112 V164 M240 316 V368 M112 240 H164 M316 240 H368'],
+  ),
   petals: await painting('dalia'),
   first: dew(13, 0),
   second: dew(144, 0.35),

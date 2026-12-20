@@ -1,5 +1,6 @@
 import type { FaceArt } from '@watchface/render';
 import { arc, c, clearShadow, dial, grad, line, radial, rng, shine, TAU } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { alpha, clamp, figures, forecast, type Point } from '../shared/teren.ts';
 import { mountains, ridgeLine } from '../shared/teren-mountains.ts';
 import { plume, skier } from '../shared/teren-skier.ts';
@@ -94,6 +95,11 @@ function powder(i: number) {
 
 export const { art, fonts }: FaceArt = {
   art: {
+    etch: etching([
+      '#55768b',
+      'M85 148 L116 179 M116 148 L85 179 M100 140 V187 M78 163 H123 M128 121 L142 135 M142 121 L128 135 M135 118 V139 M125 128 H145 M164 356 H202 M181 366 H211 M193 347 H215',
+      2.5,
+    ]),
     glacier,
     weather: { frames: 16, draw: (i) => forecast(i, 387, 163, navy, 1.16, '#d4eeff') },
     powder: { frames: 90, draw: powder },

@@ -17,6 +17,7 @@ import {
   shine,
   TAU,
 } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 
 const amber = '#ff6816';
 const steel = (x: number, y: number) =>
@@ -140,6 +141,10 @@ function outline(length: number, width: number) {
   };
 }
 export const art: FaceArt['art'] = {
+  etch: etching(
+    ['#784832', 'M179 346 Q240 406 301 346 M196 329 Q240 370 284 329 M215 311 Q240 332 265 311', 3],
+    ['#a96f3c', 'M240 283 V291', 5],
+  ),
   face,
   heart: { frames: 5, draw: heart },
   steps: { frames: 24, draw: steps },

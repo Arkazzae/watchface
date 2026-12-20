@@ -1,6 +1,6 @@
 {
   "id": "brzask",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Dawn",
     "pl": "Brzask"
@@ -140,6 +140,10 @@
     {
       "type": "image",
       "art": "ambient"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "digits",

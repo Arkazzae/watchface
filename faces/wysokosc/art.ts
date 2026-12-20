@@ -14,6 +14,7 @@ import {
   shine,
   tech,
 } from '@watchface/render/paint';
+import { etching } from '../shared/etching.ts';
 import { battery, clamp, feet, figures, forecast, heart, type Point } from '../shared/teren.ts';
 import { mountains, ridgeLine } from '../shared/teren-mountains.ts';
 
@@ -86,6 +87,10 @@ function sunrise(frame: number) {
 
 export const { art, fonts }: FaceArt = {
   art: {
+    etch: etching(
+      ['#a86238', 'M380 293 V244 L414 253 L380 265 M355 316 L361 316 M340 328 L345 329 M323 341 H328', 2.6],
+      ['#727984', 'M309 344 A5 5 0 1 1 299 344 A5 5 0 1 1 309 344'],
+    ),
     face,
     sunrise: { frames: 82, draw: sunrise },
     sky: { frames: 16, draw: (i) => forecast(i, 322, 269, orange) },

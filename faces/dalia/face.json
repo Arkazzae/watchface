@@ -1,6 +1,6 @@
 {
   "id": "dalia",
-  "version": 1,
+  "version": 2,
   "name": {
     "en": "Dahlia",
     "pl": "Dalia"
@@ -74,6 +74,10 @@
     {
       "type": "image",
       "art": "dimMarks"
+    },
+    {
+      "type": "image",
+      "art": "etch"
     },
     {
       "type": "hand",
