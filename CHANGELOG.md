@@ -6,6 +6,12 @@ What is new in the faces and the app, release by release.
 
 ### New faces
 
+- **Pace.** A flash travels along a red and orange scale above the heartbeat and the time.
+- **Pulse.** Two white markers race along red arcs around the clock, steps, battery and weather.
+- **Finish.** A streak of light follows the bend of the running track above moving bars.
+- **Zones.** A pointer follows your heart rate on a five-color scale above a rippling ridge.
+- **Track.** Three points of light race along the lanes beside the stacked hours and minutes.
+- **Rush.** Lime streaks cross the dial behind oversized white and green digits.
 - **Chicane.** Tap the winding track to uncover the steps remaining to your goal. Choose Relay, Wave or Pulse.
 - **Fox.** Fireflies dance around a sleeping fox. Tap its head to wake it up. Choose Woodland, Frost or Heather.
 - **Kaseta.** Watch the tape reels turn and the seconds flip between them. Tap the cassette window to fast-forward. Choose Stereo, Mint or Chrome.

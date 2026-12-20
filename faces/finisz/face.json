@@ -1,0 +1,157 @@
+{
+  "id": "finisz",
+  "version": 1,
+  "name": {
+    "en": "Finish",
+    "pl": "Finisz"
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:23",
+  "complications": [
+    {
+      "slotId": 1,
+      "name": {
+        "en": "Upper left",
+        "pl": "Góra po lewej"
+      },
+      "box": [85, 65, 161, 49],
+      "color": "#fbfcfc"
+    },
+    {
+      "slotId": 2,
+      "name": {
+        "en": "Upper right",
+        "pl": "Góra po prawej"
+      },
+      "box": [262, 65, 138, 49],
+      "color": "#f4a1ed"
+    },
+    {
+      "slotId": 3,
+      "name": {
+        "en": "Lower left",
+        "pl": "Dół po lewej"
+      },
+      "box": [84, 312, 124, 54],
+      "color": "#ff00a3"
+    },
+    {
+      "slotId": 4,
+      "name": {
+        "en": "Lower right",
+        "pl": "Dół po prawej"
+      },
+      "box": [246, 315, 153, 49],
+      "color": "#fbfcfc"
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "dial"
+    },
+    {
+      "type": "sequence",
+      "art": "race",
+      "fps": 20,
+      "loops": "forever",
+      "still": 0,
+      "pause": 1
+    },
+    {
+      "type": "sequence",
+      "art": "bars",
+      "fps": 15,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "image",
+      "art": "heart",
+      "frame": "[HEART_RATE] > 0 ? round(5 * clamp(1 - abs(fract([SECOND_MILLISECOND] * [HEART_RATE] / 60) - 0.24) * 5, 0, 1)) : 0"
+    },
+    {
+      "type": "text",
+      "box": [133, 312, 75, 54],
+      "size": 48,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#fbfcfc",
+      "template": "%s",
+      "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[STEP_COUNT] > 99999",
+          "layers": [
+            {
+              "type": "text",
+              "box": [288, 315, 109, 48],
+              "size": 30,
+              "font": "barlow_semi_condensed_bold",
+              "color": "#fbfcfc",
+              "template": "%s",
+              "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "text",
+          "box": [288, 315, 109, 48],
+          "size": 41,
+          "font": "barlow_semi_condensed_bold",
+          "color": "#fbfcfc",
+          "template": "%s",
+          "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "art": "battery",
+      "frame": "clamp(round([BATTERY_PERCENT] * 0.05), 0, 5)"
+    },
+    {
+      "type": "text",
+      "box": [312, 65, 83, 48],
+      "size": 37,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#fbfcfc",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    },
+    {
+      "type": "text",
+      "box": [96, 65, 148, 48],
+      "size": 38,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#fbfcfc",
+      "upper": true,
+      "template": "%s %d",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY]"]
+    },
+    {
+      "type": "digits",
+      "font": "hours",
+      "y": 178,
+      "slots": [["hh_10", 128], ["hh_1", 208], ["mm_10", 318], ["mm_1", 398]]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "outline",
+      "y": 178,
+      "slots": [["hh_10", 128], ["hh_1", 208], ["mm_10", 318], ["mm_1", 398]]
+    }
+  ]
+}

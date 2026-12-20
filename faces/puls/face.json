@@ -1,0 +1,163 @@
+{
+  "id": "puls",
+  "version": 1,
+  "name": {
+    "en": "Pulse",
+    "pl": "Puls"
+  },
+  "category": "sport",
+  "wff": 4,
+  "size": 480,
+  "preview": "2026-03-21T10:08:23",
+  "complications": [
+    {
+      "slotId": 1,
+      "name": {
+        "en": "Top",
+        "pl": "U góry"
+      },
+      "box": [164, 64, 158, 64],
+      "color": "#ff512d"
+    },
+    {
+      "slotId": 2,
+      "name": {
+        "en": "Lower left",
+        "pl": "Dół po lewej"
+      },
+      "box": [64, 301, 110, 85],
+      "color": "#fbfcfc"
+    },
+    {
+      "slotId": 3,
+      "name": {
+        "en": "Bottom center",
+        "pl": "Na dole pośrodku"
+      },
+      "box": [187, 300, 106, 85],
+      "color": "#fbfcfc"
+    },
+    {
+      "slotId": 4,
+      "name": {
+        "en": "Lower right",
+        "pl": "Dół po prawej"
+      },
+      "box": [306, 301, 110, 85],
+      "color": "#fbfcfc"
+    }
+  ],
+  "active": [
+    {
+      "type": "image",
+      "art": "dial"
+    },
+    {
+      "type": "sequence",
+      "art": "rise",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "sequence",
+      "art": "fall",
+      "fps": 16,
+      "loops": "forever",
+      "still": 0
+    },
+    {
+      "type": "image",
+      "art": "heart",
+      "frame": "[HEART_RATE] > 0 ? round(5 * clamp(1 - abs(fract([SECOND_MILLISECOND] * [HEART_RATE] / 60) - 0.24) * 5, 0, 1)) : 0"
+    },
+    {
+      "type": "text",
+      "box": [234, 64, 90, 62],
+      "size": 56,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#fbfcfc",
+      "template": "%s",
+      "values": ["[HEART_RATE] > 0 ? [HEART_RATE] : \"--\""]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[STEP_COUNT] > 99999",
+          "layers": [
+            {
+              "type": "text",
+              "box": [63, 344, 110, 42],
+              "size": 30,
+              "font": "barlow_semi_condensed_bold",
+              "color": "#fbfcfc",
+              "template": "%s",
+              "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "text",
+          "box": [63, 344, 110, 42],
+          "size": 39,
+          "font": "barlow_semi_condensed_bold",
+          "color": "#fbfcfc",
+          "template": "%s",
+          "values": ["[STEP_COUNT] >= 0 ? [STEP_COUNT] : \"--\""]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "art": "charge",
+      "frame": "clamp(round([BATTERY_PERCENT] * 0.05), 0, 5)"
+    },
+    {
+      "type": "text",
+      "box": [187, 344, 106, 42],
+      "size": 37,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#fbfcfc",
+      "template": "%d%%",
+      "values": ["[BATTERY_PERCENT]"]
+    },
+    {
+      "type": "image",
+      "art": "weather",
+      "frame": "[WEATHER.IS_AVAILABLE] == 0 || [WEATHER.IS_ERROR] || [WEATHER.CONDITION] == 0 ? 0 : ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8 ? ([WEATHER.IS_DAY] ? 1 : 5) : ([WEATHER.CONDITION] == 14 && [WEATHER.IS_DAY] ? 2 : ([WEATHER.CONDITION] >= 4 && [WEATHER.CONDITION] <= 12 ? 4 : 3)))"
+    },
+    {
+      "type": "text",
+      "box": [307, 344, 109, 42],
+      "size": 38,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#fbfcfc",
+      "template": "%s%s",
+      "values": [
+        "[WEATHER.IS_AVAILABLE] && [WEATHER.IS_ERROR] == 0 ? [WEATHER.TEMPERATURE] : \"--\"",
+        "[WEATHER.IS_AVAILABLE] && [WEATHER.IS_ERROR] == 0 ? \"°\" : \"\""
+      ]
+    },
+    {
+      "type": "digits",
+      "font": "hours",
+      "y": 216,
+      "slots": [["hh_10", 82], ["hh_1", 178], ["mm_10", 302], ["mm_1", 398]]
+    }
+  ],
+  "ambient": [
+    {
+      "type": "image",
+      "art": "ambient"
+    },
+    {
+      "type": "digits",
+      "font": "outline",
+      "y": 216,
+      "slots": [["hh_10", 82], ["hh_1", 178], ["mm_10", 302], ["mm_1", 398]]
+    }
+  ]
+}
