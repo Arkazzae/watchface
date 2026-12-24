@@ -2,19 +2,34 @@
   "schema": 1,
   "faces": [
     {
+      "id": "wysokosc",
+      "version": 2,
+      "name": {
+        "en": "Altitude",
+        "pl": "Wysokość"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.wysokosc",
+      "file": "wysokosc/Altitude-2.apk",
+      "size": 764193,
+      "sha256": "f33d4571b25851165e924cf965a0ffaa7b239fef82f9f1ab718a913611e9661b",
+      "preview": "wysokosc/Altitude-2.png",
+      "ambient": "wysokosc/Altitude-2-always-on.png"
+    },
+    {
       "id": "azymut",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Azymut · Lime",
         "pl": "Azymut · Limonka"
       },
       "category": "classic",
       "package": "io.github.arkazzae.watchface.watchfacepush.azymut",
-      "file": "azymut/AzymutLime-1.apk",
-      "size": 254488,
-      "sha256": "8b83761296361d8e3350b56ccde9cd0ae7ae37486482025a30e9b6a38def688a",
-      "preview": "azymut/AzymutLime-1.png",
-      "ambient": "azymut/AzymutLime-1-always-on.png",
+      "file": "azymut/AzymutLime-2.apk",
+      "size": 279810,
+      "sha256": "55eee72bc74a9dc75a1bb7d2b2843b240a9f21887b5d7ca7d51b7855212a0e23",
+      "preview": "azymut/AzymutLime-2.png",
+      "ambient": "azymut/AzymutLime-2-always-on.png",
       "variant": {
         "family": "azymut",
         "color": {
@@ -27,18 +42,18 @@
     },
     {
       "id": "azymutmalina",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Azymut · Raspberry",
         "pl": "Azymut · Malina"
       },
       "category": "classic",
       "package": "io.github.arkazzae.watchface.watchfacepush.azymutmalina",
-      "file": "azymutmalina/AzymutRaspberry-1.apk",
-      "size": 254488,
-      "sha256": "ab971e9da04f26726d764ce8aad747d967ee191895d3943959fa11dd13fb3f07",
-      "preview": "azymutmalina/AzymutRaspberry-1.png",
-      "ambient": "azymutmalina/AzymutRaspberry-1-always-on.png",
+      "file": "azymutmalina/AzymutRaspberry-2.apk",
+      "size": 279810,
+      "sha256": "a5e4ed4ab2eef8f65d01499bff51263f38cf17838cc60aa8a6b1e6e706cbb555",
+      "preview": "azymutmalina/AzymutRaspberry-2.png",
+      "ambient": "azymutmalina/AzymutRaspberry-2-always-on.png",
       "variant": {
         "family": "azymut",
         "color": {
@@ -51,18 +66,18 @@
     },
     {
       "id": "azymutblekit",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Azymut · Sky Blue",
         "pl": "Azymut · Błękit"
       },
       "category": "classic",
       "package": "io.github.arkazzae.watchface.watchfacepush.azymutblekit",
-      "file": "azymutblekit/AzymutSkyBlue-1.apk",
-      "size": 254488,
-      "sha256": "4c946efb85e03d1c76a1c833971b08d64a100c836361a8498a150734e655238f",
-      "preview": "azymutblekit/AzymutSkyBlue-1.png",
-      "ambient": "azymutblekit/AzymutSkyBlue-1-always-on.png",
+      "file": "azymutblekit/AzymutSkyBlue-2.apk",
+      "size": 279810,
+      "sha256": "cf84ff8a11017f823e2b8e7817db8a64a6fa69d361a73b1860cd3a089ca72e6f",
+      "preview": "azymutblekit/AzymutSkyBlue-2.png",
+      "ambient": "azymutblekit/AzymutSkyBlue-2-always-on.png",
       "variant": {
         "family": "azymut",
         "color": {
@@ -74,49 +89,343 @@
       }
     },
     {
+      "id": "busola",
+      "version": 2,
+      "name": {
+        "en": "Bearing",
+        "pl": "Busola"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.busola",
+      "file": "busola/Bearing-2.apk",
+      "size": 402682,
+      "sha256": "0791a25387d255ba297b5a42edebb8284beb222929ba49b1e5c516938545538f",
+      "preview": "busola/Bearing-2.png",
+      "ambient": "busola/Bearing-2-always-on.png"
+    },
+    {
       "id": "buddy",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Buddy",
         "pl": "Latarnik"
       },
       "category": "gaming",
       "package": "io.github.arkazzae.watchface.watchfacepush.buddy",
-      "file": "buddy/Buddy-1.apk",
-      "size": 4077945,
-      "sha256": "04d16d9b15e529fb74841f2f87f98ca979317d7af2380a56e4544a54fc3bff70",
-      "preview": "buddy/Buddy-1.png",
-      "ambient": "buddy/Buddy-1-always-on.png"
+      "file": "buddy/Buddy-2.apk",
+      "size": 4377023,
+      "sha256": "67fc339d134655ddc0cc4dc5a333412eac927ddb3bca4e91217c8d1cd125dba1",
+      "preview": "buddy/Buddy-2.png",
+      "ambient": "buddy/Buddy-2-always-on.png"
     },
     {
       "id": "cathode",
-      "version": 2,
+      "version": 3,
       "name": {
         "en": "Cathode",
         "pl": "Katoda"
       },
       "category": "gaming",
       "package": "io.github.arkazzae.watchface.watchfacepush.cathode",
-      "file": "cathode/Cathode-2.apk",
-      "size": 1560836,
-      "sha256": "3533aa012262394353f818c62ca2ab067d6e512e3466f8494eba436240314bcf",
-      "preview": "cathode/Cathode-2.png",
-      "ambient": "cathode/Cathode-2-always-on.png"
+      "file": "cathode/Cathode-3.apk",
+      "size": 1569183,
+      "sha256": "fbf12e9329eab502d3c76179ab6f1133bbd47e5235fecc4de92c71d88a49f900",
+      "preview": "cathode/Cathode-3.png",
+      "ambient": "cathode/Cathode-3-always-on.png"
+    },
+    {
+      "id": "wirazimpuls",
+      "version": 2,
+      "name": {
+        "en": "Chicane · Pulse",
+        "pl": "Wiraż · Impuls"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.wirazimpuls",
+      "file": "wirazimpuls/ChicanePulse-2.apk",
+      "size": 388650,
+      "sha256": "a0ccf662ccb381bd6576bc5394e0c29c8675628a186926fadca2829237205e33",
+      "preview": "wirazimpuls/ChicanePulse-2.png",
+      "ambient": "wirazimpuls/ChicanePulse-2-always-on.png",
+      "variant": {
+        "family": "wiraz",
+        "color": {
+          "en": "Pulse",
+          "pl": "Impuls"
+        },
+        "swatch": "#FF3ED0",
+        "order": 2
+      }
+    },
+    {
+      "id": "wiraz",
+      "version": 2,
+      "name": {
+        "en": "Chicane · Relay",
+        "pl": "Wiraż · Sztafeta"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.wiraz",
+      "file": "wiraz/ChicaneRelay-2.apk",
+      "size": 384554,
+      "sha256": "2a449a754dfdf3753ca8ac1aada502d5c9aaac2c813a3179841a85b19ba5ddf0",
+      "preview": "wiraz/ChicaneRelay-2.png",
+      "ambient": "wiraz/ChicaneRelay-2-always-on.png",
+      "variant": {
+        "family": "wiraz",
+        "color": {
+          "en": "Relay",
+          "pl": "Sztafeta"
+        },
+        "swatch": "#FF9921",
+        "order": 0
+      }
+    },
+    {
+      "id": "wirazfala",
+      "version": 2,
+      "name": {
+        "en": "Chicane · Wave",
+        "pl": "Wiraż · Fala"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.wirazfala",
+      "file": "wirazfala/ChicaneWave-2.apk",
+      "size": 384554,
+      "sha256": "a1bec5ec002793757f9d3ff9b58ba99c163a2419e73c792721f29b7e917a288e",
+      "preview": "wirazfala/ChicaneWave-2.png",
+      "ambient": "wirazfala/ChicaneWave-2-always-on.png",
+      "variant": {
+        "family": "wiraz",
+        "color": {
+          "en": "Wave",
+          "pl": "Fala"
+        },
+        "swatch": "#11CBFF",
+        "order": 1
+      }
+    },
+    {
+      "id": "dalia",
+      "version": 2,
+      "name": {
+        "en": "Dahlia",
+        "pl": "Dalia"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.dalia",
+      "file": "dalia/Dahlia-2.apk",
+      "size": 1242829,
+      "sha256": "5e0b23d3d72e5aff7cbf9b6d87047279dea54012ddfc4a37715e2630f49e0331",
+      "preview": "dalia/Dahlia-2.png",
+      "ambient": "dalia/Dahlia-2-always-on.png"
+    },
+    {
+      "id": "zryw",
+      "version": 2,
+      "name": {
+        "en": "Dash",
+        "pl": "Zryw"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.zryw",
+      "file": "zryw/Dash-2.apk",
+      "size": 891444,
+      "sha256": "11dd5e598335241978be83dafcc39b07e07f23918f415091ed0251a14c2ab379",
+      "preview": "zryw/Dash-2.png",
+      "ambient": "zryw/Dash-2-always-on.png"
+    },
+    {
+      "id": "brzask",
+      "version": 2,
+      "name": {
+        "en": "Dawn",
+        "pl": "Brzask"
+      },
+      "category": "useful",
+      "package": "io.github.arkazzae.watchface.watchfacepush.brzask",
+      "file": "brzask/Dawn-2.apk",
+      "size": 1232640,
+      "sha256": "c593fb879689fa9a81fb10c5d43144911b8cca2abf841bd0c53f0ee251713fb0",
+      "preview": "brzask/Dawn-2.png",
+      "ambient": "brzask/Dawn-2-always-on.png"
+    },
+    {
+      "id": "kropka",
+      "version": 2,
+      "name": {
+        "pl": "Kropka",
+        "en": "Dot"
+      },
+      "category": "useful",
+      "package": "io.github.arkazzae.watchface.watchfacepush.kropka",
+      "file": "kropka/Dot-2.apk",
+      "size": 376071,
+      "sha256": "4b391a868efc045453434eb53e2ee245790aa054512de6f18970d140c2aae5c0",
+      "preview": "kropka/Dot-2.png",
+      "ambient": "kropka/Dot-2-always-on.png"
+    },
+    {
+      "id": "wydolnosc",
+      "version": 2,
+      "name": {
+        "en": "Endurance",
+        "pl": "Wydolność"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.wydolnosc",
+      "file": "wydolnosc/Endurance-2.apk",
+      "size": 411844,
+      "sha256": "5185c4fc42510f31e35a43aee94ddfb1efe6042814dcbee64ababcacfcbfbec2",
+      "preview": "wydolnosc/Endurance-2.png",
+      "ambient": "wydolnosc/Endurance-2-always-on.png"
+    },
+    {
+      "id": "finisz",
+      "version": 2,
+      "name": {
+        "en": "Finish",
+        "pl": "Finisz"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.finisz",
+      "file": "finisz/Finish-2.apk",
+      "size": 387022,
+      "sha256": "c253582a827a828c0f5ce2e46abc408f2de5362baa3098ac1b21b27b7698313c",
+      "preview": "finisz/Finish-2.png",
+      "ambient": "finisz/Finish-2-always-on.png"
+    },
+    {
+      "id": "pianka",
+      "version": 2,
+      "name": {
+        "pl": "Pianka",
+        "en": "Foam"
+      },
+      "category": "useful",
+      "package": "io.github.arkazzae.watchface.watchfacepush.pianka",
+      "file": "pianka/Foam-2.apk",
+      "size": 1003357,
+      "sha256": "a878388f07c3a184df293e99cb30ed8b079b21c3cc3f61f1b75eaced95e6482f",
+      "preview": "pianka/Foam-2.png",
+      "ambient": "pianka/Foam-2-always-on.png"
+    },
+    {
+      "id": "lisszron",
+      "version": 2,
+      "name": {
+        "en": "Fox · Frost",
+        "pl": "Lis · Szron"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.lisszron",
+      "file": "lisszron/FoxFrost-2.apk",
+      "size": 3368815,
+      "sha256": "ad3aa80d3b67b94e682b86d823b7404ae15c08e8312cee22882f4a267866f751",
+      "preview": "lisszron/FoxFrost-2.png",
+      "ambient": "lisszron/FoxFrost-2-always-on.png",
+      "variant": {
+        "family": "lis",
+        "color": {
+          "en": "Frost",
+          "pl": "Szron"
+        },
+        "swatch": "#B3F4FF",
+        "order": 1
+      }
+    },
+    {
+      "id": "liswrzos",
+      "version": 2,
+      "name": {
+        "en": "Fox · Heather",
+        "pl": "Lis · Wrzos"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.liswrzos",
+      "file": "liswrzos/FoxHeather-2.apk",
+      "size": 3397487,
+      "sha256": "92dacadd2644bdcf4789ce4fd502a2a0fbcc1e841c0ae0ce00ce1aea3c8e8302",
+      "preview": "liswrzos/FoxHeather-2.png",
+      "ambient": "liswrzos/FoxHeather-2-always-on.png",
+      "variant": {
+        "family": "lis",
+        "color": {
+          "en": "Heather",
+          "pl": "Wrzos"
+        },
+        "swatch": "#D97588",
+        "order": 2
+      }
+    },
+    {
+      "id": "lis",
+      "version": 2,
+      "name": {
+        "en": "Fox · Woodland",
+        "pl": "Lis · Knieja"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.lis",
+      "file": "lis/FoxWoodland-2.apk",
+      "size": 3360623,
+      "sha256": "68a29614d0426b6182c3e3dc3dc6848babe7018509432bec2527a795185107fa",
+      "preview": "lis/FoxWoodland-2.png",
+      "ambient": "lis/FoxWoodland-2-always-on.png",
+      "variant": {
+        "family": "lis",
+        "color": {
+          "en": "Woodland",
+          "pl": "Knieja"
+        },
+        "swatch": "#FF7928",
+        "order": 0
+      }
+    },
+    {
+      "id": "pelnia",
+      "version": 2,
+      "name": {
+        "pl": "Pełnia",
+        "en": "Full Moon"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.pelnia",
+      "file": "pelnia/FullMoon-2.apk",
+      "size": 983427,
+      "sha256": "204f0165b7d2e66cae0ea09a4e0334acabe0e8711df385e62cb9da53ca5f281a",
+      "preview": "pelnia/FullMoon-2.png",
+      "ambient": "pelnia/FullMoon-2-always-on.png"
+    },
+    {
+      "id": "lodowiec",
+      "version": 2,
+      "name": {
+        "en": "Glacier",
+        "pl": "Lodowiec"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.lodowiec",
+      "file": "lodowiec/Glacier-2.apk",
+      "size": 1264550,
+      "sha256": "7267ba46a15a1c00b04a5139a40d744c4116705a73bdd40263d47ab2c9c163ab",
+      "preview": "lodowiec/Glacier-2.png",
+      "ambient": "lodowiec/Glacier-2-always-on.png"
     },
     {
       "id": "granzmierzch",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Grań · Dusk",
         "pl": "Grań · Zmierzch"
       },
       "category": "fantasy",
       "package": "io.github.arkazzae.watchface.watchfacepush.granzmierzch",
-      "file": "granzmierzch/GranDusk-1.apk",
-      "size": 4946481,
-      "sha256": "06840e922882f3b2c2cb4f92dc8332a5bb74d993072884ec0714978f67d75d87",
-      "preview": "granzmierzch/GranDusk-1.png",
-      "ambient": "granzmierzch/GranDusk-1-always-on.png",
+      "file": "granzmierzch/GranDusk-2.apk",
+      "size": 4958839,
+      "sha256": "8e5953a10d83bb7ea053846c48d9c37fb4127320cdb75e06efaf14d7ab9009cb",
+      "preview": "granzmierzch/GranDusk-2.png",
+      "ambient": "granzmierzch/GranDusk-2-always-on.png",
       "variant": {
         "family": "gran",
         "color": {
@@ -129,18 +438,18 @@
     },
     {
       "id": "granlaguna",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Grań · Lagoon",
         "pl": "Grań · Laguna"
       },
       "category": "fantasy",
       "package": "io.github.arkazzae.watchface.watchfacepush.granlaguna",
-      "file": "granlaguna/GranLagoon-1.apk",
-      "size": 5036593,
-      "sha256": "25667e686293acbe32ea2717c3d3fe07b427b027e527aac966076f84bb9f447b",
-      "preview": "granlaguna/GranLagoon-1.png",
-      "ambient": "granlaguna/GranLagoon-1-always-on.png",
+      "file": "granlaguna/GranLagoon-2.apk",
+      "size": 5053047,
+      "sha256": "2f1e9abcde9505c38fb6fc6bb7ccd958ee4c810fef5b1fb9d457c0f8abddc1b3",
+      "preview": "granlaguna/GranLagoon-2.png",
+      "ambient": "granlaguna/GranLagoon-2-always-on.png",
       "variant": {
         "family": "gran",
         "color": {
@@ -153,18 +462,18 @@
     },
     {
       "id": "gran",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Grań · Midnight",
         "pl": "Grań · Północ"
       },
       "category": "fantasy",
       "package": "io.github.arkazzae.watchface.watchfacepush.gran",
-      "file": "gran/GranMidnight-1.apk",
-      "size": 5138993,
-      "sha256": "9e4877b03029419406f7c4b8bbb294f3c55404f23bb5884fe21c0cba2efec606",
-      "preview": "gran/GranMidnight-1.png",
-      "ambient": "gran/GranMidnight-1-always-on.png",
+      "file": "gran/GranMidnight-2.apk",
+      "size": 5151351,
+      "sha256": "3efc22ba03c4a499258a9630c376e75ca34a4d1f1c6351c029b75ed6cb632074",
+      "preview": "gran/GranMidnight-2.png",
+      "ambient": "gran/GranMidnight-2-always-on.png",
       "variant": {
         "family": "gran",
         "color": {
@@ -176,64 +485,484 @@
       }
     },
     {
+      "id": "kasetachrome",
+      "version": 2,
+      "name": {
+        "en": "Kaseta · Chrome",
+        "pl": "Kaseta · Chrome"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.kasetachrome",
+      "file": "kasetachrome/KasetaChrome-2.apk",
+      "size": 2469828,
+      "sha256": "de7c871dfa1fd40d9faff27c052a8b139d333e50b1ebbfc03c5fb0a145800fd0",
+      "preview": "kasetachrome/KasetaChrome-2.png",
+      "ambient": "kasetachrome/KasetaChrome-2-always-on.png",
+      "variant": {
+        "family": "kaseta",
+        "color": {
+          "en": "Chrome",
+          "pl": "Chrome"
+        },
+        "swatch": "#DDFF48",
+        "order": 2
+      }
+    },
+    {
+      "id": "kasetamieta",
+      "version": 2,
+      "name": {
+        "en": "Kaseta · Mint",
+        "pl": "Kaseta · Mięta"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.kasetamieta",
+      "file": "kasetamieta/KasetaMint-2.apk",
+      "size": 2564036,
+      "sha256": "d9dcf43d8bb758183fba274feeb595d80fbadd1172274e94cb4883844211b739",
+      "preview": "kasetamieta/KasetaMint-2.png",
+      "ambient": "kasetamieta/KasetaMint-2-always-on.png",
+      "variant": {
+        "family": "kaseta",
+        "color": {
+          "en": "Mint",
+          "pl": "Mięta"
+        },
+        "swatch": "#8BF0D0",
+        "order": 1
+      }
+    },
+    {
+      "id": "kaseta",
+      "version": 2,
+      "name": {
+        "en": "Kaseta · Stereo",
+        "pl": "Kaseta · Stereo"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.kaseta",
+      "file": "kaseta/KasetaStereo-2.apk",
+      "size": 2547652,
+      "sha256": "88056f5494992f0aef9fda024d1577375a1f86176c1ec81e10bfd5ddfdf23290",
+      "preview": "kaseta/KasetaStereo-2.png",
+      "ambient": "kaseta/KasetaStereo-2-always-on.png",
+      "variant": {
+        "family": "kaseta",
+        "color": {
+          "en": "Stereo",
+          "pl": "Stereo"
+        },
+        "swatch": "#FFDD97",
+        "order": 0
+      }
+    },
+    {
+      "id": "koiindygo",
+      "version": 2,
+      "name": {
+        "en": "Koi · Indigo",
+        "pl": "Koi · Indygo"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.koiindygo",
+      "file": "koiindygo/KoiIndigo-2.apk",
+      "size": 5025903,
+      "sha256": "9132677d820b8835a7b94d6bfd2a2812def93e04083db297c4addd264b6e8bc5",
+      "preview": "koiindygo/KoiIndigo-2.png",
+      "ambient": "koiindygo/KoiIndigo-2-always-on.png",
+      "variant": {
+        "family": "koi",
+        "color": {
+          "en": "Indigo",
+          "pl": "Indygo"
+        },
+        "swatch": "#3D3885",
+        "order": 1
+      }
+    },
+    {
+      "id": "koiatrament",
+      "version": 2,
+      "name": {
+        "en": "Koi · Ink",
+        "pl": "Koi · Atrament"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.koiatrament",
+      "file": "koiatrament/KoiInk-2.apk",
+      "size": 4968559,
+      "sha256": "61d688fdc5dc863202fe1e081444d839085315c60ccc2a1e9d5d9f214833b175",
+      "preview": "koiatrament/KoiInk-2.png",
+      "ambient": "koiatrament/KoiInk-2-always-on.png",
+      "variant": {
+        "family": "koi",
+        "color": {
+          "en": "Ink",
+          "pl": "Atrament"
+        },
+        "swatch": "#102D44",
+        "order": 2
+      }
+    },
+    {
+      "id": "koi",
+      "version": 2,
+      "name": {
+        "en": "Koi · Jade",
+        "pl": "Koi · Jadeit"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.koi",
+      "file": "koi/KoiJade-2.apk",
+      "size": 5398639,
+      "sha256": "cca85d40d2c4cf82d7df3f549ec88471df16c61451228192e0ae956aad8590f1",
+      "preview": "koi/KoiJade-2.png",
+      "ambient": "koi/KoiJade-2-always-on.png",
+      "variant": {
+        "family": "koi",
+        "color": {
+          "en": "Jade",
+          "pl": "Jadeit"
+        },
+        "swatch": "#0C6667",
+        "order": 0
+      }
+    },
+    {
+      "id": "start",
+      "version": 2,
+      "name": {
+        "en": "Liftoff",
+        "pl": "Start"
+      },
+      "category": "sci-fi",
+      "package": "io.github.arkazzae.watchface.watchfacepush.start",
+      "file": "start/Liftoff-2.apk",
+      "size": 1288678,
+      "sha256": "9f5233186fdb440b78a52e66948f22fab137bea9799f45a4d8d2ff68293793a6",
+      "preview": "start/Liftoff-2.png",
+      "ambient": "start/Liftoff-2-always-on.png"
+    },
+    {
+      "id": "latarnia",
+      "version": 2,
+      "name": {
+        "en": "Lighthouse",
+        "pl": "Latarnia"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.latarnia",
+      "file": "latarnia/Lighthouse-2.apk",
+      "size": 1364419,
+      "sha256": "7b9f2ea85f94325916621e7c2df75a40f0d682f4caa0a42814f6e76950d61114",
+      "preview": "latarnia/Lighthouse-2.png",
+      "ambient": "latarnia/Lighthouse-2-always-on.png"
+    },
+    {
       "id": "mainspring",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Mainspring",
         "pl": "Sprężyna"
       },
       "category": "gaming",
       "package": "io.github.arkazzae.watchface.watchfacepush.mainspring",
-      "file": "mainspring/Mainspring-1.apk",
-      "size": 592433,
-      "sha256": "c70d4018d8ef57b929055d449b6916950b88b85f2a8d70cc27e69077e564bcb1",
-      "preview": "mainspring/Mainspring-1.png",
-      "ambient": "mainspring/Mainspring-1-always-on.png"
+      "file": "mainspring/Mainspring-2.apk",
+      "size": 592503,
+      "sha256": "61b1975aee0a66da2afbd25b2a55a56d2ee451f02d464f1f23002a31e1f3ac67",
+      "preview": "mainspring/Mainspring-2.png",
+      "ambient": "mainspring/Mainspring-2-always-on.png"
+    },
+    {
+      "id": "kursbursztyn",
+      "version": 2,
+      "name": {
+        "en": "Night Train · Amber",
+        "pl": "Nocny kurs · Bursztyn"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.kursbursztyn",
+      "file": "kursbursztyn/NightTrainAmber-2.apk",
+      "size": 234676,
+      "sha256": "f006004b7409d803523ee5e13ac4962a5d78ba7e817d51fbe7331671af0b5e75",
+      "preview": "kursbursztyn/NightTrainAmber-2.png",
+      "ambient": "kursbursztyn/NightTrainAmber-2-always-on.png",
+      "variant": {
+        "family": "kurs",
+        "color": {
+          "en": "Amber",
+          "pl": "Bursztyn"
+        },
+        "swatch": "#EB8250",
+        "order": 1
+      }
+    },
+    {
+      "id": "kurs",
+      "version": 2,
+      "name": {
+        "en": "Night Train · Neon",
+        "pl": "Nocny kurs · Neon"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.kurs",
+      "file": "kurs/NightTrainNeon-2.apk",
+      "size": 230580,
+      "sha256": "3005fd02222536b8f0be5ae7a78c9722d40467d7880ba6641dd37b8fe580b63c",
+      "preview": "kurs/NightTrainNeon-2.png",
+      "ambient": "kurs/NightTrainNeon-2-always-on.png",
+      "variant": {
+        "family": "kurs",
+        "color": {
+          "en": "Neon",
+          "pl": "Neon"
+        },
+        "swatch": "#FF739E",
+        "order": 0
+      }
+    },
+    {
+      "id": "kurspolarna",
+      "version": 2,
+      "name": {
+        "en": "Night Train · Polar",
+        "pl": "Nocny kurs · Polarna"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.kurspolarna",
+      "file": "kurspolarna/NightTrainPolar-2.apk",
+      "size": 230580,
+      "sha256": "289ee640b6bd4716ecd1f01e9b32e4b153dcec52e078800bba1945ffe7ce558e",
+      "preview": "kurspolarna/NightTrainPolar-2.png",
+      "ambient": "kurspolarna/NightTrainPolar-2-always-on.png",
+      "variant": {
+        "family": "kurs",
+        "color": {
+          "en": "Polar",
+          "pl": "Polarna"
+        },
+        "swatch": "#66E4CD",
+        "order": 2
+      }
+    },
+    {
+      "id": "nokturn",
+      "version": 4,
+      "name": {
+        "en": "Nocturne · Champagne",
+        "pl": "Nokturn · Szampan"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.nokturn",
+      "file": "nokturn/NocturneChampagne-4.apk",
+      "size": 466278,
+      "sha256": "fcf5bb47a395ddcb3da89ebc67485317884c36e7d66ffd58cc6ea09a4dd1c165",
+      "preview": "nokturn/NocturneChampagne-4.png",
+      "ambient": "nokturn/NocturneChampagne-4-always-on.png",
+      "variant": {
+        "family": "nokturn",
+        "color": {
+          "en": "Champagne",
+          "pl": "Szampan"
+        },
+        "order": 0,
+        "swatch": "#DFC2A1"
+      }
+    },
+    {
+      "id": "nokturnroz",
+      "version": 4,
+      "name": {
+        "en": "Nocturne · Rose Gold",
+        "pl": "Nokturn · Różowe złoto"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.nokturnroz",
+      "file": "nokturnroz/NocturneRoseGold-4.apk",
+      "size": 466278,
+      "sha256": "4fb97a5602aaf373bd660c874743e6d38e77347bdb9fb5e13a9a8594b8151ea3",
+      "preview": "nokturnroz/NocturneRoseGold-4.png",
+      "ambient": "nokturnroz/NocturneRoseGold-4-always-on.png",
+      "variant": {
+        "family": "nokturn",
+        "color": {
+          "en": "Rose Gold",
+          "pl": "Różowe złoto"
+        },
+        "order": 2,
+        "swatch": "#F0B4A0"
+      }
+    },
+    {
+      "id": "nokturnstal",
+      "version": 4,
+      "name": {
+        "en": "Nocturne · Steel",
+        "pl": "Nokturn · Stal"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.nokturnstal",
+      "file": "nokturnstal/NocturneSteel-4.apk",
+      "size": 466278,
+      "sha256": "446e562ac67cfab00881f9c22b4f86f384aa3ec78911f6fd3f83d52829e78e09",
+      "preview": "nokturnstal/NocturneSteel-4.png",
+      "ambient": "nokturnstal/NocturneSteel-4-always-on.png",
+      "variant": {
+        "family": "nokturn",
+        "color": {
+          "en": "Steel",
+          "pl": "Stal"
+        },
+        "order": 1,
+        "swatch": "#B5CBE1"
+      }
     },
     {
       "id": "orbit",
-      "version": 2,
+      "version": 3,
       "name": {
         "en": "Orbit",
         "pl": "Na orbicie"
       },
       "category": "sci-fi",
       "package": "io.github.arkazzae.watchface.watchfacepush.orbit",
-      "file": "orbit/Orbit-2.apk",
-      "size": 408579,
-      "sha256": "1c85c5b7ac3e80acf6dbe14b421f9e9346c288dfce299e9343b0910140b37b8b",
-      "preview": "orbit/Orbit-2.png",
-      "ambient": "orbit/Orbit-2-always-on.png"
+      "file": "orbit/Orbit-3.apk",
+      "size": 421027,
+      "sha256": "477a2999c9f2590e464572e3259a50eac6e3bf792af3a0025a18239b8b2e84f1",
+      "preview": "orbit/Orbit-3.png",
+      "ambient": "orbit/Orbit-3-always-on.png"
+    },
+    {
+      "id": "tempo",
+      "version": 2,
+      "name": {
+        "en": "Pace",
+        "pl": "Tempo"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.tempo",
+      "file": "tempo/Pace-2.apk",
+      "size": 991084,
+      "sha256": "424916eba7d25ec4652eb378578b0eea67fa528d997619c35411075ef1d7afde",
+      "preview": "tempo/Pace-2.png",
+      "ambient": "tempo/Pace-2-always-on.png"
+    },
+    {
+      "id": "peletongiro",
+      "version": 2,
+      "name": {
+        "en": "Peloton · Giro",
+        "pl": "Peleton · Giro"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.peletongiro",
+      "file": "peletongiro/PelotonGiro-2.apk",
+      "size": 1424260,
+      "sha256": "25e6b4fcd74648a1899aff15b63828c3877781734b945cebca3fb83397ee8075",
+      "preview": "peletongiro/PelotonGiro-2.png",
+      "ambient": "peletongiro/PelotonGiro-2-always-on.png",
+      "variant": {
+        "family": "peleton",
+        "color": {
+          "en": "Giro",
+          "pl": "Giro"
+        },
+        "swatch": "#FF4896",
+        "order": 1
+      }
+    },
+    {
+      "id": "peleton",
+      "version": 2,
+      "name": {
+        "en": "Peloton · Leader",
+        "pl": "Peleton · Lider"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.peleton",
+      "file": "peleton/PelotonLeader-2.apk",
+      "size": 1321860,
+      "sha256": "43782d4a34e47b686d8af343194e94c1da1b985169360d203362f9f1d6406c2e",
+      "preview": "peleton/PelotonLeader-2.png",
+      "ambient": "peleton/PelotonLeader-2-always-on.png",
+      "variant": {
+        "family": "peleton",
+        "color": {
+          "en": "Leader",
+          "pl": "Lider"
+        },
+        "swatch": "#FFE600",
+        "order": 0
+      }
+    },
+    {
+      "id": "peletonszosa",
+      "version": 2,
+      "name": {
+        "en": "Peloton · Road",
+        "pl": "Peleton · Szosa"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.peletonszosa",
+      "file": "peletonszosa/PelotonRoad-2.apk",
+      "size": 1448836,
+      "sha256": "9a88aea0b77cda2dcb975a5415cdef0755cd17872895a7952283822487155386",
+      "preview": "peletonszosa/PelotonRoad-2.png",
+      "ambient": "peletonszosa/PelotonRoad-2-always-on.png",
+      "variant": {
+        "family": "peleton",
+        "color": {
+          "en": "Road",
+          "pl": "Szosa"
+        },
+        "swatch": "#ADFF1F",
+        "order": 2
+      }
     },
     {
       "id": "perimeter",
-      "version": 2,
+      "version": 3,
       "name": {
         "en": "Perimeter",
         "pl": "Obwód"
       },
       "category": "sci-fi",
       "package": "io.github.arkazzae.watchface.watchfacepush.perimeter",
-      "file": "perimeter/Perimeter-2.apk",
-      "size": 191733,
-      "sha256": "a3e863f885161bacd6053c68485509b7572698bec4ae0be6bf112aedd995d2e8",
-      "preview": "perimeter/Perimeter-2.png",
-      "ambient": "perimeter/Perimeter-2-always-on.png"
+      "file": "perimeter/Perimeter-3.apk",
+      "size": 195899,
+      "sha256": "a103f5c36b9c6c0f9ed914cd09062f0fb92c706ad70cfc24fd6b627cf1e4d42c",
+      "preview": "perimeter/Perimeter-3.png",
+      "ambient": "perimeter/Perimeter-3-always-on.png"
+    },
+    {
+      "id": "platki",
+      "version": 2,
+      "name": {
+        "pl": "Płatki",
+        "en": "Petals"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.platki",
+      "file": "platki/Petals-2.apk",
+      "size": 663504,
+      "sha256": "d9c28a4fef4e7d177a4a3bd9cb8f40db07b5e1e55efd079e7a98d74ccb955e3a",
+      "preview": "platki/Petals-2.png",
+      "ambient": "platki/Petals-2-always-on.png"
     },
     {
       "id": "prad",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Prąd · Azure",
         "pl": "Prąd · Lazur"
       },
       "category": "classic",
       "package": "io.github.arkazzae.watchface.watchfacepush.prad",
-      "file": "prad/PradAzure-1.apk",
-      "size": 4020862,
-      "sha256": "60c1f45c4337c7d9c6f2e7fdaae5e36b6f1946f6e0c0f6edda631b219ca760c4",
-      "preview": "prad/PradAzure-1.png",
-      "ambient": "prad/PradAzure-1-always-on.png",
+      "file": "prad/PradAzure-2.apk",
+      "size": 4033220,
+      "sha256": "b60568438cea11847b90196fb0e94e604abc7a6a4b780a627e608117d570a660",
+      "preview": "prad/PradAzure-2.png",
+      "ambient": "prad/PradAzure-2-always-on.png",
       "variant": {
         "family": "prad",
         "color": {
@@ -246,18 +975,18 @@
     },
     {
       "id": "pradirys",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Prąd · Iris",
         "pl": "Prąd · Irys"
       },
       "category": "classic",
       "package": "io.github.arkazzae.watchface.watchfacepush.pradirys",
-      "file": "pradirys/PradIris-1.apk",
-      "size": 3820158,
-      "sha256": "c99050eddb67beecd98233528b6277df6462bebff61087e68c1e4bd98ee94742",
-      "preview": "pradirys/PradIris-1.png",
-      "ambient": "pradirys/PradIris-1-always-on.png",
+      "file": "pradirys/PradIris-2.apk",
+      "size": 3832516,
+      "sha256": "0eab61195caaeb2315fd62291ac2a2a589099e53c76e716079d9614a2db35620",
+      "preview": "pradirys/PradIris-2.png",
+      "ambient": "pradirys/PradIris-2-always-on.png",
       "variant": {
         "family": "prad",
         "color": {
@@ -270,18 +999,18 @@
     },
     {
       "id": "pradlimonka",
-      "version": 1,
+      "version": 2,
       "name": {
         "en": "Prąd · Lime",
         "pl": "Prąd · Limonka"
       },
       "category": "classic",
       "package": "io.github.arkazzae.watchface.watchfacepush.pradlimonka",
-      "file": "pradlimonka/PradLime-1.apk",
-      "size": 3996286,
-      "sha256": "b2c5672b2bc11b487aef5d5b73abd1861b6c8a66a5f9b62e18cd64e985b48b31",
-      "preview": "pradlimonka/PradLime-1.png",
-      "ambient": "pradlimonka/PradLime-1-always-on.png",
+      "file": "pradlimonka/PradLime-2.apk",
+      "size": 4012740,
+      "sha256": "c12a2a4e246fc343365f4600f54a1c616d4d8cc94ba184d0eea4797aa12b1cb4",
+      "preview": "pradlimonka/PradLime-2.png",
+      "ambient": "pradlimonka/PradLime-2-always-on.png",
       "variant": {
         "family": "prad",
         "color": {
@@ -294,48 +1023,549 @@
     },
     {
       "id": "pulsar",
-      "version": 2,
+      "version": 3,
       "name": {
         "en": "Pulsar",
         "pl": "Pulsar"
       },
       "category": "sci-fi",
       "package": "io.github.arkazzae.watchface.watchfacepush.pulsar",
-      "file": "pulsar/Pulsar-2.apk",
-      "size": 690138,
-      "sha256": "0e9af6145db35cdb6fc5bc74a30c336dd4facdb483049ff3de556e92adf59bbf",
-      "preview": "pulsar/Pulsar-2.png",
-      "ambient": "pulsar/Pulsar-2-always-on.png"
+      "file": "pulsar/Pulsar-3.apk",
+      "size": 698400,
+      "sha256": "6b86750991b036ab3023faa9dd6de768bf7e2bede6b1841365728316c6cc66b3",
+      "preview": "pulsar/Pulsar-3.png",
+      "ambient": "pulsar/Pulsar-3-always-on.png"
+    },
+    {
+      "id": "puls",
+      "version": 2,
+      "name": {
+        "en": "Pulse",
+        "pl": "Puls"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.puls",
+      "file": "puls/Pulse-2.apk",
+      "size": 594014,
+      "sha256": "de492ef6937397e2b27e5e15fb735dbd47baa71cfa349e3781b5b76f4c2d02fb",
+      "preview": "puls/Pulse-2.png",
+      "ambient": "puls/Pulse-2-always-on.png"
+    },
+    {
+      "id": "cios",
+      "version": 2,
+      "name": {
+        "en": "Punch",
+        "pl": "Cios"
+      },
+      "category": "gaming",
+      "package": "io.github.arkazzae.watchface.watchfacepush.cios",
+      "file": "cios/Punch-2.apk",
+      "size": 1099742,
+      "sha256": "33de0dcc420b38eb7be225c353bf806835244d0fe2c86e02711384f839076248",
+      "preview": "cios/Punch-2.png",
+      "ambient": "cios/Punch-2-always-on.png"
+    },
+    {
+      "id": "szop",
+      "version": 2,
+      "name": {
+        "en": "Raccoon",
+        "pl": "Szop"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.szop",
+      "file": "szop/Raccoon-2.apk",
+      "size": 3856630,
+      "sha256": "34f4d67ecbae44cc72c181a07eb6ed6167ab4da1eafa63d1c119e161edfe0432",
+      "preview": "szop/Raccoon-2.png",
+      "ambient": "szop/Raccoon-2-always-on.png"
+    },
+    {
+      "id": "panda",
+      "version": 2,
+      "name": {
+        "en": "Red Panda",
+        "pl": "Panda"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.panda",
+      "file": "panda/RedPanda-2.apk",
+      "size": 2686802,
+      "sha256": "4928231fdb1e63c586f885e103ae5167c8fcee92674f6d1b71315c275fe2f00a",
+      "preview": "panda/RedPanda-2.png",
+      "ambient": "panda/RedPanda-2-always-on.png"
     },
     {
       "id": "redline",
-      "version": 2,
+      "version": 3,
       "name": {
         "en": "Redline",
         "pl": "Czerwona strefa"
       },
       "category": "gaming",
       "package": "io.github.arkazzae.watchface.watchfacepush.redline",
-      "file": "redline/Redline-2.apk",
-      "size": 587727,
-      "sha256": "9569f210d33d587962f380da42b4f4f1377f5b251498acf3889228ea25fbe7f8",
-      "preview": "redline/Redline-2.png",
-      "ambient": "redline/Redline-2-always-on.png"
+      "file": "redline/Redline-3.apk",
+      "size": 600085,
+      "sha256": "f95a49d728741b404af37bb037974b5755c8b9bc92671c45b260c4eaca863c32",
+      "preview": "redline/Redline-3.png",
+      "ambient": "redline/Redline-3-always-on.png"
+    },
+    {
+      "id": "zacisze",
+      "version": 2,
+      "name": {
+        "en": "Retreat",
+        "pl": "Zacisze"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.zacisze",
+      "file": "zacisze/Retreat-2.apk",
+      "size": 1077922,
+      "sha256": "21542f3a40809893bbc9af9c8f308a6715a4cddb69f9654224861a19d7e079fd",
+      "preview": "zacisze/Retreat-2.png",
+      "ambient": "zacisze/Retreat-2-always-on.png"
+    },
+    {
+      "id": "roninindygo",
+      "version": 2,
+      "name": {
+        "en": "Ronin · Indigo",
+        "pl": "Ronin · Indygo"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.roninindygo",
+      "file": "roninindygo/RoninIndigo-2.apk",
+      "size": 8666996,
+      "sha256": "611caa606f9e2ba7bf5a9d022815d10fb39b3ed4e8b403177bdabcc528b994f8",
+      "preview": "roninindygo/RoninIndigo-2.png",
+      "ambient": "roninindygo/RoninIndigo-2-always-on.png",
+      "variant": {
+        "family": "ronin",
+        "color": {
+          "en": "Indigo",
+          "pl": "Indygo"
+        },
+        "swatch": "#92E6FF",
+        "order": 1
+      }
+    },
+    {
+      "id": "roninsakura",
+      "version": 2,
+      "name": {
+        "en": "Ronin · Sakura",
+        "pl": "Ronin · Sakura"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.roninsakura",
+      "file": "roninsakura/RoninSakura-2.apk",
+      "size": 9076596,
+      "sha256": "853e46001334c2b1ba2e9d9ab511100da28a5ca11406cb09b5492eda4f45f266",
+      "preview": "roninsakura/RoninSakura-2.png",
+      "ambient": "roninsakura/RoninSakura-2-always-on.png",
+      "variant": {
+        "family": "ronin",
+        "color": {
+          "en": "Sakura",
+          "pl": "Sakura"
+        },
+        "swatch": "#A61650",
+        "order": 2
+      }
+    },
+    {
+      "id": "ronin",
+      "version": 2,
+      "name": {
+        "en": "Ronin · Vermilion",
+        "pl": "Ronin · Cynober"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.ronin",
+      "file": "ronin/RoninVermilion-2.apk",
+      "size": 8937332,
+      "sha256": "d2cb961e5987397c01e68c46f80baebc6d543a0f239ed0e8ce578dbf97ea0a8d",
+      "preview": "ronin/RoninVermilion-2.png",
+      "ambient": "ronin/RoninVermilion-2-always-on.png",
+      "variant": {
+        "family": "ronin",
+        "color": {
+          "en": "Vermilion",
+          "pl": "Cynober"
+        },
+        "swatch": "#D52E26",
+        "order": 0
+      }
+    },
+    {
+      "id": "ped",
+      "version": 2,
+      "name": {
+        "en": "Rush",
+        "pl": "Pęd"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.ped",
+      "file": "ped/Rush-2.apk",
+      "size": 539158,
+      "sha256": "f94824b6bed991d65dae46a6bb69307b79dd31cfb0a817978b35e5fe7a3fad73",
+      "preview": "ped/Rush-2.png",
+      "ambient": "ped/Rush-2-always-on.png"
     },
     {
       "id": "shelter",
-      "version": 2,
+      "version": 3,
       "name": {
         "en": "Shelter",
         "pl": "Schron"
       },
       "category": "gaming",
       "package": "io.github.arkazzae.watchface.watchfacepush.shelter",
-      "file": "shelter/Shelter-2.apk",
-      "size": 1689527,
-      "sha256": "7680d0b686cb6d23c92ae08cb40e11a8246a82da1264360d22ff83553987c109",
-      "preview": "shelter/Shelter-2.png",
-      "ambient": "shelter/Shelter-2-always-on.png"
+      "file": "shelter/Shelter-3.apk",
+      "size": 1735698,
+      "sha256": "fbe8a0c78f84a2f40f9fbb885daf62c410591df3dce3d9d39f2104331413c9e9",
+      "preview": "shelter/Shelter-3.png",
+      "ambient": "shelter/Shelter-3-always-on.png"
+    },
+    {
+      "id": "shiba",
+      "version": 2,
+      "name": {
+        "en": "Shiba",
+        "pl": "Shiba"
+      },
+      "category": "fantasy",
+      "package": "io.github.arkazzae.watchface.watchfacepush.shiba",
+      "file": "shiba/Shiba-2.apk",
+      "size": 1758684,
+      "sha256": "0f38926765f3548b3d038fee0eab6d560e288d387a1d71362502bb4c6e4ba0fa",
+      "preview": "shiba/Shiba-2.png",
+      "ambient": "shiba/Shiba-2-always-on.png"
+    },
+    {
+      "id": "sygnal",
+      "version": 2,
+      "name": {
+        "pl": "Sygnał",
+        "en": "Signal"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.sygnal",
+      "file": "sygnal/Signal-2.apk",
+      "size": 1159128,
+      "sha256": "08538d4f0788e363ab3447af18d54665122c6d5561b84228c375d06779834f5b",
+      "preview": "sygnal/Signal-2.png",
+      "ambient": "sygnal/Signal-2-always-on.png"
+    },
+    {
+      "id": "szkic",
+      "version": 2,
+      "name": {
+        "en": "Sketch",
+        "pl": "Szkic"
+      },
+      "category": "useful",
+      "package": "io.github.arkazzae.watchface.watchfacepush.szkic",
+      "file": "szkic/Sketch-2.apk",
+      "size": 1235420,
+      "sha256": "204a45661be31121add974862424dbcb335420bd890eaf3f8e70e01d2ca5b5f2",
+      "preview": "szkic/Sketch-2.png",
+      "ambient": "szkic/Sketch-2-always-on.png"
+    },
+    {
+      "id": "slalom",
+      "version": 2,
+      "name": {
+        "en": "Slalom",
+        "pl": "Slalom"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.slalom",
+      "file": "slalom/Slalom-2.apk",
+      "size": 1226739,
+      "sha256": "c24d41e7cfc40f336e2c44e1b8580f2d4e20792b4dad1654672e17f22763cdb0",
+      "preview": "slalom/Slalom-2.png",
+      "ambient": "slalom/Slalom-2-always-on.png"
+    },
+    {
+      "id": "odcinek",
+      "version": 2,
+      "name": {
+        "en": "Split",
+        "pl": "Odcinek"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.odcinek",
+      "file": "odcinek/Split-2.apk",
+      "size": 404680,
+      "sha256": "2ef6455279c75007da3f9714e2f1e44ccf4bc317544ba250c9e47d03d3d22fd0",
+      "preview": "odcinek/Split-2.png",
+      "ambient": "odcinek/Split-2-always-on.png"
+    },
+    {
+      "id": "sprintzar",
+      "version": 2,
+      "name": {
+        "en": "Sprint · Blaze",
+        "pl": "Sprint · Żar"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.sprintzar",
+      "file": "sprintzar/SprintBlaze-2.apk",
+      "size": 574069,
+      "sha256": "3976f3e9cd2f3b3ede44c12f1140f63a1f7d6be09cf58486673188c8b7a39672",
+      "preview": "sprintzar/SprintBlaze-2.png",
+      "ambient": "sprintzar/SprintBlaze-2-always-on.png",
+      "variant": {
+        "family": "sprint",
+        "color": {
+          "en": "Blaze",
+          "pl": "Żar"
+        },
+        "swatch": "#FF4D25",
+        "order": 1
+      }
+    },
+    {
+      "id": "sprintmroz",
+      "version": 2,
+      "name": {
+        "en": "Sprint · Frost",
+        "pl": "Sprint · Mróz"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.sprintmroz",
+      "file": "sprintmroz/SprintFrost-2.apk",
+      "size": 565877,
+      "sha256": "3f9610c8d4071376ef89620ddcf38a264d8ccddd680221f1044c9063ca8cf481",
+      "preview": "sprintmroz/SprintFrost-2.png",
+      "ambient": "sprintmroz/SprintFrost-2-always-on.png",
+      "variant": {
+        "family": "sprint",
+        "color": {
+          "en": "Frost",
+          "pl": "Mróz"
+        },
+        "swatch": "#00DCFF",
+        "order": 2
+      }
+    },
+    {
+      "id": "sprint",
+      "version": 2,
+      "name": {
+        "en": "Sprint · Volt",
+        "pl": "Sprint · Volt"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.sprint",
+      "file": "sprint/SprintVolt-2.apk",
+      "size": 578165,
+      "sha256": "c6e5fe16a4876577c083c8e8fc643f3a7568e7dfcf578c4836e608431b476b41",
+      "preview": "sprint/SprintVolt-2.png",
+      "ambient": "sprint/SprintVolt-2-always-on.png",
+      "variant": {
+        "family": "sprint",
+        "color": {
+          "en": "Volt",
+          "pl": "Volt"
+        },
+        "swatch": "#CCFF00",
+        "order": 0
+      }
+    },
+    {
+      "id": "stadion",
+      "version": 2,
+      "name": {
+        "en": "Stadium",
+        "pl": "Stadion"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.stadion",
+      "file": "stadion/Stadium-2.apk",
+      "size": 4870918,
+      "sha256": "6d12b5b230a0b7cb364fdb6145d171434481df72c6d1e70d5d75f3d82e157b8a",
+      "preview": "stadion/Stadium-2.png",
+      "ambient": "stadion/Stadium-2-always-on.png"
+    },
+    {
+      "id": "burza",
+      "version": 2,
+      "name": {
+        "en": "Storm",
+        "pl": "Burza"
+      },
+      "category": "useful",
+      "package": "io.github.arkazzae.watchface.watchfacepush.burza",
+      "file": "burza/Storm-2.apk",
+      "size": 1943115,
+      "sha256": "05bdbd45ec49bc016c8dca40f3720e8fc11e5fbfa055f996e597156795405ccd",
+      "preview": "burza/Storm-2.png",
+      "ambient": "burza/Storm-2-always-on.png"
+    },
+    {
+      "id": "szczytlodowiec",
+      "version": 2,
+      "name": {
+        "en": "Summit · Glacier",
+        "pl": "Szczyt · Lodowiec"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.szczytlodowiec",
+      "file": "szczytlodowiec/SummitGlacier-2.apk",
+      "size": 1864408,
+      "sha256": "46042edd2fe5f7b9ac7be63560b0752d575b71a45e7f4ca4723fd40211133609",
+      "preview": "szczytlodowiec/SummitGlacier-2.png",
+      "ambient": "szczytlodowiec/SummitGlacier-2-always-on.png",
+      "variant": {
+        "family": "szczyt",
+        "color": {
+          "en": "Glacier",
+          "pl": "Lodowiec"
+        },
+        "swatch": "#25EAFF",
+        "order": 1
+      }
+    },
+    {
+      "id": "szczytwrzos",
+      "version": 2,
+      "name": {
+        "en": "Summit · Heather",
+        "pl": "Szczyt · Wrzos"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.szczytwrzos",
+      "file": "szczytwrzos/SummitHeather-2.apk",
+      "size": 1901272,
+      "sha256": "b80aeb2b5411a81ceada96e80101dd06ef15803786495c55acbec6e712e17399",
+      "preview": "szczytwrzos/SummitHeather-2.png",
+      "ambient": "szczytwrzos/SummitHeather-2-always-on.png",
+      "variant": {
+        "family": "szczyt",
+        "color": {
+          "en": "Heather",
+          "pl": "Wrzos"
+        },
+        "swatch": "#D856FF",
+        "order": 2
+      }
+    },
+    {
+      "id": "szczyt",
+      "version": 2,
+      "name": {
+        "en": "Summit · Magma",
+        "pl": "Szczyt · Magma"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.szczyt",
+      "file": "szczyt/SummitMagma-2.apk",
+      "size": 1856216,
+      "sha256": "18f5e85ac0eb3479059ec7fccd4404f73e25a3b8f66c9d1390f738329789260e",
+      "preview": "szczyt/SummitMagma-2.png",
+      "ambient": "szczyt/SummitMagma-2-always-on.png",
+      "variant": {
+        "family": "szczyt",
+        "color": {
+          "en": "Magma",
+          "pl": "Magma"
+        },
+        "swatch": "#FFB632",
+        "order": 0
+      }
+    },
+    {
+      "id": "zachod",
+      "version": 2,
+      "name": {
+        "en": "Sunset",
+        "pl": "Zachód"
+      },
+      "category": "useful",
+      "package": "io.github.arkazzae.watchface.watchfacepush.zachod",
+      "file": "zachod/Sunset-2.apk",
+      "size": 424696,
+      "sha256": "e6e55ddad3bcd9c5505efe84f0074748bc7fbad2685c4ec51b2593d1b339fe25",
+      "preview": "zachod/Sunset-2.png",
+      "ambient": "zachod/Sunset-2-always-on.png"
+    },
+    {
+      "id": "luneta",
+      "version": 2,
+      "name": {
+        "pl": "Luneta",
+        "en": "Telescope"
+      },
+      "category": "classic",
+      "package": "io.github.arkazzae.watchface.watchfacepush.luneta",
+      "file": "luneta/Telescope-2.apk",
+      "size": 713847,
+      "sha256": "2dd1bdd20f3bce56253179c1fd124ed8d13a042d226bd9e874b70678383670ff",
+      "preview": "luneta/Telescope-2.png",
+      "ambient": "luneta/Telescope-2-always-on.png"
+    },
+    {
+      "id": "bieznia",
+      "version": 2,
+      "name": {
+        "en": "Track",
+        "pl": "Bieżnia"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.bieznia",
+      "file": "bieznia/Track-2.apk",
+      "size": 319764,
+      "sha256": "86bdf4ef619be8bbafcecc4ddf70c27c3a78bc98393462f899e7ff939e30537a",
+      "preview": "bieznia/Track-2.png",
+      "ambient": "bieznia/Track-2-always-on.png"
+    },
+    {
+      "id": "szlak",
+      "version": 2,
+      "name": {
+        "en": "Trail",
+        "pl": "Szlak"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.szlak",
+      "file": "szlak/Trail-2.apk",
+      "size": 744059,
+      "sha256": "cb5e936bb118ecf3db297d167cba7ce1e10dc1cdc8de330efd51b5ab3796bcf8",
+      "preview": "szlak/Trail-2.png",
+      "ambient": "szlak/Trail-2-always-on.png"
+    },
+    {
+      "id": "warta",
+      "version": 2,
+      "name": {
+        "en": "Vigil",
+        "pl": "Warta"
+      },
+      "category": "gaming",
+      "package": "io.github.arkazzae.watchface.watchfacepush.warta",
+      "file": "warta/Vigil-2.apk",
+      "size": 1069972,
+      "sha256": "c264f6e86296a723e7e26be306eca28623008d0fbbfd54c07d65fb2fc6267d43",
+      "preview": "warta/Vigil-2.png",
+      "ambient": "warta/Vigil-2-always-on.png"
+    },
+    {
+      "id": "strefy",
+      "version": 2,
+      "name": {
+        "en": "Zones",
+        "pl": "Strefy"
+      },
+      "category": "sport",
+      "package": "io.github.arkazzae.watchface.watchfacepush.strefy",
+      "file": "strefy/Zones-2.apk",
+      "size": 711357,
+      "sha256": "bd5ef05cf7534024deafc273b1916d4838b2d2e58ed479f9ad0cc64bf2de8fbf",
+      "preview": "strefy/Zones-2.png",
+      "ambient": "strefy/Zones-2-always-on.png"
     }
   ]
 }
