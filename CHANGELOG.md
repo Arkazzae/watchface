@@ -2,7 +2,9 @@
 
 What is new in the faces and the app, release by release.
 
-## Unreleased
+## 0.3.0 - 2026-12-24
+
+44 new faces bring the catalog to 55 designs, and the first eleven get new details. The app on your watch finds them on its own. Your current face stays on the watch until you choose another one.
 
 ### New faces
 
@@ -50,6 +52,22 @@ What is new in the faces and the app, release by release.
 - **Ronin.** A scarf flutters under a setting sun as leaves blow past. Tap the swordsman to draw his katana. Choose Vermilion, Indigo or Sakura.
 - **Sprint.** Follow your step goal around the rim. Tap the time to see the goal beneath your step count. Choose Volt, Blaze or Frost.
 - **Summit.** Tap the ridge to watch a marker climb to the summit and reveal your daily step goal. Choose Magma, Glacier or Heather.
+
+### Updates to the first eleven faces
+
+- **Always-on views.** When the watch dims, more of each design now stays: the stag and mountain in Grań, the ribbon in Prąd, the planet in Orbit, the gears in Mainspring, the step goal in Perimeter.
+- **Orbit** has a space station with solar panels. **Pulsar** has a winged compass rose and faceted hands.
+- **Cathode** shows copper windings and reflections on its unlit tubes. **Redline** has a redrawn scale with a three-color arc. **Perimeter** has notched pointers and a checkered finish for your step goal.
+- **Buddy** carries a brass lantern with a moving flame. **Mainspring** has a copper coil and a steel barrel. **Azymut** marks the quarters in pairs.
+- Azymut, Grań and Prąd show the day and month in English unless your watch is set to Polish.
+
+To pick up these changes on your watch, choose the updated face in the app and tap **Put on**.
+
+### The website
+
+- All faces are now on one light page, sorted by category. Choose a color right under a face, or open it to read more and download it.
+- Switch on Always-on to see every face as it looks when the watch dims.
+- Three faces at the top run live and react to a tap.
 
 ## 0.2.1 - 2026-12-18
 

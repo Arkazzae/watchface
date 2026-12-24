@@ -1,10 +1,10 @@
 # Roadmap
 
-The goal is a catalog of 50 faces. This page shows what exists, what comes next and why it is built this way.
+The catalog has passed its first goal of 50 designs. This page shows what exists, what comes next and why it is built this way.
 
-## Version 0.2.1
+## Version 0.3.0
 
-The catalog has eleven designs. Buddy and Mainspring have animated characters that respond to your steps. Azymut, Grań and Prąd each have three colors. Choose the color on the watch or on the website. Each color has its own package, while the catalog shows one entry per design.
+The catalog has 55 designs in six categories. Thirteen of them come in three colors. Choose the color on the watch or on the website. Each color has its own package, 81 in all, while the catalog shows one entry per design.
 
 The watch and browser use the same animations for the northern lights and the stag in Grań, and for the light trails in Prąd. The time stays on a separate layer. The always-on view shows the time on black.
 
@@ -33,9 +33,8 @@ Some parts of the designs cannot carry over, because Watch Face Format has no ti
 
 ## Next
 
-1. **More faces.** The catalog should grow to 50.
-2. **Website.** Extend the choice of colors and layouts to more designs.
-3. **Your own version.** Rework a face in the browser, with your images, hands, digits and text, and send it to your watch. The app already makes the token it needs on the watch itself, so this works without a server.
+1. **More colors and layouts** for the designs that have only one.
+2. **Your own version.** Rework a face in the browser, with your images, hands, digits and text, and send it to your watch. The app already makes the token it needs on the watch itself, so this works without a server.
 
 ## The app
 

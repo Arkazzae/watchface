@@ -1,14 +1,14 @@
 ![watchface. Free watch faces for Wear OS.](docs/images/banner.png)
 
-watchface is a collection of free watch faces for Wear OS. You can try them in a browser, wear them on your watch and change the designs yourself. The source of the app and the tools for building faces is here too.
+watchface is a collection of free watch faces for Wear OS. You can look through them in a browser, wear them on your watch and change the designs yourself. The source of the app and the tools for building faces is here too.
 
 ## Same time, another face
 
 ![A watch showing 10:08 on six faces in turn: Orbit, Pulsar, Cathode, Redline, Perimeter and Shelter.](docs/images/faces.webp)
 
-The first six faces have three layouts each. On Cathode you can leave the area below the time empty, show the date and battery, or see your steps and heart rate. When the watch dims, only the time stays, in thin lines on black.
+The first six faces have three layouts each. On Cathode you can leave the area below the time empty, show the date and battery, or see your steps and heart rate. When the watch dims, the time and a few details stay, in thin lines on black.
 
-Meet Buddy, a lamp keeper who celebrates your step goal, and the mechanic in Mainspring, who repairs a clock as you walk. Try them in your browser on **[the website](https://arkazzae.github.io/watchface/)**. Every face shows your own time.
+Meet Buddy, a lamp keeper who celebrates your step goal, and the mechanic in Mainspring, who repairs a clock as you walk. See all 55 designs on **[the website](https://arkazzae.github.io/watchface/)**. The three at the top show your own time and react to a tap.
 
 ## On your wrist
 
@@ -18,7 +18,7 @@ The watchface app lives on your watch. Turn the bezel or crown until you see a f
 
 You can also swipe left or right, or drag up and down along the right edge. Hold a face to see its always-on view and tap to return.
 
-Prąd, Azymut and Grań each come in three colors. Tap the swatch on the right to cycle through them. The app remembers your choice for each face. You can also pick a color on the face's web page to download that version.
+Thirteen designs, such as Fox, Koi and Prąd, come in three colors. Tap the swatch on the right to cycle through them. The app remembers your choice for each face. You can also pick a color on the website and download that version.
 
 You need a watch with Wear OS 6 or newer, and a computer once, to install the app. **[The guide](docs/INSTALL.md)** takes you through it step by step. A Google Play version is coming, so later you will not need the computer either.
 
