@@ -4,7 +4,8 @@ import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { arc, at, c, curves, dial, disc, label, poly, TAU, tech } from '@watchface/render/paint';
 
 const ivory = '#f5f2df';
-const days = ['PN', 'WT', 'ŚR', 'CZW', 'PT', 'SOB', 'ND'];
+const days = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+const daysPl = ['PN', 'WT', 'ŚR', 'CZW', 'PT', 'SOB', 'ND'];
 const digits = [
   'M0 -38 Q20 -38 20 -18 V18 Q20 38 0 38 Q-20 38 -20 18 V-18 Q-20 -38 0 -38 Z',
   'M-16 -23 L2 -38 H7 V38 M-12 38 H21',
@@ -31,7 +32,7 @@ function numerals(ambient: boolean): BitmapFontArt {
   };
 }
 
-function weekday(accent: string): BitmapFontArt {
+function weekday(accent: string, names: string[]): BitmapFontArt {
   return {
     cell: [120, 60],
     chars: '1234567',
@@ -42,7 +43,7 @@ function weekday(accent: string): BitmapFontArt {
         c.fillStyle = day === i ? accent : '#57594e';
         c.fillRect(17 + 13 * i, 10, 8, 5);
       }
-      label(days[day] as string, 25, 41, 24, accent, 700, tech);
+      label(names[day] as string, 25, 41, 24, accent, 700, tech);
     },
   };
 }
@@ -127,5 +128,13 @@ export function azymut(accent: string): FaceArt {
       };
     }
   }
-  return { art, fonts: { dial: numerals(false), dim: numerals(true), weekday: weekday(accent) } };
+  return {
+    art,
+    fonts: {
+      dial: numerals(false),
+      dim: numerals(true),
+      weekday: weekday(accent, days),
+      weekday_pl: weekday(accent, daysPl),
+    },
+  };
 }

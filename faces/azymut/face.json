@@ -168,13 +168,34 @@
       "slots": [["hh_10", 141], ["hh_1", 202], ["mm_10", 278], ["mm_1", 339]]
     },
     {
-      "type": "text",
-      "box": [180, 116, 120, 60],
-      "size": 60,
-      "font": "weekday",
-      "bitmap": true,
-      "template": "%d",
-      "values": ["[DAY_OF_WEEK]"]
+      "type": "when",
+      "cases": [
+        {
+          "if": "[LANGUAGE_CODE] == \"pl\"",
+          "layers": [
+            {
+              "type": "text",
+              "box": [180, 116, 120, 60],
+              "size": 60,
+              "font": "weekday_pl",
+              "bitmap": true,
+              "template": "%d",
+              "values": ["[DAY_OF_WEEK]"]
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "text",
+          "box": [180, 116, 120, 60],
+          "size": 60,
+          "font": "weekday",
+          "bitmap": true,
+          "template": "%d",
+          "values": ["[DAY_OF_WEEK]"]
+        }
+      ]
     },
     {
       "type": "text",

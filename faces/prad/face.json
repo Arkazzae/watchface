@@ -48,9 +48,9 @@
       "spacing": 0.08,
       "template": "%s  %d %s",
       "values": [
-        "[DAY_OF_WEEK] == 1 ? \"ND\" : [DAY_OF_WEEK] == 2 ? \"PN\" : [DAY_OF_WEEK] == 3 ? \"WT\" : [DAY_OF_WEEK] == 4 ? \"ŚR\" : [DAY_OF_WEEK] == 5 ? \"CZW\" : [DAY_OF_WEEK] == 6 ? \"PT\" : \"SOB\"",
+        "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"ND\" : [DAY_OF_WEEK] == 2 ? \"PN\" : [DAY_OF_WEEK] == 3 ? \"WT\" : [DAY_OF_WEEK] == 4 ? \"ŚR\" : [DAY_OF_WEEK] == 5 ? \"CZW\" : [DAY_OF_WEEK] == 6 ? \"PT\" : \"SOB\") : ([DAY_OF_WEEK] == 1 ? \"SUN\" : [DAY_OF_WEEK] == 2 ? \"MON\" : [DAY_OF_WEEK] == 3 ? \"TUE\" : [DAY_OF_WEEK] == 4 ? \"WED\" : [DAY_OF_WEEK] == 5 ? \"THU\" : [DAY_OF_WEEK] == 6 ? \"FRI\" : \"SAT\")",
         "[DAY]",
-        "[MONTH] == 1 ? \"STY\" : [MONTH] == 2 ? \"LUT\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"KWI\" : [MONTH] == 5 ? \"MAJ\" : [MONTH] == 6 ? \"CZE\" : [MONTH] == 7 ? \"LIP\" : [MONTH] == 8 ? \"SIE\" : [MONTH] == 9 ? \"WRZ\" : [MONTH] == 10 ? \"PAŹ\" : [MONTH] == 11 ? \"LIS\" : \"GRU\""
+        "[LANGUAGE_CODE] == \"pl\" ? ([MONTH] == 1 ? \"STY\" : [MONTH] == 2 ? \"LUT\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"KWI\" : [MONTH] == 5 ? \"MAJ\" : [MONTH] == 6 ? \"CZE\" : [MONTH] == 7 ? \"LIP\" : [MONTH] == 8 ? \"SIE\" : [MONTH] == 9 ? \"WRZ\" : [MONTH] == 10 ? \"PAŹ\" : [MONTH] == 11 ? \"LIS\" : \"GRU\") : ([MONTH] == 1 ? \"JAN\" : [MONTH] == 2 ? \"FEB\" : [MONTH] == 3 ? \"MAR\" : [MONTH] == 4 ? \"APR\" : [MONTH] == 5 ? \"MAY\" : [MONTH] == 6 ? \"JUN\" : [MONTH] == 7 ? \"JUL\" : [MONTH] == 8 ? \"AUG\" : [MONTH] == 9 ? \"SEP\" : [MONTH] == 10 ? \"OCT\" : [MONTH] == 11 ? \"NOV\" : \"DEC\")"
       ]
     },
     {
