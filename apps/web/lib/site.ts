@@ -1,4 +1,4 @@
-// What the build hands to the pages' script.
+// What the build hands to the pages' scripts.
 
 import type { BakeMeta, FaceDocument } from '@watchface/core';
 import type { AtlasRects } from './bake-job.ts';
@@ -6,46 +6,33 @@ import type { AtlasRects } from './bake-job.ts';
 export const BASE = '/watchface/';
 export const SITE_URL = 'https://arkazzae.github.io/watchface/';
 
-export interface SiteColor {
+/** Width and height of the wall pictures. */
+export const PICTURE = 440;
+
+/** A face's picture on the wall: active, or always-on with `night`. */
+export const pictureUrl = (id: string, night = false) => `${BASE}img/${id}${night ? '-aod' : ''}.webp`;
+
+/** One face, in one color, in the data of the home page. */
+export interface GalleryFace {
   id: string;
+  /** Id of the family's first color. It names the design on the wall. */
+  family: string;
   name: string;
-  href: string;
-  data: string;
-  color: string;
-  swatch: string;
+  color?: string;
+  swatch?: string;
+  about: string;
+  /** Address of the APK. */
+  apk: string;
+  size?: string;
 }
 
-/** The home page lists families. A face page lists only that family's available colors. */
-export interface SiteFace {
-  id: string;
-  name: string;
-  namePl?: string;
-  href: string;
-  description: string;
-  /** URL of the face's FaceData JSON. */
-  data: string;
-  apk?: { path: string; size?: number };
-  og?: string;
-  colors?: SiteColor[];
-}
-
-export interface SiteData {
-  faces: SiteFace[];
-}
-
-/** Everything needed to draw a face live, loaded when the face comes on screen. */
+/** Everything needed to draw a face live. */
 export interface FaceData {
   face: FaceDocument;
-  /** Full-size previews only. Thumbnails keep the static artwork. */
+  /** The looping background, for a face that has one. */
   animationUrl?: string;
   meta: BakeMeta;
-  groups: {
-    url: string;
-    views: string[];
-    rects: AtlasRects;
-    sequence?: string;
-    small?: { url: string; rects: AtlasRects };
-  }[];
+  groups: { url: string; views: string[]; rects: AtlasRects; sequence?: string }[];
   /** TrueType family to font file URL. */
   fonts: Record<string, string>;
 }

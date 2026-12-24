@@ -58,6 +58,6 @@ Turn off **Wireless debugging** and **ADB debugging** in **Settings > Developer 
 ## Good to know
 
 - **A new version of the app** goes on the same way, with the same commands. You do not have to pair again.
-- **Changing colors.** On Prąd, Azymut and Grań, tap the colored ring on the right. When the color you want appears, tap **Put on**. The app remembers your choice for each face.
+- **Changing colors.** When a face shows a colored ring on the right, tap it. When the color you want appears, tap **Put on**. The app remembers your choice for each face.
 - **One face without the app.** Choose a face and color on the [website](https://arkazzae.github.io/watchface/) and download its APK. The [catalog branch](https://github.com/Arkazzae/watchface/tree/catalog) also lists the files by face. Install the APK with the same commands, then touch and hold the face on your watch and swipe to the new one. If you later put that same face on with the app, the app takes it over, and it goes away when you choose another face there.
 - **Removing the app** also removes the face it put on.

@@ -224,26 +224,48 @@ gh secret set APP_SIGNING_PASSWORD --env release < .keys/app-password
 ## Website
 
 The site lives in `apps/web` and is published on GitHub Pages at
-https://arkazzae.github.io/watchface/. It bakes every face in headless Chrome, without the Android
-SDK, and draws them live with the same `compose()` as the previews. Face descriptions come from the
-lines in `CHANGELOG.md` that introduced each face, and the guide from `docs/INSTALL.md`.
+https://arkazzae.github.io/watchface/. The first page shows every face by category, with its colors,
+its always-on view and its APK. The pictures are the ones each release stores on the `catalog`
+branch, so the build only shrinks them to WebP. Face descriptions come from the lines in
+`CHANGELOG.md` that introduced each face, and the guide at `get/` from `docs/INSTALL.md`.
+
+Three dials on the first screen are live: they are baked in headless Chrome, without the Android
+SDK, and drawn with the same `compose()` as the previews. The build takes the first three available
+faces from the list `FEATURED` in `apps/web/lib/gallery.ts`. They are baked from `faces/`, so after a
+change on main they can be newer than the live version.
 
 ```sh
-pnpm --filter @watchface/web build      # bake (cached in apps/web/.bake), bundle, write apps/web/dist
-pnpm --filter @watchface/web preview    # serve apps/web/dist at http://127.0.0.1:4173/watchface/
+brew install webp                       # once; on Debian or Ubuntu: apt-get install webp
+pnpm face build koi                     # build each face that the site should show
+pnpm --filter @watchface/web build      # write apps/web/dist
+pnpm --filter @watchface/web preview    # serve it at http://127.0.0.1:4173/watchface/
 ```
 
-With `cwebp` and `dwebp` installed, the face pictures become lossless WebP, kept only when they
-decode to the same pixels; without them they stay PNG. With `gh` logged in, the app's download
-link shows its size from the latest release. Each face links to its APK on the `catalog` branch
-(`CATALOG_URL` in `apps/web/lib/catalog.ts`), which goes live only when a release is published, so
-main can hold faces that are not live yet. The build never reads the network: with `CATALOG_JSON`
-set to a copy of the live `catalog.json`, it shows only the faces in it and links their live files
-and sizes; without it, as locally, it shows every face in `faces/`.
+A local build shows the faces whose current version is built in `dist/` and prints how many it left
+out. `FACES_DIST` reads them from another folder, and `WEB_OUT` writes the site to another folder.
+Finished pictures and baked dials are kept in `apps/web/.bake`.
 
-`.github/workflows/pages.yml` reads that copy through the GitHub API, builds and deploys the site
-after each successful run of the `catalog` workflow, on pushes to `main` that touch the site, fonts,
-brand, the app's icons, `docs/INSTALL.md` or `CHANGELOG.md`, and when run by hand.
+With `CATALOG_DIR`, a folder with the live `catalog.json` and the pictures it names, the site shows
+exactly the live faces, with their live pictures, files and sizes. A broken catalog or a missing
+picture stops the build. To get that folder without the APKs:
+
+```sh
+git clone --depth 1 --filter=blob:none --no-checkout --single-branch --branch catalog \
+  https://github.com/Arkazzae/watchface.git /tmp/catalog
+git -C /tmp/catalog sparse-checkout set --no-cone '/catalog.json' '*.png'
+git -C /tmp/catalog checkout catalog
+CATALOG_DIR=/tmp/catalog pnpm --filter @watchface/web build
+```
+
+With `gh` logged in, the guide shows the size of the app from the latest release. Nothing else in
+the build reads the network.
+
+An address with a face's id, such as `/watchface/#koi`, opens the details of that face. The older
+addresses `faces/<id>/` redirect there.
+
+`.github/workflows/pages.yml` gets the live catalog the same way, builds and deploys the site after
+each successful run of the `catalog` workflow, on pushes to `main` that touch the site, fonts,
+brand, `docs/INSTALL.md` or `CHANGELOG.md`, and when run by hand.
 
 ## Checks
 

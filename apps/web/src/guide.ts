@@ -9,10 +9,9 @@ function guessOs(): Os {
   return /win/i.test(platform) ? 'windows' : 'unix';
 }
 
-export function initGuide(root: HTMLElement) {
+function initGuide(root: HTMLElement) {
   const blocks = [...root.querySelectorAll<HTMLElement>('.commands')];
   if (!blocks.length) return;
-  const copyTemplate = document.getElementById('copy-button') as HTMLTemplateElement | null;
   const switches: HTMLButtonElement[] = [];
 
   const choose = (os: Os) => {
@@ -38,9 +37,11 @@ export function initGuide(root: HTMLElement) {
 
     for (const li of block.querySelectorAll<HTMLElement>('.cmd-list li')) {
       const code = li.querySelector('code');
-      const button = copyTemplate?.content.firstElementChild?.cloneNode(true) as HTMLButtonElement | undefined;
-      if (!code || !button) continue;
-      const label = button.querySelector<HTMLElement>('[data-label]');
+      if (!code) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'copy';
+      button.textContent = 'Copy';
       button.setAttribute('aria-label', `Copy ${code.textContent}`);
       let reset = 0;
       button.addEventListener('click', async () => {
@@ -50,12 +51,10 @@ export function initGuide(root: HTMLElement) {
           getSelection()?.selectAllChildren(code);
           return;
         }
-        button.classList.add('is-done');
-        if (label) label.textContent = 'Copied';
+        button.textContent = 'Copied';
         clearTimeout(reset);
         reset = window.setTimeout(() => {
-          button.classList.remove('is-done');
-          if (label) label.textContent = 'Copy';
+          button.textContent = 'Copy';
         }, 1600);
       });
       li.append(button);
@@ -63,3 +62,6 @@ export function initGuide(root: HTMLElement) {
   }
   choose(guessOs());
 }
+
+const guide = document.querySelector<HTMLElement>('[data-guide]');
+if (guide) initGuide(guide);

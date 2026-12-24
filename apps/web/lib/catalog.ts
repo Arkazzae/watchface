@@ -1,6 +1,6 @@
-// What the site needs to know about a face beyond its document: which baked files each view draws,
-// how they are grouped into atlases, and which readings in a view are only samples.
-// Shared by the build (Node) and the page (browser), so no DOM or Node APIs here.
+// What the site needs to know about a face: its family, its files in the catalog, and which baked
+// files each view of a live dial draws. Shared by the build (Node) and the page (browser), so no DOM
+// or Node APIs here.
 
 import {
   type BakeMeta,
@@ -24,7 +24,7 @@ export function familyName(face: Pick<FaceDocument, 'name' | 'variant'>): string
   return suffix && face.name.en.endsWith(suffix) ? face.name.en.slice(0, -suffix.length) : face.name.en;
 }
 
-/** Group only the published faces. The first available color represents its family in the carousel. */
+/** Group only the published faces. The first available color represents its family on the wall. */
 export function groupFaces<T extends { doc: Pick<FaceDocument, 'id' | 'variant'> }>(faces: readonly T[]) {
   const groups = new Map<string, T[]>();
   for (const f of faces) {
@@ -68,42 +68,91 @@ export function faceFile(face: Pick<FaceDocument, 'id' | 'name' | 'version'>): s
   return `${face.id}/${releaseName(face)}-${face.version}.apk`;
 }
 
-/** What the site needs from a live catalog.json entry. */
+/** What the wall shows of a face. A live catalog.json entry has all of it, and so does face.json. */
+export type FaceInfo = Pick<FaceDocument, 'id' | 'version' | 'name' | 'category' | 'variant'>;
+
 export interface LiveFace {
-  version: number;
-  /** Relative to CATALOG_URL. */
+  doc: FaceInfo;
+  /** Paths relative to CATALOG_URL. */
   file: string;
+  preview: string;
+  ambient: string;
   size?: number;
 }
 
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
+
 /**
- * Reads the live catalog.json (from the catalog branch) into face id to live file. Throws on
- * anything unexpected, so a broken catalog stops the build instead of publishing dead links.
+ * Reads the live catalog.json (from the catalog branch). Throws on anything unexpected, so a broken
+ * catalog stops the build instead of publishing dead links.
  */
-export function parseLiveCatalog(text: string): Map<string, LiveFace> {
-  const json = JSON.parse(text) as { schema?: unknown; faces?: unknown };
-  if (json.schema !== 1 || !Array.isArray(json.faces))
+export function parseLiveCatalog(text: string): LiveFace[] {
+  const json: unknown = JSON.parse(text);
+  if (!isRecord(json) || json.schema !== 1 || !Array.isArray(json.faces)) {
     throw new Error('catalog.json: expected schema 1 with a faces list');
-  const out = new Map<string, LiveFace>();
-  for (const f of json.faces as Record<string, unknown>[]) {
-    const { id, version, file, size } = f;
-    if (typeof id !== 'string' || !/^[a-z0-9-]+$/.test(id)) throw new Error(`catalog.json: bad id ${String(id)}`);
-    if (typeof version !== 'number' || !Number.isInteger(version))
-      throw new Error(`catalog.json: ${id} has no version`);
-    // A plain relative path inside the catalog: no scheme, no leading slash, no "..".
-    if (typeof file !== 'string' || !/^[A-Za-z0-9-]+(\/[A-Za-z0-9._-]+)*\.apk$/.test(file) || file.includes('..')) {
-      throw new Error(`catalog.json: ${id} has a bad file ${String(file)}`);
-    }
-    out.set(id, { version, file, ...(typeof size === 'number' && size > 0 ? { size } : {}) });
   }
-  return out;
+  if (!json.faces.length) throw new Error('catalog.json lists no faces');
+  const seen = new Set<string>();
+  return json.faces.map((f: unknown) => {
+    const { id, version, name, category, variant, size, ...paths } = isRecord(f) ? f : {};
+    if (typeof id !== 'string' || !/^[a-z0-9_-]+$/.test(id)) throw new Error(`catalog.json: bad id ${String(id)}`);
+    const bad = (what: string) => new Error(`catalog.json: ${id} has ${what}`);
+    if (seen.has(id)) throw new Error(`catalog.json lists ${id} twice`);
+    seen.add(id);
+    if (typeof version !== 'number' || !Number.isInteger(version)) throw bad('no version');
+    if (!isRecord(name) || typeof name.en !== 'string' || !name.en) throw bad('no English name');
+    if (typeof category !== 'string' || !Object.hasOwn(CATEGORY_NAMES, category)) {
+      throw bad(`an unknown category ${String(category)}`);
+    }
+    // A plain relative path inside the catalog: no scheme, no leading slash, no "..".
+    const path = (key: string, ext: string) => {
+      const p = paths[key];
+      if (
+        typeof p !== 'string' ||
+        !/^[A-Za-z0-9_-]+(\/[A-Za-z0-9._-]+)*$/.test(p) ||
+        p.includes('..') ||
+        !p.endsWith(ext)
+      ) {
+        throw bad(`a bad ${key} ${String(p)}`);
+      }
+      return p;
+    };
+    return {
+      doc: {
+        id,
+        version,
+        name: { en: name.en },
+        category: category as Category,
+        ...(variant === undefined ? {} : { variant: parseVariant(variant, bad) }),
+      },
+      file: path('file', '.apk'),
+      preview: path('preview', '.png'),
+      ambient: path('ambient', '.png'),
+      ...(typeof size === 'number' && size > 0 ? { size } : {}),
+    };
+  });
+}
+
+function parseVariant(v: unknown, bad: (what: string) => Error): NonNullable<FaceDocument['variant']> {
+  if (
+    !isRecord(v) ||
+    typeof v.family !== 'string' ||
+    typeof v.order !== 'number' ||
+    typeof v.swatch !== 'string' ||
+    !/^#[0-9a-f]{6}$/i.test(v.swatch) ||
+    !isRecord(v.color) ||
+    typeof v.color.en !== 'string'
+  ) {
+    throw bad('a bad variant');
+  }
+  return { family: v.family, order: v.order, swatch: v.swatch, color: { en: v.color.en } };
 }
 
 export function defaultOptions(face: FaceDocument): Record<string, string> {
   return Object.fromEntries((face.options ?? []).map((o) => [o.id, o.default]));
 }
 
-/** Follow options. Without live readings include all possible branches for baking and sample notes. */
+/** Follow options. Without live readings include all possible branches, as baking needs them. */
 export function* visibleLayers(face: FaceDocument, view: View, data?: WatchData): Generator<Layer> {
   function* walk(layers: readonly Layer[]): Generator<Layer> {
     for (const l of layers) {
@@ -207,61 +256,12 @@ export function groupsFor(groups: readonly Pick<FileGroup, 'views'>[], key: stri
   return groups.flatMap((g, i) => (g.views.includes(key) ? [i] : []));
 }
 
-const READINGS: [RegExp, string][] = [
-  [/\[STEP_/, 'steps'],
-  [/\[HEART_RATE\]/, 'heart rate'],
-  [/\[BATTERY_/, 'battery level'],
-  [/\[WEATHER\./, 'temperature'],
-  [/\[UNREAD_NOTIFICATION_COUNT\]/, 'message count'],
-];
-
-/** Readings from the watch's sensors and phone that a view shows, in a fixed order. */
-export function readingsIn(face: FaceDocument, view: View): string[] {
-  const sources: string[] = [];
-  for (const l of visibleLayers(face, view)) {
-    if (l.type === 'text') sources.push(...l.values);
-    else if (l.type === 'hand') sources.push(l.angle);
-    else if (l.type === 'arc') sources.push(l.start, l.end);
-    else if (l.type === 'rect' && l.width) sources.push(l.width);
-    else if (l.type === 'image') sources.push(...(l.shift ?? []), l.frame ?? '');
-    else if (l.type === 'when') sources.push(...l.cases.map((c) => c.if));
-  }
-  const all = sources.join(' ');
-  return READINGS.filter(([re]) => re.test(all)).map(([, name]) => name);
-}
-
-/** "a", "a and b", "a, b and c". */
-export function listing(items: readonly string[]): string {
-  if (items.length < 2) return items.join('');
-  return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
-}
-
-/** The sentence a face page shows under a view with readings a browser cannot have, or ''. */
-export function sampleNote(readings: readonly string[]): string {
-  if (!readings.length) return '';
-  const what = listing(readings);
-  return `The ${what} here ${readings.length === 1 && readings[0] !== 'steps' ? 'is a sample' : 'are samples'}. Your watch shows your own.`;
-}
-
+/** Category names, in the order of the wall. */
 export const CATEGORY_NAMES: Record<Category, string> = {
-  gaming: 'Gaming',
-  'sci-fi': 'Sci-fi',
   fantasy: 'Fantasy',
-  useful: 'Useful',
   sport: 'Sport',
   classic: 'Classic',
+  gaming: 'Gaming',
+  useful: 'Useful',
+  'sci-fi': 'Sci-fi',
 };
-
-/** A filter by category earns its place only when the list is long enough to need narrowing. */
-export const FILTER_FROM = 13;
-
-export function showFilter(faces: readonly Pick<FaceDocument, 'category'>[]): boolean {
-  return faces.length >= FILTER_FROM && new Set(faces.map((f) => f.category)).size > 1;
-}
-
-const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-
-/** Small counts as words, as in running text. */
-export function count(n: number): string {
-  return WORDS[n] ?? String(n);
-}

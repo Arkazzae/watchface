@@ -1,36 +1,15 @@
-// The gallery shares its pictures and fonts. Only the open dial needs animation frames.
+// Live dials share their layers and fonts. Animation frames load only for the running scene.
 
 import { filesFor, fontsFor, groupsFor, type View, viewKey } from '../lib/catalog.ts';
-import type { FaceData, SiteData, SiteFace } from '../lib/site.ts';
+import type { FaceData } from '../lib/site.ts';
 
-const data = new Map<string, Promise<FaceData>>();
 const groups = new Map<string, Promise<Record<string, ImageBitmap>>>();
 const fonts = new Map<string, Promise<void>>();
 
-let site: SiteData | undefined;
-
-export function siteData(): SiteData {
-  if (!site) {
-    const el = document.getElementById('site-data');
-    site = el?.textContent ? (JSON.parse(el.textContent) as SiteData) : { faces: [] };
-  }
-  return site;
-}
-
-export function siteFace(id: string): SiteFace | undefined {
-  return siteData().faces.find((f) => f.id === id);
-}
-
-export function faceData(face: Pick<SiteFace, 'id' | 'data'>): Promise<FaceData> {
-  let p = data.get(face.id);
-  if (!p) {
-    p = fetch(face.data).then((r) => {
-      if (!r.ok) throw new Error(`${face.data}: HTTP ${r.status}`);
-      return r.json() as Promise<FaceData>;
-    });
-    data.set(face.id, p);
-  }
-  return p;
+export async function faceData(url: string): Promise<FaceData> {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  return r.json() as Promise<FaceData>;
 }
 
 function group(url: string, rects: FaceData['groups'][number]['rects'], cache = groups) {
@@ -78,15 +57,8 @@ function font(family: string, url: string | undefined) {
   return p;
 }
 
-/**
- * Pictures for compose(); resolves once every file and font of the view is ready. The small
- * pictures draw the same face for dials shown at about 300 pixels or less.
- */
-export async function viewImages(
-  d: FaceData,
-  view: View,
-  { small = false } = {},
-): Promise<Record<string, ImageBitmap>> {
+/** Pictures for compose(); resolves once every file and font of the view is ready. */
+export async function viewImages(d: FaceData, view: View): Promise<Record<string, ImageBitmap>> {
   const key = viewKey(d.face, view);
   const [parts] = await Promise.all([
     Promise.all(
@@ -94,7 +66,7 @@ export async function viewImages(
         .filter((i) => !d.groups[i]?.sequence)
         .map((i) => {
           const g = d.groups[i] as FaceData['groups'][number];
-          return small && g.small ? group(g.small.url, g.small.rects) : group(g.url, g.rects);
+          return group(g.url, g.rects);
         }),
     ),
     Promise.all([...fontsFor(d.face, view)].map((f) => font(f, d.fonts[f]))),

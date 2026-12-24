@@ -1,9 +1,9 @@
 // A live dial: draws a face with compose(), as the watch does, on the visitor's local time.
 
-import type { FaceDocument, SequenceLayer, Trigger, WatchData } from '@watchface/core';
+import { type FaceDocument, type SequenceLayer, type Trigger, type WatchData, watchData } from '@watchface/core';
 import { compose } from '@watchface/render';
 import { animatedForeground, type View, visibleLayers } from '../lib/catalog.ts';
-import { Playback, readingsAt, type Sample } from '../lib/playback.ts';
+import { Playback } from '../lib/playback.ts';
 import type { FaceData } from '../lib/site.ts';
 import { sequenceImages } from './load.ts';
 import { onMotionChange, reducedMotion } from './motion.ts';
@@ -12,7 +12,6 @@ export interface Shown {
   data: FaceData;
   view: View;
   images: Record<string, ImageBitmap>;
-  sample?: Sample;
 }
 
 interface Slot extends Shown {
@@ -39,20 +38,17 @@ export class Dial {
   private readonly ctx: CanvasRenderingContext2D;
   private cur: Slot | null = null;
   private next: Slot | null = null;
-  private readonly animate: boolean;
   private motion?: HTMLImageElement;
   private sweep = 0;
   private readonly sequences = new Map<string, Promise<Shown['images']>>();
   private scene?: Scene;
   private frame = 0;
   private playing = false;
-  onPlayback?: (playback?: Playback) => void;
   fade = 0;
   readonly host: HTMLElement;
 
-  constructor(host: HTMLElement, { animate = false } = {}) {
+  constructor(host: HTMLElement) {
     this.host = host;
-    this.animate = animate;
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'live';
     this.canvas.setAttribute('aria-hidden', 'true');
@@ -78,8 +74,7 @@ export class Dial {
 
   private slot(s: Shown): Slot {
     const size = s.data.face.size;
-    const hasSequences =
-      this.animate && !s.view.ambient && [...visibleLayers(s.data.face, s.view)].some((l) => l.type === 'sequence');
+    const hasSequences = !s.view.ambient && [...visibleLayers(s.data.face, s.view)].some((l) => l.type === 'sequence');
     return {
       ...s,
       canvas: Object.assign(document.createElement('canvas'), { width: size, height: size }),
@@ -95,7 +90,6 @@ export class Dial {
     if (before && before.length === layers.length && layers.every((layer, i) => layer === before[i])) return;
     const scene: Scene = { layers };
     this.scene = scene;
-    this.onPlayback?.();
     if (!layers.length) {
       this.sequences.clear();
       return;
@@ -105,7 +99,6 @@ export class Dial {
         if (this.scene !== scene || this.cur !== slot) return;
         scene.images = { ...slot.images, ...images };
         scene.playback = new Playback(layers, slot.data.meta, performance.now());
-        this.onPlayback?.(scene.playback);
         this.draw();
       })
       .catch(console.error);
@@ -119,14 +112,12 @@ export class Dial {
 
   /** Keep a working static dial until the browser has decoded this particular view's background. */
   syncMotion() {
-    if (!this.animate) return;
     const slot = this.cur;
     cancelAnimationFrame(this.sweep);
     this.sweep = 0;
     cancelAnimationFrame(this.frame);
     this.frame = 0;
     this.scene = undefined;
-    this.onPlayback?.();
     this.playing = !!slot && !slot.view.ambient && ticking.has(this) && !document.hidden && !reducedMotion();
     if (!this.playing || !slot?.hasSequences) this.sequences.clear();
     if (this.motion) {
@@ -144,7 +135,7 @@ export class Dial {
       this.draw();
     }
     if (!slot || !this.playing) return;
-    // Only the large dial needs a continuous sweep. Miniatures use the shared one-second timer.
+    // A sweeping hand needs every frame. Other dials use the shared one-second timer.
     const smooth = [...visibleLayers(slot.data.face, slot.view)].some((layer) => {
       if (layer.type === 'hand') return layer.angle.includes('[SECOND_MILLISECOND]');
       return (
@@ -209,7 +200,7 @@ export class Dial {
     const refresh = slot.second !== second;
     if (refresh || !slot.readings) {
       slot.second = second;
-      slot.readings = readingsAt(now, hour12, slot.sample);
+      slot.readings = watchData(now, { hour12 });
       if (slot.hasSequences && this.playing && slot === this.cur) this.selectScene(slot, slot.readings);
     } else if (this.sweep) {
       slot.readings.SECOND_MILLISECOND = now.getSeconds() + now.getMilliseconds() / 1000;

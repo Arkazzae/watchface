@@ -9,12 +9,8 @@ import {
   fileGroups,
   filesFor,
   groupsFor,
-  listing,
   parseLiveCatalog,
-  readingsIn,
   releaseName,
-  sampleNote,
-  showFilter,
   viewKey,
 } from '../lib/catalog.ts';
 
@@ -49,18 +45,38 @@ describe('parseLiveCatalog', () => {
   const entry = {
     id: 'cathode',
     version: 2,
+    name: { en: 'Cathode' },
+    category: 'gaming',
     file: 'cathode/Cathode-2.apk',
     size: 81234,
-    preview: 'cathode/Cathode.png',
+    preview: 'cathode/Cathode-2.png',
+    ambient: 'cathode/Cathode-2-always-on.png',
   };
-  it('maps each live face to its file and size', () => {
-    const live = parseLiveCatalog(JSON.stringify({ schema: 1, faces: [entry] }));
-    expect(live.get('cathode')).toEqual({ version: 2, file: 'cathode/Cathode-2.apk', size: 81234 });
-    expect(live.has('orbit')).toBe(false);
+  const parse = (...faces: object[]) => parseLiveCatalog(JSON.stringify({ schema: 1, faces }));
+
+  it('reads what the wall shows of each live face', () => {
+    const { id, version, name, category, ...files } = entry;
+    expect(parse(entry)).toEqual([{ doc: { id, version, name, category }, ...files }]);
+    const variant = { family: 'prad', color: { en: 'Iris' }, swatch: '#FF6D9E', order: 1 };
+    expect(parse({ ...entry, variant })[0]?.doc.variant).toEqual(variant);
+  });
+  it('refuses entries that the wall cannot show', () => {
+    expect(() => parse()).toThrow(/no faces/);
+    expect(() => parse(entry, entry)).toThrow(/twice/);
+    for (const change of [
+      { id: '../x' },
+      { name: {} },
+      { category: 'toString' },
+      { variant: { family: 'prad', color: { en: 'Iris' }, swatch: 'red;', order: 1 } },
+      { preview: undefined },
+      { ambient: '../a.png' },
+    ]) {
+      expect(() => parse({ ...entry, ...change })).toThrow(/catalog\.json/);
+    }
   });
   it('refuses links that would leave the catalog', () => {
     for (const file of ['../x.apk', '/cathode/C.apk', 'https://example.com/C.apk', 'cathode/C.png']) {
-      expect(() => parseLiveCatalog(JSON.stringify({ schema: 1, faces: [{ ...entry, file }] }))).toThrow();
+      expect(() => parse({ ...entry, file })).toThrow();
     }
   });
   it('refuses another schema', () => {
@@ -112,45 +128,5 @@ describe('views and files', () => {
         expect(loaded).toEqual(filesFor(f, m, view));
       }
     }
-  });
-});
-
-describe('sample readings', () => {
-  it('shows sample steps on the default Nocturne dial and hides them in the simpler layouts', () => {
-    const dial = face('nokturn');
-    expect(defaultOptions(dial)).toEqual({ layout: 'steps' });
-    expect(readingsIn(dial, { options: defaultOptions(dial), ambient: false })).toEqual(['steps']);
-    expect(readingsIn(dial, { options: { layout: 'plain' }, ambient: false })).toEqual([]);
-    expect(readingsIn(dial, { options: { layout: 'date' }, ambient: false })).toEqual([]);
-    expect(readingsIn(dial, { options: { layout: 'steps' }, ambient: true })).toEqual([]);
-  });
-
-  it('names what a layout shows from the sensors', () => {
-    expect(readingsIn(redline, { options: { layout: 'plain' }, ambient: false })).toEqual([]);
-    expect(readingsIn(redline, { options: { layout: 'weather' }, ambient: false })).toEqual([
-      'battery level',
-      'temperature',
-    ]);
-    expect(readingsIn(redline, { options: { layout: 'body' }, ambient: false })).toEqual(['steps', 'heart rate']);
-  });
-
-  it('writes one plain sentence', () => {
-    expect(sampleNote([])).toBe('');
-    expect(sampleNote(['heart rate'])).toBe('The heart rate here is a sample. Your watch shows your own.');
-    expect(sampleNote(['steps'])).toBe('The steps here are samples. Your watch shows your own.');
-    expect(sampleNote(['steps', 'heart rate', 'battery level'])).toBe(
-      'The steps, heart rate and battery level here are samples. Your watch shows your own.',
-    );
-    expect(listing(['a', 'b'])).toBe('a and b');
-  });
-});
-
-describe('category filter', () => {
-  const faces = (n: number, categories = 2) =>
-    Array.from({ length: n }, (_, i) => ({ category: i % categories ? 'gaming' : 'sci-fi' }) as const);
-  it('stays away while the list is short or has one category', () => {
-    expect(showFilter(faces(6))).toBe(false);
-    expect(showFilter(faces(50, 1))).toBe(false);
-    expect(showFilter(faces(50))).toBe(true);
   });
 });

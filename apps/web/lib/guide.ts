@@ -11,7 +11,6 @@ export interface Guide {
 }
 
 const OS_HEADER = ['Windows', 'macOS and Linux'];
-export const ONE_FACE_ID = 'one-face-without-the-app';
 
 export const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -123,6 +122,5 @@ export function renderGuide(md: string, linkBase = ''): Guide {
   const out = html.join('\n');
   if (!title) throw new Error('INSTALL.md has no title');
   if (!out.includes('class="commands"')) throw new Error('INSTALL.md has no "Windows | macOS and Linux" table');
-  if (!out.includes(`id="${ONE_FACE_ID}"`)) throw new Error('INSTALL.md has no "One face without the app" item');
   return { title, html: out, sections };
 }

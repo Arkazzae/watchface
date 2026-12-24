@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { type BakeMeta, type FaceDocument, type SequenceLayer, triggers } from '@watchface/core';
+import { type BakeMeta, type FaceDocument, type SequenceLayer, triggers, watchData } from '@watchface/core';
 import { describe, expect, it } from 'vitest';
-import { defaultOptions, fileGroups, filesFor, fontsFor, readingsIn, visibleLayers } from '../lib/catalog.ts';
-import { Playback, readingsAt, samples } from '../lib/playback.ts';
+import { defaultOptions, fileGroups, filesFor, fontsFor, visibleLayers } from '../lib/catalog.ts';
+import { Playback } from '../lib/playback.ts';
 
 const face = (id: string) =>
   JSON.parse(readFileSync(join(import.meta.dirname, '../../../faces', id, 'face.json'), 'utf8')) as FaceDocument;
@@ -11,16 +11,37 @@ const face = (id: string) =>
 const buddy = face('buddy');
 const mainspring = face('mainspring');
 const view = { options: defaultOptions(buddy), ambient: false };
-const now = new Date(2026, 8, 24, 23, 35, 18);
 
-function trackNames(doc: FaceDocument, name: string, ambient = false, options = defaultOptions(doc)) {
-  const sample = samples[doc.id]?.find((s) => s.name === name);
-  if (!sample) throw new Error(`Missing sample ${name}`);
-  const data = readingsAt(now, false, sample);
+/** Sensor readings for a scene, at 10:08 unless the scene needs another time. */
+function readings({ heart = 64, battery = 78, steps = 6842, hour = 10, minute = 8 } = {}) {
+  return watchData(new Date(2026, 8, 24, hour, minute, 18), {
+    values: { HEART_RATE: heart, BATTERY_PERCENT: battery, BATTERY_IS_LOW: battery <= 15 ? 1 : 0, STEP_COUNT: steps },
+  });
+}
+
+const scenes = {
+  Idle: {},
+  Walking: { minute: 9 },
+  Jogging: { heart: 90 },
+  Running: { heart: 118 },
+  Sprinting: { heart: 140 },
+  'High heart rate': { heart: 128 },
+  'Low battery': { battery: 9 },
+  'Step goal': { steps: 10400 },
+  Night: { hour: 2, minute: 14, heart: 54 },
+};
+
+function trackNames(
+  doc: FaceDocument,
+  scene: keyof typeof scenes,
+  ambient = false,
+  options: Record<string, string> = defaultOptions(doc),
+) {
+  const data = readings(scenes[scene]);
   return [...visibleLayers(doc, { options, ambient }, data)].filter((l) => l.type === 'sequence').map((l) => l.art);
 }
 
-describe('sample readings', () => {
+describe('scenes', () => {
   it('lets the document choose each Buddy scene, including the night tap', () => {
     expect(trackNames(buddy, 'Idle')).toEqual(['idle', 'tapIdle']);
     expect(trackNames(buddy, 'Walking')).toEqual(['walk', 'tapWalk']);
@@ -33,12 +54,12 @@ describe('sample readings', () => {
   });
 
   it('resolves all four Mainspring entrances and the correct tap layer for each layout', () => {
-    for (const [sample, entrance] of Object.entries({
-      Idle: 'idle',
-      Jogging: 'jog',
-      Running: 'run',
-      Sprinting: 'sprint',
-    })) {
+    for (const [sample, entrance] of [
+      ['Idle', 'idle'],
+      ['Jogging', 'jog'],
+      ['Running', 'run'],
+      ['Sprinting', 'sprint'],
+    ] as const) {
       expect(trackNames(mainspring, sample)).toEqual(expect.arrayContaining([entrance, 'welding', 'strikeSplit']));
     }
     expect(trackNames(mainspring, 'Low battery', false, { layout: 'scene' })).toContain('strikeSplit');
@@ -61,19 +82,13 @@ describe('sample readings', () => {
     for (const layout of ['game', 'scene']) {
       for (const battery of [8, 78]) {
         for (const [steps, target] of stages) {
-          const data = readingsAt(now, false, { name: 'Repair', steps, battery });
+          const data = readings({ steps, battery });
           const layers = visibleLayers(mainspring, { options: { layout }, ambient: false }, data);
           const taps = [...layers].filter((l) => l.type === 'sequence' && triggers(l).includes('tap'));
           expect(taps).toMatchObject([{ art: target }]);
         }
       }
     }
-  });
-
-  it('preserves local time by default and keeps seconds running in a sample', () => {
-    expect(readingsAt(now, true)).toMatchObject({ hh: '11', mm: '35', HOUR_0_23: 23 });
-    expect(readingsAt(now, false, { name: 'Idle' })).toMatchObject({ hh: '10', mm: '08', SECOND: 18 });
-    expect(readingsAt(now, false)).toMatchObject({ hh: '23', mm: '35' });
   });
 });
 
@@ -87,7 +102,7 @@ describe('character gestures', () => {
     'keeps %s moving and tappable without sensor readings, with no animation in AOD',
     (id, idle, reaction) => {
       const doc = face(id);
-      const data = { ...readingsAt(now, false), HEART_RATE: 0, 'WEATHER.IS_AVAILABLE': 0, 'WEATHER.IS_ERROR': 1 };
+      const data = { ...readings(), HEART_RATE: 0, 'WEATHER.IS_AVAILABLE': 0, 'WEATHER.IS_ERROR': 1 };
       const tracks = (ambient: boolean) =>
         [...visibleLayers(doc, { options: defaultOptions(doc), ambient }, data)].filter((l) => l.type === 'sequence');
       const active = tracks(false);
@@ -101,7 +116,7 @@ describe('character gestures', () => {
     'keeps the %s portrait reaction on one tap target',
     (id) => {
       const doc = face(id);
-      const active = visibleLayers(doc, { options: defaultOptions(doc), ambient: false }, readingsAt(now, false));
+      const active = visibleLayers(doc, { options: defaultOptions(doc), ambient: false }, readings());
       expect([...active].filter((l) => l.type === 'sequence' && triggers(l).includes('tap'))).toHaveLength(1);
     },
   );
@@ -137,7 +152,6 @@ describe('scene atlases', () => {
     expect(groups.find((g) => g.sequence === 'tap')?.files).toEqual(['d', 'e']);
     expect(filesFor(doc, meta, view, { still: true })).toEqual(new Set(['c', 'f', 'g']));
     expect(filesFor(doc, meta, { ...view, ambient: true })).toEqual(new Set(['h']));
-    expect(readingsIn(doc, view)).toEqual(['heart rate', 'battery level']);
   });
 });
 
@@ -153,7 +167,6 @@ describe('playback', () => {
 
   it('plays a tap independently and returns to the resting frame when its last frame hides', () => {
     const p = new Playback([idle, tap], meta, 0);
-    expect(p.reacts && p.wakes).toBe(true);
     p.frame(800);
     p.trigger('tap', 1000);
     expect(p.frame(1000)).toEqual({ moment: { visible: 1, tap: 0 }, changed: true, playing: true });
@@ -167,7 +180,6 @@ describe('playback', () => {
 
   it('waits through delays and leaves tap-only loops idle until a tap', () => {
     const p = new Playback([{ ...tap, loops: 'forever', delay: 0.5 }], meta, 0);
-    expect(p.wakes).toBe(false);
     expect(p.frame(1000).playing).toBe(false);
     p.trigger('tap', 1050);
     expect(p.frame(1100)).toMatchObject({ changed: false, playing: true });

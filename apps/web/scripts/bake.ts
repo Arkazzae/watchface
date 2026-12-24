@@ -1,5 +1,5 @@
-// Bakes every face for the site in headless Chrome, without the Android SDK. Faces whose inputs
-// did not change since the last bake are skipped.
+// Bakes the site's live dials in headless Chrome, without the Android SDK. Faces whose inputs did
+// not change since the last bake are skipped.
 
 import { type ChildProcess, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -41,10 +41,8 @@ function stamp(id: string): string {
     'packages/render/src',
     'fonts',
     'apps/web/bake',
-    'apps/web/lib',
-    'apps/web/src/fonts',
-    'apps/web/src/watch',
-    'brand/logo.svg',
+    'apps/web/lib/bake-job.ts',
+    'apps/web/lib/catalog.ts',
   ].flatMap((d) => files(join(ROOT, d)));
   const hash = createHash('sha256');
   for (const f of inputs.sort()) hash.update(relative(ROOT, f)).update('\0').update(readFileSync(f));
@@ -86,7 +84,7 @@ async function runChrome(job: BakeJob): Promise<BakeOutput> {
           return;
         }
         readBody(req).then((body) => {
-          const file = /^\/file\/([a-z0-9_]+)\/([a-z0-9_.-]+\.(?:webp|png|jpg))$/.exec(path);
+          const file = /^\/file\/([a-z0-9_]+)\/([a-z0-9_.-]+\.png)$/.exec(path);
           if (file) {
             const dir = join(BAKE_DIR, file[1] as string);
             mkdirSync(dir, { recursive: true });
@@ -165,8 +163,4 @@ export async function bakeAll(faces: FaceDocument[]): Promise<BakedFace[]> {
     }
   }
   return faces.map((f) => JSON.parse(readFileSync(result(f.id), 'utf8')) as BakedFace);
-}
-
-if (import.meta.main) {
-  await bakeAll(loadFaces());
 }

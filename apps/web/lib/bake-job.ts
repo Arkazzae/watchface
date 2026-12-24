@@ -18,32 +18,14 @@ export interface BakedGroup {
   file: string;
   views: string[];
   rects: AtlasRects;
-  width: number;
-  height: number;
-  /** Thumbnails draw the resting frame. Only the full dial loads the rest of the sequence. */
+  /** Frames of one action. They load only when the dial plays it. */
   sequence?: string;
-  small?: { file: string; rects: AtlasRects };
-}
-
-/** Small dials draw from layers at this scale: 288 px across, for a dial of 144 px on a 2x screen. */
-export const SMALL_SCALE = 0.6;
-
-export interface BakedStill {
-  /** viewKey of what it shows. */
-  view: string;
-  /** Full size, 480 px. Only for the default view. */
-  file?: string;
-  /** At SMALL_SCALE. */
-  small: string;
 }
 
 export interface BakedFace {
   id: string;
   meta: BakeMeta;
   groups: BakedGroup[];
-  stills: BakedStill[];
-  /** Link preview picture. */
-  og: string;
 }
 
 export interface BakeOutput {

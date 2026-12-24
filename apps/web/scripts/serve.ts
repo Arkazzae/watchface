@@ -3,10 +3,9 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
-import { ROOT } from '../../../packages/cli/src/paths.ts';
 import { BASE } from '../lib/site.ts';
+import { DIST } from './out.ts';
 
-const DIST = join(ROOT, 'apps/web/dist');
 const PORT = Number(process.env.PORT ?? 4173);
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',

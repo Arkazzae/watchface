@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { inline, ONE_FACE_ID, renderGuide } from '../lib/guide.ts';
+import { inline, renderGuide } from '../lib/guide.ts';
 
 const install = readFileSync(join(import.meta.dirname, '../../../docs/INSTALL.md'), 'utf8');
 
@@ -22,7 +22,7 @@ describe('the guide from docs/INSTALL.md', () => {
   });
 
   it('gives the item about one face an address', () => {
-    expect(guide.html).toContain(`<li id="${ONE_FACE_ID}">`);
+    expect(guide.html).toContain('<li id="one-face-without-the-app">');
   });
 
   it('fails when the commands are gone', () => {
