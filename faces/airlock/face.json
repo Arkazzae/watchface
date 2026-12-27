@@ -1,0 +1,160 @@
+{
+  "id": "airlock",
+  "version": 1,
+  "name": { "en": "Airlock", "pl": "Śluza" },
+  "category": "gaming",
+  "wff": 4,
+  "size": 480,
+  "preview": "2034-05-17T20:34:12",
+  "active": [
+    { "type": "image", "art": "chassis" },
+    { "type": "hand", "art": "charge", "pivot": [240, 397], "angle": "-57 + 1.14 * clamp([BATTERY_PERCENT], 0, 100)" },
+    { "type": "sequence", "art": "tube", "play": ["visible", "tap"], "fps": 25 },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 0",
+          "layers": [{ "type": "sequence", "art": "nixie_0_0", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 1",
+          "layers": [{ "type": "sequence", "art": "nixie_0_1", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "floor(([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) / 10) == 2",
+          "layers": [{ "type": "sequence", "art": "nixie_0_2", "fps": 25, "play": ["visible", "tap"] }]
+        }
+      ]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 0",
+          "layers": [{ "type": "sequence", "art": "nixie_1_0", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 1",
+          "layers": [{ "type": "sequence", "art": "nixie_1_1", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 2",
+          "layers": [{ "type": "sequence", "art": "nixie_1_2", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 3",
+          "layers": [{ "type": "sequence", "art": "nixie_1_3", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 4",
+          "layers": [{ "type": "sequence", "art": "nixie_1_4", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 5",
+          "layers": [{ "type": "sequence", "art": "nixie_1_5", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 6",
+          "layers": [{ "type": "sequence", "art": "nixie_1_6", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 7",
+          "layers": [{ "type": "sequence", "art": "nixie_1_7", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 8",
+          "layers": [{ "type": "sequence", "art": "nixie_1_8", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]) % 10 == 9",
+          "layers": [{ "type": "sequence", "art": "nixie_1_9", "fps": 25, "play": ["visible", "tap"] }]
+        }
+      ]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "floor([MINUTE] / 10) == 0",
+          "layers": [{ "type": "sequence", "art": "nixie_2_0", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "floor([MINUTE] / 10) == 1",
+          "layers": [{ "type": "sequence", "art": "nixie_2_1", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "floor([MINUTE] / 10) == 2",
+          "layers": [{ "type": "sequence", "art": "nixie_2_2", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "floor([MINUTE] / 10) == 3",
+          "layers": [{ "type": "sequence", "art": "nixie_2_3", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "floor([MINUTE] / 10) == 4",
+          "layers": [{ "type": "sequence", "art": "nixie_2_4", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "floor([MINUTE] / 10) == 5",
+          "layers": [{ "type": "sequence", "art": "nixie_2_5", "fps": 25, "play": ["visible", "tap"] }]
+        }
+      ]
+    },
+    {
+      "type": "when",
+      "cases": [
+        {
+          "if": "[MINUTE] % 10 == 0",
+          "layers": [{ "type": "sequence", "art": "nixie_3_0", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "[MINUTE] % 10 == 1",
+          "layers": [{ "type": "sequence", "art": "nixie_3_1", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "[MINUTE] % 10 == 2",
+          "layers": [{ "type": "sequence", "art": "nixie_3_2", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "[MINUTE] % 10 == 3",
+          "layers": [{ "type": "sequence", "art": "nixie_3_3", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "[MINUTE] % 10 == 4",
+          "layers": [{ "type": "sequence", "art": "nixie_3_4", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "[MINUTE] % 10 == 5",
+          "layers": [{ "type": "sequence", "art": "nixie_3_5", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "[MINUTE] % 10 == 6",
+          "layers": [{ "type": "sequence", "art": "nixie_3_6", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "[MINUTE] % 10 == 7",
+          "layers": [{ "type": "sequence", "art": "nixie_3_7", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "[MINUTE] % 10 == 8",
+          "layers": [{ "type": "sequence", "art": "nixie_3_8", "fps": 25, "play": ["visible", "tap"] }]
+        },
+        {
+          "if": "[MINUTE] % 10 == 9",
+          "layers": [{ "type": "sequence", "art": "nixie_3_9", "fps": 25, "play": ["visible", "tap"] }]
+        }
+      ]
+    },
+    { "type": "image", "art": "crystal" }
+  ],
+  "ambient": [
+    {
+      "type": "digits",
+      "font": "night",
+      "y": 240,
+      "slots": [["hh_10", 106], ["hh_1", 190], ["mm_10", 290], ["mm_1", 374]]
+    },
+    { "type": "image", "art": "separator" }
+  ]
+}

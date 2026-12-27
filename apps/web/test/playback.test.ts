@@ -42,6 +42,20 @@ function trackNames(
 }
 
 describe('scenes', () => {
+  it('lights the four Airlock cathodes that match the clock in either hour format', () => {
+    const doc = face('airlock');
+    const active = { options: defaultOptions(doc), ambient: false };
+    for (const hour12 of [false, true]) {
+      for (let minute = 0; minute < 24 * 60; minute++) {
+        const data = watchData(new Date(2026, 8, 24, 0, minute), { hour12 });
+        const tracks = [...visibleLayers(doc, active, data)].filter((l) => l.type === 'sequence');
+        const digits = [...(data.hh + data.mm)].map((digit, slot) => `nixie_${slot}_${digit}`);
+        expect(tracks.map((l) => l.art)).toEqual(['tube', ...digits]);
+      }
+    }
+    expect(trackNames(doc, 'Idle', true)).toEqual([]);
+  });
+
   it('lets the document choose each Buddy scene, including the night tap', () => {
     expect(trackNames(buddy, 'Idle')).toEqual(['idle', 'tapIdle']);
     expect(trackNames(buddy, 'Walking')).toEqual(['walk', 'tapWalk']);

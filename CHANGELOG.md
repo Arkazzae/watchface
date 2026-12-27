@@ -5,6 +5,7 @@ What is new in the faces and the app, release by release.
 ## Unreleased
 
 - All 55 designs have simpler always-on views. Digital faces show solid digits on black. Analog faces keep two hands and a few hour marks. Some faces also show the date or the phase of the moon.
+- **Airlock.** Amber light traces the wire digits in four Nixie tubes when the watch wakes. Tap to replay the glow. A small needle shows the battery level.
 
 ## 0.3.0 - 2026-12-24
 
