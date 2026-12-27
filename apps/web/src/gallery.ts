@@ -1,7 +1,9 @@
 // The home page: colors, the always-on switch, category links and the details view.
 
 import { type GalleryFace, PICTURE, pictureUrl } from '../lib/site.ts';
+import { inDetails, watch } from './live.ts';
 import { reducedMotion } from './motion.ts';
+import { previewControls } from './preview.ts';
 
 const one = <T extends Element = HTMLElement>(selector: string, from: ParentNode = document): T => {
   const el = from.querySelector<T>(selector);
@@ -69,24 +71,40 @@ async function choose(id: string) {
   if (it.id === id) return;
   it.id = id;
   it.link.hash = id;
+  watch(it.link, faceOf(id));
   const radio = it.el.querySelector<HTMLInputElement>(`input[value="${id}"]`);
   if (radio) radio.checked = true;
-  if (it.night) loadNight(it).catch(console.error);
+  if (dark || it.night) loadNight(it).catch(console.error);
   // Shown once it is ready to paint, so the dial is never empty.
   const img = picture(id, false, `${faceOf(id).name} watch face`);
   await img.decode();
-  if (it.id === id) one('img:not(.aod)', it.link).replaceWith(img);
+  if (it.id === id) one('img:not(.aod, .live)', it.link).replaceWith(img);
 }
 
 wall.addEventListener('change', (e) => {
   if (e.target instanceof HTMLInputElement) choose(e.target.value).catch(console.error);
 });
 
-/* Always-on. The dials in view load first, then the lights go out, then the rest load. */
+/* Always-on. Warm the visible fallback pictures before turning off the lights. */
 
 const lights = one('.switch');
 const themeColor = one<HTMLMetaElement>('meta[name="theme-color"]');
 let dark = false;
+const nearby = new IntersectionObserver(
+  (entries) => {
+    if (!dark) return;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const it = items.find((item) => item.link === entry.target);
+      if (it) loadNight(it).catch(console.error);
+    }
+  },
+  { rootMargin: '200px' },
+);
+for (const item of items) {
+  watch(item.link, faceOf(item.id));
+  nearby.observe(item.link);
+}
 
 const inView = () =>
   items.filter(({ link }) => {
@@ -107,7 +125,6 @@ lights.addEventListener('click', async () => {
   root.classList.toggle('dark', dark);
   themeColor.content = dark ? '#000000' : '#ffffff';
   document.dispatchEvent(new CustomEvent('lights', { detail: dark }));
-  if (dark) for (const it of items) await loadNight(it).catch(() => {});
 });
 
 /* Category links. */
@@ -146,18 +163,29 @@ const hashId = () => location.hash.slice(1);
 function show(id: string) {
   const face = faceOf(id);
   open = id;
+  inDetails(true);
   choose(id).catch(console.error);
   part('.day').replaceChildren(picture(id, false, `${face.name} watch face`));
   part('.night').replaceChildren(picture(id, true, 'Always-on view'));
+  previewControls(part('.controls'), face.upcoming ? id : '');
+  watch(part('.day'), face, false);
+  watch(part('.night'), face, true);
   part('h2').textContent = face.name;
   part('.colors').hidden = !face.color;
   part('.colors p').textContent = face.color ?? '';
   part('[data-about]').textContent = face.about;
-  part('[data-how]').textContent = `On your watch, open watchface, turn to ${face.name} and tap Put on.`;
-  const apk = document.createElement('a');
-  apk.href = face.apk;
-  apk.textContent = 'Download the APK';
-  part('[data-file]').replaceChildren(apk, face.size ? `, ${face.size}` : '');
+  const file = part('[data-file]');
+  file.hidden = !face.apk;
+  file.replaceChildren();
+  part('[data-how]').textContent = face.upcoming
+    ? `Preview only. Coming in ${face.upcoming}.`
+    : `On your watch, open watchface, turn to ${face.name} and tap Put on.`;
+  if (face.apk) {
+    const apk = document.createElement('a');
+    apk.href = face.apk;
+    apk.textContent = 'Download the APK';
+    file.append(apk, face.size ? `, ${face.size}` : '');
+  }
   const colors = part('.swatches');
   const hadFocus = colors.contains(document.activeElement);
   colors.replaceChildren(...(face.color ? faces.filter((f) => f.family === face.family).map(swatch) : []));
@@ -217,6 +245,9 @@ dialog.addEventListener('close', () => {
   if (!open) return;
   const { link } = itemOf(open);
   open = null;
+  watch(part('.day'));
+  watch(part('.night'));
+  inDetails(false);
   if (byId.has(hashId())) history.replaceState(null, '', location.pathname + location.search);
   link.focus();
 });

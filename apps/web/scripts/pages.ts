@@ -9,13 +9,13 @@ import { formatSize } from '../lib/format.ts';
 import { designs, type Family, type Group, galleryFaces, type Listed, reactsToTap } from '../lib/gallery.ts';
 import { escapeHtml as esc, type Guide } from '../lib/guide.ts';
 import { BASE, PICTURE, pictureUrl, SITE_URL } from '../lib/site.ts';
+import { type Prototype, upcomingVersion } from '../lib/upcoming.ts';
 import { REPO } from './release.ts';
 
 export interface Assets {
   css: string;
   font: string;
   gallery: string;
-  live: string;
   guide: string;
 }
 
@@ -27,6 +27,8 @@ export interface Featured {
 
 export interface Site {
   groups: Group[];
+  live?: ReadonlyMap<string, string>;
+  upcoming?: readonly Prototype[];
   /** Live dials on the first screen, the largest first. */
   featured: Featured[];
   /** Face name to its line in the changelog. */
@@ -113,23 +115,23 @@ function liveDials(featured: readonly Featured[]): string {
       : `<div ${attrs} role="img" aria-label="${name}, a live dial">${picture(doc.id, 'alt=""')}</div>`;
   });
   const names = featured.filter(({ doc }) => reactsToTap(doc)).map(({ doc }) => esc(familyName(doc)));
-  const tap = names.length === featured.length ? (names.length > 1 ? 'them' : 'it') : names.join(' or ');
-  const live = ['This one is live.', 'These two are live.', 'These three are live.'][featured.length - 1];
+  const tap =
+    names.length === featured.length ? ['', 'this one', 'these two', 'these three'][names.length] : names.join(' or ');
   return `<div class="trio">
           ${dials.join('\n          ')}
-          <p class="live-note">${live}${tap ? ` <span>Tap ${tap}.</span>` : ''}</p>
+          <p class="live-note">All faces show your time.${tap ? ` <span>Tap ${tap}.</span>` : ''}</p>
         </div>`;
 }
 
-function wallItem({ doc, variants }: Family): string {
-  const name = esc(familyName(doc));
+function wallItem(id: string, title: string, variants: Family['variants'] = []): string {
+  const name = esc(title);
   const swatches = variants.map(({ doc: v }, i) => {
     const color = esc(v.variant?.color.en ?? '');
-    return `<label title="${color}"><input type="radio" name="color-${doc.id}" value="${v.id}" aria-label="${color}" autocomplete="off"${i ? '' : ' checked'}><span style="background:${v.variant?.swatch}"></span></label>`;
+    return `<label title="${color}"><input type="radio" name="color-${id}" value="${v.id}" aria-label="${color}" autocomplete="off"${i ? '' : ' checked'}><span style="background:${v.variant?.swatch}"></span></label>`;
   });
   return `
-            <li class="item" data-family="${doc.id}">
-              <a class="dial" href="#${doc.id}" aria-label="${name}, details">${picture(doc.id, `alt="${name} watch face" loading="lazy" decoding="async"`)}</a>
+            <li class="item" data-family="${id}">
+              <a class="dial" href="#${id}" aria-label="${name}, details">${picture(id, `alt="${name} watch face" loading="lazy" decoding="async"`)}</a>
               <h3>${name}</h3>${
                 variants.length > 1
                   ? `
@@ -142,19 +144,31 @@ function wallItem({ doc, variants }: Family): string {
 const wallGroup = (g: Group) => `
         <section class="group" id="${g.id}" aria-labelledby="${g.id}-name">
           <header><h2 id="${g.id}-name">${g.name}</h2><p>${designs(g.families.length)}</p></header>
-          <ul class="items">${g.families.map(wallItem).join('')}
+          <ul class="items">${g.families.map(({ doc, variants }) => wallItem(doc.id, familyName(doc), variants)).join('')}
           </ul>
         </section>`;
 
 export function homePage(site: Site): string {
   const { groups, assets } = site;
-  const faces = galleryFaces(groups, site.descriptions);
+  const previews = site.upcoming ?? [];
+  const faces = [
+    ...previews.map(({ id, name, about }) => ({ id, family: id, name, about, upcoming: upcomingVersion })),
+    ...galleryFaces(groups, site.descriptions).map((face) => ({ ...face, live: site.live?.get(face.id) })),
+  ];
+  const upcoming = previews.length
+    ? `
+        <section class="group" id="upcoming" aria-labelledby="upcoming-name">
+          <header><h2 id="upcoming-name">Upcoming in ${upcomingVersion}</h2><p>${designs(previews.length)} in preview</p></header>
+          <ul class="items">${previews.map(({ id, name }) => wallItem(id, name)).join('')}
+          </ul>
+        </section>`
+    : '';
   const n = groups.reduce((sum, g) => sum + g.families.length, 0);
   const html = layout(site, {
     path: BASE,
     title: 'watchface: free watch faces for Wear OS',
     description: `${n} free watch ${n === 1 ? 'face' : 'faces'} for Wear OS. No account, no ads. Compare colors and always-on views, then put a face on from the app on your watch.`,
-    scripts: [assets.gallery, assets.live],
+    scripts: [assets.gallery],
     main: `      <section class="intro">
         <div class="words">
           <h1>Free watch faces for Wear OS</h1>
@@ -167,12 +181,12 @@ export function homePage(site: Site): string {
 
       <div class="wall" id="faces">
         <div class="bar">
-          <nav aria-label="Categories">
+          <nav aria-label="Categories">${upcoming ? '<a href="#upcoming">Upcoming</a>' : ''}
             ${groups.map((g) => `<a href="#${g.id}">${g.name}</a>`).join('\n            ')}
           </nav>
           <button class="switch" type="button" role="switch" aria-checked="false">Always-on<span></span></button>
         </div>
-${groups.map(wallGroup).join('')}
+${upcoming}${groups.map(wallGroup).join('')}
       </div>`,
     end: `
     <dialog aria-labelledby="face-name">
@@ -191,6 +205,7 @@ ${groups.map(wallGroup).join('')}
         <p class="caption">Always-on view</p>
         <div class="about">
           <p data-about></p>
+          <div class="controls" hidden></div>
           <p data-how></p>
           <p data-file></p>
         </div>

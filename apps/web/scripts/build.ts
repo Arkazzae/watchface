@@ -1,5 +1,5 @@
 // Builds the site into apps/web/dist, for https://arkazzae.github.io/watchface/.
-// The wall uses the pictures made with each release. Only the live dials are baked (cached).
+// The wall uses the pictures made with each release. Every color also has live layers, baked from source.
 
 import { readFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -11,9 +11,10 @@ import { faceDescriptions } from '../lib/changelog.ts';
 import { categoryGroups, pickFeatured } from '../lib/gallery.ts';
 import { renderGuide } from '../lib/guide.ts';
 import { BASE, type FaceData, pictureUrl } from '../lib/site.ts';
+import { prototypes } from '../lib/upcoming.ts';
 import { BAKE_DIR, bakeAll, loadFaces } from './bake.ts';
 import { DIST, emit, emitFile, write } from './out.ts';
-import { type Assets, type Featured, guidePage, homePage, notFoundPage, redirects, type Site } from './pages.ts';
+import { type Assets, guidePage, homePage, notFoundPage, redirects, type Site } from './pages.ts';
 import { REPO, releaseSize } from './release.ts';
 import { builtFaces, catalogFaces, type SourceFace } from './sources.ts';
 import { lighterMotion, losslessWebp, mapFew, requireWebpTools, wallPicture } from './webp.ts';
@@ -56,7 +57,7 @@ async function bundle(): Promise<Assets> {
       manifest: true,
       target: 'es2022',
       assetsInlineLimit: 0,
-      rollupOptions: { input: ['gallery.ts', 'live.ts', 'guide.ts', 'style.css'].map((f) => join(WEB, 'src', f)) },
+      rollupOptions: { input: ['gallery.ts', 'guide.ts', 'style.css'].map((f) => join(WEB, 'src', f)) },
     },
   });
   const manifest = JSON.parse(readFileSync(join(DIST, '.vite/manifest.json'), 'utf8')) as Record<
@@ -73,15 +74,14 @@ async function bundle(): Promise<Assets> {
     css: url('src/style.css'),
     font: url('src/fonts/instrument-sans.woff2'),
     gallery: url('src/gallery.ts'),
-    live: url('src/live.ts'),
     guide: url('src/guide.ts'),
   };
 }
 
-/** Layers, data and fonts for the dials on the first screen. */
-async function liveDials(docs: FaceDocument[]): Promise<Featured[]> {
+/** Layers, data and fonts for the full gallery. */
+async function liveDials(docs: FaceDocument[]): Promise<Map<string, string>> {
   const baked = await bakeAll(docs);
-  const out: Featured[] = [];
+  const out = new Map<string, string>();
   for (const [i, doc] of docs.entries()) {
     const b = baked[i];
     if (!b || b.id !== doc.id) throw new Error(`bake result missing for ${doc.id}`);
@@ -98,7 +98,7 @@ async function liveDials(docs: FaceDocument[]): Promise<Featured[]> {
       const motion = await lighterMotion(join(ROOT, 'faces', doc.id, doc.animation.file));
       data.animationUrl = emitFile(motion, dir, 'motion');
     }
-    out.push({ doc, data: emit(JSON.stringify(data), dir, 'face', '.json') });
+    out.set(doc.id, emit(JSON.stringify(data), dir, 'face', '.json'));
   }
   return out;
 }
@@ -108,7 +108,7 @@ async function main() {
   const docs = loadFaces();
   const faces = sourceFaces(docs);
   const listed = new Set(faces.map((f) => f.doc.id));
-  const candidates = pickFeatured(docs.filter((d) => listed.has(d.id)));
+  const candidates = docs.filter((d) => listed.has(d.id));
   if (!candidates.length) throw new Error('none of the live faces is in faces/');
 
   const descriptions = faceDescriptions(readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8'));
@@ -119,7 +119,7 @@ async function main() {
   }
 
   const assets = await bundle();
-  const [featured] = await Promise.all([
+  const [live] = await Promise.all([
     liveDials(candidates),
     mapFew(faces, async (f) => {
       for (const night of [false, true]) {
@@ -128,11 +128,21 @@ async function main() {
       }
     }),
   ]);
-  console.log(`Live dials: ${featured.map((f) => f.doc.id).join(', ')}.`);
+  const upcoming = prototypes.filter((p) => !listed.has(p.id));
+  await mapFew(upcoming, async ({ id }) => {
+    for (const night of [false, true]) {
+      const png = readFileSync(join(BAKE_DIR, 'upcoming', `${id}${night ? '-aod' : ''}.png`));
+      const file = await wallPicture(png, night);
+      write(pictureUrl(id, night).slice(BASE.length), readFileSync(file));
+    }
+  });
+  console.log(`Live dials: ${live.size} published, ${upcoming.length} upcoming.`);
 
   const site: Site = {
     groups: categoryGroups(faces),
-    featured,
+    featured: pickFeatured(candidates).map((doc) => ({ doc, data: live.get(doc.id) as string })),
+    live,
+    upcoming,
     descriptions,
     guide: renderGuide(
       readFileSync(join(ROOT, 'docs/INSTALL.md'), 'utf8'),

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { animatedForeground, CATALOG_URL, familyName } from '../lib/catalog.ts';
 import { categoryGroups, designs, galleryFaces, type Listed, pickFeatured, reactsToTap } from '../lib/gallery.ts';
 import { BASE, type GalleryFace, SITE_URL } from '../lib/site.ts';
+import { prototypes } from '../lib/upcoming.ts';
 import { homePage, notFoundPage, redirects, type Site } from '../scripts/pages.ts';
 
 function color(id: string, name: string, order: number, swatch: string): Listed & { doc: FaceDocument } {
@@ -51,7 +52,7 @@ function site(faces: Listed[], featured: FaceDocument[] = [azure.doc]): Site {
     groups: categoryGroups(faces),
     featured: featured.map((doc) => ({ doc, data: `${doc.id}.json` })),
     descriptions,
-    assets: { css: '', font: '', gallery: '', live: '', guide: '' },
+    assets: { css: '', font: '', gallery: '', guide: '' },
     guide: { html: '', title: '', sections: [] },
   };
 }
@@ -123,6 +124,40 @@ describe('face data', () => {
   });
 });
 
+describe('live gallery', () => {
+  it('switches live layers with each color, including non-featured families', () => {
+    const html = homePage({
+      ...site([plain, azure, iris], [plain.doc]),
+      live: new Map([
+        ['plain', 'plain.json'],
+        ['prad', 'azure.json'],
+        ['pradirys', 'iris.json'],
+      ]),
+    });
+    expect(embedded(html).map((f) => [f.id, f.live])).toEqual([
+      ['plain', 'plain.json'],
+      ['prad', 'azure.json'],
+      ['pradirys', 'iris.json'],
+    ]);
+    expect(html).not.toContain('href="#upcoming"');
+  });
+
+  it('puts all upcoming designs before the catalog without inflating the count or offering APKs', () => {
+    const html = homePage({ ...site([plain]), upcoming: prototypes });
+    const faces = embedded(html);
+    expect(html).toContain('href="#upcoming"');
+    expect(html).toContain('Upcoming in 0.4.0');
+    expect(html).toContain('<p>1 design, no account, no ads.');
+    expect(faces.map((f) => f.id)).toEqual(['rally', 'graphite', 'fairway', 'dash', 'paper', 'depth', 'plain']);
+    for (const f of faces.slice(0, -1)) {
+      expect(f.upcoming).toBe('0.4.0');
+      expect(f.apk).toBeUndefined();
+      expect(html).toContain(`href="#${f.id}"`);
+    }
+    expect(faces.at(-1)?.apk).toBeTruthy();
+  });
+});
+
 describe('featured dials', () => {
   const pick = (...ids: string[]) => pickFeatured(ids.map((id) => ({ id }))).map((f) => f.id);
 
@@ -140,10 +175,10 @@ describe('featured dials', () => {
     expect([reactsToTap(azure.doc), reactsToTap(reactive)]).toEqual([false, true]);
     const faces = [azure];
     const third = { ...reactive, id: 'third' };
-    expect(homePage(site(faces, [reactive, third]))).toContain('These two are live. <span>Tap them.</span>');
+    expect(homePage(site(faces, [reactive, third]))).toContain('All faces show your time. <span>Tap these two.</span>');
     expect(homePage(site(faces, [reactive, azure.doc]))).toContain('<span>Tap Prąd.</span>');
     const still = homePage(site(faces));
-    expect(still).toContain('This one is live.</p>');
+    expect(still).toContain('All faces show your time.</p>');
     expect(still).toContain('<div class="live-dial"');
   });
 });

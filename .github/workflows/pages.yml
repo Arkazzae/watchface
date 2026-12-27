@@ -1,9 +1,6 @@
 # Builds the website from apps/web and publishes it on GitHub Pages, at
-# https://arkazzae.github.io/watchface/. The site shows the pictures of the faces from the catalog
-# branch and links their APKs there. The workflow named catalog moves that branch when a release is
-# published. So main can hold faces, or newer versions, that are not live yet: before the build this
-# workflow saves the live catalog.json with its pictures, and the site shows only the faces in it. It
-# runs again after each catalog run, and at once for changes to the site itself.
+# https://arkazzae.github.io/watchface/. Only the catalog branch supplies download links.
+# The build draws live dials from main and shows upcoming prototypes in a separate section.
 
 name: pages
 
@@ -16,6 +13,9 @@ on:
     branches: [main]
     paths:
       - apps/web/**
+      - faces/**
+      - packages/core/**
+      - packages/render/**
       - fonts/**
       - brand/**
       - docs/INSTALL.md
@@ -43,7 +43,7 @@ jobs:
       github.event.workflow_run.repository.full_name == github.repository &&
       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: read
     steps:
@@ -79,7 +79,7 @@ jobs:
           fi
           echo "CATALOG_DIR=$DIR" >> "$GITHUB_ENV"
 
-      # Chrome comes with the runner and bakes the three live dials. With no release yet, the install
+      # Chrome comes with the runner and bakes the live gallery. With no release yet, the install
       # page shows no size for the app.
       - name: Build the site
         env:

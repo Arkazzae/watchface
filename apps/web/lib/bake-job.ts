@@ -8,6 +8,7 @@ export const BAKE_API = '/__webbake';
 export interface BakeJob {
   faces: FaceDocument[];
   locale: string;
+  previews: boolean;
 }
 
 /** Where each file of a group sits in its atlas picture: `[x, y, w, h]`. */

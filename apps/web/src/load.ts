@@ -6,8 +6,8 @@ import type { FaceData } from '../lib/site.ts';
 const groups = new Map<string, Promise<Record<string, ImageBitmap>>>();
 const fonts = new Map<string, Promise<void>>();
 
-export async function faceData(url: string): Promise<FaceData> {
-  const r = await fetch(url);
+export async function faceData(url: string, signal: AbortSignal): Promise<FaceData> {
+  const r = await fetch(url, { signal });
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return r.json() as Promise<FaceData>;
 }
@@ -28,6 +28,9 @@ function group(url: string, rects: FaceData['groups'][number]['rects'], cache = 
       atlas.close();
       return out;
     })();
+    // A long scroll must not pin the entire catalog in decoded RGBA form.
+    // Visible dials still hold their own references after eviction.
+    if (cache === groups && cache.size >= 16) cache.delete(cache.keys().next().value as string);
     cache.set(url, p);
     p.catch(() => {
       if (cache.get(url) === p) cache.delete(url);

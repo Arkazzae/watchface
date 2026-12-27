@@ -35,6 +35,7 @@ const hour12 = (() => {
 
 export class Dial {
   readonly canvas: HTMLCanvasElement;
+  private readonly observer: ResizeObserver;
   private readonly ctx: CanvasRenderingContext2D;
   private cur: Slot | null = null;
   private next: Slot | null = null;
@@ -54,8 +55,17 @@ export class Dial {
     this.canvas.setAttribute('aria-hidden', 'true');
     this.ctx = this.canvas.getContext('2d') as CanvasRenderingContext2D;
     host.append(this.canvas);
-    new ResizeObserver(() => this.resize()).observe(host);
+    this.observer = new ResizeObserver(() => this.resize());
+    this.observer.observe(host);
     this.resize();
+  }
+
+  destroy() {
+    this.observer.disconnect();
+    this.cur = this.next = null;
+    keepTime(this, false);
+    this.canvas.remove();
+    this.host.classList.remove('is-live');
   }
 
   get current(): Shown | null {
@@ -262,7 +272,6 @@ function refreshMotion() {
 }
 
 onMotionChange(refreshMotion);
-document.addEventListener('visibilitychange', refreshMotion);
 
 function tick() {
   for (const d of ticking) d.draw();

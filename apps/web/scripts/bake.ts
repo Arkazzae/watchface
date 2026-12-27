@@ -22,7 +22,7 @@ import { chromePath, ROOT } from '../../../packages/cli/src/paths.ts';
 import { BAKE_API, BAKE_PAGE, type BakedFace, type BakeJob, type BakeOutput } from '../lib/bake-job.ts';
 
 export const BAKE_DIR = join(ROOT, 'apps/web/.bake');
-const TIMEOUT_MS = 300_000;
+const TIMEOUT_MS = 600_000;
 
 function files(dir: string): string[] {
   if (!existsSync(dir)) return [];
@@ -153,10 +153,18 @@ export async function bakeAll(faces: FaceDocument[]): Promise<BakedFace[]> {
   const fresh = (id: string) =>
     existsSync(result(id)) && readFileSync(join(BAKE_DIR, id, 'stamp'), 'utf8') === stamps.get(id);
   const todo = faces.filter((f) => !fresh(f.id));
-  if (todo.length) {
+  const previewStamp = createHash('sha256');
+  for (const file of ['lib/upcoming.ts', 'src/analog.ts', 'bake/page.ts']) {
+    previewStamp.update(readFileSync(join(ROOT, 'apps/web', file)));
+  }
+  const digest = previewStamp.digest('hex');
+  const marker = join(BAKE_DIR, 'upcoming/stamp');
+  const previews = !existsSync(marker) || readFileSync(marker, 'utf8') !== digest;
+  if (todo.length || previews) {
     console.log(`Baking ${todo.map((f) => f.id).join(', ')}`);
     for (const f of todo) rmSync(join(BAKE_DIR, f.id), { recursive: true, force: true });
-    const out = await runChrome({ faces: todo, locale: 'en' });
+    const out = await runChrome({ faces: todo, locale: 'en', previews });
+    if (previews) writeFileSync(marker, digest);
     for (const b of out.faces) {
       writeFileSync(result(b.id), JSON.stringify(b));
       writeFileSync(join(BAKE_DIR, b.id, 'stamp'), stamps.get(b.id) as string);

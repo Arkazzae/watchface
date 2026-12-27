@@ -229,10 +229,14 @@ its always-on view and its APK. The pictures are the ones each release stores on
 branch, so the build only shrinks them to WebP. Face descriptions come from the lines in
 `CHANGELOG.md` that introduced each face, and the guide at `get/` from `docs/INSTALL.md`.
 
-Three dials on the first screen are live: they are baked in headless Chrome, without the Android
-SDK, and drawn with the same `compose()` as the previews. The build takes the first three available
-faces from the list `FEATURED` in `apps/web/lib/gallery.ts`. They are baked from `faces/`, so after a
-change on main they can be newer than the live version.
+Every published color has live layers baked in headless Chrome from `faces/`, without the Android
+SDK. They can be newer than the catalog. Only visible dials run. The gallery and the detail views
+use the same `compose()` as the watch previews. The first three available faces from `FEATURED` in
+`apps/web/lib/gallery.ts` also appear at the top.
+
+The Upcoming section shows web prototypes defined in `apps/web/lib/upcoming.ts`. Both the browser
+and the build draw them with `apps/web/src/analog.ts`. They have no download links and do not count
+towards the number of published designs. Once an id appears in the catalog, its preview drops out.
 
 ```sh
 brew install webp                       # once; on Debian or Ubuntu: apt-get install webp
@@ -246,7 +250,7 @@ out. `FACES_DIST` reads them from another folder, and `WEB_OUT` writes the site 
 Finished pictures and baked dials are kept in `apps/web/.bake`.
 
 With `CATALOG_DIR`, a folder with the live `catalog.json` and the pictures it names, the site shows
-exactly the live faces, with their live pictures, files and sizes. A broken catalog or a missing
+the published collection with its release pictures, files and sizes alongside any upcoming previews. A broken catalog or a missing
 picture stops the build. To get that folder without the APKs:
 
 ```sh
@@ -264,7 +268,7 @@ An address with a face's id, such as `/watchface/#koi`, opens the details of tha
 addresses `faces/<id>/` redirect there.
 
 `.github/workflows/pages.yml` gets the live catalog the same way, builds and deploys the site after
-each successful run of the `catalog` workflow, on pushes to `main` that touch the site, fonts,
+each successful run of the `catalog` workflow, on pushes to `main` that touch the site, faces, renderer, core, fonts,
 brand, `docs/INSTALL.md` or `CHANGELOG.md`, and when run by hand.
 
 ## Checks

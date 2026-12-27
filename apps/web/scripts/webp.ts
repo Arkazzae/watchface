@@ -101,7 +101,8 @@ export async function losslessWebp(png: string): Promise<string> {
   try {
     const out = join(dir, 'out.webp');
     const pam = join(dir, 'out.pam');
-    await run('cwebp', ['-quiet', '-lossless', '-exact', '-z', '9', '-mt', png, '-o', out]);
+    // A faster lossless preset keeps full-catalog builds practical. Verify every pixel below.
+    await run('cwebp', ['-quiet', '-lossless', '-exact', '-z', '2', '-mt', png, '-o', out]);
     await run('dwebp', ['-quiet', '-pam', out, '-o', pam]);
     const same = samePixels(decodePng(readFileSync(png)), decodePam(readFileSync(pam)));
     if (!same || statSync(out).size >= statSync(png).size) return png;

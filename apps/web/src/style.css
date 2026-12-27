@@ -239,6 +239,7 @@ h1 {
   top: calc(91.9% + 12px);
   width: 64.9%;
   text-align: center;
+  text-wrap: balance;
 }
 
 /* The bar that stays while the wall scrolls */
@@ -370,7 +371,7 @@ h1 {
   opacity: 1;
 }
 /* Once covered, the day picture goes, or its edge would shine through as a thin ring. */
-.dark .dial:has(.ready) img:not(.aod) {
+.dark .dial:has(.ready) img:not(.aod, .live) {
   opacity: 0;
   transition: opacity 0s var(--fade);
 }
@@ -466,11 +467,16 @@ dialog::backdrop {
 }
 .day,
 .night {
+  position: relative;
+  border-radius: 50%;
   width: var(--size);
   aspect-ratio: 1;
 }
 .night img {
   background: #000;
+}
+.day[role="button"] {
+  cursor: pointer;
 }
 .day {
   grid-area: 2 / 1;
@@ -506,6 +512,29 @@ dialog::backdrop {
 .about p {
   margin-top: 12px;
   text-wrap: pretty;
+}
+
+.controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.controls button {
+  min-height: 40px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.controls select {
+  font: inherit;
+  color: inherit;
+  background: var(--ground);
+  border: 1px solid var(--soft);
+  border-radius: 6px;
+  padding: 6px 12px;
 }
 
 /* Install guide */
@@ -718,6 +747,9 @@ dialog::backdrop {
     align-self: start;
     margin: 0;
   }
+  #upcoming .items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .items {
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     row-gap: 56px;
@@ -750,8 +782,8 @@ dialog::backdrop {
   .switch {
     gap: 8px;
   }
-  /* The note takes two lines when it names the dials to tap. */
-  .trio:has(div.live-dial) {
+  /* Leave room for the second line of the note. */
+  .trio {
     margin-bottom: 24px;
   }
   /* Two columns leave no room for a name and three targets in one line. */

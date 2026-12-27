@@ -1,4 +1,4 @@
-// Runs in headless Chrome for the site's build. Bakes the featured faces with the same code as the
+// Runs in headless Chrome for the site's build. Bakes all published faces with the same code as the
 // watch packages and packs their layers into one PNG per file group. Chrome's own WebP encoder is
 // lossy even at quality 1, so the lossless conversion happens afterwards, outside the browser.
 
@@ -7,6 +7,8 @@ import { bakeFace, type FaceArt } from '@watchface/render';
 import type { AtlasRects, BakedFace, BakedGroup, BakeJob, BakeOutput } from '../lib/bake-job.ts';
 import { BAKE_API } from '../lib/bake-job.ts';
 import { fileGroups } from '../lib/catalog.ts';
+import { prototypes } from '../lib/upcoming.ts';
+import { analog } from '../src/analog.ts';
 
 async function post(path: string, body: BodyInit) {
   const r = await fetch(`${BAKE_API}/${path}`, { method: 'POST', body });
@@ -78,6 +80,16 @@ async function bakeOne(face: FaceDocument, locale: string): Promise<BakedFace> {
 
 async function run(): Promise<BakeOutput> {
   const job = (await (await fetch(`${BAKE_API}/job`)).json()) as BakeJob;
+  if (job.previews) {
+    // The fallback pictures use the same hands and plate as each live preview.
+    for (const model of prototypes) {
+      for (const night of [false, true]) {
+        const cv = canvas(880, 880);
+        analog(cv, model, night)(36600, model.day, 0, 1, true);
+        await post(`file/upcoming/${model.id}${night ? '-aod' : ''}.png`, await encode(cv));
+      }
+    }
+  }
   const faces = [];
   for (const face of job.faces) faces.push(await bakeOne(face, job.locale));
   return { faces };

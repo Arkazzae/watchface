@@ -21,8 +21,10 @@ export interface GalleryFace {
   color?: string;
   swatch?: string;
   about: string;
-  /** Address of the APK. */
-  apk: string;
+  /** Only published colors link to an APK and baked layers. */
+  apk?: string;
+  live?: string;
+  upcoming?: string;
   size?: string;
 }
 
