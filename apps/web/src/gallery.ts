@@ -242,20 +242,22 @@ dialog.addEventListener('keydown', (e) => {
   go(neighbor(open, step));
 });
 dialog.addEventListener('close', () => {
-  if (!open) return;
-  const { link } = itemOf(open);
+  // A new hash can reopen the dialog before the previous close event arrives.
+  if (!open || dialog.open) return;
+  const id = open;
+  const { link } = itemOf(id);
   open = null;
   watch(part('.day'));
   watch(part('.night'));
   inDetails(false);
-  if (byId.has(hashId())) history.replaceState(null, '', location.pathname + location.search);
+  if (hashId() === id) history.replaceState(null, '', location.pathname + location.search);
   link.focus();
 });
 
 function fromHash() {
   const id = hashId();
   if (byId.has(id)) {
-    if (id !== open) show(id);
+    if (id !== open || !dialog.open) show(id);
   } else if (dialog.open) dialog.close();
 }
 addEventListener('hashchange', fromHash);
