@@ -72,7 +72,7 @@ export function moon(cx: number, cy: number, radius: number, phase = 4, dim = fa
   const rand = rng(8567);
   at(cx, cy, 0, () => {
     c.scale(radius / 60, radius / 60);
-    if (dim) disc(0, 0, 60, null, '#51422a', 1.3);
+    if (dim) disc(0, 0, 60, '#30291c');
     else disc(0, 0, 60, '#0d1b3d', '#816432', 0.6);
     if (phase === 0) return;
     const terminator = Math.cos((TAU * phase) / 8);
@@ -86,9 +86,8 @@ export function moon(cx: number, cy: number, radius: number, phase = 4, dim = fa
     }
     c.closePath();
     if (dim) {
-      c.lineWidth = 2;
-      c.strokeStyle = '#b39452';
-      c.stroke();
+      c.fillStyle = '#bf9c59';
+      c.fill();
       return;
     }
     c.clip();
@@ -119,10 +118,10 @@ export function needle(length: number, width: number, ink: string) {
   return {
     pivot: [240, 240] as [number, number],
     draw() {
-      at(240, 240, 0, () => curves(`M0 ${-length} L${width} -42 L1 5 H-1 L${-width} -42Z`, ink, 1.6));
+      at(240, 240, 0, () => curves(`M0 ${-length} L${width} -42 L3 5 H-3 L${-width} -42Z`, null, 0, ink));
     },
   };
 }
 export function dimPin() {
-  disc(240, 240, 4, '#aaa79f');
+  disc(240, 240, 5, '#675341');
 }

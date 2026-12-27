@@ -1,6 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { c, curves, grad, type Paint, rng } from '@watchface/render/paint';
-import { etching } from './etching.ts';
+import { ambientColon, ambientDigits } from './ambient.ts';
 
 const colors = [
   // night, fir, fog, rim, sparks, body, shadow, fur, sun, cream, blush, dark, eyes
@@ -403,7 +403,7 @@ export function lis(variant: 0 | 1 | 2): FaceArt {
     }
   }
 
-  function clock(dim: boolean): BitmapFontArt {
+  function clock(): BitmapFontArt {
     return {
       cell: [63, 94],
       chars: '0123456789',
@@ -411,21 +411,14 @@ export function lis(variant: 0 | 1 | 2): FaceArt {
         c.font = '700 111px "Barlow Semi Condensed"';
         c.textBaseline = 'alphabetic';
         c.textAlign = 'center';
-        c.lineWidth = 2;
-        if (dim) {
-          c.strokeStyle = '#c1c2c2';
-          c.strokeText(ch, 31.5, 85);
-        } else {
-          c.fillStyle = p.cream;
-          c.fillText(ch, 31.5, 85);
-        }
+        c.fillStyle = p.cream;
+        c.fillText(ch, 31.5, 85);
       },
     };
   }
 
   return {
     art: {
-      etch: etching([p.rim, 'M102 211 L116 207 L106 225 L122 221 M137 186 L159 181 L143 206 L165 201', 2.6]),
       forest,
       left: { frames: 40, draw: (i) => lights(0, i) },
       right: { frames: 40, draw: (i) => lights(1, i) },
@@ -436,19 +429,8 @@ export function lis(variant: 0 | 1 | 2): FaceArt {
       colon() {
         for (const y of [114, 147]) spot(240, y, 7.8, p.spark);
       },
-      dim() {
-        for (const y of [114, 147]) spot(240, y, 4, p.rim);
-        c.save();
-        c.translate(0, -7);
-        fill(back, null, p.fir, 1.6);
-        fill(tail, '#000', p.body, 1.8);
-        fill('M110 316L107 242L153 265Q182 253 205 264L249 230L247 301L263 315L184 352L101 322Z', '#000', p.body, 2);
-        fill('M131 311Q149 324 161 310M196 310Q211 323 226 307', null, p.cream, 2.4);
-        spot(181, 343, 6, p.cream, 4);
-
-        c.restore();
-      },
+      ambient: ambientColon(p.rim, 17, 13),
     },
-    fonts: { clock: clock(false), dimclock: clock(true) },
+    fonts: { clock: clock(), dim: ambientDigits('condensed', 49, 80, `${p.cream}cc`) },
   };
 }

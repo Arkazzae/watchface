@@ -1,6 +1,6 @@
 {
   "id": "luneta",
-  "version": 2,
+  "version": 3,
   "name": {
     "pl": "Luneta",
     "en": "Telescope"
@@ -81,34 +81,10 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dim"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "image",
-      "art": "dimPhase",
-      "frame": "[MOON_PHASE_TYPE]"
-    },
-    {
-      "type": "hand",
-      "art": "dimHour",
-      "pivot": [240, 240],
-      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5"
-    },
-    {
-      "type": "hand",
-      "art": "dimMinute",
-      "pivot": [240, 240],
-      "angle": "[MINUTE] * 6"
-    },
-    {
-      "type": "image",
-      "art": "dimPin"
-    }
+    { "type": "image", "art": "dim" },
+    { "type": "image", "art": "dimPhase", "frame": "[MOON_PHASE_TYPE]" },
+    { "type": "hand", "art": "dimHour", "pivot": [240, 240], "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5" },
+    { "type": "hand", "art": "dimMinute", "pivot": [240, 240], "angle": "[MINUTE] * 6" },
+    { "type": "image", "art": "dimPin" }
   ]
 }

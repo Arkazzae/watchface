@@ -1,6 +1,6 @@
 import type { FaceArt } from '@watchface/render';
 import { at, axis, c, clearShadow, disc, label, line, poly, shine, tech } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
+import { ambientDigits } from '../shared/ambient.ts';
 import { alpha, clamp, feet, figures, mix, track } from '../shared/teren.ts';
 
 const lime = '#c8ff00';
@@ -123,21 +123,13 @@ function hike(i: number) {
 }
 export const { art, fonts }: FaceArt = {
   art: {
-    etch: etching([
-      '#646f34',
-      'M311 87 C270 123 362 118 319 157 S261 180 272 244 M332 82 C286 122 389 124 330 173 S278 202 292 249 M314 198 C290 220 306 247 326 254',
-    ]),
     chart,
     hike: { frames: 90, draw: hike },
-    ambient() {
-      route.lineTo(1, '#758c13', 1.8);
-      disc(277, 344, 5, null, '#adb989', 1.8);
-      poly([386, 97, 380, 110, 391, 110], '#b3d72e');
-    },
   },
   fonts: {
     time: figures(83, 116, 'block'),
     minutes: figures(83, 116, 'block', lime),
-    dim: figures(83, 116, 'block', '#c7d39b', true),
+    dim: ambientDigits('track', 76, 110, '#c5ccc1', 0, 13),
+    dim_minutes: ambientDigits('track', 76, 110, '#a4c938', 0, 13),
   },
 };

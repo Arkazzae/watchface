@@ -1,6 +1,6 @@
 {
   "id": "kasetamieta",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Kaseta · Mint",
     "pl": "Kaseta · Mięta"
@@ -91,19 +91,23 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dimShell"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 124,
-      "slots": [["hh_10", 119], ["hh_1", 190], ["mm_10", 289], ["mm_1", 360]]
+      "y": 240,
+      "slots": [["hh_10", 110], ["hh_1", 186], ["mm_10", 294], ["mm_1", 370]]
+    },
+    {
+      "type": "text",
+      "box": [145, 323, 190, 36],
+      "size": 26,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#a4a297",
+      "spacing": 0.065,
+      "upper": true,
+      "template": "%s  %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY]"]
     }
   ]
 }

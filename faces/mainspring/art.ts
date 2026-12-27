@@ -166,10 +166,7 @@ export const art: FaceArt['art'] = {
   gameBar: picture(() => g.bossBar(22, 56, 90, 0)),
   dataBar: picture(() => g.bossBar(50, 86, 62, 0)),
   colon: picture(() => g.colon(g.TIME_Y, 'brass')),
-  ambient: picture(() => {
-    g.colon(g.TIME_Y, 'outline');
-    g.ambientDial();
-  }),
+  ambient: picture(() => g.colon(68, 'dim')),
 };
 
 function font(w: number, h: number, chars: string, draw: (ch: string) => void): BitmapFontArt {
@@ -198,7 +195,7 @@ const enamel = (k: string, chars: string) =>
   });
 export const fonts: FaceArt['fonts'] = {
   brass: font(16, 26, digits, (ch) => g.digit(ch, 1, 1, 2, 'brass')),
-  outline: font(16, 26, digits, (ch) => g.digit(ch, 1, 1, 2, 'outline')),
+  dim: font(16, 26, digits, (ch) => g.digit(ch, 1, 1, 2, 'dim')),
   mint: font(9, 15, `${digits}-`, (ch) => g.num(ch, 1, 1, 'mint')),
   coral: font(9, 15, digits, (ch) => g.num(ch, 1, 1, 'coral')),
   sign: tiny('w', digits + alphabet, '1'),

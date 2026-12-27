@@ -1,6 +1,6 @@
 {
   "id": "nokturn",
-  "version": 4,
+  "version": 5,
   "name": {
     "en": "Nocturne · Champagne",
     "pl": "Nokturn · Szampan"
@@ -151,29 +151,9 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dim"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "hand",
-      "art": "hour_dim",
-      "pivot": [240, 240],
-      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5"
-    },
-    {
-      "type": "hand",
-      "art": "minute_dim",
-      "pivot": [240, 240],
-      "angle": "[MINUTE] * 6"
-    },
-    {
-      "type": "image",
-      "art": "pin_dim"
-    }
+    { "type": "image", "art": "dim" },
+    { "type": "hand", "art": "hour_dim", "pivot": [240, 240], "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5" },
+    { "type": "hand", "art": "minute_dim", "pivot": [240, 240], "angle": "[MINUTE] * 6" },
+    { "type": "image", "art": "pin_dim" }
   ]
 }

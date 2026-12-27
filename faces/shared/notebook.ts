@@ -62,7 +62,7 @@ const paths = [
   'M14 1H54L67 14V45L56 56L67 67V99L54 112H14L1 99V67L12 56L1 45V14ZM20 21V46H47V21ZM20 66V92H47V66Z',
   'M14 1H54L67 14V99L54 112H3V92H47V69H14L1 55V14ZM20 21V49H47V21Z',
 ];
-export function scribble(shadow: boolean, ambient = false): BitmapFontArt {
+export function scribble(shadow: boolean): BitmapFontArt {
   const width = shadow ? 92 : 80,
     height = shadow ? 143 : 128;
   return {
@@ -73,20 +73,14 @@ export function scribble(shadow: boolean, ambient = false): BitmapFontArt {
       c.save();
       c.translate(5, 5);
       c.scale((width - 16) / 68, (height - 16) / 113);
-      if (ambient) {
-        c.strokeStyle = '#9fafd2';
-        c.lineWidth = 2;
-        c.stroke(path);
-      } else {
-        if (shadow) at(5, 6, 0, () => hatch(path, vermilion, 2.4));
-        c.fillStyle = paper;
-        c.fill(path, 'evenodd');
-        hatch(path, ink, shadow ? 1.65 : 1.75, shadow ? 4.7 : 4.3);
-        c.translate(1, -1);
-        c.strokeStyle = '#091860';
-        c.lineWidth = 0.85;
-        c.stroke(path);
-      }
+      if (shadow) at(5, 6, 0, () => hatch(path, vermilion, 2.4));
+      c.fillStyle = paper;
+      c.fill(path, 'evenodd');
+      hatch(path, ink, shadow ? 1.65 : 1.75, shadow ? 4.7 : 4.3);
+      c.translate(1, -1);
+      c.strokeStyle = '#091860';
+      c.lineWidth = 0.85;
+      c.stroke(path);
       c.restore();
     },
   };

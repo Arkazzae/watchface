@@ -1,6 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { box, c, disc, grad, TAU } from '@watchface/render/paint';
-import { etching } from './etching.ts';
+import { ambientColon, ambientDigits } from './ambient.ts';
 
 const palettes = {
   magma: { bright: '#ffb632', mid: '#ff4720', light: '#ffe7a7', shadow: '#b61b1c', digits: '#ff7b26' },
@@ -112,17 +112,17 @@ function paint(ctx: Canvas, fill: string | CanvasGradient | null, line?: string,
   }
 }
 
-function trail(ctx: Canvas, p: Palette, x: number, dim = false) {
+function trail(ctx: Canvas, p: Palette, x: number) {
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
   polyline(ctx, crest);
-  paint(ctx, null, dim ? `${p.bright}85` : p.bright, dim ? 1.48 : 3.1);
+  paint(ctx, null, p.bright, 3.1);
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, 261, x, 210);
   ctx.clip();
   polyline(ctx, crest);
-  paint(ctx, null, dim ? p.light : '#fff9f2', dim ? 1.62 : 3.5);
+  paint(ctx, null, '#fff9f2', 3.5);
   ctx.restore();
 }
 
@@ -224,7 +224,7 @@ function landscape(p: Palette) {
   return canvas;
 }
 
-function numerals(p: Palette, minutes: boolean, dim: boolean): BitmapFontArt {
+function numerals(p: Palette, minutes: boolean): BitmapFontArt {
   return {
     cell: [90, 130],
     chars: '0123456789',
@@ -232,21 +232,14 @@ function numerals(p: Palette, minutes: boolean, dim: boolean): BitmapFontArt {
       const shape = glyphs[Number(ch)] as Path2D;
       c.translate(2, 3);
       c.scale(1, 0.917);
-      if (dim) {
-        c.lineWidth = 2.15;
-        c.lineJoin = 'round';
-        c.strokeStyle = minutes ? alpha(p.bright, 0.78) : '#d5dee3';
-        c.stroke(shape);
-      } else {
-        c.fillStyle = minutes ? grad(0, 0, 0, 136, p.bright, [0.52, p.bright], p.digits) : '#fff';
-        c.fill(shape, 'evenodd');
-      }
+      c.fillStyle = minutes ? grad(0, 0, 0, 136, p.bright, [0.52, p.bright], p.digits) : '#fff';
+      c.fill(shape, 'evenodd');
     },
   };
 }
 
-function colon(dim: boolean) {
-  for (const y of [157, 206]) box(231, y - 9, 18, 18, 3, dim ? null : '#fff', dim ? '#d5dee3' : null, 1.8);
+function colon() {
+  for (const y of [157, 206]) box(231, y - 9, 18, 18, 3, '#fff');
 }
 
 function icon(path: Path2D, x: number, y: number, color: string, scale = 1) {
@@ -258,10 +251,9 @@ function icon(path: Path2D, x: number, y: number, color: string, scale = 1) {
   c.restore();
 }
 
-function ticks(p: Palette, dim: boolean) {
+function ticks(p: Palette) {
   c.save();
   c.translate(240, 420);
-  if (dim) c.globalAlpha = 0.66;
   for (const sign of [-1, 1]) {
     for (let i = 0; i < 4; i++) {
       c.fillStyle = alpha(p.bright, (1 - i * 0.15) * 0.71);
@@ -270,7 +262,7 @@ function ticks(p: Palette, dim: boolean) {
     }
   }
   c.restore();
-  icon(shoe, 184, 418, dim ? alpha(p.bright, 0.66) : p.bright, 1.09);
+  icon(shoe, 184, 418, p.bright, 1.09);
 }
 
 function beacon(p: Palette, x: number, pulse: number, summit = 0) {
@@ -329,29 +321,16 @@ export function szczyt(color: keyof typeof palettes): FaceArt {
 
   return {
     art: {
-      etch: etching([
-        p.light,
-        'M178 93 L212 64 L225 78 L249 53 L295 93 M209 94 L225 78 M240 64 L250 72 L257 66 L269 76 M249 53 V28 L270 34 L250 40',
-        2.5,
-      ]),
       ridge() {
         patch(0, 266, 480, 160);
       },
-      colon: () => colon(false),
-      outline() {
-        c.save();
-        c.translate(0, 12);
-        trail(c, p, start, true);
-        disc(start, ridgeY(start), 4.7, '#fff', '#05080b', 1.7);
-        c.restore();
-        colon(true);
-        ticks(p, true);
-      },
+      colon,
+      ambient: ambientColon('#c7ced3', 22, 15, 0, true),
       gauges() {
         icon(heart, 117, 84, p.bright, 0.94);
         box(262, 74, 34, 21, 5, null, p.bright, 2.7);
         box(298.5, 80, 3.8, 9, 1.6, p.bright);
-        ticks(p, false);
+        ticks(p);
       },
       goal() {
         box(221, 325, 188, 51, 13, '#000000f5', p.bright, 1.8);
@@ -361,10 +340,10 @@ export function szczyt(color: keyof typeof palettes): FaceArt {
       climb: { frames: 87, crop: [0, 114, 480, 276], draw: climb },
     },
     fonts: {
-      hours: numerals(p, false, false),
-      minutes: numerals(p, true, false),
-      dimhours: numerals(p, false, true),
-      dimminutes: numerals(p, true, true),
+      hours: numerals(p, false),
+      minutes: numerals(p, true),
+      dim: ambientDigits('track', 75, 110, '#c7ced3', 0, 14),
+      dim_minutes: ambientDigits('track', 75, 110, `${p.bright}da`, 0, 14),
     },
   };
 }

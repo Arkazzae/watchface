@@ -1,17 +1,9 @@
 import { at, box, c, curves, disc, line, poly, TAU } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
+import { ambientColon, ambientDigits } from '../shared/ambient.ts';
 import { cycle } from '../shared/illustration.ts';
 import { hatch, heart, ink, marker, notebook, paper, scribble, tangerine } from '../shared/notebook.ts';
 
 export const art = {
-  etch: etching(
-    [
-      '#7789b8',
-      'M227 346 L319 313 L297 378 L267 356 L249 370 L251 352 L310 319 M251 352 L227 346 M267 356 L311 319 M212 353 Q203 365 187 371 M181 374 C159 387 145 360 163 352 C184 342 185 383 159 386 M150 388 L132 386',
-      2.8,
-    ],
-    ['#be773b', 'M310 301 L312 290 M331 308 L344 299 M334 325 L344 326'],
-  ),
   page() {
     notebook(false);
     marker(320, 108, 160, 40, '#9bff24');
@@ -89,9 +81,6 @@ export const art = {
       line(-21, 16, -14, 0, ink, 1.6);
     });
   }),
-  dim() {
-    disc(221, 202, 5, '#ca8d51');
-    disc(221, 245, 5, '#ca8d51');
-  },
+  ambient: ambientColon('#d99649', 21, 13, 0, true),
 };
-export const fonts = { time: scribble(false), dim: scribble(false, true) };
+export const fonts = { time: scribble(false), dim: ambientDigits('track', 61, 102, '#a9b5d3', 0, 10) };

@@ -1,12 +1,11 @@
 import type { FaceArt } from '@watchface/render';
 import { c, curves, disc, grad, radial, TAU } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
+import { ambientColon, ambientDigits } from '../shared/ambient.ts';
 import { clamp, colon, figures, flock, forecast } from '../shared/teren.ts';
 
 const banks = new Path2D(
   'M155 335Q245 340 297 335Q183 345 308 350C415 355 350 366 278 371C177 382 384 382 421 412L411 459C358 377 260 423 101 413C36 407 108 378 228 370C365 359 182 359 155 335Z',
 );
-const ink = '#ff9345';
 
 function landscape() {
   c.save();
@@ -59,10 +58,6 @@ function reflection(i: number) {
 
 export const { art, fonts }: FaceArt = {
   art: {
-    etch: etching(
-      ['#925539', 'M264 344 H311 M273 352 H340 M259 389 H304 M249 397 H282 M182 367 H244 M159 358 H184'],
-      ['#603a48', 'M111 352 H144 M270 407 H293 M327 393 H351'],
-    ),
     landscape,
     birds: {
       frames: 96,
@@ -74,13 +69,7 @@ export const { art, fonts }: FaceArt = {
     },
     reflection: { frames: 40, draw: reflection },
     sky: { frames: 16, draw: (i) => forecast(i, 201, 437, '#fff', 1.18) },
-    ambient() {
-      colon(126, 10, '#ffc190', false, true);
-      curves('M114 290A129 129 0 0 1 354 284', '#a34817', 2);
-      curves('M38 278C154 279 209 364 294 328S406 285 442 288', '#8c3555', 1.7);
-      curves('M302 336Q166 344 298 350C408 355 356 366 279 372C132 387 120 397 121 401', ink, 1.3);
-      flock(0.4, 233, 251, 0.9, '#b07651');
-    },
+    ambient: ambientColon('#ff7141', 20, 17),
   },
-  fonts: { time: figures(77, 104, 'round'), dim: figures(77, 104, 'round', '#ccd5db', true) },
+  fonts: { time: figures(77, 104, 'round'), dim: ambientDigits('sans', 66, 94, '#d4cacc') },
 };

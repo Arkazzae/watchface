@@ -231,7 +231,7 @@ function bare(col: string) {
       c.lineJoin = 'round';
       c.lineCap = 'round';
       c.scale(0.95 * K, 1.1 * K);
-      curves(wireOf(ch), col, 3.4);
+      curves(wireOf(ch), col, 7.2);
     });
 }
 
@@ -241,22 +241,11 @@ export const art: FaceArt['art'] = {
   lamp: { crop: [192, 27, 96, 97], draw: () => zoom(K, () => board(true)) },
   readout: { crop: [138, 350, 204, 55], draw: () => zoom(K, () => board(true)) },
   glass: () => zoom(K, glass),
-  tubeEnds: () =>
-    zoom(K, () => {
-      // Leave the wire centres black. Two faint reflections and the contact
-      // pins preserve the outline of each tube without lighting the board.
-      for (const x of tubesX)
-        at(x, 240, 0, () => {
-          curves('M-34 -25V-42Q-34 -68 -8 -68H8Q34 -68 34 -42 M34 25V42Q34 68 8 68H-8Q-34 68 -34 42', '#715936', 1.4);
-          curves('M-29 -45Q-28 -61 -14 -63', '#8b7954', 1.6);
-          for (const pin of [-9, 0, 9]) line(pin, 69, pin, 75, '#736044', 2.4);
-        });
-    }),
 };
 
 export const fonts: FaceArt['fonts'] = {
   amber: { cell: CELL, chars: '0123456789', draw: glow('#ffb817', '#ffffae') },
   orange: { cell: CELL, chars: '0123456789', draw: glow('#ff6023', '#ffde91') },
-  amber_wire: { cell: WIRE_CELL, chars: '0123456789', draw: bare('#b09a57') },
-  orange_wire: { cell: WIRE_CELL, chars: '0123456789', draw: bare('#c9663a') },
+  amber_wire: { cell: WIRE_CELL, chars: '0123456789', draw: bare('#e2b55a') },
+  orange_wire: { cell: WIRE_CELL, chars: '0123456789', draw: bare('#ee8957') },
 };

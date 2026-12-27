@@ -1,6 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { c as dial, type Paint, tech } from '@watchface/render/paint';
-import { etching } from './etching.ts';
+import { ambientColon, ambientDigits } from './ambient.ts';
 
 type Point = [number, number];
 type Canvas = CanvasRenderingContext2D;
@@ -204,7 +204,7 @@ function pond(p: Palette) {
   return paper;
 }
 
-function carp(c: Canvas, phase: number, p: Palette, k: number, ambient: boolean) {
+function carp(c: Canvas, phase: number, p: Palette, k: number) {
   // All oscillations complete a whole number of cycles at the WebP loop boundary.
   const a = phase + 0.09 * sin(phase * 2) - 0.31 + k * PI;
   const beat = phase * 10 + k * 1.7;
@@ -247,30 +247,6 @@ function carp(c: Canvas, phase: number, p: Palette, k: number, ambient: boolean)
     185, 0, 208, 3, 226, 32, 266, 37, 278, 37, 281, 36, 286, 34, 270, 30, 246, 11, 234, 1, 253, -7, 264, -25, 285, -28,
     271, -35, 250, -36, 225, -21, 208, -10, 201, -4, 185, 0,
   ];
-  if (ambient) {
-    const ink = k ? `${p.gold}9a` : '#dbf4fa88';
-    path(
-      body
-        .slice(0, 20)
-        .concat(
-          [
-            220, 15, 243, 40, 283, 34, 269, 29, 245, 8, 234, 1, 253, -7, 264, -25, 285, -28, 258, -40, 216, -14, 198,
-            -7,
-          ],
-          body.slice(26),
-        ),
-      null,
-      ink,
-      1.55,
-    );
-    for (const d of [-1, 1]) {
-      line([47, d * 29, 48, d * 53, 71, d * 60, 101, d * 51, 88, d * 46, 82, d * 34, 74, d * 31], ink, 1.3);
-      line([29, d * 19, 48, d * 20, 48, d * 4, 37, d * 2], ink, 1.25);
-      dot(c, ...P(20, d * 16), 2.1, ink);
-    }
-    line([60, 0, 84, -10, 109, -10, 146, 1], ink, 1.2);
-    return;
-  }
   c.save();
   c.translate(5, 12);
   path(body, '#00111956');
@@ -462,16 +438,16 @@ function water(c: Canvas, phase: number, p: Palette) {
 // Render frames 0..239 on a 960 px canvas clipped to a circle on black.
 // Downsample each frame to 288 px with high quality smoothing. Encode
 // full replacement WebP frames at 12 fps, quality 0.94, looping forever.
-export function swim(c: Canvas, color: KoiColor, frame: number, ambient = false) {
+export function swim(c: Canvas, color: KoiColor, frame: number) {
   const p = palettes[color];
   const phase = (tau * (frame % 240)) / 240;
   c.save();
   c.lineJoin = 'round';
   c.lineCap = 'round';
-  if (!ambient) c.drawImage(pond(p), 0, 0, 480, 480);
-  carp(c, phase, p, 0, ambient);
-  carp(c, phase, p, 1, ambient);
-  if (!ambient) water(c, phase, p);
+  c.drawImage(pond(p), 0, 0, 480, 480);
+  carp(c, phase, p, 0);
+  carp(c, phase, p, 1);
+  water(c, phase, p);
   c.restore();
 }
 
@@ -532,7 +508,7 @@ function crest(c: Canvas, p: Palette) {
   c.restore();
 }
 
-function numerals(ambient: boolean): BitmapFontArt {
+function numerals(): BitmapFontArt {
   return {
     cell: [56, 84],
     chars: '0123456789',
@@ -540,14 +516,8 @@ function numerals(ambient: boolean): BitmapFontArt {
       dial.font = `700 91px ${tech}`;
       dial.textAlign = 'center';
       dial.textBaseline = 'alphabetic';
-      if (ambient) {
-        dial.strokeStyle = '#eee4c6';
-        dial.lineWidth = 1.5;
-        dial.strokeText(ch, 28, 73, 51);
-      } else {
-        dial.fillStyle = '#fff9e7';
-        dial.fillText(ch, 28, 73, 51);
-      }
+      dial.fillStyle = '#fff9e7';
+      dial.fillText(ch, 28, 73, 51);
     },
   };
 }
@@ -556,21 +526,14 @@ export function koi(color: KoiColor): FaceArt {
   const p = palettes[color];
   return {
     art: {
-      etch: etching([
-        p.gold,
-        'M92 101 C61 76 56 113 99 118 C140 123 161 105 145 95 M88 135 Q111 142 134 132 M100 92 Q111 68 117 92 Q121 107 109 107 Q95 106 100 92Z',
-      ]),
       poster: { crop: [0, 0, 480, 480], draw: () => swim(dial, color, 0) },
       ripples: { crop: [0, 0, 480, 480], frames: 17, draw: (frame) => ripple(dial, p, frame) },
       detail() {
         for (const y of [228, 254]) dot(dial, 240, y, 4.6, p.gold);
         crest(dial, p);
       },
-      outline() {
-        swim(dial, color, 0, true);
-        for (const y of [228, 254]) dot(dial, 240, y, 4.6, '#ddc492');
-      },
+      ambient: ambientColon(p.gold, 15, 11),
     },
-    fonts: { dial: numerals(false), dim: numerals(true) },
+    fonts: { dial: numerals(), dim: ambientDigits('condensed', 41, 73, '#d6cdb9') },
   };
 }

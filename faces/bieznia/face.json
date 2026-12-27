@@ -1,6 +1,6 @@
 {
   "id": "bieznia",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Track",
     "pl": "Bieżnia"
@@ -119,25 +119,7 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "outline",
-      "y": 182,
-      "slots": [["hh_10", 294], ["hh_1", 390]]
-    },
-    {
-      "type": "digits",
-      "font": "outline_minutes",
-      "y": 304,
-      "slots": [["mm_10", 242], ["mm_1", 338]]
-    }
+    { "type": "digits", "font": "dim", "y": 178, "slots": [["hh_10", 210], ["hh_1", 303]] },
+    { "type": "digits", "font": "dim_minutes", "y": 302, "slots": [["mm_10", 177], ["mm_1", 270]] }
   ]
 }

@@ -1,3 +1,4 @@
+import { ambientColon } from '../shared/ambient.ts';
 // Perimeter: a monochrome instrument whose hours, minutes and seconds run round the rim
 // as three markers, with a step gauge and a battery bar.
 
@@ -195,14 +196,7 @@ export const art: FaceArt['art'] = {
     colon('#ffffff');
     c.restore();
   },
-  ambientTrack: () => {
-    colon('#9d9d9d');
-    arc(240, 240, 138, 90, 270, '#383838', 2);
-    for (let i = 1; i < 4; i++) at(240, 240, 90 + i * 45, () => line(0, -144, 0, -150, '#737373', 2));
-    disc(102, 230, 3.8, '#959595');
-    for (let i = 0; i < 5; i++)
-      for (let j = 0; j < 3; j++) if ((i + j) % 2 === 0) box(366 + i * 5, 218 + j * 4, 5, 4, 0, '#979797');
-  },
+  ambient: ambientColon('#a7a7a7', 17, 11, 0, true),
 };
 
 export const fonts: FaceArt['fonts'] = {
@@ -216,5 +210,5 @@ export const fonts: FaceArt['fonts'] = {
     chars: '0123456789',
     draw: glyphCell(CLOCK_CELL, 38, '#ffffff', 3.67, ['#ffffff24', 4.4]),
   },
-  clock_dim: { cell: CLOCK_CELL, chars: '0123456789', draw: glyphCell(CLOCK_CELL, 38, '#9d9d9d', 2.45) },
+  dim: { cell: [68, 96], chars: '0123456789', draw: glyphCell([68, 96], 66, '#c7c7c7', 2.7) },
 };

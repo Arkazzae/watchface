@@ -1,6 +1,6 @@
 import { arc, at, c, curves, grad, line, TAU } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
-import { bolt, clock, colon, footprints, ice, white } from '../shared/sport13.ts';
+import { ambientColon } from '../shared/ambient.ts';
+import { bolt, clock, colon, footprints, white } from '../shared/sport13.ts';
 
 const inks = ['#0095ff', '#00e944', '#ffe500', '#ff790e', '#ff123c'];
 const pulse = 'M135 139H150L157 129L165 146L176 110L184 159L193 128L199 139H210';
@@ -58,24 +58,10 @@ function needle() {
   line(240, 67, 240, 27, '#29292980', 9);
   line(240, 67, 240, 27, white, 6);
 }
-function ambient() {
-  colon(235, 23, 19, 0, true);
-  inks.forEach((color, i) => {
-    arc(240, 240, 191, -59 + i * 24, -37 + i * 24, color, 3);
-  });
-  line(120, 326, 360, 326, ice, 1.8);
-}
 
 export const art = {
-  etch: etching(
-    ['#407dae', 'M173 380 V370 H192 V380'],
-    ['#36945e', 'M201 380 V362 H220 V380'],
-    ['#ba9f39', 'M230 380 V354 H249 V380'],
-    ['#ba6f38', 'M259 380 V346 H278 V380'],
-    ['#a73539', 'M288 380 V338 H307 V380'],
-  ),
   dial,
-  ambient,
+  ambient: ambientColon('#8cce49', 21, 16, 0, true),
   horizon: { frames: 48, draw: horizon },
   pointer: { pivot: [240, 240] as [number, number], draw: needle },
 };

@@ -1,6 +1,6 @@
 {
   "id": "zachod",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Sunset",
     "pl": "Zachód"
@@ -62,18 +62,11 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 126,
+      "y": 240,
       "slots": [["hh_10", 102], ["hh_1", 184], ["mm_10", 296], ["mm_1", 378]]
     }
   ]

@@ -36,15 +36,15 @@ const sectors = [
 ] as const;
 
 // Recessed minute marks inside the coloured timer, with broader five-minute cuts.
-function timerTicks(dim: boolean) {
+function timerTicks() {
   for (let i = 0; i <= 12; i++)
     axis(i * 6, () => {
       const major = i % 5 === 0;
       const length = major ? 10 : 5;
       const width = major ? 2.7 : 1.55;
-      const y = dim ? -174 : -135;
-      if (!dim) line(0.9, y, 0.9, y + length, '#1b170d', width + 1);
-      line(0, y, 0, y + length, dim ? '#85825d' : '#f1dea5', width);
+      const y = -135;
+      line(0.9, y, 0.9, y + length, '#1b170d', width + 1);
+      line(0, y, 0, y + length, '#f1dea5', width);
     });
 }
 
@@ -54,7 +54,7 @@ function plate(slot: Slot) {
   grit(0.022, 480, 'lighter');
   for (let i = 0; i < 110; i++) dial(201 - i * 1.78, null, i % 3 ? '#9287650b' : '#0000001f', 0.55);
   for (const [a, b, color] of sectors) arc(240, 240, 155, a, b, color, 85);
-  timerTicks(false);
+  timerTicks();
   for (const r of [112, 123, 136]) arc(240, 240, r, -7, 75, '#000000d9', 2.4);
   for (let i = 0; i < 60; i++) {
     axis(i * 6, () => {
@@ -162,15 +162,17 @@ export const art: FaceArt['art'] = {
     patina(912, 0.125);
   }),
   ambientMarks: zoomed(() => {
-    for (let i = 0; i < 12; i++) axis(i * 30, () => poly([-5, -196, 5, -196, 0, -186], '#899d69'));
-    for (const [a, b, , color] of sectors) arc(240, 240, 179, a + 0.5, b - 0.5, color, 4);
-    timerTicks(true);
-    axis(-6, () => line(0, -185, 0, -157, '#aa4b35', 2.8));
+    for (let i = 0; i < 12; i++)
+      axis(i * 30, () => {
+        const w = i % 3 ? 6 : 9;
+        const ink = sectors[i]?.[3] ?? '#97b77b';
+        poly([-w, -198, w, -198, 0, -198 + w * 1.8], ink);
+      });
   }),
-  ambientHour: { pivot: [240, 240], draw: zoomed(() => axis(0, () => box(-6, -HOUR.r, 12, HOUR.r - 7, 1, '#8fbd83'))) },
+  ambientHour: { pivot: [240, 240], draw: zoomed(() => axis(0, () => box(-7, -HOUR.r, 14, HOUR.r - 8, 1, '#b6d998'))) },
   ambientMinute: {
     pivot: [240, 240],
-    draw: zoomed(() => axis(0, () => box(-3, -MINUTE.r, 6, MINUTE.r - 7, 1, '#779c6e', '#000', 1))),
+    draw: zoomed(() => axis(0, () => box(-3, -MINUTE.r, 6, MINUTE.r - 8, 1, '#9fbe8b'))),
   },
   ambientCap: zoomed(() => dial(5, '#8fbd83')),
 };

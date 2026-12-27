@@ -1,6 +1,6 @@
 {
   "id": "lisszron",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Fox · Frost",
     "pl": "Lis · Szron"
@@ -83,19 +83,23 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dim"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
-      "font": "dimclock",
-      "y": 132,
+      "font": "dim",
+      "y": 240,
       "slots": [["hh_10", 132], ["hh_1", 194], ["mm_10", 286], ["mm_1", 348]]
+    },
+    {
+      "type": "text",
+      "box": [145, 137, 190, 36],
+      "size": 26,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#ab9f8c",
+      "spacing": 0.065,
+      "upper": true,
+      "template": "%s  %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY]"]
     }
   ]
 }

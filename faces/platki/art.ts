@@ -1,6 +1,5 @@
 import type { FaceArt } from '@watchface/render';
 import { at, axis, c, clearShadow, curves, disc, grad, line, radial, shine, TAU } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
 
 const dyes = [
   ['#ff4f79', '#ed142c', '#5e0425'],
@@ -43,19 +42,13 @@ function hand(length: number, width: number, dim = false) {
     draw() {
       c.lineCap = 'round';
       if (!dim) shine('#030313aa', 6, 1, 4);
-      line(240, 240, 240, 240 - length, dim ? '#aaaaab' : '#ffffff', dim ? 4 : width);
+      line(240, 240, 240, 240 - length, dim ? '#c7ced1' : '#ffffff', width);
     },
   };
 }
 
 export const fonts: FaceArt['fonts'] = {};
 export const art: FaceArt['art'] = {
-  etch: etching(
-    ['#814858', 'M240 194 Q220 154 240 125 Q260 154 240 194 M217 200 Q180 176 182 141 M263 200 Q300 176 298 141'],
-    ['#396379', 'M240 286 Q220 326 240 355 Q260 326 240 286 M217 280 Q180 304 182 339 M263 280 Q300 304 298 339'],
-    ['#614780', 'M194 240 Q154 220 125 240 Q154 260 194 240'],
-    ['#807235', 'M286 240 Q326 220 355 240 Q326 260 286 240'],
-  ),
   even: {
     pivot: [240, 240],
     draw() {
@@ -112,16 +105,16 @@ export const art: FaceArt['art'] = {
   dim() {
     for (const [i, [color]] of dyes.entries()) {
       axis(i * 30, () => {
-        c.globalAlpha = 0.76;
-        c.translate(0, -138);
-        c.scale(0.37, 0.37);
-        curves(petal, color, 4.7);
+        c.globalAlpha = i % 3 ? 0.74 : 0.9;
+        c.translate(0, -188);
+        c.scale(0.13, i % 3 ? 0.13 : 0.16);
+        curves(petal, null, 0, color);
       });
     }
   },
-  dimHour: hand(120, 21, true),
-  dimMinute: hand(186, 14, true),
+  dimHour: hand(120, 16, true),
+  dimMinute: hand(186, 8, true),
   dimPin() {
-    disc(240, 240, 5, '#c7c7c7');
+    disc(240, 240, 6, '#313139');
   },
 };

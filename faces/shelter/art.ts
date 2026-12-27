@@ -654,9 +654,10 @@ function ground(out: Seg[]) {
   for (let k = 0; k <= 4; k++) out.push([110 + k * 65 - 1, 340, 3, 0.35], [110 + k * 65 - 1, 345, 3, 0.35]);
 }
 
-/** Always-on: the same raster with the beam turned down to a hairline. */
-function thin(segs: Seg[], col: string, height = 2) {
-  c.fillStyle = col;
+/** Always-on: retain the scan lines at a weight that survives the display scaling. */
+function thin(segs: Seg[]) {
+  const height = 3.7;
+  c.fillStyle = '#72d58b';
   for (const [x, y, w] of segs) {
     const n = Math.max(1, Math.ceil(w / 10));
     const pw = w / n;
@@ -676,7 +677,7 @@ const SLOTS: [number, number][] = [
   [372, 196],
 ];
 const CLOCK_CELL: [number, number] = [124, 172];
-const THIN_CELL: [number, number] = [66, 122];
+const THIN_CELL: [number, number] = [72, 124];
 const SLOT_CHARS = ['012', '0123456789', '012345', '0123456789'];
 
 function clockFonts(): FaceArt['fonts'] {
@@ -704,13 +705,7 @@ function clockFonts(): FaceArt['fonts'] {
     fonts[`clock${i}_thin`] = {
       cell: THIN_CELL,
       chars,
-      draw: (ch) =>
-        at(tw / 2 - sx, th / 2 - sy, 0, () =>
-          thin(
-            build((o) => clockDigit(o, ch, x, CLOCK_Y)),
-            '#3cb862',
-          ),
-        ),
+      draw: (ch) => at(tw / 2 - sx, th / 2 - sy, 0, () => thin(build((o) => clockDigit(o, ch, x, CLOCK_Y)))),
     };
   });
   return fonts;
@@ -787,19 +782,6 @@ export const art: FaceArt['art'] = {
     tube();
     lit(build(brackets));
   },
-  cellThin: {
-    frames: 11,
-    draw(bars) {
-      thin(
-        build((o) => cell(o, 212)),
-        '#348c4b',
-      );
-      thin(
-        build((o) => batteryBars(o, bars, 212)),
-        '#35ad5b',
-      );
-    },
-  },
   header: () => lit(build(header)),
   colon: () => lit(build((o) => colon(o, CLOCK_Y))),
   colonPlain: () => lit(build((o) => colon(o, CLOCK_Y - PLAIN_LIFT))),
@@ -820,7 +802,6 @@ export const art: FaceArt['art'] = {
     }),
   stepsMask: { crop: [STEPS_RECT.x - 8, STEPS_RECT.y, STEPS_RECT.w + 16, STEPS_RECT.h], draw: stepsMask },
   ground: () => lit(build(ground)),
-  groundThin: () => thin(build(ground), '#205632', 1.45),
   ...Object.fromEntries(
     BEATS.flatMap(([name, bpm]) =>
       [0, 1, 2].map((phase) => [`${name}${phase}`, () => lit(build((o) => trace(o, bpm, phase)))]),
@@ -828,26 +809,7 @@ export const art: FaceArt['art'] = {
   ),
   ...Object.fromEntries(POSES.map((pose) => [pose, () => lit(build((o) => walker(o, pose)))])),
   glass,
-  colonThin: () =>
-    thin(
-      build((o) => colon(o, CLOCK_Y)),
-      '#3cb862',
-    ),
-  colonPlainThin: () =>
-    thin(
-      build((o) => colon(o, CLOCK_Y - PLAIN_LIFT)),
-      '#3cb862',
-    ),
-  standThin: () =>
-    thin(
-      build((o) => walker(o, 'stand')),
-      '#1f6e38',
-    ),
-  restThin: () =>
-    thin(
-      build((o) => walker(o, 'rest')),
-      '#1f6e38',
-    ),
+  colonThin: () => thin(build((o) => colon(o, 180))),
 };
 
 export const fonts: FaceArt['fonts'] = {

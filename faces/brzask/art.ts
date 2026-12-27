@@ -15,7 +15,7 @@ import {
   shine,
   TAU,
 } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
+import { ambientColon, ambientDigits } from '../shared/ambient.ts';
 import { alpha, battery, clamp, colon, feet, figures, flock, type Point } from '../shared/teren.ts';
 import { ridgeLine } from '../shared/teren-mountains.ts';
 
@@ -222,13 +222,6 @@ function gauges() {
 
 export const { art, fonts }: FaceArt = {
   art: {
-    etch: etching(
-      [
-        '#aa7b50',
-        'M242 88 A17 17 0 1 0 276 88 A17 17 0 1 0 242 88 M259 58 V63 M233 64 L238 69 M281 68 L286 63 M227 88 H232 M287 88 H293',
-      ],
-      ['#74583f', 'M149 107 Q159 103 166 112 Q171 102 182 103 M184 89 Q193 86 199 95 Q202 87 213 87'],
-    ),
     forestDawn,
     mist: { frames: 62, draw: floatingMist },
     swifts: {
@@ -242,18 +235,7 @@ export const { art, fonts }: FaceArt = {
     sun: { pivot: [240, 219], draw: () => orb(true) },
     moon: { pivot: [240, 219], draw: () => orb(false) },
     gauges,
-    ambient() {
-      colon(326, 11, '#d7ae6f', false, true);
-      const ridge = ridgeLine(horizon, 923);
-      c.beginPath();
-      for (let x = 0; x < 480; x++) c.lineTo(x, ridge(x));
-      c.strokeStyle = '#a2724e';
-      c.lineWidth = 1.6;
-      c.stroke();
-      arc(240, 219, 181, -45, 45, '#927858', 1.1);
-      fir(140, 224, 68, '#725637', 55);
-      fir(167, 224, 53, '#60462f', 51);
-    },
+    ambient: ambientColon('#f5ac51'),
   },
-  fonts: { time: figures(77, 102, 'round'), dim: figures(77, 102, 'round', '#ded5c3', true) },
+  fonts: { time: figures(77, 102, 'round'), dim: ambientDigits('sans', 64, 94, '#d6cdbd') },
 };

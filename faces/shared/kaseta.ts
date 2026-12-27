@@ -1,6 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
-import { at, box, c, cone, disc, draw, ff, grad, poly, rng, TAU, tech } from '@watchface/render/paint';
-import { etching } from './etching.ts';
+import { at, box, c, cone, disc, ff, grad, poly, rng, TAU, tech } from '@watchface/render/paint';
+import { ambientColon } from './ambient.ts';
 
 const styles = {
   stereo: {
@@ -202,7 +202,7 @@ function numerals(p: Tape, ambient: boolean): BitmapFontArt {
       paths.forEach((path, index) => {
         const lit = on.includes('abcdefg'.charAt(index));
         if (ambient) {
-          if (lit) poly(path, null, p.hub, 1.75);
+          if (lit) poly(path, `${p.hub}be`);
         } else poly(path, lit ? p.ink : '#0000000c');
       });
     },
@@ -215,28 +215,6 @@ function colon(p: Tape) {
   c.transform(1, 0, -0.093, 1, 0, 0);
   for (const y of [-25, 11]) box(-8, y, 16, 17, 2, p.accent);
   c.restore();
-}
-
-function ambient(p: Tape) {
-  colon(p);
-  box(51, 196, 378, 131, 65, null, '#555', 2);
-  for (const x of reels) {
-    disc(x, 261, 46, null, '#555', 2);
-    c.save();
-    c.translate(x, 261);
-    c.rotate(x * 0.01);
-    c.beginPath();
-    for (let i = 0; i < 6; i++) {
-      c.arc(0, 0, 28, 0.2, TAU / 6 - 0.2);
-      c.rotate(TAU / 6);
-      c.lineTo(20, -5);
-      c.lineTo(20, 5);
-    }
-    c.closePath();
-    draw(null, '#828282', 2);
-    c.restore();
-  }
-  poly([232, 250, 232, 272, 251, 261], p.accent);
 }
 
 // Each seconds drum has one still and three transition frames per numeral.
@@ -298,11 +276,6 @@ export function kaseta(color: keyof typeof styles): FaceArt {
   const p = styles[color];
   return {
     art: {
-      etch: etching([
-        p.led,
-        'M148 361 Q173 376 198 365 T244 377 T289 370 Q307 354 332 360 M223 367 C244 338 253 373 232 367',
-        2.4,
-      ]),
       shell: () => background(p),
       left: { pivot: [127, 261], draw: () => at(127, 261, 0, () => wheel(p)) },
       right: { pivot: [353, 261], draw: () => at(353, 261, 0, () => wheel(p)) },
@@ -312,7 +285,7 @@ export function kaseta(color: keyof typeof styles): FaceArt {
       tens: drum(p, 221, 6),
       units: drum(p, 259, 10),
       wind: { frames: 49, draw: (frame) => fastForward(p, frame) },
-      dimShell: () => ambient(p),
+      ambient: ambientColon(p.accent, 19, 14, 0.093, true),
     },
     fonts: { dial: numerals(p, false), dim: numerals(p, true) },
   };

@@ -1,6 +1,6 @@
 {
   "id": "azymut",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Azymut · Lime",
     "pl": "Azymut · Limonka"
@@ -217,25 +217,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "bezel"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
       "y": 240,
       "slots": [["hh_10", 141], ["hh_1", 202], ["mm_10", 278], ["mm_1", 339]]
-    },
-    {
-      "type": "rect",
-      "box": [235, 218, 10, 12],
-      "color": "#989a90"
-    },
-    {
-      "type": "rect",
-      "box": [235, 250, 10, 12],
-      "color": "#989a90"
     }
   ]
 }

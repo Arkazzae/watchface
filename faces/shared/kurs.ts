@@ -1,6 +1,5 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { c, TAU } from '@watchface/render/paint';
-import { etching } from './etching.ts';
 
 const palettes = [
   [
@@ -336,7 +335,7 @@ export function kurs(variant: 0 | 1 | 2): FaceArt {
     r(123, 124, 15, 1, 12);
 
     oval(98, 128, 26, 2, 9);
-    dots(false);
+    dots();
     // Keep the rectangular strips inside the dial on the unmasked Android preview.
     c.beginPath();
     c.rect(0, 0, 160, 160);
@@ -478,13 +477,9 @@ export function kurs(variant: 0 | 1 | 2): FaceArt {
             for (let l = 0; l < 7; l++)
               if (row[l] === '1') {
                 const x = 1 + 3 * l,
-                  y = j * 3;
-                if (aod) {
-                  if (row[l - 1] !== '1') r(x, y, 1, 3, 12);
-                  if (row[l + 1] !== '1') r(x + 2, y, 1, 3, 12);
-                  if (pat[j - 1]?.[l] !== '1') r(x, y, 3, 1, 12);
-                  if (pat[j + 1]?.[l] !== '1') r(x, y + 2, 3, 1, 12);
-                } else if (!pass) r(x - 1, y, 5, 6, 9);
+                  y = j * 3 + (aod ? 1 : 0);
+                if (aod) r(x, y, 3, 3, `${p[13]}c4`);
+                else if (!pass) r(x - 1, y, 5, 6, 9);
                 else if (pass === 1) r(x, y + 1, 3, 4, 11);
                 else r(x, y, 3, 3, g);
               }
@@ -505,27 +500,13 @@ export function kurs(variant: 0 | 1 | 2): FaceArt {
       },
     };
   }
-  function dots(aod: boolean) {
+  function dots() {
     for (const y of [33, 44]) {
-      if (!aod) r(77, y + 2, 6, 6, 9);
-      r(77, y, 6, 6, aod ? 12 : 11);
-      if (aod) r(78, y + 1, 4, 4, 'black');
+      r(77, y + 2, 6, 6, 9);
+      r(77, y, 6, 6, 11);
     }
   }
 
-  function ambient() {
-    dots(true);
-    for (const d of [-1, 1]) {
-      line(80 + d * 14, 94, 80 + d * 13, 79, 14);
-      line(80 + d * 13, 79, 80 + d * 6, 85, 14);
-      line(80 + d * 6, 85, 80, 84, 14);
-      line(80 + d * 14, 94, 80 + d * 9, 99, 14);
-      line(80 + d * 9, 99, 80 + d * 14, 118, 14);
-      line(80 + d * 14, 118, 80 + d * 10, 123, 14);
-      r(80 + d * 7 - 2, 92, 4, 1, 5);
-    }
-    r(48, 123, 64, 1, 14);
-  }
   function gauges() {
     r(76, 139, 1, 7, 14);
     r(85, 140, 10, 5, 12);
@@ -547,14 +528,6 @@ export function kurs(variant: 0 | 1 | 2): FaceArt {
   }
   return {
     art: {
-      etch: etching(
-        [
-          p[14],
-          'M78 329 H153 V317 H180 M120 336 H177 M303 325 H357 V313 H393 M312 337 H366 M87 284 H123 M342 283 H369',
-          3,
-        ],
-        [p[12], 'M132 284 H153 M153 301 H169 M310 301 H326 M366 337 H373', 3],
-      ),
       sky: layer(sky),
       horizon: layer(horizon, true),
       skyline: layer(skyline, true),
@@ -565,7 +538,9 @@ export function kurs(variant: 0 | 1 | 2): FaceArt {
       tail: layer(tail, false, 60),
       cat: layer(cat, false, 40),
       gauges: layer(gauges),
-      ambient: layer(ambient),
+      ambient: layer(() => {
+        for (const y of [72, 83]) r(77, y, 6, 6, 11);
+      }),
     },
     fonts: {
       dial: numerals(false),

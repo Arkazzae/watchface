@@ -1,7 +1,7 @@
 import type { BitmapFontArt } from '@watchface/render';
 import { at, c, curves, disc, ff, line, poly, TAU } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
-import { cycle, figures, painting, star } from '../shared/illustration.ts';
+import { ambientColon, ambientDigits } from '../shared/ambient.ts';
+import { cycle, painting, star } from '../shared/illustration.ts';
 
 const page = await painting('cios');
 const black = '#17151a';
@@ -42,14 +42,6 @@ const type: BitmapFontArt = {
   },
 };
 export const art = {
-  etch: etching(
-    [
-      '#a0853d',
-      'M195 154 L231 78 L275 78 L244 120 H278 L210 182 L227 145 H200 M155 89 L185 111 M292 151 L326 170 M144 146 L174 140 M287 108 L325 81',
-      3,
-    ],
-    ['#8b4e35', 'M176 76 L192 93 M293 128 L349 124 M154 168 L184 157 M211 90 L203 110', 2.6],
-  ),
   cover() {
     page();
     for (const y of [236, 283]) {
@@ -86,9 +78,6 @@ export const art = {
       star(x, 135 + 36 * Math.sin(i * 1.7) - k * 20, 13 * Math.sin(k * Math.PI), '#ffffff');
     }
   }),
-  dim() {
-    disc(245, 236, 7, '#ad8928');
-    disc(236, 283, 7, '#ad8928');
-  },
+  ambient: ambientColon('#ed5540', 22, 16, 0.18),
 };
-export const fonts = { time: type, dim: figures(83, 126, '#b7a256', 'outline') };
+export const fonts = { time: type, dim: ambientDigits('condensed', 62, 105, '#e6c45f', 0.18) };

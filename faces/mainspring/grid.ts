@@ -1086,19 +1086,13 @@ function digitMask(d: string, s: number) {
   masks[key] = { m, w, h };
   return masks[key];
 }
-export type DigitStyle = 'brass' | 'mint' | 'coral' | 'steel' | 'outline';
+export type DigitStyle = 'brass' | 'mint' | 'coral' | 'steel' | 'dim';
 /** A digit: lit top edges, shaded bottom and right, ink outline, black drop shadow. */
 export function digit(d: string, x: number, y: number, s: number, style: DigitStyle = 'brass') {
   const { m, w, h } = digitMask(d, s);
   const at = (i: number, j: number) => (i < 0 || j < 0 || i >= w || j >= h ? 0 : (m[j * w + i] as number));
-  if (style === 'outline') {
-    // always-on: only the cells just outside the glyph
-    for (let j = -1; j <= h; j++) {
-      for (let i = -1; i <= w; i++) {
-        if (at(i, j)) continue;
-        if (at(i + 1, j) || at(i - 1, j) || at(i, j + 1) || at(i, j - 1)) P(x + i, y + j, s > 1 ? 'b' : 'a');
-      }
-    }
+  if (style === 'dim') {
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (at(i, j)) P(x + i, y + j, 'c');
     return;
   }
   for (let j = -1; j <= h + 1; j++) {
@@ -1835,18 +1829,8 @@ export function time(hh: string, mm: string, y: number, style: DigitStyle) {
 }
 export function colon(y: number, style: DigitStyle) {
   for (const yy of [y + 6, y + 15]) {
-    if (style === 'outline') {
-      for (const [i, j] of [
-        [-1, 0],
-        [-1, 1],
-        [2, 0],
-        [2, 1],
-        [0, -1],
-        [1, -1],
-        [0, 2],
-        [1, 2],
-      ] as Pt[])
-        P(78 + i, yy + j, 'b');
+    if (style === 'dim') {
+      R(78, yy, 3, 3, '6');
     } else {
       R(77, yy - 1, 4, 4, 'm');
       R(78, yy, 2, 2, 'c');
@@ -2010,50 +1994,8 @@ export function layoutData(t: Data, A: Act) {
   escapement(t.s, 64, 147);
   drum(76, 142, t.s);
 }
-/** The barrel in cross section. The strip runs from the arbor to a hook on
- * the inner wall. Only the leading edges of the steel teeth catch light. */
-function barrel() {
-  const cx = 80;
-  const cy = 98;
-  const wheel = ['2', '2', '3', '4', '5'];
-  gear(cx, cy, 24, 16, -0.09, wheel, { tooth: 3, ring: 2, win: false, ink: false });
-  for (let y = -22; y < 22; y++)
-    for (let x = -22; x < 22; x++) if (Math.hypot(x + 0.5, y + 0.5) <= 22) P(cx + x, cy + y, '0');
-
-  // Two and a half turns. Sample to sub-cell precision so there are no
-  // breaks where the strip bends back on itself.
-  for (let i = 0; i <= 560; i++) {
-    const u = i / 560;
-    const angle = Math.PI * (5 * u + 0.67);
-    const r = 3 + u * 17;
-    const dx = Math.floor(r * Math.cos(angle));
-    const dy = Math.floor(r * Math.sin(angle));
-    P(cx + dx, cy + dy, dx + dy < 0 ? 'b' : 'a');
-  }
-  sprite(['.44.', '4bb3', '4a93', '.33.'], cx + 9, cy - 20);
-  sprite(
-    ['..4444..', '.45..43.', '45....43', '4..ba..3', '4..a9..3', '34....32', '.33..32.', '..3322..'],
-    cx - 4,
-    cy - 4,
-  );
-  gear(cx + 30, cy + 18, 8, 8, 0.24, wheel, { win: true, tooth: 2, spokes: 4, hub: 1, ring: 2, ink: false });
-  R(cx + 29, cy + 17, 2, 2, 'a');
-}
-
-/** Always-on: outline time above the exposed mainspring. */
 export function layoutAmbient(t: Data) {
-  time(t.hh, t.mm, TIME_Y, 'outline');
-  ambientDial();
-}
-export function ambientDial() {
-  const { cx, cy, r } = DIAL;
-  // Keep the glass rim clear of the top row of the large clock digits.
-  for (let a = 0.82; a < Math.PI - 0.82; a += 0.01) {
-    const x = Math.round(cx + Math.cos(a) * (r + 2));
-    const y = Math.round(cy - 11 + Math.sin(a) * (r + 2));
-    if (y >= 0) P(x, y, '3');
-  }
-  barrel();
+  time(t.hh, t.mm, 68, 'dim');
 }
 export function layout(m: Layout, t: Data, A: Act) {
   if (m === 'game') layoutGame(t, A);

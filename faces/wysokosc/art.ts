@@ -14,7 +14,7 @@ import {
   shine,
   tech,
 } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
+import { ambientDigits } from '../shared/ambient.ts';
 import { battery, clamp, feet, figures, forecast, heart, type Point } from '../shared/teren.ts';
 import { mountains, ridgeLine } from '../shared/teren-mountains.ts';
 
@@ -87,21 +87,9 @@ function sunrise(frame: number) {
 
 export const { art, fonts }: FaceArt = {
   art: {
-    etch: etching(
-      ['#a86238', 'M380 293 V244 L414 253 L380 265 M355 316 L361 316 M340 328 L345 329 M323 341 H328', 2.6],
-      ['#727984', 'M309 344 A5 5 0 1 1 299 344 A5 5 0 1 1 309 344'],
-    ),
     face,
     sunrise: { frames: 82, draw: sunrise },
     sky: { frames: 16, draw: (i) => forecast(i, 322, 269, orange) },
-    ambient() {
-      c.beginPath();
-      for (let x = 28; x < 458; x++) c.lineTo(x, ridge(x));
-      c.lineWidth = 2;
-      c.strokeStyle = '#c45d24';
-      c.stroke();
-      for (let i = 0; i < 12; i++) axis(i * 30, () => line(0, -231, 0, -222, '#af5a1a', 2.8));
-    },
   },
-  fonts: { time: figures(88, 93, 'block'), dim: figures(88, 93, 'block', '#c7d0df', true) },
+  fonts: { time: figures(88, 93, 'block'), dim: ambientDigits('track', 77, 89, '#c2cdd8', 0, 13) },
 };

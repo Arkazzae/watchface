@@ -15,7 +15,7 @@ const forms = [
   'M125 110L101 147Q92 161 77 161H43Q22 161 37 140L59 111Q2 111 2 58Q2 0 70 0Q138 0 138 63Q138 89 125 110ZM70 73Q88 73 88 57Q88 40 70 40Q52 40 52 57Q52 73 70 73Z',
 ];
 
-export function figures(width: number, height: number, color: string, outline = false): BitmapFontArt {
+export function figures(width: number, height: number, color: string): BitmapFontArt {
   return {
     cell: [width, height],
     chars: '0123456789',
@@ -24,15 +24,8 @@ export function figures(width: number, height: number, color: string, outline = 
       c.save();
       c.translate(5, 5);
       c.scale((width - 10) / 140, (height - 10) / 164);
-      if (outline) {
-        c.strokeStyle = color;
-        c.lineWidth = 2.3;
-        c.lineJoin = 'round';
-        c.stroke(path);
-      } else {
-        c.fillStyle = color;
-        c.fill(path, 'evenodd');
-      }
+      c.fillStyle = color;
+      c.fill(path, 'evenodd');
       c.restore();
     },
   };

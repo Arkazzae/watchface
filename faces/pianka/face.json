@@ -1,6 +1,6 @@
 {
   "id": "pianka",
-  "version": 2,
+  "version": 3,
   "name": {
     "pl": "Pianka",
     "en": "Foam"
@@ -38,25 +38,8 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "dimpearl",
-      "y": 156,
-      "slots": [["hh_10", 152], ["hh_1", 310]]
-    },
-    {
-      "type": "digits",
-      "font": "dimiris",
-      "y": 334,
-      "slots": [["mm_10", 152], ["mm_1", 310]]
-    },
-    {
-      "type": "image",
-      "art": "dim"
-    }
+    { "type": "digits", "font": "dim", "y": 165, "slots": [["hh_10", 164], ["hh_1", 295]] },
+    { "type": "digits", "font": "dim_minutes", "y": 315, "slots": [["mm_10", 164], ["mm_1", 295]] },
+    { "type": "image", "art": "dim" }
   ]
 }

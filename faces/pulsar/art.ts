@@ -27,16 +27,16 @@ const tomato = '#de452e';
 const pad = (n: number) => String(n).padStart(2, '0');
 
 // Two tapered wing bars around the existing compass rose, like a pilot's badge.
-function wings(ambient: boolean) {
-  const ink = ambient ? '#698291' : navy;
-  const r = ambient ? 17 : 23;
+function wings() {
+  const ink = navy;
+  const r = 23;
   compassStar(240, 104, r, ink);
   for (const s of [-1, 1]) {
     const x = 240 + s * (r + 6);
     poly([x, 101, x + s * 29, 98, x + s * 24, 103, x, 105], ink);
     poly([x, 108, x + s * 18, 106, x + s * 13, 110, x, 111], ink);
   }
-  disc(240, 104, 3.8, ambient ? '#ae6248' : tomato);
+  disc(240, 104, 3.8, tomato);
 }
 
 /** The dial without data; the cream runs to the edge of the screen. */
@@ -73,7 +73,7 @@ function plate() {
     );
   }
   for (let i = 0; i < 4; i++) box(217 + i * 11.5, 267, 11.65, 143, 0, ['#335d78', '#eda73a', '#ed6d2c', '#bb4131'][i]);
-  wings(false);
+  wings();
   label('CONSTELLATION', 240, 149, 15, navy, 700, ff, 2.1);
   line(195, 165, 285, 165, navy, 1.3);
   arc(240, 240, 224, 29, 79, tomato, 5);
@@ -157,16 +157,15 @@ export const art: FaceArt['art'] = {
   },
   secondHand: { pivot: [240, 240], draw: () => axis(0, secondHand) },
   ambientMarks: () => {
-    axis(0, () => poly([-10, -197, 10, -197, 0, -180], '#ad5139'));
-    for (let i = 1; i < 12; i++) axis(i * 30, () => box(-2.2, -200, 4.4, i % 3 ? 11 : 21, 1, '#808b91'));
-    wings(true);
+    axis(0, () => poly([-12, -218, 12, -218, 0, -198], '#dc7048'));
+    for (let i = 1; i < 12; i++) axis(i * 30, () => box(-3, -218, 6, i % 3 ? 14 : 24, 1, '#8799a6'));
   },
-  ambientHour: { pivot: [240, 240], draw: () => axis(0, () => box(-6, -HOUR.r, 12, HOUR.r - 7, 1, '#a0afba')) },
+  ambientHour: { pivot: [240, 240], draw: () => axis(0, () => box(-7, -HOUR.r, 14, HOUR.r - 8, 2, '#c4d0d5')) },
   ambientMinute: {
     pivot: [240, 240],
-    draw: () => axis(0, () => box(-3, -MINUTE.r, 6, MINUTE.r - 7, 1, '#85949e', '#000', 1)),
+    draw: () => axis(0, () => box(-3.5, -MINUTE.r, 7, MINUTE.r - 8, 2, '#adbfca')),
   },
-  ambientCap: () => dial(5, '#a0afba'),
+  ambientCap: () => dial(5, '#dc7048'),
 };
 
 export const fonts: FaceArt['fonts'] = {};

@@ -1,6 +1,6 @@
 import { c, curves, grad, line, TAU } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
-import { battery, clock, footprints, heartbeat, ice, white } from '../shared/sport13.ts';
+import { ambientColon } from '../shared/ambient.ts';
+import { battery, clock, footprints, heartbeat, white } from '../shared/sport13.ts';
 
 const magenta = '#ff00a3';
 const lilac = '#f4a1ed';
@@ -55,25 +55,9 @@ function bars(frame: number) {
   });
 }
 
-function ambient() {
-  curves(lanes[2] as string, grad(25, 0, 480, 0, magenta, '#6400dc'), 3);
-  for (const y of [156, 200]) {
-    const x = 263 - (y - 178) * 0.21;
-    line(x - 7, y, x + 7, y, ice, 4);
-  }
-}
-
 export const art = {
-  etch: etching(
-    [
-      '#b33684',
-      'M214 384 L230 302 Q258 314 283 304 L275 340 Q251 347 223 335 M226 318 Q251 331 279 321 M243 307 L236 340 M264 307 L256 341',
-      2.6,
-    ],
-    ['#624784', 'M188 384 H255 M204 396 H227'],
-  ),
   dial,
-  ambient,
+  ambient: ambientColon('#e652b4', 20, 14, 0.21, true),
   race: {
     frames: 44,
     draw(frame: number) {

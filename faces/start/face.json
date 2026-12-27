@@ -1,6 +1,6 @@
 {
   "id": "start",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Liftoff",
     "pl": "Start"
@@ -78,19 +78,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dim"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 252,
-      "slots": [["hh_10", 94], ["hh_1", 182], ["mm_10", 300], ["mm_1", 388]]
+      "y": 240,
+      "slots": [["hh_10", 94], ["hh_1", 182], ["mm_10", 298], ["mm_1", 386]]
     }
   ]
 }

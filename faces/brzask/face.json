@@ -1,6 +1,6 @@
 {
   "id": "brzask",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Dawn",
     "pl": "Brzask"
@@ -137,18 +137,11 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 326,
+      "y": 240,
       "slots": [["hh_10", 103], ["hh_1", 185], ["mm_10", 295], ["mm_1", 377]]
     }
   ]

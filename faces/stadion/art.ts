@@ -1,6 +1,6 @@
 import { arc, at, c, grad, line, radial, TAU } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
-import { bolt, clock, heartbeat, ice } from '../shared/sport13.ts';
+import { ambientDigits } from '../shared/ambient.ts';
+import { bolt, clock, heartbeat } from '../shared/sport13.ts';
 
 const violet = '#ab60ff';
 
@@ -42,22 +42,13 @@ function power(level: number) {
   if (level > 0) arc(240, 240, 217, -54, -54 + level * 5.4, violet, 15);
 }
 
-function ambient() {
-  arc(240, 240, 209, -50, 50, violet, 2.4);
-  for (const x of [57, 70, 407, 420]) line(x - 6, 268, x + 7, 212, ice, 2.5);
-  line(193, 425, 287, 425, violet, 3);
-}
-
 export const art = {
-  etch: etching([
-    '#8858ae',
-    'M170 82 L176 65 L210 60 L215 77 Z M265 77 L270 60 L304 65 L310 82 Z M195 63 L196 79 M284 79 L285 63 M179 83 L174 95 M301 83 L306 95',
-    2.5,
-  ]),
   dial,
-  ambient,
   meter: { frames: 21, draw: power },
   lights: { frames: 48, draw: (frame: number) => bank((TAU * frame) / 48) },
   heart: heartbeat(67, 204, 33),
 };
-export const fonts = clock({ width: 93, height: 134, slant: 0.094 });
+export const fonts = {
+  ...clock({ width: 93, height: 134, slant: 0.094 }),
+  dim_minutes: ambientDigits('track', 81, 121, '#ac97eb', 0.094, 12),
+};

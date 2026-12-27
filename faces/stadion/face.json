@@ -1,6 +1,6 @@
 {
   "id": "stadion",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Stadium",
     "pl": "Stadion"
@@ -89,25 +89,7 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "outline",
-      "y": 174,
-      "slots": [["hh_10", 199], ["hh_1", 301]]
-    },
-    {
-      "type": "digits",
-      "font": "outline",
-      "y": 318,
-      "slots": [["mm_10", 177], ["mm_1", 279]]
-    }
+    { "type": "digits", "font": "dim", "y": 170, "slots": [["hh_10", 196], ["hh_1", 296]] },
+    { "type": "digits", "font": "dim_minutes", "y": 310, "slots": [["mm_10", 184], ["mm_1", 284]] }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "id": "strefy",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Zones",
     "pl": "Strefy"
@@ -113,19 +113,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
-      "font": "outline",
-      "y": 235,
-      "slots": [["hh_10", 80], ["hh_1", 176], ["mm_10", 304], ["mm_1", 400]]
+      "font": "dim",
+      "y": 240,
+      "slots": [["hh_10", 91], ["hh_1", 179], ["mm_10", 301], ["mm_1", 389]]
     }
   ]
 }

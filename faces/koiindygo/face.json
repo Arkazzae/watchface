@@ -1,6 +1,6 @@
 {
   "id": "koiindygo",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Koi · Indigo",
     "pl": "Koi · Indygo"
@@ -60,19 +60,23 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "outline"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
       "y": 240,
-      "slots": [["hh_10", 157], ["hh_1", 205], ["mm_10", 275], ["mm_1", 323]]
+      "slots": [["hh_10", 149], ["hh_1", 201], ["mm_10", 279], ["mm_1", 331]]
+    },
+    {
+      "type": "text",
+      "box": [145, 147, 190, 36],
+      "size": 26,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#a99673",
+      "spacing": 0.065,
+      "upper": true,
+      "template": "%s  %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY]"]
     }
   ]
 }

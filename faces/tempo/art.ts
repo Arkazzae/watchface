@@ -1,6 +1,6 @@
 import { at, c, curves, grad, line, poly } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
-import { clock, colon, footprints, heartbeat, ice, white } from '../shared/sport13.ts';
+import { ambientColon } from '../shared/ambient.ts';
+import { clock, colon, footprints, heartbeat, white } from '../shared/sport13.ts';
 
 const red = '#ff181a';
 const slope = 0.276;
@@ -58,18 +58,10 @@ function crown(frame: number) {
   }
 }
 
-function ambient() {
-  colon(229, 24, 20, slope, true);
-  curves(beat, red, 2);
-  line(136, 124, 245, 124, ice, 2);
-  for (let x = 208; x <= 272; x += 16) poly([x, 330, x + 6, 330, x - 10, 352, x - 16, 352], red);
-}
-
 export const art = {
-  etch: etching(['#913232', 'M151 99 H185 M196 99 H263 M116 111 H144 M155 111 H254', 2.4]),
   dial,
   crown: { frames: 40, draw: crown },
   heart: heartbeat(159, 124, 41, red),
-  ambient,
+  ambient: ambientColon('#c5cbcd', 23, 15, slope, true),
 };
 export const fonts = clock({ width: 84, height: 124, slant: slope, cut: 'speed' }, red);

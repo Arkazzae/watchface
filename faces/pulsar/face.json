@@ -1,6 +1,6 @@
 {
   "id": "pulsar",
-  "version": 3,
+  "version": 4,
   "name": {
     "en": "Pulsar",
     "pl": "Pulsar"
@@ -203,25 +203,9 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambientMarks"
-    },
-    {
-      "type": "hand",
-      "art": "ambientHour",
-      "pivot": [240, 240],
-      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5"
-    },
-    {
-      "type": "hand",
-      "art": "ambientMinute",
-      "pivot": [240, 240],
-      "angle": "[MINUTE] * 6"
-    },
-    {
-      "type": "image",
-      "art": "ambientCap"
-    }
+    { "type": "image", "art": "ambientMarks" },
+    { "type": "hand", "art": "ambientHour", "pivot": [240, 240], "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5" },
+    { "type": "hand", "art": "ambientMinute", "pivot": [240, 240], "angle": "[MINUTE] * 6" },
+    { "type": "image", "art": "ambientCap" }
   ]
 }

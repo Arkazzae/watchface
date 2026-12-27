@@ -1,6 +1,6 @@
 {
   "id": "lodowiec",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Glacier",
     "pl": "Lodowiec"
@@ -94,25 +94,7 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "dim",
-      "y": 121,
-      "slots": [["hh_10", 202], ["hh_1", 279]]
-    },
-    {
-      "type": "digits",
-      "font": "dim",
-      "y": 235,
-      "slots": [["mm_10", 202], ["mm_1", 279]]
-    }
+    { "type": "digits", "font": "dim", "y": 183, "slots": [["hh_10", 205], ["hh_1", 288]] },
+    { "type": "digits", "font": "dim", "y": 297, "slots": [["mm_10", 192], ["mm_1", 275]] }
   ]
 }

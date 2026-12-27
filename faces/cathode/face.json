@@ -1,6 +1,6 @@
 {
   "id": "cathode",
-  "version": 3,
+  "version": 4,
   "name": {
     "en": "Cathode",
     "pl": "Katoda"
@@ -121,10 +121,6 @@
   ],
   "ambient": [
     {
-      "type": "image",
-      "art": "tubeEnds"
-    },
-    {
       "type": "choice",
       "option": "layout",
       "cases": {
@@ -133,7 +129,7 @@
             "type": "digits",
             "font": "amber_wire",
             "y": 240,
-            "slots": [["hh_10", 90], ["hh_1", 190], ["mm_10", 290], ["mm_1", 390]]
+            "slots": [["hh_10", 99], ["hh_1", 185], ["mm_10", 295], ["mm_1", 381]]
           }
         ],
         "date": [
@@ -141,7 +137,7 @@
             "type": "digits",
             "font": "orange_wire",
             "y": 240,
-            "slots": [["hh_10", 90], ["hh_1", 190], ["mm_10", 290], ["mm_1", 390]]
+            "slots": [["hh_10", 99], ["hh_1", 185], ["mm_10", 295], ["mm_1", 381]]
           }
         ],
         "body": [
@@ -149,7 +145,7 @@
             "type": "digits",
             "font": "orange_wire",
             "y": 240,
-            "slots": [["hh_10", 90], ["hh_1", 190], ["mm_10", 290], ["mm_1", 390]]
+            "slots": [["hh_10", 99], ["hh_1", 185], ["mm_10", 295], ["mm_1", 381]]
           }
         ]
       }

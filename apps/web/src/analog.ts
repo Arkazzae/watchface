@@ -359,8 +359,16 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
     });
   }
   function rallyPlate(dim: boolean) {
-    if (!dim) ground(276, ['#19232c', '#252a31', '#17191f', '#100e12', '#0e0d10'], 0.61);
-    tickRing(60, 269, 15, 10, 5.6, 2.1, dim ? '#9ca8a7' : '#f1f2f2', dim ? '#475051' : '#cecdcd');
+    if (dim) {
+      radial(12, (i) => {
+        if (i === 0) for (const x of [-7, 7]) line(x, -252, x, -218, '#da5160', 8);
+        else if (i === 6) shape('M-13 -251L0 -228L13 -251Z', '#da5160');
+        else line(0, -252, 0, i % 3 ? -235 : -224, '#9ca8a7', i % 3 ? 6 : 9);
+      });
+      return;
+    }
+    ground(276, ['#19232c', '#252a31', '#17191f', '#100e12', '#0e0d10'], 0.61);
+    tickRing(60, 269, 15, 10, 5.6, 2.1, '#f1f2f2', '#cecdcd');
     const labels: [number, number, number, number][] = [
       [11, -106, -186, 54],
       [1, 109, -186, 50],
@@ -374,19 +382,11 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
       [10, -182, -112, 41],
     ];
     for (const [v, x, y, w] of labels) {
-      if (dim) {
-        chronoNumber(v, x, y, 47, w, '#c7cecb', 0.105);
-        continue;
-      }
       cast(1.7, 3.8, 4, '#05050ad9', () => chronoNumber(v, x, y + 1, 47, w, '#941827', 0.216));
       chronoNumber(v, x, y, 47, w, '#e54952', 0.197);
       chronoNumber(v, x, y - 0.8, 47, w, '#fff6f0', 0.153);
     }
-    shape('M-19 238L0 210L19 238Z', dim ? '#ac434d' : '#fff4ee', '#b9313c', 2.4);
-    if (dim) {
-      for (const x of [-7, 7]) line(x, -235, x, -197, '#bf3942', 7);
-      return;
-    }
+    shape('M-19 238L0 210L19 238Z', '#fff4ee', '#b9313c', 2.4);
     cast(1, 2.5, 2.2, '#000a', () => {
       for (const x of [-9, 9])
         move(x, -215, 0, () => {
@@ -453,12 +453,11 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
     plate: rallyPlate,
     dim({ h, m }) {
       for (const [a, w, len] of [
-        [h, 15, 156],
-        [m, 11, 220],
+        [h, 18, 156],
+        [m, 9, 215],
       ] as const)
         turn(a, () => {
-          shape(`M-${w / 2} -14V-${len - 21}L0 -${len}L${w / 2} -${len - 21}V-14Z`, '#e7e8e4', '#000', 2);
-          line(-w / 2, -64, w / 2, -64, '#000', 3);
+          shape(`M-${w / 2} -14V-${len - 21}L0 -${len}L${w / 2} -${len - 21}V-14Z`, '#cbd2d1');
         });
       circ(0, 0, 7, '#d03e4b');
     },
@@ -491,7 +490,8 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
       move(x, y, v === 9 ? 180 : 0, () => {
         const p = new Path2D(blackDigits[v === 9 ? 6 : v]);
         if (dim) {
-          shape(p, null, '#9b9fa6', 2.4);
+          c.scale(0.59, 0.59);
+          shape(p, '#989fa6');
           return;
         }
         cast(1, 5, 6, '#000d', () => shape(p, '#080909', '#121315', 2.2));
@@ -504,18 +504,21 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
           1.2,
         );
       });
+    if (dim) {
+      radial(12, (i) => {
+        if (i % 3) line(0, -251, 0, -222, '#747d84', 7);
+      });
+      return;
+    }
     radial(60, (j) => {
       if (j === 2 || j === 58 || j % 15 === 0 || j % 15 === 1 || j % 15 === 14) return;
       if (j % 5) {
-        line(0, -273, 0, -254, dim ? '#393d41' : '#626369', 2.25);
+        line(0, -273, 0, -254, '#626369', 2.25);
         return;
       }
-      if (!dim) cast(1, 3, 4.4, '#000c', () => shape(rect(-10, -270, 20, 68, 1.3), '#232529', '#101114', 1.65));
+      cast(1, 3, 4.4, '#000c', () => shape(rect(-10, -270, 20, 68, 1.3), '#232529', '#101114', 1.65));
       for (const x of [-5, 5])
-        shape(
-          box(x - 3.1, -269, 6.2, 66.1),
-          dim ? '#7a8084' : lin(x - 4, 0, x + 4, 0, '#939697', '#65686a', '#585a5c', '#373a3d'),
-        );
+        shape(box(x - 3.1, -269, 6.2, 66.1), lin(x - 4, 0, x + 4, 0, '#939697', '#65686a', '#585a5c', '#373a3d'));
     });
   }
   function subGraph(x: number, y: number, r: number, n: number, vals: (number | string)[]) {
@@ -584,11 +587,11 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
     plate: graphitePlate,
     dim({ h, m }) {
       for (const [a, l, w] of [
-        [h, 144, 12],
-        [m, 211, 9],
+        [h, 144, 17],
+        [m, 197, 8],
       ] as const)
-        turn(a, () => line(0, -26, 0, -l, '#bac0c3', w));
-      circ(0, 0, 8, '#969fa2');
+        turn(a, () => line(0, -14, 0, -l, '#c6cdd0', w));
+      circ(0, 0, 7, '#646e76');
     },
     draw({ h, m, s, time, pose, day, chrono }) {
       move(137, 82, 30, () => stamp(0, 8, String(day), day < 10 ? 11 : 21, 15.5, '500', '#a4a7aa'));
@@ -640,36 +643,39 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
     }
   }
   function golfPlate(dim: boolean) {
-    if (!dim) {
-      ground(264, ['#38383a', '#131516', '#0e1011', '#08090b'], 0.44);
-      clip(disk(0, 0, 264), () => {
-        for (let j = -28; j <= 28; j++)
-          for (let i = -21; i <= 21; i++) {
-            const x = i * 13.4 + (j % 2) * 6.7,
-              y = j * 10;
-            circ(x, y + 1.25, 2.4, '#ffffff14');
-            circ(x, y, 2.4, '#000c');
-          }
+    if (dim) {
+      radial(12, (i) => {
+        if (i % 3) circ(0, -226, 4.5, '#98a69d');
+        else for (const x of [-6, 6]) shape(rect(x - 3.5, -238, 7, 23, 3.5), '#86bd69');
       });
-      circ(0, 0, 183, null, '#0007', 52);
-      circ(0, 0, 184, null, lin(-54, -192, 100, 170, '#4e5053', '#303236', '#202327', '#16171a'), 39);
-      circ(0, 0, 204, null, lin(-90, -188, 103, 170, '#86888a', '#27292b', '#0a0a0b'), 1.4);
-      circ(0, 0, 164, null, lin(-90, -188, 103, 170, '#101113', '#313335', '#717275'), 1.5);
+      return;
     }
-    radial(12, (i) => {
-      if (i !== 6)
-        shape(box(-3.85, -163, 7.7, 23), dim ? '#99a1a0' : lin(-4, 0, 4, 0, '#444443', '#bebebe', '#444648'));
-      if (i % 3 === 0) for (const x of [-3.8, 3.8]) line(x, -255, x, -238, dim ? '#4c5753' : '#959999', 2.45);
+    ground(264, ['#38383a', '#131516', '#0e1011', '#08090b'], 0.44);
+    clip(disk(0, 0, 264), () => {
+      for (let j = -28; j <= 28; j++)
+        for (let i = -21; i <= 21; i++) {
+          const x = i * 13.4 + (j % 2) * 6.7,
+            y = j * 10;
+          circ(x, y + 1.25, 2.4, '#ffffff14');
+          circ(x, y, 2.4, '#000c');
+        }
     });
-    const lime = dim ? '#548c43' : '#5dd63e';
+    circ(0, 0, 183, null, '#0007', 52);
+    circ(0, 0, 184, null, lin(-54, -192, 100, 170, '#4e5053', '#303236', '#202327', '#16171a'), 39);
+    circ(0, 0, 204, null, lin(-90, -188, 103, 170, '#86888a', '#27292b', '#0a0a0b'), 1.4);
+    circ(0, 0, 164, null, lin(-90, -188, 103, 170, '#101113', '#313335', '#717275'), 1.5);
+    radial(12, (i) => {
+      if (i !== 6) shape(box(-3.85, -163, 7.7, 23), lin(-4, 0, 4, 0, '#444443', '#bebebe', '#444648'));
+      if (i % 3 === 0) for (const x of [-3.8, 3.8]) line(x, -255, x, -238, '#959999', 2.45);
+    });
+    const lime = '#5dd63e';
     for (const a of [-90, 0, 90, 180]) {
       arcLine(a + 13, a + 29, 254, 3, lime);
       arcLine(a + 9, a + 29, 248, 1.8, lime);
-      arcLine(a + 31, a + 46, 253, 5.7, dim ? '#686d6e' : '#f6fbf9');
-      arcLine(a + 49, a + 78, 254, 2.6, dim ? '#303a3a' : '#6e7478');
-      arcLine(a + 49, a + 63, 248, 1.65, dim ? '#343d3a' : '#848889');
+      arcLine(a + 31, a + 46, 253, 5.7, '#f6fbf9');
+      arcLine(a + 49, a + 78, 254, 2.6, '#6e7478');
+      arcLine(a + 49, a + 63, 248, 1.65, '#848889');
     }
-    if (dim) return;
     for (const [a, s] of [
       [-60, 'BIRDIE'],
       [60, 'BOGEY'],
@@ -697,12 +703,11 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
       tag('HOLE', -16, 73, 14, '#bec2c3', 8);
     });
   }
-  function holeStats(hole: number, dim: boolean) {
+  function holeStats(hole: number) {
     const index = hole - 1;
     const parValue = par[index] as number;
     const score = (n: number) => String(n).padStart(2, '0');
-    stamp(0, -170, score(parValue), 36, 26, '700', dim ? '#7fb76b' : '#d0d4d2');
-    if (dim) return;
+    stamp(0, -170, score(parValue), 36, 26, '700', '#d0d4d2');
     stamp(-82, 30, String(distances[index]), 52, 24, '600', '#d4d7d9');
     stamp(-48, 30, 'm', 12, 11, '500', '#a7aaab');
     for (const [a, v] of [
@@ -723,39 +728,36 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
   functions.fairway = {
     plate: golfPlate,
     draw({ h, m, hole }) {
-      holeStats(hole, false);
+      holeStats(hole);
       hand('greenH', () => gHand(true), 0, 0, h, 20, 183, 6, 1, 5, 6, '#000b');
       hand('greenM', () => gHand(false), 0, 0, m, 17, 248, 6, 2, 6, 8, '#000b');
       cap(17.3, lin(-9, -14, 12, 13, '#525456', '#242728'), '#0f1011', '#353737');
     },
-    dim({ h, m, hole }) {
-      holeStats(hole, true);
-      for (const [a, l, w] of [
-        [h, 167, 18],
-        [m, 230, 13],
-      ] as const)
-        turn(a, () => {
-          line(0, -16, 0, -80, '#3b3e40', w);
-          line(0, -80, 0, -l, '#dedede', w);
-        });
-      circ(0, 0, 13, '#4b4c4e');
+    dim({ h, m }) {
+      turn(h, () => shape(rect(-9, -156, 18, 144, 6), '#8ac375'));
+      turn(m, () => shape(rect(-5, -210, 10, 198, 4), '#d2dad0'));
+      circ(0, 0, 7, '#586157');
     },
   };
 
   function yellowPlate(dim: boolean) {
-    if (!dim) {
-      ground(213, ['#111214', '#161618', '#151518'], 0.65);
-      circ(0, 0, 195, rad(-8, -34, 235, '#202023', '#1c1c1e', '#191a1c', '#121213'), '#0d0e11', 1.6);
-      circ(0, 0, 195, rad(0, 0, 195, '#0000', [0.84, '#0000'], [0.96, '#00000023'], '#0008'));
-      texture(195, 0.52, 0.11);
+    if (dim) {
+      radial(12, (i) => {
+        if (i % 3) line(0, -194, 0, -181, '#868789', 4);
+        else line(0, -194, 0, -173, '#dca23b', 6);
+      });
+      return;
     }
-    tickRing(60, 210, 14, 9, 3.2, 1.12, dim ? '#838687' : '#efefed', dim ? '#343736' : '#dfdede');
+    ground(213, ['#111214', '#161618', '#151518'], 0.65);
+    circ(0, 0, 195, rad(-8, -34, 235, '#202023', '#1c1c1e', '#191a1c', '#121213'), '#0d0e11', 1.6);
+    circ(0, 0, 195, rad(0, 0, 195, '#0000', [0.84, '#0000'], [0.96, '#00000023'], '#0008'));
+    texture(195, 0.52, 0.11);
+    tickRing(60, 210, 14, 9, 3.2, 1.12, '#efefed', '#dfdede');
     for (let i = 1; i <= 12; i++) {
       const a = (i * Math.PI) / 6,
         w = i >= 10 ? (i === 11 ? 23.5 : 29) : 15.9;
-      stamp(Math.sin(a) * 173, -Math.cos(a) * 173 + 10.5, String(i), w, 22.1, '400', dim ? '#aaafaf' : '#e5e5e3');
+      stamp(Math.sin(a) * 173, -Math.cos(a) * 173 + 10.5, String(i), w, 22.1, '400', '#e5e5e3');
     }
-    if (dim) return;
     seal(-99, 102, '#ededeb', '#ffb127');
     tag('DASH', -76, 48, 7.8, '#b6b7b9', 10, 500);
     shape(rect(-15, 121, 30, 29, 3), lin(-12, 122, 12, 148, '#050505', '#080809', '#67696c'), '#161617', 1);
@@ -764,7 +766,7 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
   }
   function stickHand(l: number, w: number, dim = false) {
     if (dim) {
-      shape(box(-w, -l, 2 * w, l - 21), '#dcdfde');
+      shape(box(-w, -l, 2 * w, l - 10), '#cdd2d0');
       return;
     }
     shape(
@@ -793,9 +795,9 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
       hand('yellowS', yellowSweep, 0, 0, s, 16, 205, 47, 3, 5, 5, '#000b');
     },
     dim({ h, m }) {
-      turn(h, () => stickHand(143, 5.4, true));
-      turn(m, () => stickHand(193, 4.4, true));
-      circ(0, 0, 9, '#eba21b');
+      turn(h, () => stickHand(125, 5.6, true));
+      turn(m, () => stickHand(169, 3, true));
+      circ(0, 0, 5, '#eba21b');
     },
   };
 
@@ -848,20 +850,22 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
     });
   }
   function finePlate(dim: boolean) {
-    const ink = dim ? '#c5c8c8' : '#181819';
-    if (!dim) {
-      circ(0, 0, 334, lin(0, -333, 92, 332, '#eeeeec', '#fcfcfa', '#f4f4f1', '#f0f0ef'));
-      circ(0, 0, 334, rad(0, 0, 333, '#0000', [0.78, '#00000000'], [0.93, '#00000007'], [0.985, '#0000001c'], '#0003'));
-      texture(334, 0.6, 0.13);
-      for (let j = 1; j <= 31; j++) {
-        turn((j * 360) / 31, () => {
-          const back = j >= 9 && j <= 23;
-          move(0, -315.3, back ? 180 : 0, () => stamp(0, 8, String(j), j > 9 ? 19 : 10, 16.3, '400', '#2d2b2b'));
-        });
-        paperSlot(j, false);
-      }
+    if (dim) {
+      radial(12, (i) => line(0, -294, 0, i % 3 ? -272 : -252, i === 0 ? '#db5343' : '#a9afaf', i % 3 ? 4 : 7));
+      return;
     }
-    tickRing(60, 296, 19, dim ? 8 : 15, 3.8, 1.3, ink, dim ? '#555a58' : '#28282a');
+    const ink = '#181819';
+    circ(0, 0, 334, lin(0, -333, 92, 332, '#eeeeec', '#fcfcfa', '#f4f4f1', '#f0f0ef'));
+    circ(0, 0, 334, rad(0, 0, 333, '#0000', [0.78, '#00000000'], [0.93, '#00000007'], [0.985, '#0000001c'], '#0003'));
+    texture(334, 0.6, 0.13);
+    for (let j = 1; j <= 31; j++) {
+      turn((j * 360) / 31, () => {
+        const back = j >= 9 && j <= 23;
+        move(0, -315.3, back ? 180 : 0, () => stamp(0, 8, String(j), j > 9 ? 19 : 10, 16.3, '400', '#2d2b2b'));
+      });
+      paperSlot(j, false);
+    }
+    tickRing(60, 296, 19, 15, 3.8, 1.3, ink, '#28282a');
     radial(12, (i) => {
       if (i % 2 !== 0 || i === 3 || i === 9) {
         line(0, -268, 0, -202, ink, 3.8);
@@ -876,18 +880,14 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
       });
     });
     move(0, 140, 0, () => {
-      if (!dim) {
-        circ(0, 0, 101, lin(-18, -98, 11, 101, '#b3b1b1', '#ededeb', '#fff'));
-        circ(0, 0, 98, rad(4, 17, 121, '#fafaf9', '#eeeeed', '#dcdcd9', '#d5d4d1'));
-        circ(0, 0, 97, sweep(-41, '#ffffff00', '#ffffff85', '#75777905', '#ffffff08', '#ffffff96', '#ffffff00'));
-        engine(98);
-      } else circ(0, 0, 98, null, '#5b605e', 1.8);
+      circ(0, 0, 101, lin(-18, -98, 11, 101, '#b3b1b1', '#ededeb', '#fff'));
+      circ(0, 0, 98, rad(4, 17, 121, '#fafaf9', '#eeeeed', '#dcdcd9', '#d5d4d1'));
+      circ(0, 0, 97, sweep(-41, '#ffffff00', '#ffffff85', '#75777905', '#ffffff08', '#ffffff96', '#ffffff00'));
+      engine(98);
       radial(60, (i) => {
-        if (dim && i % 5) return;
         line(0, -95, 0, i % 5 === 0 ? -76 : -89, ink, i % 5 === 0 ? 1.9 : 0.82);
       });
     });
-    if (dim) return;
     tag('PAPER', -132, 155, 17, '#171819', 29, 500);
     seal(-101, 109, '#414145', '#ed4126');
     shape(rect(-15, -79, 30, 3.2, 1.6), '#df412d');
@@ -901,17 +901,10 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
       hand('fineH', () => nHand(191, 2.8), 0, 0, h, 24, 195, 23, 0.9, 2.5, 3.1, '#1111166e');
       hand('fineM', () => nHand(290, 2.02), 0, 0, m, 22, 294, 22, 1.5, 3.6, 3.1, '#1c1c227a');
     },
-    dim({ h, m, day }) {
-      for (const n of [day - 1, day]) turn(((n + 0.5) * 360) / 31, () => shape(rect(-12, -321, 24, 8, 4), '#d85440'));
-      turn((day * 360) / 31, () =>
-        move(0, -315, day >= 9 && day <= 23 ? 180 : 0, () =>
-          stamp(0, 8, String(day), day > 9 ? 19 : 10, 16, '400', '#bec6c4'),
-        ),
-      );
-      turn(h, () => line(0, 0, 0, -190, '#e4e6e5', 6.6));
-      turn(m, () => line(0, 0, 0, -289, '#e4e6e5', 4.4));
-      circ(0, 0, 15, '#a4aaa9');
-      circ(0, 0, 7, '#000');
+    dim({ h, m }) {
+      turn(h, () => line(0, 0, 0, -182, '#cdcfcf', 11));
+      turn(m, () => line(0, 0, 0, -250, '#cdcfcf', 6));
+      circ(0, 0, 8, '#cc594c');
     },
   };
 
@@ -954,7 +947,7 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
     const p = facet(21, 17, top, end),
       glass = facet(12, 9.5, top - 8, end + 8);
     if (dim) {
-      shape(glass, '#b4d8d1');
+      shape(rect(-7, -274, 14, 32, 4), i === 0 ? '#ee8048' : '#86aaa4');
       return;
     }
     const a = (i * Math.PI) / 6;
@@ -970,7 +963,7 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
     );
     shape(glass, lin(0, -top, 0, -end, '#c7c9c7', '#f7f9f9', '#fff', '#f3f5f6'), '#78797a', 1.5);
   }
-  function depthNumerals(dim: boolean) {
+  function depthNumerals() {
     const glyphs = {
       1: 'M-9 -14L-1 -22H3V22',
       2: 'M-20 -11V-14Q-20 -22 -12 -22H11Q20 -22 20 -13V-10Q20 -3 13 -1L-14 6Q-20 8 -20 14V22H20',
@@ -989,10 +982,6 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
         if (v === 9) c.rotate(Math.PI);
         c.lineJoin = 'round';
         c.lineCap = 'butt';
-        if (dim) {
-          shape(path, null, '#e6794c', 5.4);
-          return;
-        }
         cast(2.4, 4.2, 5, '#000d', () => shape(path, null, '#331a14', 11.4));
         const g = lin(
           0,
@@ -1006,18 +995,18 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
       });
   }
   function depthPlate(dim: boolean) {
-    if (!dim) {
-      ground(302, ['#212328', '#303135', '#29292c', '#272727'], 0.63);
-      texture(298, 1.15, 0.048);
+    if (dim) {
+      radial(12, (i) => depthIndex(i, true));
+      return;
     }
+    ground(302, ['#212328', '#303135', '#29292c', '#272727'], 0.63);
+    texture(298, 1.15, 0.048);
     radial(12, (i) => {
-      if (!dim) arcLine(5.96, 24.04, 289, 1.4, lin(-40, -288, 90, -266, '#9b9b9b', '#ececea', '#c6c6c6'));
-      for (let j = 1; j <= 4; j++)
-        turn(j * 6, () => line(0, -289, 0, dim ? -278 : -264, dim ? '#596763' : '#d5d6d6', dim ? 2.1 : 1.55));
-      depthIndex(i, dim);
+      arcLine(5.96, 24.04, 289, 1.4, lin(-40, -288, 90, -266, '#9b9b9b', '#ececea', '#c6c6c6'));
+      for (let j = 1; j <= 4; j++) turn(j * 6, () => line(0, -289, 0, -264, '#d5d6d6', 1.55));
+      depthIndex(i, false);
     });
-    depthNumerals(dim);
-    if (dim) return;
+    depthNumerals();
     cast(1.3, 2.4, 2.2, '#000e', () =>
       seal(-133, 65, lin(-15, -155, 9, -111, '#fff', '#9fa0a4', '#f8fafb', '#a1a1a1'), '#ff753f', true),
     );
@@ -1035,8 +1024,8 @@ export function analog(target: HTMLCanvasElement, model: Prototype, dim: boolean
     const head = `M0 -${top - 11}L-25 -${base + 7}H25Z`;
     const shaft = rect(-6.3, -base + 6, 12.6, base - 36, 4);
     if (dim) {
-      shape(head, minute ? '#f4af6a' : '#c6e7dc');
-      shape(shaft, minute ? '#f4af6a' : '#c6e7dc');
+      if (minute) shape('M0 -234L-22 -197H-5V-13H5V-197H22Z', '#e9995a');
+      else shape(rect(-9, -159, 18, 146, 5), '#bed6ca');
       return;
     }
     const arrow =

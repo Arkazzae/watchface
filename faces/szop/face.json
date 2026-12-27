@@ -1,6 +1,6 @@
 {
   "id": "szop",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Raccoon",
     "pl": "Szop"
@@ -66,18 +66,11 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dim"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 112,
+      "y": 240,
       "slots": [["hh_10", 113], ["hh_1", 185], ["mm_10", 295], ["mm_1", 367]]
     }
   ]

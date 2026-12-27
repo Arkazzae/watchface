@@ -1,10 +1,9 @@
 import type { FaceArt } from '@watchface/render';
 import { c, clearShadow, curves, disc, grad, line, pixels, radial, rng, shine } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
+import { ambientColon, ambientDigits } from '../shared/ambient.ts';
 import { alpha, clamp, colon, figures, forecast, mix } from '../shared/teren.ts';
 import { noise } from '../shared/teren-mountains.ts';
 
-const violet = '#c693ff';
 const graph = ['#0df7ff', '#2ddcfc', '#65adff', '#ac91ff', '#d778ff'];
 
 // Illuminated cloud mass. Estimate the surface normal from the density
@@ -132,10 +131,6 @@ function drop() {
 
 export const { art, fonts }: FaceArt = {
   art: {
-    etch: etching(
-      ['#7463a0', 'M194 303 L171 345 M231 308 L197 369 M266 308 L249 337 M301 307 L270 363 M319 340 L308 358', 2.8],
-      ['#555977', 'M151 383 H200 M211 383 H272 M221 396 H242 M291 373 H330'],
-    ),
     thunderhead,
     shower: { frames: 30, draw: shower },
     lightning: { frames: 52, draw: lightning },
@@ -154,14 +149,7 @@ export const { art, fonts }: FaceArt = {
         clearShadow();
       },
     },
-    ambient() {
-      colon(223, 11, '#b49dce', false, true);
-      curves(
-        'M172 125H169A19 19 0 0 1 173 87A36 36 0 0 1 238 76A43 43 0 0 1 306 88A21 21 0 0 1 303 125H268M172 125H213M245 96L221 134H240L230 161L263 118H244L255 96Z',
-        violet,
-        1.9,
-      );
-    },
+    ambient: ambientColon('#ac7aee', 21, 16),
   },
-  fonts: { time: figures(85, 109, 'round'), dim: figures(85, 109, 'round', '#cbc9df', true) },
+  fonts: { time: figures(85, 109, 'round'), dim: ambientDigits('sans', 71, 100, '#c6c7df') },
 };

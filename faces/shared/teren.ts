@@ -25,8 +25,7 @@ export const alpha = (color: string, opacity: number) =>
     .padStart(2, '0');
 export type Point = [number, number];
 
-// A broad angular sports alphabet. Each path is its own filled silhouette so its
-// two-pixel outline remains legible at night, including on the inner counters.
+// A broad angular sports alphabet.
 const numbers = [
   'M16 0 H64 L80 16 V104 L64 120 H16 L0 104 V16 Z M26 24 V96 H54 V24Z',
   'M6 19 L35 0 H58 V96 H77 V120 H3 V96 H30 V32 L6 46 Z',
@@ -40,13 +39,11 @@ const numbers = [
   'M16 0 H64 L80 16 V104 L64 120 H0 V96 H54 V75 H16 L0 59 V16 Z M26 24 V52 H54 V24 Z',
 ];
 
-// Different faces share metrics between their active and always-on clocks.
 export function figures(
   width: number,
   height: number,
   style: 'round' | 'block' | 'slant' | 'squircle',
   color = '#ffffff',
-  outline = false,
 ): BitmapFontArt {
   const lean = style === 'slant' ? 12 : 0;
   return {
@@ -68,10 +65,8 @@ export function figures(
         c.scale((width - 6) / (ch === '1' ? w * 1.17 : w), (height - 5) / h);
         const x = t.actualBoundingBoxLeft - w / 2,
           y = t.actualBoundingBoxAscent - h / 2;
-        if (!outline) {
-          c.fillText(ch, x, y);
-        }
-        c.lineWidth = outline ? 1.65 : 5.5;
+        c.fillText(ch, x, y);
+        c.lineWidth = 5.5;
         c.strokeText(ch, x, y);
       } else {
         c.scale(width / 80, height / 120);
@@ -86,29 +81,21 @@ export function figures(
               shape.roundRect(21, 19, 38, 31, 5);
               shape.roundRect(21, 70, 38, 31, 5);
             }
-            if (!outline) c.fill(shape, 'evenodd');
-            else {
-              c.lineWidth = 2;
-              c.stroke(shape);
-            }
+            c.fill(shape, 'evenodd');
             return;
           }
         }
-        if (outline) {
-          c.lineWidth = 2;
-          c.stroke(p);
-        } else c.fill(p, 'evenodd');
+        c.fill(p, 'evenodd');
       }
     },
   };
 }
 
-export function colon(y: number, r: number, ink: string, square = false, outline = false, x = 240) {
-  const fill = outline ? null : ink,
-    stroke = outline ? ink : null;
+export function colon(y: number, r: number, ink: string, square = false) {
+  const x = 240;
   for (const yy of [y - r * 1.95, y + r * 1.95]) {
-    if (square) box(x - r, yy - r, 2 * r, 2 * r, 2, fill, stroke, 1.8);
-    else disc(x, yy, r, fill, stroke, 1.8);
+    if (square) box(x - r, yy - r, 2 * r, 2 * r, 2, ink);
+    else disc(x, yy, r, ink);
   }
 }
 

@@ -1,6 +1,6 @@
 {
   "id": "wirazimpuls",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Chicane · Pulse",
     "pl": "Wiraż · Impuls"
@@ -100,25 +100,7 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dim"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "dimhours",
-      "y": 151,
-      "slots": [["hh_10", 148], ["hh_1", 256]]
-    },
-    {
-      "type": "digits",
-      "font": "dimminutes",
-      "y": 345,
-      "slots": [["mm_10", 224], ["mm_1", 332]]
-    }
+    { "type": "digits", "font": "dim", "y": 170, "slots": [["hh_10", 168], ["hh_1", 275]] },
+    { "type": "digits", "font": "dim_minutes", "y": 310, "slots": [["mm_10", 205], ["mm_1", 312]] }
   ]
 }

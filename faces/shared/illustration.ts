@@ -35,7 +35,7 @@ export function figures(
   width: number,
   height: number,
   color: string,
-  kind: 'round' | 'block' | 'print' | 'outline' = 'round',
+  kind: 'round' | 'block' | 'print' = 'round',
 ): BitmapFontArt {
   return {
     cell: [width, height],
@@ -55,18 +55,13 @@ export function figures(
       c.lineJoin = 'round';
       c.strokeStyle = color;
       c.fillStyle = color;
-      if (kind === 'outline') {
-        c.lineWidth = 2.7;
-        c.strokeText(ch, 0, 0);
-      } else {
-        c.shadowColor = '#080a2090';
-        c.shadowBlur = 6;
-        c.shadowOffsetY = 3;
-        c.fillText(ch, 0, 0);
-        c.shadowColor = 'transparent';
-        c.lineWidth = kind === 'round' ? 6 : 2.6;
-        c.strokeText(ch, 0, 0);
-      }
+      c.shadowColor = '#080a2090';
+      c.shadowBlur = 6;
+      c.shadowOffsetY = 3;
+      c.fillText(ch, 0, 0);
+      c.shadowColor = 'transparent';
+      c.lineWidth = kind === 'round' ? 6 : 2.6;
+      c.strokeText(ch, 0, 0);
       c.restore();
     },
   };

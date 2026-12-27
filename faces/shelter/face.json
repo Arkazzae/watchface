@@ -1,6 +1,6 @@
 {
   "id": "shelter",
-  "version": 3,
+  "version": 4,
   "name": {
     "en": "Shelter",
     "pl": "Schron"
@@ -386,131 +386,10 @@
     }
   ],
   "ambient": [
-    {
-      "type": "choice",
-      "option": "layout",
-      "cases": {
-        "body": [
-          {
-            "type": "image",
-            "art": "cellThin",
-            "frame": "round(clamp([BATTERY_PERCENT], 0, 100) * 0.1)"
-          },
-          {
-            "type": "image",
-            "art": "colonThin"
-          },
-          {
-            "type": "digits",
-            "font": "clock0_thin",
-            "y": 196,
-            "slots": [["hh_10", 108]]
-          },
-          {
-            "type": "digits",
-            "font": "clock1_thin",
-            "y": 196,
-            "slots": [["hh_1", 180]]
-          },
-          {
-            "type": "digits",
-            "font": "clock2_thin",
-            "y": 196,
-            "slots": [["mm_10", 300]]
-          },
-          {
-            "type": "digits",
-            "font": "clock3_thin",
-            "y": 196,
-            "slots": [["mm_1", 372]]
-          }
-        ],
-        "day": [
-          {
-            "type": "image",
-            "art": "cellThin",
-            "frame": "round(clamp([BATTERY_PERCENT], 0, 100) * 0.1)"
-          },
-          {
-            "type": "image",
-            "art": "colonThin"
-          },
-          {
-            "type": "digits",
-            "font": "clock0_thin",
-            "y": 196,
-            "slots": [["hh_10", 108]]
-          },
-          {
-            "type": "digits",
-            "font": "clock1_thin",
-            "y": 196,
-            "slots": [["hh_1", 180]]
-          },
-          {
-            "type": "digits",
-            "font": "clock2_thin",
-            "y": 196,
-            "slots": [["mm_10", 300]]
-          },
-          {
-            "type": "digits",
-            "font": "clock3_thin",
-            "y": 196,
-            "slots": [["mm_1", 372]]
-          }
-        ],
-        "plain": [
-          {
-            "type": "image",
-            "art": "groundThin"
-          },
-          {
-            "type": "image",
-            "art": "standThin",
-            "shift": [
-              "240 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (1 - 0.11 * ((clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + 0.0851))",
-              "-7.7 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + (!([HOUR_0_23] >= 23 || [HOUR_0_23] < 6) ? 0 : 600)"
-            ]
-          },
-          {
-            "type": "image",
-            "art": "restThin",
-            "shift": [
-              "240 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (1 - 0.11 * ((clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + 0.0851))",
-              "-7.7 * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) * (clamp([STEP_PERCENT], 0, 100) / 100 - 0.5) + (([HOUR_0_23] >= 23 || [HOUR_0_23] < 6) ? 0 : 600)"
-            ]
-          },
-          {
-            "type": "image",
-            "art": "colonPlainThin"
-          },
-          {
-            "type": "digits",
-            "font": "clock0_thin",
-            "y": 192,
-            "slots": [["hh_10", 108]]
-          },
-          {
-            "type": "digits",
-            "font": "clock1_thin",
-            "y": 192,
-            "slots": [["hh_1", 180]]
-          },
-          {
-            "type": "digits",
-            "font": "clock2_thin",
-            "y": 192,
-            "slots": [["mm_10", 300]]
-          },
-          {
-            "type": "digits",
-            "font": "clock3_thin",
-            "y": 192,
-            "slots": [["mm_1", 372]]
-          }
-        ]
-      }
-    }
+    { "type": "image", "art": "colonThin" },
+    { "type": "digits", "font": "clock0_thin", "y": 240, "slots": [["hh_10", 108]] },
+    { "type": "digits", "font": "clock1_thin", "y": 240, "slots": [["hh_1", 180]] },
+    { "type": "digits", "font": "clock2_thin", "y": 240, "slots": [["mm_10", 300]] },
+    { "type": "digits", "font": "clock3_thin", "y": 240, "slots": [["mm_1", 372]] }
   ]
 }

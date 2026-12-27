@@ -1,6 +1,6 @@
 import type { FaceArt } from '@watchface/render';
-import { axis, c, clearShadow, curves, disc, grad, label, line, poly, shine, tech } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
+import { axis, c, clearShadow, disc, grad, label, line, poly, shine, tech } from '@watchface/render/paint';
+import { ambientColon, ambientDigits } from '../shared/ambient.ts';
 import { alpha, clamp, colon, feet, figures, glint, mix, type Point } from '../shared/teren.ts';
 
 const green = '#1eff57';
@@ -96,10 +96,6 @@ function pointer() {
 
 export const { art, fonts }: FaceArt = {
   art: {
-    etch: etching(
-      ['#4e8c60', 'M218 144 L240 82 L262 144 L240 129 Z M240 82 V129', 2.5],
-      ['#446350', 'M231 153 L240 166 L249 153 M185 130 H198 M282 130 H295'],
-    ),
     dial,
     needle: { draw: pointer, pivot: [240, 240] },
     info() {
@@ -114,15 +110,7 @@ export const { art, fonts }: FaceArt = {
       feet(194, 383, '#b7ffd1', 0.84);
     },
     pulse: { frames: 80, draw: traverse },
-    ambient() {
-      colon(240, 8, green, true, true);
-      skyline();
-      c.strokeStyle = '#258c4a';
-      c.lineWidth = 1.5;
-      c.stroke();
-      for (let i = 0; i < 12; i++) axis(i * 30, () => line(0, -232, 0, -222, i === 0 ? green : '#59866d', 2.4));
-      curves('M234 49L240 34L246 49Z', '#7fee8d', 1.5);
-    },
+    ambient: ambientColon('#44c979', 17, 12, 0, true),
   },
-  fonts: { time: figures(70, 91, 'squircle'), dim: figures(70, 91, 'squircle', '#c9d2d7', true) },
+  fonts: { time: figures(70, 91, 'squircle'), dim: ambientDigits('track', 62, 86, '#c4d2cc') },
 };

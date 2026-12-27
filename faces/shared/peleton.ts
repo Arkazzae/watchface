@@ -1,6 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
-import { at, c, disc, grad, line, poly, TAU, tech } from '@watchface/render/paint';
-import { etching } from './etching.ts';
+import { at, c, grad, poly, TAU, tech } from '@watchface/render/paint';
+import { ambientColon, ambientDigits } from './ambient.ts';
 
 const palettes = {
   leader: ['#ffe600', '#ff8421', '#9d6115'],
@@ -23,7 +23,7 @@ const numbers = [
   'M29 0H82V107Q82 134 53 134H0L5 110H48Q55 110 55 102V83H27Q0 83 0 56V27Q0 0 29 0ZM34 24Q27 24 27 32V52Q27 59 35 59H55V24Z',
 ];
 
-function numerals(ink: string, outline = false): BitmapFontArt {
+function numerals(ink: string): BitmapFontArt {
   return {
     cell: [112, 140],
     chars: '0123456789',
@@ -32,14 +32,8 @@ function numerals(ink: string, outline = false): BitmapFontArt {
       c.transform(1, 0, -0.175, 1, 0, 0);
       c.translate(-41, -67);
       const glyph = new Path2D(numbers[Number(ch)] as string);
-      if (outline) {
-        c.lineWidth = 2.5;
-        c.strokeStyle = ink;
-        c.stroke(glyph);
-      } else {
-        c.fillStyle = ink;
-        c.fill(glyph, 'evenodd');
-      }
+      c.fillStyle = ink;
+      c.fill(glyph, 'evenodd');
     },
   };
 }
@@ -118,32 +112,18 @@ export function peleton(palette: keyof typeof palettes): FaceArt {
     label('BPM', 159, 418, 27, ink);
   }
 
-  function dim() {
-    for (const y of [224, 276]) disc(240 - (y - 250) * 0.175, y, 8, null, accent, 2);
-    const heights = [7, 12, 22, 14, 10, 16, 23, 11, 8, 16, 27, 19, 10];
-    heights.forEach((h, i) => {
-      const x = 145 + i * 15;
-      line(x, 135, x + h * 0.2, 135 - h, i < 6 ? accent : ink, 3);
-    });
-    poly([190, 372, 238, 372, 235, 376, 187, 376], ink);
-    poly([245, 372, 293, 372, 290, 376, 242, 376], accent);
-  }
   return {
     art: {
-      etch: etching(
-        [ink, 'M213 89 Q204 74 221 66 L240 62 Q255 61 255 74 Q257 87 243 89 L225 93 Q218 94 213 89 Z', 2.6],
-        [accent, 'M244 77 L265 73 Q282 70 282 85 Q283 96 269 100 L250 103 Q236 105 234 92', 2.6],
-      ),
       dial,
-      dim,
+      ambient: ambientColon(accent, 23, 15, 0.175, true),
       wave: { frames: 36, draw: (i) => bars((TAU * i) / 36) },
       attack: { frames: 74, crop: [44, 65, 392, 106], draw: (i) => bars(i / 20, i / 20) },
     },
     fonts: {
       hours: numerals(white),
       minutes: numerals(ink),
-      hours_dim: numerals(white, true),
-      minutes_dim: numerals(ink, true),
+      dim: ambientDigits('soft', 71, 118, '#c9cdcd', 0.175, 13),
+      dim_minutes: ambientDigits('soft', 71, 118, `${ink}d4`, 0.175, 13),
       readings,
       charge: { cell: [38, 46], chars: '0123456789', draw: (ch) => label(ch, 19, 23, 54, white) },
     },

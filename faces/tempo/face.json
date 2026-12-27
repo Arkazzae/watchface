@@ -1,6 +1,6 @@
 {
   "id": "tempo",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Pace",
     "pl": "Tempo"
@@ -109,25 +109,8 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "outline",
-      "y": 229,
-      "slots": [["hh_10", 90], ["hh_1", 181]]
-    },
-    {
-      "type": "digits",
-      "font": "outline_minutes",
-      "y": 229,
-      "slots": [["mm_10", 299], ["mm_1", 390]]
-    }
+    { "type": "image", "art": "ambient" },
+    { "type": "digits", "font": "dim", "y": 240, "slots": [["hh_10", 93], ["hh_1", 181]] },
+    { "type": "digits", "font": "dim_minutes", "y": 240, "slots": [["mm_10", 299], ["mm_1", 387]] }
   ]
 }

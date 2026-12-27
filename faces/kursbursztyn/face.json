@@ -1,6 +1,6 @@
 {
   "id": "kursbursztyn",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Night Train · Amber",
     "pl": "Nocny kurs · Bursztyn"
@@ -129,50 +129,23 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 126,
+      "y": 240,
       "slots": [["hh_10", 115.5], ["hh_1", 187.5], ["mm_10", 292.5], ["mm_1", 364.5]]
     },
     {
-      "type": "image",
-      "art": "gauges"
-    },
-    {
       "type": "text",
-      "font": "calendar",
-      "bitmap": true,
-      "box": [144, 414, 60, 21],
-      "size": 21,
-      "template": "%s %s",
-      "values": [
-        "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"ND\" : [DAY_OF_WEEK] == 2 ? \"PN\" : [DAY_OF_WEEK] == 3 ? \"WT\" : [DAY_OF_WEEK] == 4 ? \"ŚR\" : [DAY_OF_WEEK] == 5 ? \"CZ\" : [DAY_OF_WEEK] == 6 ? \"PT\" : \"SB\") : ([DAY_OF_WEEK] == 1 ? \"SU\" : [DAY_OF_WEEK] == 2 ? \"MO\" : [DAY_OF_WEEK] == 3 ? \"TU\" : [DAY_OF_WEEK] == 4 ? \"WE\" : [DAY_OF_WEEK] == 5 ? \"TH\" : [DAY_OF_WEEK] == 6 ? \"FR\" : \"SA\")",
-        "[DAY_Z]"
-      ]
-    },
-    {
-      "type": "rect",
-      "box": [261, 426, 18, 3],
-      "color": "#ffdf94",
-      "width": "round([BATTERY_PERCENT] * 0.06) * 3"
-    },
-    {
-      "type": "text",
-      "font": "battery",
-      "bitmap": true,
-      "box": [294, 414, 48, 21],
-      "size": 21,
-      "template": "%d%%",
-      "values": ["[BATTERY_PERCENT]"]
+      "box": [145, 314, 190, 36],
+      "size": 26,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#a7a4be",
+      "spacing": 0.065,
+      "upper": true,
+      "template": "%s  %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY]"]
     }
   ]
 }

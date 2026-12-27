@@ -1,6 +1,6 @@
 {
   "id": "panda",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Red Panda",
     "pl": "Panda"
@@ -69,19 +69,23 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dots"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 341,
-      "slots": [["hh_10", 94], ["hh_1", 178], ["mm_10", 302], ["mm_1", 386]]
+      "y": 240,
+      "slots": [["hh_10", 99], ["hh_1", 182], ["mm_10", 298], ["mm_1", 381]]
+    },
+    {
+      "type": "text",
+      "box": [145, 132, 190, 36],
+      "size": 26,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#bf994d",
+      "spacing": 0.065,
+      "upper": true,
+      "template": "%s  %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY]"]
     }
   ]
 }

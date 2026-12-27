@@ -1,6 +1,6 @@
 {
   "id": "slalom",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Slalom",
     "pl": "Slalom"
@@ -98,18 +98,11 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 311,
+      "y": 240,
       "slots": [["hh_10", 104], ["hh_1", 184], ["mm_10", 296], ["mm_1", 376]]
     }
   ]

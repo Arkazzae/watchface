@@ -1,6 +1,6 @@
 {
   "id": "shiba",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Shiba",
     "pl": "Shiba"
@@ -122,21 +122,7 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "dim",
-      "y": 167,
-      "slots": [["hh_10", 68], ["hh_1", 151]]
-    },
-    {
-      "type": "digits",
-      "font": "dim",
-      "y": 297,
-      "slots": [["mm_10", 68], ["mm_1", 151]]
-    }
+    { "type": "digits", "font": "dim", "y": 179, "slots": [["hh_10", 196], ["hh_1", 284]] },
+    { "type": "digits", "font": "dim", "y": 301, "slots": [["mm_10", 196], ["mm_1", 284]] }
   ]
 }

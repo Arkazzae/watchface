@@ -1,6 +1,6 @@
 {
   "id": "finisz",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Finish",
     "pl": "Finisz"
@@ -143,19 +143,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
-      "font": "outline",
-      "y": 178,
-      "slots": [["hh_10", 128], ["hh_1", 208], ["mm_10", 318], ["mm_1", 398]]
+      "font": "dim",
+      "y": 240,
+      "slots": [["hh_10", 106], ["hh_1", 186], ["mm_10", 294], ["mm_1", 374]]
     }
   ]
 }

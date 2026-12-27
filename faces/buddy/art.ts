@@ -1,3 +1,4 @@
+import { ambientColon, ambientDigits } from '../shared/ambient.ts';
 // Buddy: the night lamp keeper. Its body is a hub, its legs are two faceted watch hands with lume
 // inserts, and its antenna is a thin third hand whose counterweight is a lamp. The lamp is the only
 // light: it lights Buddy's body, throws a pool on the ground with Buddy's own shadows in it, and
@@ -570,7 +571,7 @@ function path(g: G, pts: Vec[]) {
   for (const [x, y] of pts) g.lineTo(x, y);
   g.closePath();
 }
-function leg(g: G, H: Vec, F: Vec, lamp: Vec, I: number, far: boolean, aod: boolean) {
+function leg(g: G, H: Vec, F: Vec, lamp: Vec, I: number, far: boolean) {
   const dx = F[0] - H[0];
   const dy = F[1] - H[1];
   const len = Math.hypot(dx, dy);
@@ -587,37 +588,29 @@ function leg(g: G, H: Vec, F: Vec, lamp: Vec, I: number, far: boolean, aod: bool
   const Q1: Vec = [H[0] - nx * w0, H[1] - ny * w0];
   const Q2: Vec = [H[0] + ux * len * m - nx * w1, H[1] + uy * len * m - ny * w1];
   const A: Vec = [H[0] + ux * len * m, H[1] + uy * len * m];
-  if (aod) {
-    path(g, [P1, P2, F, Q2, Q1]);
-    g.strokeStyle = rgb(COL.teal, 0.8);
-    g.lineWidth = 1.3;
-    g.lineJoin = 'round';
-    g.stroke();
-  } else {
-    // A faceted hand: the facet that faces the lamp catches the light.
-    const lit = mix(COL.tealShade, COL.teal, clamp(0.35 + 0.6 * I, 0, 1));
-    const shade = mix(COL.tealDark, COL.tealShade, clamp(0.4 + 0.5 * I, 0, 1));
-    const side = Math.sign((lamp[0] - A[0]) * nx + (lamp[1] - A[1]) * ny) || 1;
-    const dim = far ? 0.72 : 1;
-    path(g, [H, P1, P2, F, A]);
-    g.fillStyle = rgb(mix([0, 0, 0], side > 0 ? lit : shade, dim));
-    g.fill();
-    path(g, [H, Q1, Q2, F, A]);
-    g.fillStyle = rgb(mix([0, 0, 0], side > 0 ? shade : lit, dim));
-    g.fill();
-  }
+  // A faceted hand: the facet that faces the lamp catches the light.
+  const lit = mix(COL.tealShade, COL.teal, clamp(0.35 + 0.6 * I, 0, 1));
+  const shade = mix(COL.tealDark, COL.tealShade, clamp(0.4 + 0.5 * I, 0, 1));
+  const side = Math.sign((lamp[0] - A[0]) * nx + (lamp[1] - A[1]) * ny) || 1;
+  const dim = far ? 0.72 : 1;
+  path(g, [H, P1, P2, F, A]);
+  g.fillStyle = rgb(mix([0, 0, 0], side > 0 ? lit : shade, dim));
+  g.fill();
+  path(g, [H, Q1, Q2, F, A]);
+  g.fillStyle = rgb(mix([0, 0, 0], side > 0 ? shade : lit, dim));
+  g.fill();
   // Lume insert.
   g.beginPath();
   g.moveTo(H[0] + ux * len * 0.44, H[1] + uy * len * 0.44);
   g.lineTo(H[0] + ux * len * 0.74, H[1] + uy * len * 0.74);
-  g.strokeStyle = aod ? 'rgba(244,236,216,.55)' : far ? 'rgba(244,236,216,.62)' : 'rgba(244,236,216,.92)';
-  g.lineWidth = aod ? 1 : 2.2;
+  g.strokeStyle = far ? 'rgba(244,236,216,.62)' : 'rgba(244,236,216,.92)';
+  g.lineWidth = 2.2;
   g.lineCap = 'round';
   g.stroke();
 }
-function eyes(g: G, P: Pose, aod: boolean, I: number) {
+function eyes(g: G, P: Pose, I: number) {
   const d = P.dir;
-  const ink = aod ? 'rgba(244,236,216,.7)' : COL.cream;
+  const ink = COL.cream;
   for (const side of [-1, 1]) {
     const far = d * side < 0;
     const sx = 1 - 0.32 * Math.abs(d) * (far ? 1 : 0) + 0.06 * Math.abs(d) * (far ? 0 : 1);
@@ -632,8 +625,8 @@ function eyes(g: G, P: Pose, aod: boolean, I: number) {
       g.beginPath();
       g.moveTo(-rx, y);
       g.quadraticCurveTo(0, y + 4.2, rx, y);
-      g.strokeStyle = aod ? ink : rgb(COL.tealDark);
-      g.lineWidth = aod ? 1.2 : 2.2;
+      g.strokeStyle = rgb(COL.tealDark);
+      g.lineWidth = 2.2;
       g.stroke();
     };
     if (P.eye === 'shut' || (P.eye === 'one' && side < 0)) {
@@ -646,7 +639,7 @@ function eyes(g: G, P: Pose, aod: boolean, I: number) {
       g.moveTo(-rx, 2);
       g.quadraticCurveTo(0, -7, rx, 2);
       g.strokeStyle = ink;
-      g.lineWidth = aod ? 1.2 : 2.8;
+      g.lineWidth = 2.8;
       g.stroke();
       g.restore();
       continue;
@@ -663,18 +656,6 @@ function eyes(g: G, P: Pose, aod: boolean, I: number) {
     }
     g.beginPath();
     g.ellipse(0, 0, rx, ry, 0, 0, TAU);
-    if (aod) {
-      g.strokeStyle = ink;
-      g.lineWidth = 1.1;
-      g.stroke();
-      // The unlit hub keeps Buddy's gaze, even when only the rim is visible.
-      g.beginPath();
-      g.arc(0, 0, 1.9, 0, TAU);
-      g.fillStyle = rgb(COL.teal, 0.6);
-      g.fill();
-      g.restore();
-      continue;
-    }
     g.save();
     const tilt = P.eye === 'lid' ? side * 0.22 : 0;
     if (open < 1 || P.eye === 'lid') {
@@ -714,7 +695,7 @@ function eyes(g: G, P: Pose, aod: boolean, I: number) {
     }
     g.restore();
   }
-  if (P.mouth && !aod) {
+  if (P.mouth) {
     g.save();
     g.translate(d * 7, 11.5);
     if (P.mouth === 'o') {
@@ -784,7 +765,6 @@ function pool(g: G, P: Pose, L: Vec, I: number) {
 }
 
 interface Look {
-  aod?: boolean;
   /** Leave out the pool of light on the ground, or draw only that. */
   pool?: 'without' | 'only';
 }
@@ -800,49 +780,39 @@ function buddy(g: G, P: Pose, look: Look = {}) {
   rig(g, P, look);
   g.restore();
 }
-function rig(g: G, P: Pose, { aod = false, pool: only }: Look) {
+function rig(g: G, P: Pose, { pool: only }: Look) {
   const H = hub(P);
   const An = antenna(P);
   const L = An.end;
-  const I = aod ? 0 : P.lamp;
-  if (!aod && only !== 'without') pool(g, P, L, I);
+  const I = P.lamp;
+  if (only !== 'without') pool(g, P, L, I);
   if (only === 'only') return;
-  if (!aod) {
-    // The lamp's halo, in two flat steps.
-    for (const [r, a] of [
-      [21, 0.085],
-      [13, 0.2],
-    ] as const) {
-      g.beginPath();
-      g.arc(L[0], L[1], r * Math.min(1.5, 0.75 + 0.35 * I), 0, TAU);
-      g.fillStyle = rgb([255, 138, 61], a * Math.min(1.4, I));
-      g.fill();
-    }
+  // The lamp's halo, in two flat steps.
+  for (const [r, a] of [
+    [21, 0.085],
+    [13, 0.2],
+  ] as const) {
+    g.beginPath();
+    g.arc(L[0], L[1], r * Math.min(1.5, 0.75 + 0.35 * I), 0, TAU);
+    g.fillStyle = rgb([255, 138, 61], a * Math.min(1.4, I));
+    g.fill();
   }
   // Legs behind the hub; in profile the far leg is darker.
   const far = (i: number) => (P.dir > 0.2 ? i === 1 : P.dir < -0.2 ? i === 0 : false);
-  for (const i of far(0) ? ([0, 1] as const) : ([1, 0] as const)) leg(g, H, foot(P, i), L, I, far(i), aod);
+  for (const i of far(0) ? ([0, 1] as const) : ([1, 0] as const)) leg(g, H, foot(P, i), L, I, far(i));
   // Antenna: a thin needle that tapers towards the lamp.
   g.lineCap = 'round';
   g.lineJoin = 'round';
   const pts = An.pts;
-  if (aod) {
+  for (let i = 1; i < pts.length; i++) {
+    const p0 = pts[i - 1] as Vec;
+    const p1 = pts[i] as Vec;
     g.beginPath();
-    for (const [x, y] of pts) g.lineTo(x, y);
-    g.strokeStyle = rgb(COL.teal, 0.8);
-    g.lineWidth = 1.2;
+    g.moveTo(p0[0], p0[1]);
+    g.lineTo(p1[0], p1[1]);
+    g.strokeStyle = rgb(mix(COL.tealShade, [120, 226, 208], clamp(0.3 + 0.55 * I * (i / pts.length) + 0.15, 0, 1)));
+    g.lineWidth = 2.8 - (1.3 * i) / pts.length;
     g.stroke();
-  } else {
-    for (let i = 1; i < pts.length; i++) {
-      const p0 = pts[i - 1] as Vec;
-      const p1 = pts[i] as Vec;
-      g.beginPath();
-      g.moveTo(p0[0], p0[1]);
-      g.lineTo(p1[0], p1[1]);
-      g.strokeStyle = rgb(mix(COL.tealShade, [120, 226, 208], clamp(0.3 + 0.55 * I * (i / pts.length) + 0.15, 0, 1)));
-      g.lineWidth = 2.8 - (1.3 * i) / pts.length;
-      g.stroke();
-    }
   }
   // Hub.
   g.save();
@@ -850,64 +820,54 @@ function rig(g: G, P: Pose, { aod = false, pool: only }: Look) {
   g.rotate(P.rot * RAD);
   g.scale(P.sx, P.sy);
   const R = BU.R;
-  if (aod) {
-    g.beginPath();
-    g.arc(0, 0, R, 0, TAU);
-    g.fillStyle = '#000';
-    g.fill();
-    g.strokeStyle = rgb(COL.teal, 0.85);
-    g.lineWidth = 1.4 / Math.sqrt(P.sx * P.sy);
-    g.stroke();
-  } else {
-    // The lamp's direction in the hub's own frame.
-    let lx = L[0] - H[0];
-    let ly = L[1] - H[1];
-    const ca = Math.cos(-P.rot * RAD);
-    const sa = Math.sin(-P.rot * RAD);
-    [lx, ly] = [(lx * ca - ly * sa) / P.sx, (lx * sa + ly * ca) / P.sy];
-    const dl = Math.hypot(lx, ly) || 1;
-    const ux = lx / dl;
-    const uy = ly / dl;
-    const near = clamp(1.25 - dl / 160, 0.35, 1);
-    const lit = mix(COL.tealShade, COL.teal, clamp(0.25 + 0.7 * I * near, 0, 1));
-    const shade = mix(COL.tealDark, COL.tealShade, clamp(0.3 + 0.5 * I, 0, 1));
-    g.beginPath();
-    g.arc(0, 0, R, 0, TAU);
-    g.fillStyle = rgb(shade);
-    g.fill();
-    g.save();
-    g.clip();
-    g.beginPath();
-    g.arc(ux * R * 0.36, uy * R * 0.36, R * 1.02, 0, TAU);
-    g.fillStyle = rgb(lit);
-    g.fill();
-    // The hub's cap: an inner ring.
-    g.beginPath();
-    g.arc(0, 0, R * 0.83, 0, TAU);
-    g.strokeStyle = rgb(COL.tealDark, 0.32);
-    g.lineWidth = 1.1;
-    g.stroke();
-    g.restore();
-    // Warm rim on the lamp side.
-    const a = Math.atan2(uy, ux);
-    g.beginPath();
-    g.arc(0, 0, R - 1.1, a - 0.95, a + 0.95);
-    g.strokeStyle = rgb([255, 196, 150], clamp(0.95 * I * near, 0, 1));
-    g.lineWidth = 2.2;
-    g.lineCap = 'round';
-    g.stroke();
-  }
-  eyes(g, P, aod, I);
+  // The lamp's direction in the hub's own frame.
+  let lx = L[0] - H[0];
+  let ly = L[1] - H[1];
+  const ca = Math.cos(-P.rot * RAD);
+  const sa = Math.sin(-P.rot * RAD);
+  [lx, ly] = [(lx * ca - ly * sa) / P.sx, (lx * sa + ly * ca) / P.sy];
+  const dl = Math.hypot(lx, ly) || 1;
+  const ux = lx / dl;
+  const uy = ly / dl;
+  const near = clamp(1.25 - dl / 160, 0.35, 1);
+  const lit = mix(COL.tealShade, COL.teal, clamp(0.25 + 0.7 * I * near, 0, 1));
+  const shade = mix(COL.tealDark, COL.tealShade, clamp(0.3 + 0.5 * I, 0, 1));
+  g.beginPath();
+  g.arc(0, 0, R, 0, TAU);
+  g.fillStyle = rgb(shade);
+  g.fill();
+  g.save();
+  g.clip();
+  g.beginPath();
+  g.arc(ux * R * 0.36, uy * R * 0.36, R * 1.02, 0, TAU);
+  g.fillStyle = rgb(lit);
+  g.fill();
+  // The hub's cap: an inner ring.
+  g.beginPath();
+  g.arc(0, 0, R * 0.83, 0, TAU);
+  g.strokeStyle = rgb(COL.tealDark, 0.32);
+  g.lineWidth = 1.1;
+  g.stroke();
+  g.restore();
+  // Warm rim on the lamp side.
+  const a = Math.atan2(uy, ux);
+  g.beginPath();
+  g.arc(0, 0, R - 1.1, a - 0.95, a + 0.95);
+  g.strokeStyle = rgb([255, 196, 150], clamp(0.95 * I * near, 0, 1));
+  g.lineWidth = 2.2;
+  g.lineCap = 'round';
+  g.stroke();
+  eyes(g, P, I);
   g.restore();
   // The lantern's guard follows the tip of the spring, but the flame stays upright.
   g.save();
   g.translate(...L);
   g.rotate(An.a);
-  const brass = aod ? '#98603b' : rgb(mix(COL.lampDeep, [255, 201, 125], clamp(I, 0, 1)));
+  const brass = rgb(mix(COL.lampDeep, [255, 201, 125], clamp(I, 0, 1)));
   g.beginPath();
   g.arc(0, -10.6, 2.8, Math.PI, TAU);
   g.strokeStyle = brass;
-  g.lineWidth = aod ? 1 : 1.5;
+  g.lineWidth = 1.5;
   g.stroke();
   g.beginPath();
   g.moveTo(-7, -6.5);
@@ -919,11 +879,11 @@ function rig(g: G, P: Pose, { aod = false, pool: only }: Look) {
   g.lineTo(6.2, 8);
   g.moveTo(-3.5, 10.4);
   g.lineTo(3.5, 10.4);
-  g.lineWidth = aod ? 1.1 : 1.9;
+  g.lineWidth = 1.9;
   g.strokeStyle = brass;
   g.stroke();
   // A pair of short and long rays on either side respond to the lamp's brightness.
-  if (!aod && I > 0.48) {
+  if (I > 0.48) {
     const power = clamp((I - 0.48) * 1.5, 0, 1.5);
     g.beginPath();
     for (const sign of [-1, 1]) {
@@ -942,28 +902,26 @@ function rig(g: G, P: Pose, { aod = false, pool: only }: Look) {
   g.restore();
   g.beginPath();
   g.arc(L[0], L[1], 7.8, 0, TAU);
-  g.fillStyle = aod ? '#000' : rgb(mix(COL.tealDark, COL.tealShade, clamp(0.3 + 0.4 * I, 0, 1)));
+  g.fillStyle = rgb(mix(COL.tealDark, COL.tealShade, clamp(0.3 + 0.4 * I, 0, 1)));
   g.fill();
   g.strokeStyle = brass;
-  g.lineWidth = aod ? 1 : 1.25;
+  g.lineWidth = 1.25;
   g.stroke();
-  if (!aod) {
-    const glass = I >= 1 ? COL.lamp : rgb(mix(COL.lampDeep, [255, 122, 46], clamp(I, 0, 1)));
-    g.beginPath();
-    g.arc(L[0], L[1], 6.1, 0, TAU);
-    g.fillStyle = glass;
-    g.fill();
-  }
+  const glass = I >= 1 ? COL.lamp : rgb(mix(COL.lampDeep, [255, 122, 46], clamp(I, 0, 1)));
+  g.beginPath();
+  g.arc(L[0], L[1], 6.1, 0, TAU);
+  g.fillStyle = glass;
+  g.fill();
   g.save();
   g.translate(...L);
   const lean = 1 - 2 * Math.sin(An.a);
-  const height = aod ? 4 : clamp(1.5 + 3.2 * I, 1.5, 5.7);
+  const height = clamp(1.5 + 3.2 * I, 1.5, 5.7);
   g.beginPath();
   g.moveTo(lean, -height);
   g.bezierCurveTo(lean - 1, 0, 3.3, -1, 3.3, 1.8);
   g.bezierCurveTo(3.3, 5.4, -3.4, 5.4, -3.4, 1.6);
   g.quadraticCurveTo(-3.4, -1, lean, -height);
-  g.fillStyle = aod ? '#a64b1b' : I >= 0.5 ? COL.hot : rgb([255, 170, 110], I * 1.6);
+  g.fillStyle = I >= 0.5 ? COL.hot : rgb([255, 170, 110], I * 1.6);
   g.fill();
   g.restore();
 }
@@ -1347,34 +1305,23 @@ const CLOCK = { px: 100, cw: 52, colon: 22, y: 178 };
 const DIGIT_CELL: [number, number] = [60, 76];
 /** The cell's top edge sits this far above the baseline. */
 const DIGIT_TOP = 73;
-function digit(color: string, outline: boolean) {
+function digit(color: string) {
   return (ch: string) => {
     c.font = `700 ${CLOCK.px}px ${FONT}`;
     c.textAlign = 'center';
     c.textBaseline = 'alphabetic';
-    if (outline) {
-      c.strokeStyle = color;
-      c.lineWidth = 1.3;
-      c.lineJoin = 'round';
-      c.strokeText(ch, DIGIT_CELL[0] / 2, DIGIT_TOP);
-    } else {
-      c.fillStyle = color;
-      c.fillText(ch, DIGIT_CELL[0] / 2, DIGIT_TOP);
-    }
+    c.fillStyle = color;
+    c.fillText(ch, DIGIT_CELL[0] / 2, DIGIT_TOP);
   };
 }
-function colon(color: string, outline: boolean) {
+function colon(color: string) {
   return () => {
     c.save();
     c.translate(240 - DIGIT_CELL[0] / 2, CLOCK.y - 4 - DIGIT_TOP);
-    digit(color, outline)(':');
+    digit(color)(':');
     c.restore();
   };
 }
-
-// ---- always on: thin outlines, no light
-
-const DIM_LINE = 'rgba(43,88,83,1)';
 
 // ---- the art
 
@@ -1423,19 +1370,13 @@ export const art: FaceArt['art'] = {
   flagDone: () => flag(c, COL.done),
   fuel: { frames: FUEL.max + 1, draw: fuel },
   uv: { frames: 12, draw: uvScale },
-  ...Object.fromEntries(LEVELS.map((l) => [`colon${l}`, colon(COL.time[l] as string, false)])),
-  dimGround: () => ground(c, DIM_LINE, 1),
-  dimColon: colon('#b6aea1', true),
-  dimBuddy: () => buddy(c, seq('idle').rest, { aod: true }),
-  dimSleep: () => buddy(c, seq('sleep').rest, { aod: true }),
+  ...Object.fromEntries(LEVELS.map((l) => [`colon${l}`, colon(COL.time[l] as string)])),
+  ambient: ambientColon('#eea75a', 18, 14),
 };
 
 export const fonts: FaceArt['fonts'] = {
   ...Object.fromEntries(
-    LEVELS.map((l) => [
-      `time${l}`,
-      { cell: DIGIT_CELL, chars: '0123456789', draw: digit(COL.time[l] as string, false) },
-    ]),
+    LEVELS.map((l) => [`time${l}`, { cell: DIGIT_CELL, chars: '0123456789', draw: digit(COL.time[l] as string) }]),
   ),
-  time_dim: { cell: DIGIT_CELL, chars: '0123456789', draw: digit('#b6aea1', true) },
+  dim: ambientDigits('condensed', 49, 82, '#d7bf96'),
 };

@@ -2,6 +2,7 @@
 // The numbers orbit as independent images so they remain upright.
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { arc, at, c, curves, dial, disc, label, poly, TAU, tech } from '@watchface/render/paint';
+import { ambientColon } from './ambient.ts';
 
 const ivory = '#f5f2df';
 const days = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
@@ -27,7 +28,7 @@ function numerals(ambient: boolean): BitmapFontArt {
       c.translate(30, 47);
       c.scale(0.955, 1);
       c.lineJoin = 'round';
-      curves(digits[Number(ch)] as string, ambient ? '#989a90' : ivory, ambient ? 5 : 13);
+      curves(digits[Number(ch)] as string, ambient ? '#cfccb9' : ivory, ambient ? 9 : 13);
     },
   };
 }
@@ -96,27 +97,12 @@ function ticks(count: number, radius: number, color: string) {
   }
 }
 
-// Only the two fixed sections of the bezel stay lit in ambient mode.
-function bezel(accent: string) {
-  readingIndex(`${accent}a0`);
-  for (const angle of [0, 180]) {
-    arc(240, 240, 142, angle - 55, angle + 55, '#43473d', 1.7);
-    arc(240, 240, 142, angle - 5, angle + 5, `${accent}9a`, 2.6);
-    for (let i = -10; i <= 10; i++) {
-      at(240, 240, angle + i * 6, () => {
-        c.globalAlpha = i === 0 ? 0.68 : 0.6;
-        mark(i, 60, 166, i === 0 ? accent : ivory);
-      });
-    }
-  }
-}
-
 export function azymut(accent: string): FaceArt {
   const art: FaceArt['art'] = {
     minutes: { pivot: [240, 240], draw: () => ticks(120, 234, ivory) },
     seconds: { pivot: [240, 240], draw: () => ticks(60, 185, accent) },
     frame: () => frame(accent),
-    bezel: () => bezel(accent),
+    ambient: ambientColon(accent, 16, 11, 0, true),
   };
   for (const name of ['minutes', 'seconds']) {
     const minutes = name === 'minutes';

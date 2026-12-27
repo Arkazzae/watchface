@@ -1,6 +1,6 @@
 {
   "id": "mainspring",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Mainspring",
     "pl": "Sprężyna"
@@ -2084,15 +2084,12 @@
     }
   ],
   "ambient": [
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
-      "font": "outline",
-      "y": 123,
-      "slots": [["hh_10", 159], ["hh_1", 207], ["mm_10", 273], ["mm_1", 321]]
-    },
-    {
-      "type": "image",
-      "art": "ambient"
+      "font": "dim",
+      "y": 240,
+      "slots": [["hh_10", 141], ["hh_1", 200], ["mm_10", 280], ["mm_1", 339]]
     }
   ]
 }

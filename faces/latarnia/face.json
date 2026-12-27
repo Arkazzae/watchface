@@ -1,6 +1,6 @@
 {
   "id": "latarnia",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Lighthouse",
     "pl": "Latarnia"
@@ -43,19 +43,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dim"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 118,
-      "slots": [["hh_10", 120], ["hh_1", 185], ["mm_10", 284], ["mm_1", 349]]
+      "y": 240,
+      "slots": [["hh_10", 123], ["hh_1", 189], ["mm_10", 291], ["mm_1", 357]]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "id": "busola",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Bearing",
     "pl": "Busola"
@@ -79,19 +79,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
       "y": 240,
-      "slots": [["hh_10", 109], ["hh_1", 187], ["mm_10", 292], ["mm_1", 370]]
+      "slots": [["hh_10", 109], ["hh_1", 187], ["mm_10", 293], ["mm_1", 371]]
     }
   ]
 }

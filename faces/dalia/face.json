@@ -1,6 +1,6 @@
 {
   "id": "dalia",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Dahlia",
     "pl": "Dalia"
@@ -71,25 +71,8 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dimMarks"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "hand",
-      "art": "dimHour",
-      "pivot": [240, 240],
-      "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5"
-    },
-    {
-      "type": "hand",
-      "art": "dimMinute",
-      "pivot": [240, 240],
-      "angle": "[MINUTE] * 6"
-    }
+    { "type": "image", "art": "dimMarks" },
+    { "type": "hand", "art": "dimHour", "pivot": [240, 240], "angle": "[HOUR_0_11] * 30 + [MINUTE] * 0.5" },
+    { "type": "hand", "art": "dimMinute", "pivot": [240, 240], "angle": "[MINUTE] * 6" }
   ]
 }

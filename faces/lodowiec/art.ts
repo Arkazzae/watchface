@@ -1,8 +1,8 @@
 import type { FaceArt } from '@watchface/render';
 import { arc, c, clearShadow, dial, grad, line, radial, rng, shine, TAU } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
+import { ambientDigits } from '../shared/ambient.ts';
 import { alpha, clamp, figures, forecast, type Point } from '../shared/teren.ts';
-import { mountains, ridgeLine } from '../shared/teren-mountains.ts';
+import { mountains } from '../shared/teren-mountains.ts';
 import { plume, skier } from '../shared/teren-skier.ts';
 
 const peaks: Point[] = [
@@ -95,23 +95,9 @@ function powder(i: number) {
 
 export const { art, fonts }: FaceArt = {
   art: {
-    etch: etching([
-      '#55768b',
-      'M85 148 L116 179 M116 148 L85 179 M100 140 V187 M78 163 H123 M128 121 L142 135 M142 121 L128 135 M135 118 V139 M125 128 H145 M164 356 H202 M181 366 H211 M193 347 H215',
-      2.5,
-    ]),
     glacier,
     weather: { frames: 16, draw: (i) => forecast(i, 387, 163, navy, 1.16, '#d4eeff') },
     powder: { frames: 90, draw: powder },
-    ambient() {
-      const ridge = ridgeLine(peaks, 7);
-      c.beginPath();
-      for (let x = 0; x < 480; x++) c.lineTo(x, ridge(x));
-      c.strokeStyle = '#4b8db9';
-      c.lineWidth = 1.5;
-      c.stroke();
-      skier(240, 374, 0.95, 0, true, 9);
-    },
   },
-  fonts: { time: figures(67, 106, 'slant', navy), dim: figures(67, 106, 'slant', '#9cd8ff', true) },
+  fonts: { time: figures(67, 106, 'slant', navy), dim: ambientDigits('track', 66, 96, '#90c9f0', 0.12, 14) },
 };

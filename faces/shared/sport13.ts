@@ -1,9 +1,9 @@
 import type { ArtEntry, BitmapFontArt } from '@watchface/render';
 import { at, box, c, curves, disc, grad, line, type Paint, poly, tech } from '@watchface/render/paint';
+import { ambientDigits } from './ambient.ts';
 
 export const white = '#fbfcfc';
 export const red = '#ff243e';
-export const ice = '#a4abab';
 
 interface Style {
   width: number;
@@ -62,7 +62,7 @@ function figure(ch: string, cut: Style['cut']) {
   }
 }
 
-function numerals({ width, height, slant = 0, cut = 'square' }: Style, ink: string, outline: boolean): BitmapFontArt {
+function numerals({ width, height, slant = 0, cut = 'square' }: Style, ink: string): BitmapFontArt {
   const w = Math.ceil((width + slant * height) / 2) * 2 + 6;
   return {
     cell: [w, height + 6],
@@ -84,33 +84,40 @@ function numerals({ width, height, slant = 0, cut = 'square' }: Style, ink: stri
         );
         const x = (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2;
         const y = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
-        c.lineWidth = outline ? 2.3 : weight;
+        c.lineWidth = weight;
         c.strokeText(ch, x, y);
-        if (!outline) c.fillText(ch, x, y);
+        c.fillText(ch, x, y);
         return;
       }
       c.scale(width / 88, height / 120);
       c.translate(-44, -60);
       const path = new Path2D(figure(ch, cut));
-      if (outline) {
-        c.lineWidth = 2;
-        c.stroke(path);
-      } else c.fill(path, 'evenodd');
+      c.fill(path, 'evenodd');
     },
   };
 }
 
 export function clock(style: Style, accent?: string) {
-  const basic = { hours: numerals(style, white, false), outline: numerals(style, ice, true) };
+  const { width, height, slant, cut } = style;
+  const dim = (color: string) =>
+    ambientDigits(
+      cut === 'round' || cut === 'speed' ? 'soft' : 'track',
+      Math.round(width * 0.87),
+      Math.round(height * 0.9),
+      color,
+      slant,
+      cut === 'slim' || width > 100 ? 10 : 12,
+    );
+  const basic = { hours: numerals(style, white), dim: dim('#c5cbcd') };
   if (!accent) return basic;
-  return { ...basic, minutes: numerals(style, accent, false), outline_minutes: numerals(style, accent, true) };
+  return { ...basic, minutes: numerals(style, accent), dim_minutes: dim(`${accent}db`) };
 }
 
-export function colon(y: number, gap: number, size: number, slant = 0, outline = false) {
+export function colon(y: number, gap: number, size: number, slant = 0) {
   at(240, y, 0, () => {
     c.transform(1, 0, -slant, 1, 0, 0);
     for (const dy of [-gap, gap]) {
-      box(-size / 2, dy - size / 2, size, size, 0, outline ? null : white, outline ? ice : null, 2);
+      box(-size / 2, dy - size / 2, size, size, 0, white);
     }
   });
 }

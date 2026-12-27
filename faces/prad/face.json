@@ -1,6 +1,6 @@
 {
   "id": "prad",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Prąd · Azure",
     "pl": "Prąd · Lazur"
@@ -74,15 +74,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dotsDim"
-    },
+    { "type": "image", "art": "dots" },
     {
       "type": "digits",
       "font": "dim",
       "y": 240,
-      "slots": [["hh_10", 91], ["hh_1", 182], ["mm_10", 298], ["mm_1", 389]]
+      "slots": [["hh_10", 98], ["hh_1", 184], ["mm_10", 296], ["mm_1", 382]]
     }
   ]
 }

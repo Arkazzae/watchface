@@ -1,6 +1,6 @@
 {
   "id": "granlaguna",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Grań · Lagoon",
     "pl": "Grań · Laguna"
@@ -55,15 +55,23 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dotsDim"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 237,
+      "y": 240,
       "slots": [["hh_10", 120], ["hh_1", 190], ["mm_10", 290], ["mm_1", 360]]
+    },
+    {
+      "type": "text",
+      "box": [145, 130, 190, 36],
+      "size": 26,
+      "font": "barlow_semi_condensed_bold",
+      "color": "#8e9ba8",
+      "spacing": 0.065,
+      "upper": true,
+      "template": "%s  %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY]"]
     }
   ]
 }

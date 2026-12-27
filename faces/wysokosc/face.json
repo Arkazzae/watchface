@@ -1,6 +1,6 @@
 {
   "id": "wysokosc",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Altitude",
     "pl": "Wysokość"
@@ -122,25 +122,7 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "dim",
-      "y": 167,
-      "slots": [["hh_10", 130], ["hh_1", 226]]
-    },
-    {
-      "type": "digits",
-      "font": "dim",
-      "y": 269,
-      "slots": [["mm_10", 130], ["mm_1", 226]]
-    }
+    { "type": "digits", "font": "dim", "y": 185, "slots": [["hh_10", 193], ["hh_1", 287]] },
+    { "type": "digits", "font": "dim", "y": 295, "slots": [["mm_10", 193], ["mm_1", 287]] }
   ]
 }

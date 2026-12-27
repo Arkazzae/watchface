@@ -1,6 +1,6 @@
 import type { ArtEntry, BitmapFontArt, FaceArt } from '@watchface/render';
 import { type Paint, c as target, TAU as tau } from '@watchface/render/paint';
-import { etching } from './etching.ts';
+import { ambientColon } from './ambient.ts';
 
 // Hand-cut figures, 60 × 94 units. The counters stay open at wrist size.
 const numbers = [
@@ -674,22 +674,16 @@ export function ronin(variant: 0 | 1 | 2): FaceArt {
         const glyph = new Path2D(numbers[Number(ch)] as string);
         target.translate(3, 2);
         target.scale(1, 0.95);
-        if (ambient) {
-          target.strokeStyle = p.ivory;
-          target.lineWidth = 1.5;
-          target.stroke(glyph);
-        } else {
-          target.fillStyle = p.letters;
-          target.fill(glyph, 'evenodd');
-        }
+        target.fillStyle = ambient ? `${p.ivory}cc` : p.letters;
+        target.fill(glyph, 'evenodd');
       },
     };
   }
-  function colon(ambient: boolean) {
+  function colon() {
     c.save();
     c.translate(240, 66);
     c.scale(1, 0.95);
-    for (const y of [28, 67]) oval(p.red, 0, y, ambient ? 3.5 : 6.7, ambient ? 3.5 : 7.8, 0.29);
+    for (const y of [28, 67]) oval(p.red, 0, y, 6.7, 7.8, 0.29);
     c.restore();
   }
   function gauges() {
@@ -699,28 +693,8 @@ export function ronin(variant: 0 | 1 | 2): FaceArt {
     c.strokeRect(249, 430, 16, 10);
     rect(p.ivory, 267, 433, 2, 4);
   }
-  function outline() {
-    c.lineWidth = 1.6;
-    c.strokeStyle = p.red;
-    c.beginPath();
-    c.arc(207, 275, 85, 1.09, 5.67);
-    c.stroke();
-    line(p.ivory, 1.6, 172, 251, 232, 206, 293, 222, 235, 236, 172, 251);
-    line(p.ivory, 1.3, 217, 240, 220, 256, 228, 260, 197, 269, 179, 311);
-    line(p.ivory, 1.5, 254, 233, 259, 248, 293, 258, 318, 309);
-    line(p.red, 2, 220, 256, 240, 262, 266, 249, 308, 252, 338, 241);
-    line(p.ivory, 1.5, 181, 297, 224, 316, 270, 330, 373, 347);
-    line(p.ivory, 2, 208, 297, 200, 315);
-    line(p.ivory, 1.5, 212, 316, 185, 370, 224, 376, 245, 342, 274, 378, 309, 372, 278, 333);
-  }
-
   return {
     art: {
-      etch: etching([
-        p.red,
-        'M322 206 Q351 211 353 189 Q336 188 322 206 M366 243 Q359 222 381 217 Q385 233 366 243 M379 271 Q402 274 400 257 Q382 258 379 271',
-        2.2,
-      ]),
       landscape: layer(landscape),
       birds: layer(birds, birdFrames),
       leaf: leaf(p.red, 5),
@@ -730,12 +704,9 @@ export function ronin(variant: 0 | 1 | 2): FaceArt {
       stance: layer(stance, idleFrames),
       reeds: layer(reeds, grassFrames),
       katana: layer(attack, cutFrames + 1),
-      colon: layer(() => colon(false)),
+      colon: layer(colon),
       gauges: layer(gauges),
-      ambient: layer(() => {
-        outline();
-        colon(true);
-      }),
+      ambient: ambientColon(p.red, 19, 13),
     },
     fonts: { dial: numerals(false), dim: numerals(true) },
   };

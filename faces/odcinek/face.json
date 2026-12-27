@@ -1,6 +1,6 @@
 {
   "id": "odcinek",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Split",
     "pl": "Odcinek"
@@ -122,19 +122,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
-      "font": "outline",
-      "y": 243,
-      "slots": [["hh_10", 81], ["hh_1", 175], ["mm_10", 305], ["mm_1", 399]]
+      "font": "dim",
+      "y": 240,
+      "slots": [["hh_10", 87], ["hh_1", 178], ["mm_10", 302], ["mm_1", 393]]
     }
   ]
 }

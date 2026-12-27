@@ -1,6 +1,6 @@
 {
   "id": "sprint",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Sprint · Volt",
     "pl": "Sprint · Volt"
@@ -164,25 +164,8 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "dimhours",
-      "y": 233,
-      "slots": [["hh_10", 87], ["hh_1", 178]]
-    },
-    {
-      "type": "digits",
-      "font": "dimminutes",
-      "y": 233,
-      "slots": [["mm_10", 303], ["mm_1", 394]]
-    }
+    { "type": "image", "art": "ambient" },
+    { "type": "digits", "font": "dim", "y": 240, "slots": [["hh_10", 93], ["hh_1", 182]] },
+    { "type": "digits", "font": "dim_minutes", "y": 240, "slots": [["mm_10", 298], ["mm_1", 387]] }
   ]
 }

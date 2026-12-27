@@ -1,6 +1,6 @@
 {
   "id": "buddy",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Buddy",
     "pl": "Latarnik"
@@ -1490,110 +1490,23 @@
     }
   ],
   "ambient": [
+    { "type": "image", "art": "ambient" },
     {
-      "type": "image",
-      "art": "dimGround"
-    },
-    {
-      "type": "rect",
-      "box": [64, 388.5, 31.6, 1],
-      "color": "#997c54",
-      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 0, 0, 1) : 0"
-    },
-    {
-      "type": "rect",
-      "box": [99.6, 388.5, 31.6, 1],
-      "color": "#997c54",
-      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 1, 0, 1) : 0"
-    },
-    {
-      "type": "rect",
-      "box": [135.2, 388.5, 31.6, 1],
-      "color": "#997c54",
-      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 2, 0, 1) : 0"
-    },
-    {
-      "type": "rect",
-      "box": [170.8, 388.5, 31.6, 1],
-      "color": "#997c54",
-      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 3, 0, 1) : 0"
-    },
-    {
-      "type": "rect",
-      "box": [206.4, 388.5, 31.6, 1],
-      "color": "#997c54",
-      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 4, 0, 1) : 0"
-    },
-    {
-      "type": "rect",
-      "box": [242, 388.5, 31.6, 1],
-      "color": "#997c54",
-      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 5, 0, 1) : 0"
-    },
-    {
-      "type": "rect",
-      "box": [277.6, 388.5, 31.6, 1],
-      "color": "#997c54",
-      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 6, 0, 1) : 0"
-    },
-    {
-      "type": "rect",
-      "box": [313.2, 388.5, 31.6, 1],
-      "color": "#997c54",
-      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 7, 0, 1) : 0"
-    },
-    {
-      "type": "rect",
-      "box": [348.8, 388.5, 31.6, 1],
-      "color": "#997c54",
-      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 8, 0, 1) : 0"
-    },
-    {
-      "type": "rect",
-      "box": [384.4, 388.5, 31.6, 1],
-      "color": "#997c54",
-      "width": "[STEP_GOAL] > 0 ? 31.6 * clamp([STEP_COUNT] * 10.0 / [STEP_GOAL] - 9, 0, 1) : 0"
+      "type": "digits",
+      "font": "dim",
+      "y": 240,
+      "slots": [["hh_10", 133], ["hh_1", 194], ["mm_10", 286], ["mm_1", 347]]
     },
     {
       "type": "text",
-      "box": [120, 64, 240, 26],
-      "size": 22,
-      "color": "#948e81",
+      "box": [145, 135, 190, 36],
+      "size": 26,
       "font": "barlow_semi_condensed_bold",
-      "spacing": 0.0909,
+      "color": "#88b7ab",
+      "spacing": 0.065,
       "upper": true,
-      "template": "%s %s %s",
-      "values": ["[DAY_OF_WEEK_S]", "[DAY]", "[MONTH_S]"]
-    },
-    {
-      "type": "image",
-      "art": "dimColon"
-    },
-    {
-      "type": "digits",
-      "font": "time_dim",
-      "y": 143,
-      "slots": [["hh_10", 151], ["hh_1", 203], ["mm_10", 277], ["mm_1", 329]]
-    },
-    {
-      "type": "when",
-      "cases": [
-        {
-          "if": "[HOUR_0_23] >= 23 || [HOUR_0_23] < 6",
-          "layers": [
-            {
-              "type": "image",
-              "art": "dimSleep"
-            }
-          ]
-        }
-      ],
-      "else": [
-        {
-          "type": "image",
-          "art": "dimBuddy"
-        }
-      ]
+      "template": "%s  %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY]"]
     }
   ]
 }

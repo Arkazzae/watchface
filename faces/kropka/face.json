@@ -1,6 +1,6 @@
 {
   "id": "kropka",
-  "version": 2,
+  "version": 3,
   "name": {
     "pl": "Kropka",
     "en": "Dot"
@@ -58,32 +58,15 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "outline",
-      "y": 155,
-      "slots": [["hh_10", 147], ["hh_1", 300]]
-    },
-    {
-      "type": "digits",
-      "font": "outline",
-      "y": 331,
-      "slots": [["mm_10", 147], ["mm_1", 300]]
-    },
-    {
-      "type": "image",
-      "art": "dim"
-    },
+    { "type": "digits", "font": "dim", "y": 165, "slots": [["hh_10", 159], ["hh_1", 294]] },
+    { "type": "digits", "font": "dim", "y": 315, "slots": [["mm_10", 159], ["mm_1", 294]] },
+    { "type": "image", "art": "dim" },
     {
       "type": "text",
       "font": "barlow_semi_condensed_bold",
-      "box": [385, 219, 66, 56],
-      "size": 40,
-      "color": "#bdb745",
+      "box": [373, 219, 50, 42],
+      "size": 31,
+      "color": "#000000",
       "template": "%s",
       "values": ["[DAY_Z]"]
     }

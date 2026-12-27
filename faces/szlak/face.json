@@ -1,6 +1,6 @@
 {
   "id": "szlak",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Trail",
     "pl": "Szlak"
@@ -55,25 +55,7 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "dim",
-      "y": 174,
-      "slots": [["hh_10", 101], ["hh_1", 191]]
-    },
-    {
-      "type": "digits",
-      "font": "dim",
-      "y": 300,
-      "slots": [["mm_10", 101], ["mm_1", 191]]
-    }
+    { "type": "digits", "font": "dim", "y": 176, "slots": [["hh_10", 194], ["hh_1", 286]] },
+    { "type": "digits", "font": "dim_minutes", "y": 304, "slots": [["mm_10", 194], ["mm_1", 286]] }
   ]
 }

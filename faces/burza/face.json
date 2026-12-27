@@ -1,6 +1,6 @@
 {
   "id": "burza",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Storm",
     "pl": "Burza"
@@ -312,19 +312,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 223,
-      "slots": [["hh_10", 89], ["hh_1", 181], ["mm_10", 299], ["mm_1", 391]]
+      "y": 240,
+      "slots": [["hh_10", 94], ["hh_1", 182], ["mm_10", 298], ["mm_1", 386]]
     }
   ]
 }

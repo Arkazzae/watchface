@@ -6,7 +6,7 @@ watchface is a collection of free watch faces for Wear OS. You can look through 
 
 ![A watch showing 10:08 on six faces in turn: Orbit, Pulsar, Cathode, Redline, Perimeter and Shelter.](docs/images/faces.webp)
 
-The first six faces have three layouts each. On Cathode you can leave the area below the time empty, show the date and battery, or see your steps and heart rate. When the watch dims, the time and a few details stay, in thin lines on black.
+The first six faces have three layouts each. On Cathode you can leave the area below the time empty, show the date and battery, or see your steps and heart rate. When the watch dims, the tubes fade away and the four digits stay lit on black.
 
 Meet Buddy, a lamp keeper who celebrates your step goal, and the mechanic in Mainspring, who repairs a clock as you walk. See all 55 designs on **[the website](https://arkazzae.github.io/watchface/)**. Every face shows your local time. Tap the three at the top to see them react, or try the [six analog previews for 0.4.0](https://arkazzae.github.io/watchface/#upcoming).
 

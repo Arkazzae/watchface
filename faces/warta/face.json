@@ -1,6 +1,6 @@
 {
   "id": "warta",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Vigil",
     "pl": "Warta"
@@ -58,18 +58,11 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dim"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 148,
+      "y": 240,
       "slots": [["hh_10", 124], ["hh_1", 187], ["mm_10", 293], ["mm_1", 356]]
     }
   ]

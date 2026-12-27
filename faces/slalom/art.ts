@@ -1,8 +1,8 @@
 import type { FaceArt } from '@watchface/render';
 import { arc, box, c, clearShadow, curves, grad, line, shine, TAU } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
+import { ambientColon, ambientDigits } from '../shared/ambient.ts';
 import { clamp, colon, feet, figures, heart, type Point, track } from '../shared/teren.ts';
-import { mountains, ridgeLine } from '../shared/teren-mountains.ts';
+import { mountains } from '../shared/teren-mountains.ts';
 import { plume, skier } from '../shared/teren-skier.ts';
 
 const cyan = '#00f3ff';
@@ -114,26 +114,10 @@ function gauges() {
 }
 export const { art, fonts }: FaceArt = {
   art: {
-    etch: etching([
-      '#527a8e',
-      'M215 170 L211 145 H232 L236 169 M212 157 H234 M271 227 L267 201 H286 L290 227 M270 213 H287',
-      2.4,
-    ]),
     slope,
     carve: { frames: 90, draw: carve },
     gauges,
-    ambient() {
-      colon(311, 11, '#57d6ec', true, true);
-      c.translate(0, 30);
-      const crest = ridgeLine(ridge, 283);
-      c.beginPath();
-      for (let i = 0; i < 480; i++) c.lineTo(i, crest(i));
-      c.strokeStyle = '#3c7791';
-      c.lineWidth = 1.6;
-      c.stroke();
-      descent.lineTo(1, '#58bdcf', 1.8);
-      skier(320, 210, 0.85, 0.58, true, 15);
-    },
+    ambient: ambientColon('#48cad8', 20, 15, 0, true),
   },
-  fonts: { time: figures(70, 102, 'block'), dim: figures(70, 102, 'block', '#c7dce9', true) },
+  fonts: { time: figures(70, 102, 'block'), dim: ambientDigits('track', 65, 98, '#b8d5df') },
 };

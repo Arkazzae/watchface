@@ -1,5 +1,5 @@
 import { arc, at, box, c, curves, disc, grad, line, type Paint, poly, TAU } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
+import { ambientColon } from '../shared/ambient.ts';
 import { clock, colon, heartbeat, white } from '../shared/sport13.ts';
 
 const lime = '#dbff00';
@@ -100,24 +100,9 @@ function dial() {
   box(171, 369, 138, 46, 16, lime);
 }
 
-function ambient() {
-  colon(242, 20, 17, 0.14, true);
-  for (const x of [0, 180]) {
-    for (let i = -3; i <= 3; i++) arc(240, 240, 206, x + i * 7 - 3, x + i * 7 + 3, lime, 2);
-  }
-}
-
 export const art = {
-  etch: etching(
-    [
-      '#859b32',
-      'M272 93 A9 9 0 1 1 290 93 A9 9 0 1 1 272 93 M200 110 L234 95 L267 105 L281 123 L307 109 M264 106 L235 130 L264 144 L247 165 M236 130 L206 153 L172 149',
-      4,
-    ],
-    ['#646d43', 'M176 122 H225 M160 132 H194'],
-  ),
   dial,
-  ambient,
+  ambient: ambientColon('#bacf30', 20, 15, 0.14, true),
   rim: { frames: 23, draw: rim },
   runner: { frames: 20, draw: runner },
   heart: heartbeat(105, 330, 34, lime),

@@ -1,6 +1,6 @@
 {
   "id": "puls",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Pulse",
     "pl": "Puls"
@@ -149,19 +149,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
-      "font": "outline",
-      "y": 216,
-      "slots": [["hh_10", 82], ["hh_1", 178], ["mm_10", 302], ["mm_1", 398]]
+      "font": "dim",
+      "y": 240,
+      "slots": [["hh_10", 90], ["hh_1", 180], ["mm_10", 300], ["mm_1", 390]]
     }
   ]
 }

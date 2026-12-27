@@ -1,6 +1,6 @@
 {
   "id": "ped",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Rush",
     "pl": "Pęd"
@@ -73,25 +73,7 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "outline",
-      "y": 171,
-      "slots": [["hh_10", 201], ["hh_1", 333]]
-    },
-    {
-      "type": "digits",
-      "font": "outline_minutes",
-      "y": 321,
-      "slots": [["mm_10", 147], ["mm_1", 279]]
-    }
+    { "type": "digits", "font": "dim", "y": 168, "slots": [["hh_10", 205], ["hh_1", 326]] },
+    { "type": "digits", "font": "dim_minutes", "y": 312, "slots": [["mm_10", 154], ["mm_1", 275]] }
   ]
 }

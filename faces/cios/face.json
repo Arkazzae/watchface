@@ -1,6 +1,6 @@
 {
   "id": "cios",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Punch",
     "pl": "Cios"
@@ -81,37 +81,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dim"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 269,
-      "slots": [["hh_10", 106]]
-    },
-    {
-      "type": "digits",
-      "font": "dim",
-      "y": 264,
-      "slots": [["hh_1", 180]]
-    },
-    {
-      "type": "digits",
-      "font": "dim",
-      "y": 255,
-      "slots": [["mm_10", 299]]
-    },
-    {
-      "type": "digits",
-      "font": "dim",
-      "y": 250,
-      "slots": [["mm_1", 379]]
+      "y": 240,
+      "slots": [["hh_10", 106], ["hh_1", 182], ["mm_10", 298], ["mm_1", 374]]
     }
   ]
 }

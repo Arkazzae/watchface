@@ -1,6 +1,6 @@
 {
   "id": "ronin",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Ronin · Vermilion",
     "pl": "Ronin · Cynober"
@@ -220,50 +220,23 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambient"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 111,
+      "y": 240,
       "slots": [["hh_10", 125], ["hh_1", 191], ["mm_10", 289], ["mm_1", 355]]
     },
     {
       "type": "text",
+      "box": [145, 316, 190, 36],
+      "size": 26,
       "font": "barlow_semi_condensed_bold",
-      "box": [161, 418, 70, 34],
-      "size": 22,
-      "color": "#FFF0CC",
-      "template": "%s %s",
-      "values": [
-        "[LANGUAGE_CODE] == \"pl\" ? ([DAY_OF_WEEK] == 1 ? \"ND\" : [DAY_OF_WEEK] == 2 ? \"PN\" : [DAY_OF_WEEK] == 3 ? \"WT\" : [DAY_OF_WEEK] == 4 ? \"ŚR\" : [DAY_OF_WEEK] == 5 ? \"CZ\" : [DAY_OF_WEEK] == 6 ? \"PT\" : \"SB\") : ([DAY_OF_WEEK] == 1 ? \"SU\" : [DAY_OF_WEEK] == 2 ? \"MO\" : [DAY_OF_WEEK] == 3 ? \"TU\" : [DAY_OF_WEEK] == 4 ? \"WE\" : [DAY_OF_WEEK] == 5 ? \"TH\" : [DAY_OF_WEEK] == 6 ? \"FR\" : \"SA\")",
-        "[DAY_Z]"
-      ]
-    },
-    {
-      "type": "image",
-      "art": "gauges"
-    },
-    {
-      "type": "rect",
-      "box": [251, 432, 12, 6],
-      "color": "#D52E26",
-      "width": "round([BATTERY_PERCENT] * 0.12)"
-    },
-    {
-      "type": "text",
-      "font": "barlow_semi_condensed_bold",
-      "box": [271, 418, 52, 34],
-      "size": 21,
-      "color": "#FFF0CC",
-      "template": "%d%%",
-      "values": ["[BATTERY_PERCENT]"]
+      "color": "#ac9b89",
+      "spacing": 0.065,
+      "upper": true,
+      "template": "%s  %s",
+      "values": ["[DAY_OF_WEEK_S]", "[DAY]"]
     }
   ]
 }

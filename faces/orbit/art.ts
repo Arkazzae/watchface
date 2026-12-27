@@ -236,27 +236,10 @@ export const art: FaceArt['art'] = {
     label('STEPS', 170, 353, 15, '#a1bccd', 600, ff, 1.65);
     label('PULSE', 310, 353, 15, '#a1bccd', 600, ff, 1.65);
   },
-  ambientSky: () => {
-    colon('#9aa7ad');
-    path(104, 59, '#3f596a');
-    disc(240, 121, 63, '#000', '#374f67', 1.35);
-    arc(240, 121, 63, 208, 382, '#86a3bd', 2.5);
-    arc(240, 121, 57, 236, 346, '#486f91', 1.2);
-    // Only the front leg of the orbit crosses the dark hemisphere.
-    path(104, 59, '#7d97ac', 1.04, 2.1);
-    for (const [x, y] of [
-      [121, 159],
-      [347, 92],
-      [364, 103],
-    ] as const) {
-      line(x - 3, y, x + 3, y, '#86949f', 1.3);
-      line(x, y - 3, x, y + 3, '#86949f', 1.3);
-    }
-  },
-  minuteSatellite: () => disc(240, 121, 5, '#c88a50', '#000', 1.4),
+  ambient: () => colon('#dd9652'),
 };
 
 export const fonts: FaceArt['fonts'] = {
   digital: { cell: CELL, chars: '0123456789', draw: digit('#f6f7ef', 12.6) },
-  digital_thin: { cell: CELL, chars: '0123456789', draw: digit('#9aa7ad', 5.8) },
+  digital_thin: { cell: CELL, chars: '0123456789', draw: digit('#aec5d1', 9) },
 };

@@ -1,6 +1,6 @@
 import { arc, at, c, curves, disc, grad, line, poly, TAU } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
-import { battery, chase, clock, colon, footprints, heartbeat, ice, white } from '../shared/sport13.ts';
+import { ambientColon } from '../shared/ambient.ts';
+import { battery, chase, clock, colon, footprints, heartbeat, white } from '../shared/sport13.ts';
 
 const blue = '#0b83ff';
 const warm = '#ff7923';
@@ -72,24 +72,9 @@ function rings(frame: number) {
   }
 }
 
-function ambient() {
-  colon(232, 21, 14, 0, true);
-  for (const k of [0, 180]) {
-    arc(240, 240, 174, k - 43, k + 43, blue, 2);
-    at(240, 240, k, () => {
-      line(0, -168, 0, -180, ice, 3);
-    });
-  }
-}
-
 export const art = {
-  etch: etching([
-    '#376da9',
-    'M240 300 V323 L220 346 M240 323 L260 346 M226 327 Q203 300 193 354 Q188 379 210 369 L229 360 V340 M254 327 Q277 300 287 354 Q292 379 270 369 L251 360 V340',
-    2.8,
-  ]),
   dial,
-  ambient,
+  ambient: ambientColon('#3ba9e8', 16, 12, 0, true),
   rings: { frames: 42, draw: rings },
   shine: { frames: 42, draw: sweep },
   battery: battery(201, 80, 38, white),

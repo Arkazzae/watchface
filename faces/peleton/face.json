@@ -1,6 +1,6 @@
 {
   "id": "peleton",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Peloton · Leader",
     "pl": "Peleton · Lider"
@@ -174,25 +174,8 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dim"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
-    {
-      "type": "digits",
-      "font": "hours_dim",
-      "y": 250,
-      "slots": [["hh_10", 83], ["hh_1", 177]]
-    },
-    {
-      "type": "digits",
-      "font": "minutes_dim",
-      "y": 250,
-      "slots": [["mm_10", 303], ["mm_1", 397]]
-    }
+    { "type": "image", "art": "ambient" },
+    { "type": "digits", "font": "dim", "y": 240, "slots": [["hh_10", 88], ["hh_1", 179]] },
+    { "type": "digits", "font": "dim_minutes", "y": 240, "slots": [["mm_10", 301], ["mm_1", 392]] }
   ]
 }

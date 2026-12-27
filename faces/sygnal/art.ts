@@ -17,7 +17,6 @@ import {
   shine,
   TAU,
 } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
 
 const amber = '#ff6816';
 const steel = (x: number, y: number) =>
@@ -112,7 +111,7 @@ function blade(length: number, wide: number) {
     },
   };
 }
-function outline(length: number, width: number) {
+function dimBlade(length: number, width: number) {
   return {
     pivot: [240, 240] as [number, number],
     draw() {
@@ -133,18 +132,12 @@ function outline(length: number, width: number) {
           243,
           239,
         ],
-        null,
-        '#bdbbb8',
-        2,
+        '#c8c6c2',
       );
     },
   };
 }
 export const art: FaceArt['art'] = {
-  etch: etching(
-    ['#784832', 'M179 346 Q240 406 301 346 M196 329 Q240 370 284 329 M215 311 Q240 332 265 311', 3],
-    ['#a96f3c', 'M240 283 V291', 5],
-  ),
   face,
   heart: { frames: 5, draw: heart },
   steps: { frames: 24, draw: steps },
@@ -185,13 +178,14 @@ export const art: FaceArt['art'] = {
   dim() {
     for (let i = 0; i < 12; i++)
       axis(i * 30, () => {
-        box(-2.2, -228, 4.4, 22, 1, i % 3 ? '#777477' : '#ae5c20');
+        if (i === 0) for (const x of [-7, 2]) box(x, -224, 5, 23, 1, '#e5863d');
+        else box(-3, -224, 6, i % 3 ? 15 : 23, 1, i % 3 ? '#8a8a8f' : '#cf762c');
       });
   },
-  dimHour: outline(138, 10),
-  dimMinute: outline(199, 6),
+  dimHour: dimBlade(138, 8),
+  dimMinute: dimBlade(199, 4.5),
   dimPin() {
-    disc(240, 240, 7, '#000', '#af642c', 2);
+    disc(240, 240, 7, '#df802e');
   },
 };
 export const fonts: FaceArt['fonts'] = {};

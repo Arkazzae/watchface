@@ -1,6 +1,6 @@
 import type { BitmapFontArt, FaceArt } from '@watchface/render';
 import { at, c, curves } from '@watchface/render/paint';
-import { etching } from './etching.ts';
+import { ambientDigits } from './ambient.ts';
 
 // Fixed advance, soft bends and square terminals, drawn on a 100 × 130 grid.
 const digits = [
@@ -24,7 +24,7 @@ const palettes = [
 const shoe =
   'M-20 1h8l-1 3h-9zM-25 7h12l1 3h-15zM-3 -10L1 -12L5 -9L1 -5L3 -3L8 -7L11 -5L7 -1L10 1L14 -3Q18 0 23 1Q26 2 26 6H2L-10 3L-7 -6Q-3 -3 0 -7ZM-10 6L1 9H26Q25 13 20 13H0L-11 10Z';
 const ivory = '#fff9ed';
-function typeface(color: string, outline = false, short = false): BitmapFontArt {
+function typeface(color: string, short = false): BitmapFontArt {
   const height = short ? 106 : 130;
   return {
     cell: [124, height + 6],
@@ -33,24 +33,17 @@ function typeface(color: string, outline = false, short = false): BitmapFontArt 
       c.translate(62, 3);
       c.transform(1, 0, -0.12, height / 130, -42.2, 0);
       const shape = new Path2D(digits[Number(ch)] as string);
-      if (outline) {
-        c.strokeStyle = color;
-        c.lineWidth = 2.4;
-        c.stroke(shape);
-      } else {
-        c.fillStyle = color;
-        c.fill(shape, 'evenodd');
-      }
+      c.fillStyle = color;
+      c.fill(shape, 'evenodd');
     },
   };
 }
 
 type Colours = (typeof palettes)[number];
 // The outer pair of bends have complementary radii, so every lane takes the same distance.
-function track(colors: Colours, mode: 'ambient' | 'active' | 'left' | 'right', progress = 0) {
-  c.lineWidth = mode === 'ambient' ? 2 : 11;
+function track(colors: Colours, mode: 'active' | 'left' | 'right', progress = 0) {
+  c.lineWidth = 11;
   for (let i = 0; i < 4; i++) {
-    if (mode === 'ambient' && (i === 0 || i === 3)) continue;
     const y = 219 + i * 14,
       r = 336 - y,
       R = y - 144;
@@ -85,7 +78,6 @@ export function wiraz(variant: 0 | 1 | 2): FaceArt {
     minute = p[4];
   return {
     art: {
-      etch: etching([minute, 'M335 142 L342 115 H354 L347 142 Z M326 129 H359 M325 142 H360 L367 115 H331 Z', 2.1]),
       edge() {
         at(199, 438, 0, () => curves(shoe, null, 0, minute));
         // Leave room for live text under the touch-operated shutters.
@@ -128,16 +120,12 @@ export function wiraz(variant: 0 | 1 | 2): FaceArt {
           track(p, 'active');
         },
       },
-      dim() {
-        c.globalAlpha = 0.6;
-        track(p, 'ambient');
-      },
     },
     fonts: {
-      hours: typeface(ivory, false, true),
+      hours: typeface(ivory, true),
       minutes: typeface(minute),
-      dimhours: typeface('#aaa9a1', true, true),
-      dimminutes: typeface(minute, true),
+      dim: ambientDigits('soft', 88, 106, '#d2cfc0', 0.12, 14),
+      dim_minutes: ambientDigits('soft', 88, 117, `${minute}d4`, 0.12, 14),
     },
   };
 }

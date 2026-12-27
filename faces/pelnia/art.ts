@@ -17,7 +17,6 @@ import {
   shine,
   TAU,
 } from '@watchface/render/paint';
-import { etching } from '../shared/etching.ts';
 import { dimPin, gold, moon, needle, numerals, pivot, raised, sparkle, stardust } from '../shared/warsztat-sky.ts';
 
 function night() {
@@ -121,14 +120,6 @@ function spear(length: number, w: number) {
   };
 }
 export const art: FaceArt['art'] = {
-  etch: etching(
-    ['#64523d', 'M157 111 L190 115 L211 141 L241 128 L257 95 L309 90 L327 119'],
-    [
-      '#ae905c',
-      'M156 105 V117 M150 111 H162 M208 141 H213 M210 138 V144 M252 95 H262 M257 90 V100 M303 90 H315 M309 84 V96 M324 119 H330 M327 116 V122',
-      2.3,
-    ],
-  ),
   night,
   clouds,
   moon() {
@@ -142,15 +133,12 @@ export const art: FaceArt['art'] = {
   dim() {
     for (let i = 0; i < 12; i++)
       axis(i * 30, () => {
-        line(0, -225, 0, -209, '#926d3b', 2);
+        if (i % 3) disc(0, -213, 3.8, '#9b7a49');
+        else sparkle(0, -213, 11, '#dcaf65');
       });
-    arc(240, 383, 59, -89, 89, '#a87945', 1.5);
-    curves('M133 383Q172 359 207 391Q240 365 271 390Q298 358 347 376', '#5979a1', 1.5);
-    sparkle(148, 332, 7, '#a68151');
-    sparkle(321, 308, 5, '#a68151');
   },
-  dimHour: needle(137, 9, '#cca668'),
-  dimMinute: needle(207, 5, '#cca668'),
+  dimHour: needle(137, 10, '#d2a35a'),
+  dimMinute: needle(201, 5, '#ecd0a0'),
   dimPin,
 };
 export const fonts: FaceArt['fonts'] = {};

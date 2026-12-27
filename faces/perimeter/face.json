@@ -1,6 +1,6 @@
 {
   "id": "perimeter",
-  "version": 3,
+  "version": 4,
   "name": {
     "en": "Perimeter",
     "pl": "Obwód"
@@ -178,24 +178,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "ambientTrack"
-    },
-    {
-      "type": "arc",
-      "center": [240, 240],
-      "radius": 138,
-      "thickness": 4,
-      "color": "#949494",
-      "start": "270 - 1.8 * clamp([STEP_PERCENT], 0, 100)",
-      "end": "270"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
-      "font": "clock_dim",
-      "y": 237.07,
-      "slots": [["hh_10", 160.39], ["hh_1", 200.2], ["mm_10", 279.8], ["mm_1", 319.61]]
+      "font": "dim",
+      "y": 240,
+      "slots": [["hh_10", 113], ["hh_1", 182], ["mm_10", 298], ["mm_1", 367]]
     }
   ]
 }

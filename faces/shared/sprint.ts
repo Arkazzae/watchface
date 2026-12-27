@@ -1,6 +1,6 @@
 import type { ArtEntry, BitmapFontArt, FaceArt } from '@watchface/render';
 import { box, c, grad, label, line, type Paint, poly, tech } from '@watchface/render/paint';
-import { etching } from './etching.ts';
+import { ambientColon, ambientDigits } from './ambient.ts';
 
 const styles = {
   volt: { minutes: '#ccff00', start: '#0cdb7d', dim: '#20361f' },
@@ -25,7 +25,7 @@ const numbers = [
   'M20 0H63Q68 0 71 4L80 15Q83 18 83 23V119Q83 124 79 128L70 137Q67 140 62 140H2V115H51L56 110V86H20Q15 86 12 83L3 73Q0 70 0 65V22Q0 17 4 13L15 2Q17 0 20 0ZM32 25L27 30V56L32 61H56V30L51 25Z',
 ];
 
-function numerals(ink: string, ambient: boolean): BitmapFontArt {
+function numerals(ink: string): BitmapFontArt {
   // The strokes reach into neighbouring cells, but the figures themselves never overlap.
   return {
     cell: [120, 146],
@@ -35,14 +35,8 @@ function numerals(ink: string, ambient: boolean): BitmapFontArt {
       c.translate(18, 73);
       c.transform(1, 0, slope, 1, 0, 0);
       c.translate(0, -70);
-      if (ambient) {
-        c.strokeStyle = ink;
-        c.lineWidth = 2.5;
-        c.stroke(shape);
-      } else {
-        c.fillStyle = ink;
-        c.fill(shape, 'evenodd');
-      }
+      c.fillStyle = ink;
+      c.fill(shape, 'evenodd');
     },
   };
 }
@@ -61,17 +55,13 @@ function readings(large: boolean): BitmapFontArt {
   };
 }
 
-function colon(ambient: boolean) {
+function colon() {
   c.save();
   c.translate(240, 233);
   c.transform(1, 0, slope, 1, 0, 0);
   for (const y of [-35, 15]) {
     c.fillStyle = white;
     c.fillRect(-9, y, 18, 20);
-    if (ambient) {
-      c.fillStyle = '#000';
-      c.fillRect(-6.5, y + 2.5, 13, 15);
-    }
   }
   c.restore();
 }
@@ -89,7 +79,7 @@ function stripe(start: number, end: number, outer: number, inner: number, slant:
 }
 
 function track(style: Style) {
-  colon(false);
+  colon();
   line(222, 92, 213, 130, '#414645', 3);
   stripe(65, 66.25, 229, 199, -4.7, style.minutes);
   for (const sign of [-1, 1]) {
@@ -200,23 +190,10 @@ function finish(style: Style, caption: string): ArtEntry {
   };
 }
 
-function ambient(style: Style) {
-  colon(true);
-  stripe(-43, -14, 204, 201, -0.6, style.start);
-  stripe(14, 43, 204, 201, -0.6, style.start);
-  stripe(152, 178, 204, 201, -0.6, style.minutes);
-  stripe(182, 208, 204, 201, -0.6, style.minutes);
-}
-
 export function sprint(color: keyof typeof styles): FaceArt {
   const style = styles[color];
   return {
     art: {
-      etch: etching([
-        style.minutes,
-        'M165 376 H209 L231 356 M179 392 H216 L235 373 M242 373 L259 391 H296 M250 356 L269 376 H315',
-        2.8,
-      ]),
       track: () => track(style),
       progress: { frames: 12, draw: (frame) => progress(style, frame) },
       sweep: { frames: 38, draw: sweep },
@@ -224,13 +201,13 @@ export function sprint(color: keyof typeof styles): FaceArt {
       battery: { frames: 5, draw: (frame) => battery(style, frame) },
       finishEn: finish(style, 'STEPS'),
       finishPl: finish(style, 'KROKI'),
-      ambient: () => ambient(style),
+      ambient: ambientColon('#c5cbcd', 23, 15, -slope, true),
     },
     fonts: {
-      hours: numerals(white, false),
-      minutes: numerals(style.minutes, false),
-      dimhours: numerals(white, true),
-      dimminutes: numerals(style.minutes, true),
+      hours: numerals(white),
+      minutes: numerals(style.minutes),
+      dim: ambientDigits('track', 73, 118, '#c5cbcd', -slope, 13),
+      dim_minutes: ambientDigits('track', 73, 118, `${style.minutes}d6`, -slope, 13),
       readings: readings(false),
       steps: readings(true),
     },

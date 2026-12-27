@@ -2,6 +2,10 @@
 
 What is new in the faces and the app, release by release.
 
+## Unreleased
+
+- All 55 designs have simpler always-on views. Digital faces show solid digits on black. Analog faces keep two hands and a few hour marks. Some faces also show the date or the phase of the moon.
+
 ## 0.3.0 - 2026-12-24
 
 44 new faces bring the catalog to 55 designs, and the first eleven get new details. The app on your watch finds them on its own. Your current face stays on the watch until you choose another one.

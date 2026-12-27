@@ -1,6 +1,6 @@
 {
   "id": "zacisze",
-  "version": 2,
+  "version": 3,
   "name": {
     "en": "Retreat",
     "pl": "Zacisze"
@@ -81,19 +81,12 @@
     }
   ],
   "ambient": [
-    {
-      "type": "image",
-      "art": "dim"
-    },
-    {
-      "type": "image",
-      "art": "etch"
-    },
+    { "type": "image", "art": "ambient" },
     {
       "type": "digits",
       "font": "dim",
-      "y": 153,
-      "slots": [["hh_10", 106], ["hh_1", 181], ["mm_10", 299], ["mm_1", 374]]
+      "y": 240,
+      "slots": [["hh_10", 107], ["hh_1", 184], ["mm_10", 296], ["mm_1", 373]]
     }
   ]
 }
